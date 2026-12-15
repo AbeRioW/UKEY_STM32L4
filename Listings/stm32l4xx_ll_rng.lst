@@ -1,0 +1,2339 @@
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 2
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"stm32l4xx_ll_rng.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.LL_RNG_DeInit,"ax",%progbits
+  18              		.align	1
+  19              		.p2align 2,,3
+  20              		.global	LL_RNG_DeInit
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.type	LL_RNG_DeInit, %function
+  25              	LL_RNG_DeInit:
+  26              	.LVL0:
+  27              	.LFB179:
+  28              		.file 1 "stm32l432/lib/stm32l4xx_ll_rng.c"
+   1:stm32l432/lib/stm32l4xx_ll_rng.c **** /**
+   2:stm32l432/lib/stm32l4xx_ll_rng.c ****   ******************************************************************************
+   3:stm32l432/lib/stm32l4xx_ll_rng.c ****   * @file    stm32l4xx_ll_rng.c
+   4:stm32l432/lib/stm32l4xx_ll_rng.c ****   * @author  MCD Application Team
+   5:stm32l432/lib/stm32l4xx_ll_rng.c ****   * @brief   RNG LL module driver.
+   6:stm32l432/lib/stm32l4xx_ll_rng.c ****   ******************************************************************************
+   7:stm32l432/lib/stm32l4xx_ll_rng.c ****   * @attention
+   8:stm32l432/lib/stm32l4xx_ll_rng.c ****   *
+   9:stm32l432/lib/stm32l4xx_ll_rng.c ****   * <h2><center>&copy; COPYRIGHT(c) 2017 STMicroelectronics</center></h2>
+  10:stm32l432/lib/stm32l4xx_ll_rng.c ****   *
+  11:stm32l432/lib/stm32l4xx_ll_rng.c ****   * Redistribution and use in source and binary forms, with or without modification,
+  12:stm32l432/lib/stm32l4xx_ll_rng.c ****   * are permitted provided that the following conditions are met:
+  13:stm32l432/lib/stm32l4xx_ll_rng.c ****   *   1. Redistributions of source code must retain the above copyright notice,
+  14:stm32l432/lib/stm32l4xx_ll_rng.c ****   *      this list of conditions and the following disclaimer.
+  15:stm32l432/lib/stm32l4xx_ll_rng.c ****   *   2. Redistributions in binary form must reproduce the above copyright notice,
+  16:stm32l432/lib/stm32l4xx_ll_rng.c ****   *      this list of conditions and the following disclaimer in the documentation
+  17:stm32l432/lib/stm32l4xx_ll_rng.c ****   *      and/or other materials provided with the distribution.
+  18:stm32l432/lib/stm32l4xx_ll_rng.c ****   *   3. Neither the name of STMicroelectronics nor the names of its contributors
+  19:stm32l432/lib/stm32l4xx_ll_rng.c ****   *      may be used to endorse or promote products derived from this software
+  20:stm32l432/lib/stm32l4xx_ll_rng.c ****   *      without specific prior written permission.
+  21:stm32l432/lib/stm32l4xx_ll_rng.c ****   *
+  22:stm32l432/lib/stm32l4xx_ll_rng.c ****   * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  23:stm32l432/lib/stm32l4xx_ll_rng.c ****   * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  24:stm32l432/lib/stm32l4xx_ll_rng.c ****   * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+  25:stm32l432/lib/stm32l4xx_ll_rng.c ****   * DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+  26:stm32l432/lib/stm32l4xx_ll_rng.c ****   * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+  27:stm32l432/lib/stm32l4xx_ll_rng.c ****   * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+  28:stm32l432/lib/stm32l4xx_ll_rng.c ****   * SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+  29:stm32l432/lib/stm32l4xx_ll_rng.c ****   * CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 2
+
+
+  30:stm32l432/lib/stm32l4xx_ll_rng.c ****   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  31:stm32l432/lib/stm32l4xx_ll_rng.c ****   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  32:stm32l432/lib/stm32l4xx_ll_rng.c ****   *
+  33:stm32l432/lib/stm32l4xx_ll_rng.c ****   ******************************************************************************
+  34:stm32l432/lib/stm32l4xx_ll_rng.c ****   */
+  35:stm32l432/lib/stm32l4xx_ll_rng.c **** #if defined(USE_FULL_LL_DRIVER)
+  36:stm32l432/lib/stm32l4xx_ll_rng.c **** 
+  37:stm32l432/lib/stm32l4xx_ll_rng.c **** /* Includes ------------------------------------------------------------------*/
+  38:stm32l432/lib/stm32l4xx_ll_rng.c **** #include "stm32l4xx_ll_rng.h"
+  39:stm32l432/lib/stm32l4xx_ll_rng.c **** #include "stm32l4xx_ll_bus.h"
+  40:stm32l432/lib/stm32l4xx_ll_rng.c **** 
+  41:stm32l432/lib/stm32l4xx_ll_rng.c **** #ifdef  USE_FULL_ASSERT
+  42:stm32l432/lib/stm32l4xx_ll_rng.c **** #include "stm32_assert.h"
+  43:stm32l432/lib/stm32l4xx_ll_rng.c **** #else
+  44:stm32l432/lib/stm32l4xx_ll_rng.c **** #define assert_param(expr) ((void)0U)
+  45:stm32l432/lib/stm32l4xx_ll_rng.c **** #endif
+  46:stm32l432/lib/stm32l4xx_ll_rng.c **** 
+  47:stm32l432/lib/stm32l4xx_ll_rng.c **** /** @addtogroup STM32L4xx_LL_Driver
+  48:stm32l432/lib/stm32l4xx_ll_rng.c ****   * @{
+  49:stm32l432/lib/stm32l4xx_ll_rng.c ****   */
+  50:stm32l432/lib/stm32l4xx_ll_rng.c **** 
+  51:stm32l432/lib/stm32l4xx_ll_rng.c **** #if defined (RNG)
+  52:stm32l432/lib/stm32l4xx_ll_rng.c **** 
+  53:stm32l432/lib/stm32l4xx_ll_rng.c **** /** @addtogroup RNG_LL
+  54:stm32l432/lib/stm32l4xx_ll_rng.c ****   * @{
+  55:stm32l432/lib/stm32l4xx_ll_rng.c ****   */
+  56:stm32l432/lib/stm32l4xx_ll_rng.c **** 
+  57:stm32l432/lib/stm32l4xx_ll_rng.c **** /* Private types -------------------------------------------------------------*/
+  58:stm32l432/lib/stm32l4xx_ll_rng.c **** /* Private variables ---------------------------------------------------------*/
+  59:stm32l432/lib/stm32l4xx_ll_rng.c **** /* Private constants ---------------------------------------------------------*/
+  60:stm32l432/lib/stm32l4xx_ll_rng.c **** /* Private macros ------------------------------------------------------------*/
+  61:stm32l432/lib/stm32l4xx_ll_rng.c **** /** @addtogroup RNG_LL_Private_Macros
+  62:stm32l432/lib/stm32l4xx_ll_rng.c ****   * @{
+  63:stm32l432/lib/stm32l4xx_ll_rng.c ****   */
+  64:stm32l432/lib/stm32l4xx_ll_rng.c **** #if defined(RNG_CR_CED)
+  65:stm32l432/lib/stm32l4xx_ll_rng.c **** #define IS_LL_RNG_CED(__MODE__) (((__MODE__) == LL_RNG_CED_ENABLE) || \
+  66:stm32l432/lib/stm32l4xx_ll_rng.c ****                                  ((__MODE__) == LL_RNG_CED_DISABLE))
+  67:stm32l432/lib/stm32l4xx_ll_rng.c **** #endif /* defined(RNG_CR_CED) */
+  68:stm32l432/lib/stm32l4xx_ll_rng.c **** 
+  69:stm32l432/lib/stm32l4xx_ll_rng.c **** /**
+  70:stm32l432/lib/stm32l4xx_ll_rng.c ****   * @}
+  71:stm32l432/lib/stm32l4xx_ll_rng.c ****   */
+  72:stm32l432/lib/stm32l4xx_ll_rng.c ****                                            
+  73:stm32l432/lib/stm32l4xx_ll_rng.c **** /* Private function prototypes -----------------------------------------------*/
+  74:stm32l432/lib/stm32l4xx_ll_rng.c **** 
+  75:stm32l432/lib/stm32l4xx_ll_rng.c **** /* Exported functions --------------------------------------------------------*/
+  76:stm32l432/lib/stm32l4xx_ll_rng.c **** /** @addtogroup RNG_LL_Exported_Functions
+  77:stm32l432/lib/stm32l4xx_ll_rng.c ****   * @{
+  78:stm32l432/lib/stm32l4xx_ll_rng.c ****   */
+  79:stm32l432/lib/stm32l4xx_ll_rng.c **** 
+  80:stm32l432/lib/stm32l4xx_ll_rng.c **** /** @addtogroup RNG_LL_EF_Init
+  81:stm32l432/lib/stm32l4xx_ll_rng.c ****   * @{
+  82:stm32l432/lib/stm32l4xx_ll_rng.c ****   */
+  83:stm32l432/lib/stm32l4xx_ll_rng.c **** 
+  84:stm32l432/lib/stm32l4xx_ll_rng.c **** /**
+  85:stm32l432/lib/stm32l4xx_ll_rng.c ****   * @brief  De-initialize RNG registers (Registers restored to their default values).
+  86:stm32l432/lib/stm32l4xx_ll_rng.c ****   * @param  RNGx RNG Instance
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 3
+
+
+  87:stm32l432/lib/stm32l4xx_ll_rng.c ****   * @retval An ErrorStatus enumeration value:
+  88:stm32l432/lib/stm32l4xx_ll_rng.c ****   *          - SUCCESS: RNG registers are de-initialized
+  89:stm32l432/lib/stm32l4xx_ll_rng.c ****   *          - ERROR: not applicable
+  90:stm32l432/lib/stm32l4xx_ll_rng.c ****   */
+  91:stm32l432/lib/stm32l4xx_ll_rng.c **** ErrorStatus LL_RNG_DeInit(RNG_TypeDef *RNGx)
+  92:stm32l432/lib/stm32l4xx_ll_rng.c **** {
+  29              		.loc 1 92 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  93:stm32l432/lib/stm32l4xx_ll_rng.c ****   /* Check the parameters */
+  94:stm32l432/lib/stm32l4xx_ll_rng.c ****   assert_param(IS_RNG_ALL_INSTANCE(RNGx));
+  34              		.loc 1 94 3 view .LVU1
+  95:stm32l432/lib/stm32l4xx_ll_rng.c **** 
+  96:stm32l432/lib/stm32l4xx_ll_rng.c ****   /* Enable RNG reset state */
+  97:stm32l432/lib/stm32l4xx_ll_rng.c ****   LL_AHB2_GRP1_ForceReset(LL_AHB2_GRP1_PERIPH_RNG);
+  35              		.loc 1 97 3 view .LVU2
+  36              	.LBB6:
+  37              	.LBI6:
+  38              		.file 2 "stm32l432/lib/stm32l4xx_ll_bus.h"
+   1:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+   2:stm32l432/lib/stm32l4xx_ll_bus.h ****   ******************************************************************************
+   3:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @file    stm32l4xx_ll_bus.h
+   4:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @author  MCD Application Team
+   5:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @brief   Header file of BUS LL module.
+   6:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+   7:stm32l432/lib/stm32l4xx_ll_bus.h ****   @verbatim
+   8:stm32l432/lib/stm32l4xx_ll_bus.h ****                       ##### RCC Limitations #####
+   9:stm32l432/lib/stm32l4xx_ll_bus.h ****   ==============================================================================
+  10:stm32l432/lib/stm32l4xx_ll_bus.h ****     [..]
+  11:stm32l432/lib/stm32l4xx_ll_bus.h ****       A delay between an RCC peripheral clock enable and the effective peripheral
+  12:stm32l432/lib/stm32l4xx_ll_bus.h ****       enabling should be taken into account in order to manage the peripheral read/write
+  13:stm32l432/lib/stm32l4xx_ll_bus.h ****       from/to registers.
+  14:stm32l432/lib/stm32l4xx_ll_bus.h ****       (+) This delay depends on the peripheral mapping.
+  15:stm32l432/lib/stm32l4xx_ll_bus.h ****         (++) AHB & APB peripherals, 1 dummy read is necessary
+  16:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+  17:stm32l432/lib/stm32l4xx_ll_bus.h ****     [..]
+  18:stm32l432/lib/stm32l4xx_ll_bus.h ****       Workarounds:
+  19:stm32l432/lib/stm32l4xx_ll_bus.h ****       (#) For AHB & APB peripherals, a dummy read to the peripheral register has been
+  20:stm32l432/lib/stm32l4xx_ll_bus.h ****           inserted in each LL_{BUS}_GRP{x}_EnableClock() function.
+  21:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+  22:stm32l432/lib/stm32l4xx_ll_bus.h ****   @endverbatim
+  23:stm32l432/lib/stm32l4xx_ll_bus.h ****   ******************************************************************************
+  24:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @attention
+  25:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
+  26:stm32l432/lib/stm32l4xx_ll_bus.h ****   * <h2><center>&copy; COPYRIGHT(c) 2017 STMicroelectronics</center></h2>
+  27:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
+  28:stm32l432/lib/stm32l4xx_ll_bus.h ****   * Redistribution and use in source and binary forms, with or without modification,
+  29:stm32l432/lib/stm32l4xx_ll_bus.h ****   * are permitted provided that the following conditions are met:
+  30:stm32l432/lib/stm32l4xx_ll_bus.h ****   *   1. Redistributions of source code must retain the above copyright notice,
+  31:stm32l432/lib/stm32l4xx_ll_bus.h ****   *      this list of conditions and the following disclaimer.
+  32:stm32l432/lib/stm32l4xx_ll_bus.h ****   *   2. Redistributions in binary form must reproduce the above copyright notice,
+  33:stm32l432/lib/stm32l4xx_ll_bus.h ****   *      this list of conditions and the following disclaimer in the documentation
+  34:stm32l432/lib/stm32l4xx_ll_bus.h ****   *      and/or other materials provided with the distribution.
+  35:stm32l432/lib/stm32l4xx_ll_bus.h ****   *   3. Neither the name of STMicroelectronics nor the names of its contributors
+  36:stm32l432/lib/stm32l4xx_ll_bus.h ****   *      may be used to endorse or promote products derived from this software
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 4
+
+
+  37:stm32l432/lib/stm32l4xx_ll_bus.h ****   *      without specific prior written permission.
+  38:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
+  39:stm32l432/lib/stm32l4xx_ll_bus.h ****   * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  40:stm32l432/lib/stm32l4xx_ll_bus.h ****   * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  41:stm32l432/lib/stm32l4xx_ll_bus.h ****   * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+  42:stm32l432/lib/stm32l4xx_ll_bus.h ****   * DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+  43:stm32l432/lib/stm32l4xx_ll_bus.h ****   * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+  44:stm32l432/lib/stm32l4xx_ll_bus.h ****   * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+  45:stm32l432/lib/stm32l4xx_ll_bus.h ****   * SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+  46:stm32l432/lib/stm32l4xx_ll_bus.h ****   * CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+  47:stm32l432/lib/stm32l4xx_ll_bus.h ****   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  48:stm32l432/lib/stm32l4xx_ll_bus.h ****   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  49:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
+  50:stm32l432/lib/stm32l4xx_ll_bus.h ****   ******************************************************************************
+  51:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+  52:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+  53:stm32l432/lib/stm32l4xx_ll_bus.h **** /* Define to prevent recursive inclusion -------------------------------------*/
+  54:stm32l432/lib/stm32l4xx_ll_bus.h **** #ifndef STM32L4xx_LL_BUS_H
+  55:stm32l432/lib/stm32l4xx_ll_bus.h **** #define STM32L4xx_LL_BUS_H
+  56:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+  57:stm32l432/lib/stm32l4xx_ll_bus.h **** #ifdef __cplusplus
+  58:stm32l432/lib/stm32l4xx_ll_bus.h **** extern "C" {
+  59:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif
+  60:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+  61:stm32l432/lib/stm32l4xx_ll_bus.h **** /* Includes ------------------------------------------------------------------*/
+  62:stm32l432/lib/stm32l4xx_ll_bus.h **** #include "stm32l4xx.h"
+  63:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+  64:stm32l432/lib/stm32l4xx_ll_bus.h **** /** @addtogroup STM32L4xx_LL_Driver
+  65:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @{
+  66:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+  67:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+  68:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(RCC)
+  69:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+  70:stm32l432/lib/stm32l4xx_ll_bus.h **** /** @defgroup BUS_LL BUS
+  71:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @{
+  72:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+  73:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+  74:stm32l432/lib/stm32l4xx_ll_bus.h **** /* Private types -------------------------------------------------------------*/
+  75:stm32l432/lib/stm32l4xx_ll_bus.h **** /* Private variables ---------------------------------------------------------*/
+  76:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+  77:stm32l432/lib/stm32l4xx_ll_bus.h **** /* Private constants ---------------------------------------------------------*/
+  78:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+  79:stm32l432/lib/stm32l4xx_ll_bus.h **** /* Private macros ------------------------------------------------------------*/
+  80:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+  81:stm32l432/lib/stm32l4xx_ll_bus.h **** /* Exported types ------------------------------------------------------------*/
+  82:stm32l432/lib/stm32l4xx_ll_bus.h **** /* Exported constants --------------------------------------------------------*/
+  83:stm32l432/lib/stm32l4xx_ll_bus.h **** /** @defgroup BUS_LL_Exported_Constants BUS Exported Constants
+  84:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @{
+  85:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+  86:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+  87:stm32l432/lib/stm32l4xx_ll_bus.h **** /** @defgroup BUS_LL_EC_AHB1_GRP1_PERIPH  AHB1 GRP1 PERIPH
+  88:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @{
+  89:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+  90:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB1_GRP1_PERIPH_ALL            0xFFFFFFFFU
+  91:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB1_GRP1_PERIPH_DMA1           RCC_AHB1ENR_DMA1EN
+  92:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB1_GRP1_PERIPH_DMA2           RCC_AHB1ENR_DMA2EN
+  93:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(DMAMUX1)
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 5
+
+
+  94:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB1_GRP1_PERIPH_DMAMUX1        RCC_AHB1ENR_DMAMUX1EN
+  95:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* DMAMUX1 */
+  96:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB1_GRP1_PERIPH_FLASH          RCC_AHB1ENR_FLASHEN
+  97:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB1_GRP1_PERIPH_CRC            RCC_AHB1ENR_CRCEN
+  98:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB1_GRP1_PERIPH_TSC            RCC_AHB1ENR_TSCEN
+  99:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(DMA2D)
+ 100:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB1_GRP1_PERIPH_DMA2D          RCC_AHB1ENR_DMA2DEN
+ 101:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* DMA2D */
+ 102:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(GFXMMU)
+ 103:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB1_GRP1_PERIPH_GFXMMU         RCC_AHB1ENR_GFXMMUEN
+ 104:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* GFXMMU */
+ 105:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB1_GRP1_PERIPH_SRAM1          RCC_AHB1SMENR_SRAM1SMEN
+ 106:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 107:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @}
+ 108:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+ 109:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 110:stm32l432/lib/stm32l4xx_ll_bus.h **** /** @defgroup BUS_LL_EC_AHB2_GRP1_PERIPH  AHB2 GRP1 PERIPH
+ 111:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @{
+ 112:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+ 113:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_ALL            0xFFFFFFFFU
+ 114:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_GPIOA          RCC_AHB2ENR_GPIOAEN
+ 115:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_GPIOB          RCC_AHB2ENR_GPIOBEN
+ 116:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_GPIOC          RCC_AHB2ENR_GPIOCEN
+ 117:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(GPIOD)
+ 118:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_GPIOD          RCC_AHB2ENR_GPIODEN
+ 119:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /*GPIOD*/
+ 120:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(GPIOE)
+ 121:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_GPIOE          RCC_AHB2ENR_GPIOEEN
+ 122:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /*GPIOE*/
+ 123:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(GPIOF)
+ 124:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_GPIOF          RCC_AHB2ENR_GPIOFEN
+ 125:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* GPIOF */
+ 126:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(GPIOG)
+ 127:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_GPIOG          RCC_AHB2ENR_GPIOGEN
+ 128:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* GPIOG */
+ 129:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_GPIOH          RCC_AHB2ENR_GPIOHEN
+ 130:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(GPIOI)
+ 131:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_GPIOI          RCC_AHB2ENR_GPIOIEN
+ 132:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* GPIOI */
+ 133:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(USB_OTG_FS)
+ 134:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_OTGFS          RCC_AHB2ENR_OTGFSEN
+ 135:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* USB_OTG_FS */
+ 136:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_ADC            RCC_AHB2ENR_ADCEN
+ 137:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(DCMI)
+ 138:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_DCMI           RCC_AHB2ENR_DCMIEN
+ 139:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* DCMI */
+ 140:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(AES)
+ 141:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_AES            RCC_AHB2ENR_AESEN
+ 142:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* AES */
+ 143:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(HASH)
+ 144:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_HASH           RCC_AHB2ENR_HASHEN
+ 145:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* HASH */
+ 146:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_RNG            RCC_AHB2ENR_RNGEN
+ 147:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(OCTOSPIM)
+ 148:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_OSPIM          RCC_AHB2ENR_OSPIMEN
+ 149:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* OCTOSPIM */
+ 150:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(SDMMC1) && defined(RCC_AHB2ENR_SDMMC1EN)
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 6
+
+
+ 151:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_SDMMC1         RCC_AHB2ENR_SDMMC1EN
+ 152:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* SDMMC1 && RCC_AHB2ENR_SDMMC1EN */
+ 153:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_SRAM2          RCC_AHB2SMENR_SRAM2SMEN
+ 154:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(SRAM3_BASE)
+ 155:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_SRAM3          RCC_AHB2SMENR_SRAM3SMEN
+ 156:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* SRAM3_BASE */
+ 157:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 158:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @}
+ 159:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+ 160:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 161:stm32l432/lib/stm32l4xx_ll_bus.h **** /** @defgroup BUS_LL_EC_AHB3_GRP1_PERIPH  AHB3 GRP1 PERIPH
+ 162:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @{
+ 163:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+ 164:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB3_GRP1_PERIPH_ALL            0xFFFFFFFFU
+ 165:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(FMC_Bank1_R)
+ 166:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB3_GRP1_PERIPH_FMC            RCC_AHB3ENR_FMCEN
+ 167:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* FMC_Bank1_R */
+ 168:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(QUADSPI)
+ 169:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB3_GRP1_PERIPH_QSPI           RCC_AHB3ENR_QSPIEN
+ 170:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* QUADSPI */
+ 171:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(OCTOSPI1)
+ 172:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB3_GRP1_PERIPH_OSPI1          RCC_AHB3ENR_OSPI1EN
+ 173:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* OCTOSPI1 */
+ 174:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(OCTOSPI2)
+ 175:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB3_GRP1_PERIPH_OSPI2          RCC_AHB3ENR_OSPI2EN
+ 176:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* OCTOSPI2 */
+ 177:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 178:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @}
+ 179:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+ 180:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 181:stm32l432/lib/stm32l4xx_ll_bus.h **** /** @defgroup BUS_LL_EC_APB1_GRP1_PERIPH  APB1 GRP1 PERIPH
+ 182:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @{
+ 183:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+ 184:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_ALL            0xFFFFFFFFU
+ 185:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_TIM2           RCC_APB1ENR1_TIM2EN
+ 186:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(TIM3)
+ 187:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_TIM3           RCC_APB1ENR1_TIM3EN
+ 188:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* TIM3 */
+ 189:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(TIM4)
+ 190:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_TIM4           RCC_APB1ENR1_TIM4EN
+ 191:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* TIM4 */
+ 192:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(TIM5)
+ 193:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_TIM5           RCC_APB1ENR1_TIM5EN
+ 194:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* TIM5 */
+ 195:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_TIM6           RCC_APB1ENR1_TIM6EN
+ 196:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_TIM7           RCC_APB1ENR1_TIM7EN
+ 197:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(LCD)
+ 198:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_LCD            RCC_APB1ENR1_LCDEN
+ 199:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* LCD */
+ 200:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(RCC_APB1ENR1_RTCAPBEN)
+ 201:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_RTCAPB         RCC_APB1ENR1_RTCAPBEN
+ 202:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* RCC_APB1ENR1_RTCAPBEN */
+ 203:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_WWDG           RCC_APB1ENR1_WWDGEN
+ 204:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(SPI2)
+ 205:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_SPI2           RCC_APB1ENR1_SPI2EN
+ 206:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* SPI2 */
+ 207:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_SPI3           RCC_APB1ENR1_SPI3EN
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 7
+
+
+ 208:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_USART2         RCC_APB1ENR1_USART2EN
+ 209:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(USART3)
+ 210:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_USART3         RCC_APB1ENR1_USART3EN
+ 211:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* USART3 */
+ 212:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(UART4)
+ 213:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_UART4          RCC_APB1ENR1_UART4EN
+ 214:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* UART4 */
+ 215:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(UART5)
+ 216:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_UART5          RCC_APB1ENR1_UART5EN
+ 217:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* UART5 */
+ 218:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_I2C1           RCC_APB1ENR1_I2C1EN
+ 219:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(I2C2)
+ 220:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_I2C2           RCC_APB1ENR1_I2C2EN
+ 221:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* I2C2 */
+ 222:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_I2C3           RCC_APB1ENR1_I2C3EN
+ 223:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(CRS)
+ 224:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_CRS            RCC_APB1ENR1_CRSEN
+ 225:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* CRS */
+ 226:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_CAN1           RCC_APB1ENR1_CAN1EN
+ 227:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(CAN2)
+ 228:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_CAN2           RCC_APB1ENR1_CAN2EN
+ 229:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* CAN2 */
+ 230:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(USB)
+ 231:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_USB            RCC_APB1ENR1_USBFSEN
+ 232:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* USB */
+ 233:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_PWR            RCC_APB1ENR1_PWREN
+ 234:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_DAC1           RCC_APB1ENR1_DAC1EN
+ 235:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_OPAMP          RCC_APB1ENR1_OPAMPEN
+ 236:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_LPTIM1         RCC_APB1ENR1_LPTIM1EN
+ 237:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 238:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @}
+ 239:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+ 240:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 241:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 242:stm32l432/lib/stm32l4xx_ll_bus.h **** /** @defgroup BUS_LL_EC_APB1_GRP2_PERIPH  APB1 GRP2 PERIPH
+ 243:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @{
+ 244:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+ 245:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP2_PERIPH_ALL            0xFFFFFFFFU
+ 246:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP2_PERIPH_LPUART1        RCC_APB1ENR2_LPUART1EN
+ 247:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(I2C4)
+ 248:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP2_PERIPH_I2C4           RCC_APB1ENR2_I2C4EN
+ 249:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* I2C4 */
+ 250:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(SWPMI1)
+ 251:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP2_PERIPH_SWPMI1         RCC_APB1ENR2_SWPMI1EN
+ 252:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* SWPMI1 */
+ 253:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP2_PERIPH_LPTIM2         RCC_APB1ENR2_LPTIM2EN
+ 254:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 255:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @}
+ 256:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+ 257:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 258:stm32l432/lib/stm32l4xx_ll_bus.h **** /** @defgroup BUS_LL_EC_APB2_GRP1_PERIPH  APB2 GRP1 PERIPH
+ 259:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @{
+ 260:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+ 261:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_ALL            0xFFFFFFFFU
+ 262:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_SYSCFG         RCC_APB2ENR_SYSCFGEN
+ 263:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_FW             RCC_APB2ENR_FWEN
+ 264:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(SDMMC1) && defined(RCC_APB2ENR_SDMMC1EN)
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 8
+
+
+ 265:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_SDMMC1         RCC_APB2ENR_SDMMC1EN
+ 266:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* SDMMC1 && RCC_APB2ENR_SDMMC1EN */
+ 267:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_TIM1           RCC_APB2ENR_TIM1EN
+ 268:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_SPI1           RCC_APB2ENR_SPI1EN
+ 269:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(TIM8)
+ 270:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_TIM8           RCC_APB2ENR_TIM8EN
+ 271:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* TIM8 */
+ 272:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_USART1         RCC_APB2ENR_USART1EN
+ 273:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_TIM15          RCC_APB2ENR_TIM15EN
+ 274:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_TIM16          RCC_APB2ENR_TIM16EN
+ 275:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(TIM17)
+ 276:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_TIM17          RCC_APB2ENR_TIM17EN
+ 277:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* TIM17 */
+ 278:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_SAI1           RCC_APB2ENR_SAI1EN
+ 279:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(SAI2)
+ 280:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_SAI2           RCC_APB2ENR_SAI2EN
+ 281:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* SAI2 */
+ 282:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(DFSDM1_Channel0)
+ 283:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_DFSDM1         RCC_APB2ENR_DFSDM1EN
+ 284:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* DFSDM1_Channel0 */
+ 285:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(LTDC)
+ 286:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_LTDC           RCC_APB2ENR_LTDCEN
+ 287:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* LTDC */
+ 288:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(DSI)
+ 289:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_DSI            RCC_APB2ENR_DSIEN
+ 290:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* DSI */
+ 291:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 292:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @}
+ 293:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+ 294:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 295:stm32l432/lib/stm32l4xx_ll_bus.h **** /** Legacy definitions for compatibility purpose
+ 296:stm32l432/lib/stm32l4xx_ll_bus.h **** @cond 0
+ 297:stm32l432/lib/stm32l4xx_ll_bus.h **** */
+ 298:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(DFSDM1_Channel0)
+ 299:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_DFSDM          LL_APB2_GRP1_PERIPH_DFSDM1
+ 300:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* DFSDM1_Channel0 */
+ 301:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 302:stm32l432/lib/stm32l4xx_ll_bus.h **** @endcond
+ 303:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+ 304:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 305:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 306:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @}
+ 307:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+ 308:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 309:stm32l432/lib/stm32l4xx_ll_bus.h **** /* Exported macro ------------------------------------------------------------*/
+ 310:stm32l432/lib/stm32l4xx_ll_bus.h **** /* Exported functions --------------------------------------------------------*/
+ 311:stm32l432/lib/stm32l4xx_ll_bus.h **** /** @defgroup BUS_LL_Exported_Functions BUS Exported Functions
+ 312:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @{
+ 313:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+ 314:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 315:stm32l432/lib/stm32l4xx_ll_bus.h **** /** @defgroup BUS_LL_EF_AHB1 AHB1
+ 316:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @{
+ 317:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+ 318:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 319:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 320:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @brief  Enable AHB1 peripherals clock.
+ 321:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @rmtoll AHB1ENR      DMA1EN        LL_AHB1_GRP1_EnableClock\n
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 9
+
+
+ 322:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      DMA2EN        LL_AHB1_GRP1_EnableClock\n
+ 323:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      DMAMUX1EN     LL_AHB1_GRP1_EnableClock\n
+ 324:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      FLASHEN       LL_AHB1_GRP1_EnableClock\n
+ 325:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      CRCEN         LL_AHB1_GRP1_EnableClock\n
+ 326:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      TSCEN         LL_AHB1_GRP1_EnableClock\n
+ 327:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      DMA2DEN       LL_AHB1_GRP1_EnableClock\n
+ 328:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      GFXMMUEN      LL_AHB1_GRP1_EnableClock
+ 329:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @param  Periphs This parameter can be a combination of the following values:
+ 330:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA1
+ 331:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA2
+ 332:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMAMUX1 (*)
+ 333:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_FLASH
+ 334:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_CRC
+ 335:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_TSC
+ 336:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA2D (*)
+ 337:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_GFXMMU (*)
+ 338:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
+ 339:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         (*) value not defined in all devices.
+ 340:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @retval None
+ 341:stm32l432/lib/stm32l4xx_ll_bus.h **** */
+ 342:stm32l432/lib/stm32l4xx_ll_bus.h **** __STATIC_INLINE void LL_AHB1_GRP1_EnableClock(uint32_t Periphs)
+ 343:stm32l432/lib/stm32l4xx_ll_bus.h **** {
+ 344:stm32l432/lib/stm32l4xx_ll_bus.h ****   __IO uint32_t tmpreg;
+ 345:stm32l432/lib/stm32l4xx_ll_bus.h ****   SET_BIT(RCC->AHB1ENR, Periphs);
+ 346:stm32l432/lib/stm32l4xx_ll_bus.h ****   /* Delay after an RCC peripheral clock enabling */
+ 347:stm32l432/lib/stm32l4xx_ll_bus.h ****   tmpreg = READ_BIT(RCC->AHB1ENR, Periphs);
+ 348:stm32l432/lib/stm32l4xx_ll_bus.h ****   (void)tmpreg;
+ 349:stm32l432/lib/stm32l4xx_ll_bus.h **** }
+ 350:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 351:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 352:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @brief  Check if AHB1 peripheral clock is enabled or not
+ 353:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @rmtoll AHB1ENR      DMA1EN        LL_AHB1_GRP1_IsEnabledClock\n
+ 354:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      DMA2EN        LL_AHB1_GRP1_IsEnabledClock\n
+ 355:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      DMAMUX1EN     LL_AHB1_GRP1_IsEnabledClock\n
+ 356:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      FLASHEN       LL_AHB1_GRP1_IsEnabledClock\n
+ 357:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      CRCEN         LL_AHB1_GRP1_IsEnabledClock\n
+ 358:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      TSCEN         LL_AHB1_GRP1_IsEnabledClock\n
+ 359:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      DMA2DEN       LL_AHB1_GRP1_IsEnabledClock\n
+ 360:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      GFXMMUEN      LL_AHB1_GRP1_IsEnabledClock
+ 361:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @param  Periphs This parameter can be a combination of the following values:
+ 362:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA1
+ 363:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA2
+ 364:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMAMUX1 (*)
+ 365:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_FLASH
+ 366:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_CRC
+ 367:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_TSC
+ 368:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA2D (*)
+ 369:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_GFXMMU (*)
+ 370:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
+ 371:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         (*) value not defined in all devices.
+ 372:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @retval State of Periphs (1 or 0).
+ 373:stm32l432/lib/stm32l4xx_ll_bus.h **** */
+ 374:stm32l432/lib/stm32l4xx_ll_bus.h **** __STATIC_INLINE uint32_t LL_AHB1_GRP1_IsEnabledClock(uint32_t Periphs)
+ 375:stm32l432/lib/stm32l4xx_ll_bus.h **** {
+ 376:stm32l432/lib/stm32l4xx_ll_bus.h ****   return ((READ_BIT(RCC->AHB1ENR, Periphs) == Periphs) ? 1UL : 0UL);
+ 377:stm32l432/lib/stm32l4xx_ll_bus.h **** }
+ 378:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 10
+
+
+ 379:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 380:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @brief  Disable AHB1 peripherals clock.
+ 381:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @rmtoll AHB1ENR      DMA1EN        LL_AHB1_GRP1_DisableClock\n
+ 382:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      DMA2EN        LL_AHB1_GRP1_DisableClock\n
+ 383:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      DMAMUX1EN     LL_AHB1_GRP1_DisableClock\n
+ 384:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      FLASHEN       LL_AHB1_GRP1_DisableClock\n
+ 385:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      CRCEN         LL_AHB1_GRP1_DisableClock\n
+ 386:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      TSCEN         LL_AHB1_GRP1_DisableClock\n
+ 387:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      DMA2DEN       LL_AHB1_GRP1_DisableClock\n
+ 388:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1ENR      GFXMMUEN      LL_AHB1_GRP1_DisableClock
+ 389:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @param  Periphs This parameter can be a combination of the following values:
+ 390:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA1
+ 391:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA2
+ 392:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMAMUX1 (*)
+ 393:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_FLASH
+ 394:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_CRC
+ 395:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_TSC
+ 396:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA2D (*)
+ 397:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_GFXMMU (*)
+ 398:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
+ 399:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         (*) value not defined in all devices.
+ 400:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @retval None
+ 401:stm32l432/lib/stm32l4xx_ll_bus.h **** */
+ 402:stm32l432/lib/stm32l4xx_ll_bus.h **** __STATIC_INLINE void LL_AHB1_GRP1_DisableClock(uint32_t Periphs)
+ 403:stm32l432/lib/stm32l4xx_ll_bus.h **** {
+ 404:stm32l432/lib/stm32l4xx_ll_bus.h ****   CLEAR_BIT(RCC->AHB1ENR, Periphs);
+ 405:stm32l432/lib/stm32l4xx_ll_bus.h **** }
+ 406:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 407:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 408:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @brief  Force AHB1 peripherals reset.
+ 409:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @rmtoll AHB1RSTR     DMA1RST       LL_AHB1_GRP1_ForceReset\n
+ 410:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1RSTR     DMA2RST       LL_AHB1_GRP1_ForceReset\n
+ 411:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1RSTR     DMAMUX1RST     LL_AHB1_GRP1_ForceReset\n
+ 412:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1RSTR     FLASHRST      LL_AHB1_GRP1_ForceReset\n
+ 413:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1RSTR     CRCRST        LL_AHB1_GRP1_ForceReset\n
+ 414:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1RSTR     TSCRST        LL_AHB1_GRP1_ForceReset\n
+ 415:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1RSTR     DMA2DRST      LL_AHB1_GRP1_ForceReset\n
+ 416:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1RSTR     GFXMMURST     LL_AHB1_GRP1_ForceReset
+ 417:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @param  Periphs This parameter can be a combination of the following values:
+ 418:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_ALL
+ 419:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA1
+ 420:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA2
+ 421:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMAMUX1 (*)
+ 422:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_FLASH
+ 423:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_CRC
+ 424:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_TSC
+ 425:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA2D (*)
+ 426:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_GFXMMU (*)
+ 427:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
+ 428:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         (*) value not defined in all devices.
+ 429:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @retval None
+ 430:stm32l432/lib/stm32l4xx_ll_bus.h **** */
+ 431:stm32l432/lib/stm32l4xx_ll_bus.h **** __STATIC_INLINE void LL_AHB1_GRP1_ForceReset(uint32_t Periphs)
+ 432:stm32l432/lib/stm32l4xx_ll_bus.h **** {
+ 433:stm32l432/lib/stm32l4xx_ll_bus.h ****   SET_BIT(RCC->AHB1RSTR, Periphs);
+ 434:stm32l432/lib/stm32l4xx_ll_bus.h **** }
+ 435:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 11
+
+
+ 436:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 437:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @brief  Release AHB1 peripherals reset.
+ 438:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @rmtoll AHB1RSTR     DMA1RST       LL_AHB1_GRP1_ReleaseReset\n
+ 439:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1RSTR     DMA2RST       LL_AHB1_GRP1_ReleaseReset\n
+ 440:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1RSTR     DMAMUX1RST     LL_AHB1_GRP1_ReleaseReset\n
+ 441:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1RSTR     FLASHRST      LL_AHB1_GRP1_ReleaseReset\n
+ 442:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1RSTR     CRCRST        LL_AHB1_GRP1_ReleaseReset\n
+ 443:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1RSTR     TSCRST        LL_AHB1_GRP1_ReleaseReset\n
+ 444:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1RSTR     DMA2DRST      LL_AHB1_GRP1_ReleaseReset\n
+ 445:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1RSTR     GFXMMURST     LL_AHB1_GRP1_ReleaseReset
+ 446:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @param  Periphs This parameter can be a combination of the following values:
+ 447:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_ALL
+ 448:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA1
+ 449:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA2
+ 450:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMAMUX1 (*)
+ 451:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_FLASH
+ 452:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_CRC
+ 453:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_TSC
+ 454:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA2D (*)
+ 455:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_GFXMMU (*)
+ 456:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
+ 457:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         (*) value not defined in all devices.
+ 458:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @retval None
+ 459:stm32l432/lib/stm32l4xx_ll_bus.h **** */
+ 460:stm32l432/lib/stm32l4xx_ll_bus.h **** __STATIC_INLINE void LL_AHB1_GRP1_ReleaseReset(uint32_t Periphs)
+ 461:stm32l432/lib/stm32l4xx_ll_bus.h **** {
+ 462:stm32l432/lib/stm32l4xx_ll_bus.h ****   CLEAR_BIT(RCC->AHB1RSTR, Periphs);
+ 463:stm32l432/lib/stm32l4xx_ll_bus.h **** }
+ 464:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 465:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 466:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @brief  Enable AHB1 peripheral clocks in Sleep and Stop modes
+ 467:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @rmtoll AHB1SMENR    DMA1SMEN      LL_AHB1_GRP1_EnableClockStopSleep\n
+ 468:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1SMENR    DMA2SMEN      LL_AHB1_GRP1_EnableClockStopSleep\n
+ 469:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1SMENR    DMAMUX1SMEN   LL_AHB1_GRP1_EnableClockStopSleep\n
+ 470:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1SMENR    FLASHSMEN     LL_AHB1_GRP1_EnableClockStopSleep\n
+ 471:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1SMENR    SRAM1SMEN     LL_AHB1_GRP1_EnableClockStopSleep\n
+ 472:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1SMENR    CRCSMEN       LL_AHB1_GRP1_EnableClockStopSleep\n
+ 473:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1SMENR    TSCSMEN       LL_AHB1_GRP1_EnableClockStopSleep\n
+ 474:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1SMENR    DMA2DSMEN     LL_AHB1_GRP1_EnableClockStopSleep\n
+ 475:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1SMENR    GFXMMUSMEN    LL_AHB1_GRP1_EnableClockStopSleep
+ 476:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @param  Periphs This parameter can be a combination of the following values:
+ 477:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA1
+ 478:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA2
+ 479:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMAMUX1 (*)
+ 480:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_FLASH
+ 481:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_SRAM1
+ 482:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_CRC
+ 483:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_TSC
+ 484:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA2D (*)
+ 485:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_GFXMMU (*)
+ 486:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
+ 487:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         (*) value not defined in all devices.
+ 488:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @retval None
+ 489:stm32l432/lib/stm32l4xx_ll_bus.h **** */
+ 490:stm32l432/lib/stm32l4xx_ll_bus.h **** __STATIC_INLINE void LL_AHB1_GRP1_EnableClockStopSleep(uint32_t Periphs)
+ 491:stm32l432/lib/stm32l4xx_ll_bus.h **** {
+ 492:stm32l432/lib/stm32l4xx_ll_bus.h ****   __IO uint32_t tmpreg;
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 12
+
+
+ 493:stm32l432/lib/stm32l4xx_ll_bus.h ****   SET_BIT(RCC->AHB1SMENR, Periphs);
+ 494:stm32l432/lib/stm32l4xx_ll_bus.h ****   /* Delay after an RCC peripheral clock enabling */
+ 495:stm32l432/lib/stm32l4xx_ll_bus.h ****   tmpreg = READ_BIT(RCC->AHB1SMENR, Periphs);
+ 496:stm32l432/lib/stm32l4xx_ll_bus.h ****   (void)tmpreg;
+ 497:stm32l432/lib/stm32l4xx_ll_bus.h **** }
+ 498:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 499:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 500:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @brief  Disable AHB1 peripheral clocks in Sleep and Stop modes
+ 501:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @rmtoll AHB1SMENR    DMA1SMEN      LL_AHB1_GRP1_DisableClockStopSleep\n
+ 502:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1SMENR    DMA2SMEN      LL_AHB1_GRP1_DisableClockStopSleep\n
+ 503:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1SMENR    DMAMUX1SMEN   LL_AHB1_GRP1_DisableClockStopSleep\n
+ 504:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1SMENR    FLASHSMEN     LL_AHB1_GRP1_DisableClockStopSleep\n
+ 505:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1SMENR    SRAM1SMEN     LL_AHB1_GRP1_DisableClockStopSleep\n
+ 506:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1SMENR    CRCSMEN       LL_AHB1_GRP1_DisableClockStopSleep\n
+ 507:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1SMENR    TSCSMEN       LL_AHB1_GRP1_DisableClockStopSleep\n
+ 508:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1SMENR    DMA2DSMEN     LL_AHB1_GRP1_DisableClockStopSleep\n
+ 509:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB1SMENR    GFXMMUSMEN    LL_AHB1_GRP1_DisableClockStopSleep
+ 510:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @param  Periphs This parameter can be a combination of the following values:
+ 511:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA1
+ 512:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA2
+ 513:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMAMUX1 (*)
+ 514:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_FLASH
+ 515:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_SRAM1
+ 516:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_CRC
+ 517:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_TSC
+ 518:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMA2D (*)
+ 519:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_GFXMMU (*)
+ 520:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
+ 521:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         (*) value not defined in all devices.
+ 522:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @retval None
+ 523:stm32l432/lib/stm32l4xx_ll_bus.h **** */
+ 524:stm32l432/lib/stm32l4xx_ll_bus.h **** __STATIC_INLINE void LL_AHB1_GRP1_DisableClockStopSleep(uint32_t Periphs)
+ 525:stm32l432/lib/stm32l4xx_ll_bus.h **** {
+ 526:stm32l432/lib/stm32l4xx_ll_bus.h ****   CLEAR_BIT(RCC->AHB1SMENR, Periphs);
+ 527:stm32l432/lib/stm32l4xx_ll_bus.h **** }
+ 528:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 529:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 530:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @}
+ 531:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+ 532:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 533:stm32l432/lib/stm32l4xx_ll_bus.h **** /** @defgroup BUS_LL_EF_AHB2 AHB2
+ 534:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @{
+ 535:stm32l432/lib/stm32l4xx_ll_bus.h ****   */
+ 536:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 537:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 538:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @brief  Enable AHB2 peripherals clock.
+ 539:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @rmtoll AHB2ENR      GPIOAEN       LL_AHB2_GRP1_EnableClock\n
+ 540:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOBEN       LL_AHB2_GRP1_EnableClock\n
+ 541:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOCEN       LL_AHB2_GRP1_EnableClock\n
+ 542:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIODEN       LL_AHB2_GRP1_EnableClock\n
+ 543:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOEEN       LL_AHB2_GRP1_EnableClock\n
+ 544:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOFEN       LL_AHB2_GRP1_EnableClock\n
+ 545:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOGEN       LL_AHB2_GRP1_EnableClock\n
+ 546:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOHEN       LL_AHB2_GRP1_EnableClock\n
+ 547:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOIEN       LL_AHB2_GRP1_EnableClock\n
+ 548:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      OTGFSEN       LL_AHB2_GRP1_EnableClock\n
+ 549:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      ADCEN         LL_AHB2_GRP1_EnableClock\n
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 13
+
+
+ 550:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      DCMIEN        LL_AHB2_GRP1_EnableClock\n
+ 551:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      AESEN         LL_AHB2_GRP1_EnableClock\n
+ 552:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      HASHEN        LL_AHB2_GRP1_EnableClock\n
+ 553:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      RNGEN         LL_AHB2_GRP1_EnableClock\n
+ 554:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      OSPIMEN       LL_AHB2_GRP1_EnableClock\n
+ 555:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      SDMMC1EN      LL_AHB2_GRP1_EnableClock
+ 556:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @param  Periphs This parameter can be a combination of the following values:
+ 557:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOA
+ 558:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOB
+ 559:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOC
+ 560:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOD (*)
+ 561:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOE (*)
+ 562:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOF (*)
+ 563:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOG (*)
+ 564:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOH
+ 565:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOI (*)
+ 566:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_OTGFS (*)
+ 567:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_ADC
+ 568:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_DCMI (*)
+ 569:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_AES (*)
+ 570:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_HASH (*)
+ 571:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_RNG
+ 572:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_OSPIM (*)
+ 573:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_SDMMC1 (*)
+ 574:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
+ 575:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         (*) value not defined in all devices.
+ 576:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @retval None
+ 577:stm32l432/lib/stm32l4xx_ll_bus.h **** */
+ 578:stm32l432/lib/stm32l4xx_ll_bus.h **** __STATIC_INLINE void LL_AHB2_GRP1_EnableClock(uint32_t Periphs)
+ 579:stm32l432/lib/stm32l4xx_ll_bus.h **** {
+ 580:stm32l432/lib/stm32l4xx_ll_bus.h ****   __IO uint32_t tmpreg;
+ 581:stm32l432/lib/stm32l4xx_ll_bus.h ****   SET_BIT(RCC->AHB2ENR, Periphs);
+ 582:stm32l432/lib/stm32l4xx_ll_bus.h ****   /* Delay after an RCC peripheral clock enabling */
+ 583:stm32l432/lib/stm32l4xx_ll_bus.h ****   tmpreg = READ_BIT(RCC->AHB2ENR, Periphs);
+ 584:stm32l432/lib/stm32l4xx_ll_bus.h ****   (void)tmpreg;
+ 585:stm32l432/lib/stm32l4xx_ll_bus.h **** }
+ 586:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 587:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 588:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @brief  Check if AHB2 peripheral clock is enabled or not
+ 589:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @rmtoll AHB2ENR      GPIOAEN       LL_AHB2_GRP1_IsEnabledClock\n
+ 590:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOBEN       LL_AHB2_GRP1_IsEnabledClock\n
+ 591:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOCEN       LL_AHB2_GRP1_IsEnabledClock\n
+ 592:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIODEN       LL_AHB2_GRP1_IsEnabledClock\n
+ 593:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOEEN       LL_AHB2_GRP1_IsEnabledClock\n
+ 594:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOFEN       LL_AHB2_GRP1_IsEnabledClock\n
+ 595:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOGEN       LL_AHB2_GRP1_IsEnabledClock\n
+ 596:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOHEN       LL_AHB2_GRP1_IsEnabledClock\n
+ 597:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOIEN       LL_AHB2_GRP1_IsEnabledClock\n
+ 598:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      OTGFSEN       LL_AHB2_GRP1_IsEnabledClock\n
+ 599:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      ADCEN         LL_AHB2_GRP1_IsEnabledClock\n
+ 600:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      DCMIEN        LL_AHB2_GRP1_IsEnabledClock\n
+ 601:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      AESEN         LL_AHB2_GRP1_IsEnabledClock\n
+ 602:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      HASHEN        LL_AHB2_GRP1_IsEnabledClock\n
+ 603:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      RNGEN         LL_AHB2_GRP1_IsEnabledClock\n
+ 604:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      OSPIMEN       LL_AHB2_GRP1_IsEnabledClock\n
+ 605:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      SDMMC1EN      LL_AHB2_GRP1_IsEnabledClock
+ 606:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @param  Periphs This parameter can be a combination of the following values:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 14
+
+
+ 607:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOA
+ 608:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOB
+ 609:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOC
+ 610:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOD (*)
+ 611:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOE (*)
+ 612:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOF (*)
+ 613:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOG (*)
+ 614:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOH
+ 615:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOI (*)
+ 616:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_OTGFS (*)
+ 617:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_ADC
+ 618:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_DCMI (*)
+ 619:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_AES (*)
+ 620:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_HASH (*)
+ 621:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_RNG
+ 622:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_OSPIM (*)
+ 623:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_SDMMC1 (*)
+ 624:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
+ 625:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         (*) value not defined in all devices.
+ 626:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @retval State of Periphs (1 or 0).
+ 627:stm32l432/lib/stm32l4xx_ll_bus.h **** */
+ 628:stm32l432/lib/stm32l4xx_ll_bus.h **** __STATIC_INLINE uint32_t LL_AHB2_GRP1_IsEnabledClock(uint32_t Periphs)
+ 629:stm32l432/lib/stm32l4xx_ll_bus.h **** {
+ 630:stm32l432/lib/stm32l4xx_ll_bus.h ****   return ((READ_BIT(RCC->AHB2ENR, Periphs) == Periphs) ? 1UL : 0UL);
+ 631:stm32l432/lib/stm32l4xx_ll_bus.h **** }
+ 632:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 633:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 634:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @brief  Disable AHB2 peripherals clock.
+ 635:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @rmtoll AHB2ENR      GPIOAEN       LL_AHB2_GRP1_DisableClock\n
+ 636:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOBEN       LL_AHB2_GRP1_DisableClock\n
+ 637:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOCEN       LL_AHB2_GRP1_DisableClock\n
+ 638:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIODEN       LL_AHB2_GRP1_DisableClock\n
+ 639:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOEEN       LL_AHB2_GRP1_DisableClock\n
+ 640:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOFEN       LL_AHB2_GRP1_DisableClock\n
+ 641:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOGEN       LL_AHB2_GRP1_DisableClock\n
+ 642:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOHEN       LL_AHB2_GRP1_DisableClock\n
+ 643:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      GPIOIEN       LL_AHB2_GRP1_DisableClock\n
+ 644:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      OTGFSEN       LL_AHB2_GRP1_DisableClock\n
+ 645:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      ADCEN         LL_AHB2_GRP1_DisableClock\n
+ 646:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      DCMIEN        LL_AHB2_GRP1_DisableClock\n
+ 647:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      AESEN         LL_AHB2_GRP1_DisableClock\n
+ 648:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      HASHEN        LL_AHB2_GRP1_DisableClock\n
+ 649:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      RNGEN         LL_AHB2_GRP1_DisableClock\n
+ 650:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      OSPIMEN       LL_AHB2_GRP1_DisableClock\n
+ 651:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2ENR      SDMMC1EN      LL_AHB2_GRP1_DisableClock
+ 652:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @param  Periphs This parameter can be a combination of the following values:
+ 653:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOA
+ 654:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOB
+ 655:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOC
+ 656:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOD (*)
+ 657:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOE (*)
+ 658:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOF (*)
+ 659:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOG (*)
+ 660:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOH
+ 661:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOI (*)
+ 662:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_OTGFS (*)
+ 663:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_ADC
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 15
+
+
+ 664:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_DCMI (*)
+ 665:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_AES (*)
+ 666:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_HASH (*)
+ 667:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_RNG
+ 668:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_OSPIM (*)
+ 669:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_SDMMC1 (*)
+ 670:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
+ 671:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         (*) value not defined in all devices.
+ 672:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @retval None
+ 673:stm32l432/lib/stm32l4xx_ll_bus.h **** */
+ 674:stm32l432/lib/stm32l4xx_ll_bus.h **** __STATIC_INLINE void LL_AHB2_GRP1_DisableClock(uint32_t Periphs)
+ 675:stm32l432/lib/stm32l4xx_ll_bus.h **** {
+ 676:stm32l432/lib/stm32l4xx_ll_bus.h ****   CLEAR_BIT(RCC->AHB2ENR, Periphs);
+ 677:stm32l432/lib/stm32l4xx_ll_bus.h **** }
+ 678:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 679:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 680:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @brief  Force AHB2 peripherals reset.
+ 681:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @rmtoll AHB2RSTR     GPIOARST      LL_AHB2_GRP1_ForceReset\n
+ 682:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIOBRST      LL_AHB2_GRP1_ForceReset\n
+ 683:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIOCRST      LL_AHB2_GRP1_ForceReset\n
+ 684:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIODRST      LL_AHB2_GRP1_ForceReset\n
+ 685:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIOERST      LL_AHB2_GRP1_ForceReset\n
+ 686:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIOFRST      LL_AHB2_GRP1_ForceReset\n
+ 687:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIOGRST      LL_AHB2_GRP1_ForceReset\n
+ 688:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIOHRST      LL_AHB2_GRP1_ForceReset\n
+ 689:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIOIRST      LL_AHB2_GRP1_ForceReset\n
+ 690:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     OTGFSRST      LL_AHB2_GRP1_ForceReset\n
+ 691:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     ADCRST        LL_AHB2_GRP1_ForceReset\n
+ 692:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     DCMIRST       LL_AHB2_GRP1_ForceReset\n
+ 693:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     AESRST        LL_AHB2_GRP1_ForceReset\n
+ 694:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     HASHRST       LL_AHB2_GRP1_ForceReset\n
+ 695:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     RNGRST        LL_AHB2_GRP1_ForceReset\n
+ 696:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     OSPIMRST      LL_AHB2_GRP1_ForceReset\n
+ 697:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     SDMMC1RST     LL_AHB2_GRP1_ForceReset
+ 698:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @param  Periphs This parameter can be a combination of the following values:
+ 699:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_ALL
+ 700:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOA
+ 701:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOB
+ 702:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOC
+ 703:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOD (*)
+ 704:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOE (*)
+ 705:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOF (*)
+ 706:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOG (*)
+ 707:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOH
+ 708:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOI (*)
+ 709:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_OTGFS (*)
+ 710:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_ADC
+ 711:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_DCMI (*)
+ 712:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_AES (*)
+ 713:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_HASH (*)
+ 714:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_RNG
+ 715:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_OSPIM (*)
+ 716:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_SDMMC1 (*)
+ 717:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
+ 718:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         (*) value not defined in all devices.
+ 719:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @retval None
+ 720:stm32l432/lib/stm32l4xx_ll_bus.h **** */
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 16
+
+
+ 721:stm32l432/lib/stm32l4xx_ll_bus.h **** __STATIC_INLINE void LL_AHB2_GRP1_ForceReset(uint32_t Periphs)
+  39              		.loc 2 721 22 view .LVU3
+  40              	.LBB7:
+ 722:stm32l432/lib/stm32l4xx_ll_bus.h **** {
+ 723:stm32l432/lib/stm32l4xx_ll_bus.h ****   SET_BIT(RCC->AHB2RSTR, Periphs);
+  41              		.loc 2 723 3 view .LVU4
+  42 0000 054B     		ldr	r3, .L3
+  43 0002 DA6A     		ldr	r2, [r3, #44]
+  44 0004 42F48022 		orr	r2, r2, #262144
+  45 0008 DA62     		str	r2, [r3, #44]
+  46              	.LVL1:
+  47              		.loc 2 723 3 is_stmt 0 view .LVU5
+  48              	.LBE7:
+  49              	.LBE6:
+  98:stm32l432/lib/stm32l4xx_ll_rng.c **** 
+  99:stm32l432/lib/stm32l4xx_ll_rng.c ****   /* Release RNG from reset state */
+ 100:stm32l432/lib/stm32l4xx_ll_rng.c ****   LL_AHB2_GRP1_ReleaseReset(LL_AHB2_GRP1_PERIPH_RNG);
+  50              		.loc 1 100 3 is_stmt 1 view .LVU6
+  51              	.LBB8:
+  52              	.LBI8:
+ 724:stm32l432/lib/stm32l4xx_ll_bus.h **** }
+ 725:stm32l432/lib/stm32l4xx_ll_bus.h **** 
+ 726:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
+ 727:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @brief  Release AHB2 peripherals reset.
+ 728:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @rmtoll AHB2RSTR     GPIOARST      LL_AHB2_GRP1_ReleaseReset\n
+ 729:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIOBRST      LL_AHB2_GRP1_ReleaseReset\n
+ 730:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIOCRST      LL_AHB2_GRP1_ReleaseReset\n
+ 731:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIODRST      LL_AHB2_GRP1_ReleaseReset\n
+ 732:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIOERST      LL_AHB2_GRP1_ReleaseReset\n
+ 733:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIOFRST      LL_AHB2_GRP1_ReleaseReset\n
+ 734:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIOGRST      LL_AHB2_GRP1_ReleaseReset\n
+ 735:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIOHRST      LL_AHB2_GRP1_ReleaseReset\n
+ 736:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIOIRST      LL_AHB2_GRP1_ReleaseReset\n
+ 737:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     OTGFSRST      LL_AHB2_GRP1_ReleaseReset\n
+ 738:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     ADCRST        LL_AHB2_GRP1_ReleaseReset\n
+ 739:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     DCMIRST       LL_AHB2_GRP1_ReleaseReset\n
+ 740:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     AESRST        LL_AHB2_GRP1_ReleaseReset\n
+ 741:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     HASHRST       LL_AHB2_GRP1_ReleaseReset\n
+ 742:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     RNGRST        LL_AHB2_GRP1_ReleaseReset\n
+ 743:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     OSPIMRST      LL_AHB2_GRP1_ReleaseReset\n
+ 744:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     SDMMC1RST     LL_AHB2_GRP1_ReleaseReset
+ 745:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @param  Periphs This parameter can be a combination of the following values:
+ 746:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_ALL
+ 747:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOA
+ 748:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOB
+ 749:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOC
+ 750:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOD (*)
+ 751:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOE (*)
+ 752:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOF (*)
+ 753:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOG (*)
+ 754:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOH
+ 755:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOI (*)
+ 756:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_OTGFS (*)
+ 757:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_ADC
+ 758:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_DCMI (*)
+ 759:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_AES (*)
+ 760:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_HASH (*)
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 17
+
+
+ 761:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_RNG
+ 762:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_OSPIM (*)
+ 763:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_SDMMC1 (*)
+ 764:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
+ 765:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         (*) value not defined in all devices.
+ 766:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @retval None
+ 767:stm32l432/lib/stm32l4xx_ll_bus.h **** */
+ 768:stm32l432/lib/stm32l4xx_ll_bus.h **** __STATIC_INLINE void LL_AHB2_GRP1_ReleaseReset(uint32_t Periphs)
+  53              		.loc 2 768 22 view .LVU7
+  54              	.LBB9:
+ 769:stm32l432/lib/stm32l4xx_ll_bus.h **** {
+ 770:stm32l432/lib/stm32l4xx_ll_bus.h ****   CLEAR_BIT(RCC->AHB2RSTR, Periphs);
+  55              		.loc 2 770 3 view .LVU8
+  56 000a DA6A     		ldr	r2, [r3, #44]
+  57 000c 22F48022 		bic	r2, r2, #262144
+  58              	.LBE9:
+  59              	.LBE8:
+ 101:stm32l432/lib/stm32l4xx_ll_rng.c **** 
+ 102:stm32l432/lib/stm32l4xx_ll_rng.c ****   return (SUCCESS);
+ 103:stm32l432/lib/stm32l4xx_ll_rng.c **** }
+  60              		.loc 1 103 1 is_stmt 0 view .LVU9
+  61 0010 0120     		movs	r0, #1
+  62              	.LVL2:
+  63              	.LBB11:
+  64              	.LBB10:
+  65              		.loc 2 770 3 view .LVU10
+  66 0012 DA62     		str	r2, [r3, #44]
+  67              	.LVL3:
+  68              		.loc 2 770 3 view .LVU11
+  69              	.LBE10:
+  70              	.LBE11:
+ 102:stm32l432/lib/stm32l4xx_ll_rng.c **** }
+  71              		.loc 1 102 3 is_stmt 1 view .LVU12
+  72              		.loc 1 103 1 is_stmt 0 view .LVU13
+  73 0014 7047     		bx	lr
+  74              	.L4:
+  75 0016 00BF     		.align	2
+  76              	.L3:
+  77 0018 00100240 		.word	1073876992
+  78              		.cfi_endproc
+  79              	.LFE179:
+  80              		.size	LL_RNG_DeInit, .-LL_RNG_DeInit
+  81              		.text
+  82              	.Letext0:
+  83              		.file 3 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\machine\\
+  84              		.file 4 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\sys\\_std
+  85              		.file 5 "./stm32l432/lib/cmsis/stm32l432xx.h"
+  86              		.file 6 "./stm32l432/lib/cmsis/stm32l4xx.h"
+  87              		.section	.debug_info,"",%progbits
+  88              	.Ldebug_info0:
+  89 0000 3F040000 		.4byte	0x43f
+  90 0004 0200     		.2byte	0x2
+  91 0006 00000000 		.4byte	.Ldebug_abbrev0
+  92 000a 04       		.byte	0x4
+  93 000b 01       		.uleb128 0x1
+  94 000c B8000000 		.4byte	.LASF55
+  95 0010 0C       		.byte	0xc
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 18
+
+
+  96 0011 7C000000 		.4byte	.LASF56
+  97 0015 83020000 		.4byte	.LASF57
+  98 0019 18000000 		.4byte	.Ldebug_ranges0+0x18
+  99 001d 00000000 		.4byte	0
+ 100 0021 00000000 		.4byte	0
+ 101 0025 00000000 		.4byte	.Ldebug_line0
+ 102 0029 02       		.uleb128 0x2
+ 103 002a 01       		.byte	0x1
+ 104 002b 06       		.byte	0x6
+ 105 002c EF010000 		.4byte	.LASF0
+ 106 0030 02       		.uleb128 0x2
+ 107 0031 01       		.byte	0x1
+ 108 0032 08       		.byte	0x8
+ 109 0033 D3010000 		.4byte	.LASF1
+ 110 0037 02       		.uleb128 0x2
+ 111 0038 02       		.byte	0x2
+ 112 0039 05       		.byte	0x5
+ 113 003a 24000000 		.4byte	.LASF2
+ 114 003e 02       		.uleb128 0x2
+ 115 003f 02       		.byte	0x2
+ 116 0040 07       		.byte	0x7
+ 117 0041 60020000 		.4byte	.LASF3
+ 118 0045 02       		.uleb128 0x2
+ 119 0046 04       		.byte	0x4
+ 120 0047 05       		.byte	0x5
+ 121 0048 81010000 		.4byte	.LASF4
+ 122 004c 03       		.uleb128 0x3
+ 123 004d 51000000 		.4byte	.LASF9
+ 124 0051 03       		.byte	0x3
+ 125 0052 4F       		.byte	0x4f
+ 126 0053 19       		.byte	0x19
+ 127 0054 58000000 		.4byte	0x58
+ 128 0058 02       		.uleb128 0x2
+ 129 0059 04       		.byte	0x4
+ 130 005a 07       		.byte	0x7
+ 131 005b 3C020000 		.4byte	.LASF5
+ 132 005f 02       		.uleb128 0x2
+ 133 0060 08       		.byte	0x8
+ 134 0061 05       		.byte	0x5
+ 135 0062 AA000000 		.4byte	.LASF6
+ 136 0066 02       		.uleb128 0x2
+ 137 0067 08       		.byte	0x8
+ 138 0068 07       		.byte	0x7
+ 139 0069 FB010000 		.4byte	.LASF7
+ 140 006d 04       		.uleb128 0x4
+ 141 006e 04       		.byte	0x4
+ 142 006f 05       		.byte	0x5
+ 143 0070 696E7400 		.ascii	"int\000"
+ 144 0074 02       		.uleb128 0x2
+ 145 0075 04       		.byte	0x4
+ 146 0076 07       		.byte	0x7
+ 147 0077 26020000 		.4byte	.LASF8
+ 148 007b 03       		.uleb128 0x3
+ 149 007c 12020000 		.4byte	.LASF10
+ 150 0080 04       		.byte	0x4
+ 151 0081 30       		.byte	0x30
+ 152 0082 14       		.byte	0x14
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 19
+
+
+ 153 0083 4C000000 		.4byte	0x4c
+ 154 0087 05       		.uleb128 0x5
+ 155 0088 7B000000 		.4byte	0x7b
+ 156 008c 06       		.uleb128 0x6
+ 157 008d 9C       		.byte	0x9c
+ 158 008e 05       		.byte	0x5
+ 159 008f 5F02     		.2byte	0x25f
+ 160 0091 09       		.byte	0x9
+ 161 0092 0D030000 		.4byte	0x30d
+ 162 0096 07       		.uleb128 0x7
+ 163 0097 435200   		.ascii	"CR\000"
+ 164 009a 05       		.byte	0x5
+ 165 009b 6102     		.2byte	0x261
+ 166 009d 11       		.byte	0x11
+ 167 009e 87000000 		.4byte	0x87
+ 168 00a2 02       		.byte	0x2
+ 169 00a3 23       		.byte	0x23
+ 170 00a4 00       		.uleb128 0
+ 171 00a5 08       		.uleb128 0x8
+ 172 00a6 73020000 		.4byte	.LASF11
+ 173 00aa 05       		.byte	0x5
+ 174 00ab 6202     		.2byte	0x262
+ 175 00ad 11       		.byte	0x11
+ 176 00ae 87000000 		.4byte	0x87
+ 177 00b2 02       		.byte	0x2
+ 178 00b3 23       		.byte	0x23
+ 179 00b4 04       		.uleb128 0x4
+ 180 00b5 08       		.uleb128 0x8
+ 181 00b6 72000000 		.4byte	.LASF12
+ 182 00ba 05       		.byte	0x5
+ 183 00bb 6302     		.2byte	0x263
+ 184 00bd 11       		.byte	0x11
+ 185 00be 87000000 		.4byte	0x87
+ 186 00c2 02       		.byte	0x2
+ 187 00c3 23       		.byte	0x23
+ 188 00c4 08       		.uleb128 0x8
+ 189 00c5 08       		.uleb128 0x8
+ 190 00c6 00000000 		.4byte	.LASF13
+ 191 00ca 05       		.byte	0x5
+ 192 00cb 6402     		.2byte	0x264
+ 193 00cd 11       		.byte	0x11
+ 194 00ce 87000000 		.4byte	0x87
+ 195 00d2 02       		.byte	0x2
+ 196 00d3 23       		.byte	0x23
+ 197 00d4 0C       		.uleb128 0xc
+ 198 00d5 08       		.uleb128 0x8
+ 199 00d6 C9020000 		.4byte	.LASF14
+ 200 00da 05       		.byte	0x5
+ 201 00db 6502     		.2byte	0x265
+ 202 00dd 11       		.byte	0x11
+ 203 00de 87000000 		.4byte	0x87
+ 204 00e2 02       		.byte	0x2
+ 205 00e3 23       		.byte	0x23
+ 206 00e4 10       		.uleb128 0x10
+ 207 00e5 08       		.uleb128 0x8
+ 208 00e6 71030000 		.4byte	.LASF15
+ 209 00ea 05       		.byte	0x5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 20
+
+
+ 210 00eb 6602     		.2byte	0x266
+ 211 00ed 11       		.byte	0x11
+ 212 00ee 7B000000 		.4byte	0x7b
+ 213 00f2 02       		.byte	0x2
+ 214 00f3 23       		.byte	0x23
+ 215 00f4 14       		.uleb128 0x14
+ 216 00f5 08       		.uleb128 0x8
+ 217 00f6 77000000 		.4byte	.LASF16
+ 218 00fa 05       		.byte	0x5
+ 219 00fb 6702     		.2byte	0x267
+ 220 00fd 11       		.byte	0x11
+ 221 00fe 87000000 		.4byte	0x87
+ 222 0102 02       		.byte	0x2
+ 223 0103 23       		.byte	0x23
+ 224 0104 18       		.uleb128 0x18
+ 225 0105 08       		.uleb128 0x8
+ 226 0106 25030000 		.4byte	.LASF17
+ 227 010a 05       		.byte	0x5
+ 228 010b 6802     		.2byte	0x268
+ 229 010d 11       		.byte	0x11
+ 230 010e 87000000 		.4byte	0x87
+ 231 0112 02       		.byte	0x2
+ 232 0113 23       		.byte	0x23
+ 233 0114 1C       		.uleb128 0x1c
+ 234 0115 08       		.uleb128 0x8
+ 235 0116 5C000000 		.4byte	.LASF18
+ 236 011a 05       		.byte	0x5
+ 237 011b 6902     		.2byte	0x269
+ 238 011d 11       		.byte	0x11
+ 239 011e 87000000 		.4byte	0x87
+ 240 0122 02       		.byte	0x2
+ 241 0123 23       		.byte	0x23
+ 242 0124 20       		.uleb128 0x20
+ 243 0125 08       		.uleb128 0x8
+ 244 0126 D5020000 		.4byte	.LASF19
+ 245 012a 05       		.byte	0x5
+ 246 012b 6A02     		.2byte	0x26a
+ 247 012d 11       		.byte	0x11
+ 248 012e 7B000000 		.4byte	0x7b
+ 249 0132 02       		.byte	0x2
+ 250 0133 23       		.byte	0x23
+ 251 0134 24       		.uleb128 0x24
+ 252 0135 08       		.uleb128 0x8
+ 253 0136 69000000 		.4byte	.LASF20
+ 254 013a 05       		.byte	0x5
+ 255 013b 6B02     		.2byte	0x26b
+ 256 013d 11       		.byte	0x11
+ 257 013e 87000000 		.4byte	0x87
+ 258 0142 02       		.byte	0x2
+ 259 0143 23       		.byte	0x23
+ 260 0144 28       		.uleb128 0x28
+ 261 0145 08       		.uleb128 0x8
+ 262 0146 33020000 		.4byte	.LASF21
+ 263 014a 05       		.byte	0x5
+ 264 014b 6C02     		.2byte	0x26c
+ 265 014d 11       		.byte	0x11
+ 266 014e 87000000 		.4byte	0x87
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 21
+
+
+ 267 0152 02       		.byte	0x2
+ 268 0153 23       		.byte	0x23
+ 269 0154 2C       		.uleb128 0x2c
+ 270 0155 08       		.uleb128 0x8
+ 271 0156 68030000 		.4byte	.LASF22
+ 272 015a 05       		.byte	0x5
+ 273 015b 6D02     		.2byte	0x26d
+ 274 015d 11       		.byte	0x11
+ 275 015e 87000000 		.4byte	0x87
+ 276 0162 02       		.byte	0x2
+ 277 0163 23       		.byte	0x23
+ 278 0164 30       		.uleb128 0x30
+ 279 0165 08       		.uleb128 0x8
+ 280 0166 DF020000 		.4byte	.LASF23
+ 281 016a 05       		.byte	0x5
+ 282 016b 6E02     		.2byte	0x26e
+ 283 016d 11       		.byte	0x11
+ 284 016e 7B000000 		.4byte	0x7b
+ 285 0172 02       		.byte	0x2
+ 286 0173 23       		.byte	0x23
+ 287 0174 34       		.uleb128 0x34
+ 288 0175 08       		.uleb128 0x8
+ 289 0176 08000000 		.4byte	.LASF24
+ 290 017a 05       		.byte	0x5
+ 291 017b 6F02     		.2byte	0x26f
+ 292 017d 11       		.byte	0x11
+ 293 017e 87000000 		.4byte	0x87
+ 294 0182 02       		.byte	0x2
+ 295 0183 23       		.byte	0x23
+ 296 0184 38       		.uleb128 0x38
+ 297 0185 08       		.uleb128 0x8
+ 298 0186 12000000 		.4byte	.LASF25
+ 299 018a 05       		.byte	0x5
+ 300 018b 7002     		.2byte	0x270
+ 301 018d 11       		.byte	0x11
+ 302 018e 87000000 		.4byte	0x87
+ 303 0192 02       		.byte	0x2
+ 304 0193 23       		.byte	0x23
+ 305 0194 3C       		.uleb128 0x3c
+ 306 0195 08       		.uleb128 0x8
+ 307 0196 AC010000 		.4byte	.LASF26
+ 308 019a 05       		.byte	0x5
+ 309 019b 7102     		.2byte	0x271
+ 310 019d 11       		.byte	0x11
+ 311 019e 87000000 		.4byte	0x87
+ 312 01a2 02       		.byte	0x2
+ 313 01a3 23       		.byte	0x23
+ 314 01a4 40       		.uleb128 0x40
+ 315 01a5 08       		.uleb128 0x8
+ 316 01a6 E9020000 		.4byte	.LASF27
+ 317 01aa 05       		.byte	0x5
+ 318 01ab 7202     		.2byte	0x272
+ 319 01ad 11       		.byte	0x11
+ 320 01ae 7B000000 		.4byte	0x7b
+ 321 01b2 02       		.byte	0x2
+ 322 01b3 23       		.byte	0x23
+ 323 01b4 44       		.uleb128 0x44
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 22
+
+
+ 324 01b5 08       		.uleb128 0x8
+ 325 01b6 2A030000 		.4byte	.LASF28
+ 326 01ba 05       		.byte	0x5
+ 327 01bb 7302     		.2byte	0x273
+ 328 01bd 11       		.byte	0x11
+ 329 01be 87000000 		.4byte	0x87
+ 330 01c2 02       		.byte	0x2
+ 331 01c3 23       		.byte	0x23
+ 332 01c4 48       		.uleb128 0x48
+ 333 01c5 08       		.uleb128 0x8
+ 334 01c6 1C000000 		.4byte	.LASF29
+ 335 01ca 05       		.byte	0x5
+ 336 01cb 7402     		.2byte	0x274
+ 337 01cd 11       		.byte	0x11
+ 338 01ce 87000000 		.4byte	0x87
+ 339 01d2 02       		.byte	0x2
+ 340 01d3 23       		.byte	0x23
+ 341 01d4 4C       		.uleb128 0x4c
+ 342 01d5 08       		.uleb128 0x8
+ 343 01d6 9D000000 		.4byte	.LASF30
+ 344 01da 05       		.byte	0x5
+ 345 01db 7502     		.2byte	0x275
+ 346 01dd 11       		.byte	0x11
+ 347 01de 87000000 		.4byte	0x87
+ 348 01e2 02       		.byte	0x2
+ 349 01e3 23       		.byte	0x23
+ 350 01e4 50       		.uleb128 0x50
+ 351 01e5 08       		.uleb128 0x8
+ 352 01e6 F3020000 		.4byte	.LASF31
+ 353 01ea 05       		.byte	0x5
+ 354 01eb 7602     		.2byte	0x276
+ 355 01ed 11       		.byte	0x11
+ 356 01ee 7B000000 		.4byte	0x7b
+ 357 01f2 02       		.byte	0x2
+ 358 01f3 23       		.byte	0x23
+ 359 01f4 54       		.uleb128 0x54
+ 360 01f5 08       		.uleb128 0x8
+ 361 01f6 4E020000 		.4byte	.LASF32
+ 362 01fa 05       		.byte	0x5
+ 363 01fb 7702     		.2byte	0x277
+ 364 01fd 11       		.byte	0x11
+ 365 01fe 87000000 		.4byte	0x87
+ 366 0202 02       		.byte	0x2
+ 367 0203 23       		.byte	0x23
+ 368 0204 58       		.uleb128 0x58
+ 369 0205 08       		.uleb128 0x8
+ 370 0206 57020000 		.4byte	.LASF33
+ 371 020a 05       		.byte	0x5
+ 372 020b 7802     		.2byte	0x278
+ 373 020d 11       		.byte	0x11
+ 374 020e 87000000 		.4byte	0x87
+ 375 0212 02       		.byte	0x2
+ 376 0213 23       		.byte	0x23
+ 377 0214 5C       		.uleb128 0x5c
+ 378 0215 08       		.uleb128 0x8
+ 379 0216 E1010000 		.4byte	.LASF34
+ 380 021a 05       		.byte	0x5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 23
+
+
+ 381 021b 7902     		.2byte	0x279
+ 382 021d 11       		.byte	0x11
+ 383 021e 87000000 		.4byte	0x87
+ 384 0222 02       		.byte	0x2
+ 385 0223 23       		.byte	0x23
+ 386 0224 60       		.uleb128 0x60
+ 387 0225 08       		.uleb128 0x8
+ 388 0226 FD020000 		.4byte	.LASF35
+ 389 022a 05       		.byte	0x5
+ 390 022b 7A02     		.2byte	0x27a
+ 391 022d 11       		.byte	0x11
+ 392 022e 7B000000 		.4byte	0x7b
+ 393 0232 02       		.byte	0x2
+ 394 0233 23       		.byte	0x23
+ 395 0234 64       		.uleb128 0x64
+ 396 0235 08       		.uleb128 0x8
+ 397 0236 5E030000 		.4byte	.LASF36
+ 398 023a 05       		.byte	0x5
+ 399 023b 7B02     		.2byte	0x27b
+ 400 023d 11       		.byte	0x11
+ 401 023e 87000000 		.4byte	0x87
+ 402 0242 02       		.byte	0x2
+ 403 0243 23       		.byte	0x23
+ 404 0244 68       		.uleb128 0x68
+ 405 0245 08       		.uleb128 0x8
+ 406 0246 A2010000 		.4byte	.LASF37
+ 407 024a 05       		.byte	0x5
+ 408 024b 7C02     		.2byte	0x27c
+ 409 024d 11       		.byte	0x11
+ 410 024e 87000000 		.4byte	0x87
+ 411 0252 02       		.byte	0x2
+ 412 0253 23       		.byte	0x23
+ 413 0254 6C       		.uleb128 0x6c
+ 414 0255 08       		.uleb128 0x8
+ 415 0256 54030000 		.4byte	.LASF38
+ 416 025a 05       		.byte	0x5
+ 417 025b 7D02     		.2byte	0x27d
+ 418 025d 11       		.byte	0x11
+ 419 025e 87000000 		.4byte	0x87
+ 420 0262 02       		.byte	0x2
+ 421 0263 23       		.byte	0x23
+ 422 0264 70       		.uleb128 0x70
+ 423 0265 08       		.uleb128 0x8
+ 424 0266 07030000 		.4byte	.LASF39
+ 425 026a 05       		.byte	0x5
+ 426 026b 7E02     		.2byte	0x27e
+ 427 026d 11       		.byte	0x11
+ 428 026e 7B000000 		.4byte	0x7b
+ 429 0272 02       		.byte	0x2
+ 430 0273 23       		.byte	0x23
+ 431 0274 74       		.uleb128 0x74
+ 432 0275 08       		.uleb128 0x8
+ 433 0276 1B020000 		.4byte	.LASF40
+ 434 027a 05       		.byte	0x5
+ 435 027b 7F02     		.2byte	0x27f
+ 436 027d 11       		.byte	0x11
+ 437 027e 87000000 		.4byte	0x87
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 24
+
+
+ 438 0282 02       		.byte	0x2
+ 439 0283 23       		.byte	0x23
+ 440 0284 78       		.uleb128 0x78
+ 441 0285 08       		.uleb128 0x8
+ 442 0286 76010000 		.4byte	.LASF41
+ 443 028a 05       		.byte	0x5
+ 444 028b 8002     		.2byte	0x280
+ 445 028d 11       		.byte	0x11
+ 446 028e 87000000 		.4byte	0x87
+ 447 0292 02       		.byte	0x2
+ 448 0293 23       		.byte	0x23
+ 449 0294 7C       		.uleb128 0x7c
+ 450 0295 08       		.uleb128 0x8
+ 451 0296 79020000 		.4byte	.LASF42
+ 452 029a 05       		.byte	0x5
+ 453 029b 8102     		.2byte	0x281
+ 454 029d 11       		.byte	0x11
+ 455 029e 87000000 		.4byte	0x87
+ 456 02a2 03       		.byte	0x3
+ 457 02a3 23       		.byte	0x23
+ 458 02a4 8001     		.uleb128 0x80
+ 459 02a6 08       		.uleb128 0x8
+ 460 02a7 11030000 		.4byte	.LASF43
+ 461 02ab 05       		.byte	0x5
+ 462 02ac 8202     		.2byte	0x282
+ 463 02ae 11       		.byte	0x11
+ 464 02af 7B000000 		.4byte	0x7b
+ 465 02b3 03       		.byte	0x3
+ 466 02b4 23       		.byte	0x23
+ 467 02b5 8401     		.uleb128 0x84
+ 468 02b7 08       		.uleb128 0x8
+ 469 02b8 4B000000 		.4byte	.LASF44
+ 470 02bc 05       		.byte	0x5
+ 471 02bd 8302     		.2byte	0x283
+ 472 02bf 11       		.byte	0x11
+ 473 02c0 87000000 		.4byte	0x87
+ 474 02c4 03       		.byte	0x3
+ 475 02c5 23       		.byte	0x23
+ 476 02c6 8801     		.uleb128 0x88
+ 477 02c8 08       		.uleb128 0x8
+ 478 02c9 1B030000 		.4byte	.LASF45
+ 479 02cd 05       		.byte	0x5
+ 480 02ce 8402     		.2byte	0x284
+ 481 02d0 11       		.byte	0x11
+ 482 02d1 7B000000 		.4byte	0x7b
+ 483 02d5 03       		.byte	0x3
+ 484 02d6 23       		.byte	0x23
+ 485 02d7 8C01     		.uleb128 0x8c
+ 486 02d9 08       		.uleb128 0x8
+ 487 02da 46000000 		.4byte	.LASF46
+ 488 02de 05       		.byte	0x5
+ 489 02df 8502     		.2byte	0x285
+ 490 02e1 11       		.byte	0x11
+ 491 02e2 87000000 		.4byte	0x87
+ 492 02e6 03       		.byte	0x3
+ 493 02e7 23       		.byte	0x23
+ 494 02e8 9001     		.uleb128 0x90
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 25
+
+
+ 495 02ea 07       		.uleb128 0x7
+ 496 02eb 43535200 		.ascii	"CSR\000"
+ 497 02ef 05       		.byte	0x5
+ 498 02f0 8602     		.2byte	0x286
+ 499 02f2 11       		.byte	0x11
+ 500 02f3 87000000 		.4byte	0x87
+ 501 02f7 03       		.byte	0x3
+ 502 02f8 23       		.byte	0x23
+ 503 02f9 9401     		.uleb128 0x94
+ 504 02fb 08       		.uleb128 0x8
+ 505 02fc E9010000 		.4byte	.LASF47
+ 506 0300 05       		.byte	0x5
+ 507 0301 8702     		.2byte	0x287
+ 508 0303 11       		.byte	0x11
+ 509 0304 87000000 		.4byte	0x87
+ 510 0308 03       		.byte	0x3
+ 511 0309 23       		.byte	0x23
+ 512 030a 9801     		.uleb128 0x98
+ 513 030c 00       		.byte	0
+ 514 030d 09       		.uleb128 0x9
+ 515 030e 96010000 		.4byte	.LASF48
+ 516 0312 05       		.byte	0x5
+ 517 0313 8802     		.2byte	0x288
+ 518 0315 03       		.byte	0x3
+ 519 0316 8C000000 		.4byte	0x8c
+ 520 031a 06       		.uleb128 0x6
+ 521 031b 0C       		.byte	0xc
+ 522 031c 05       		.byte	0x5
+ 523 031d 9503     		.2byte	0x395
+ 524 031f 09       		.byte	0x9
+ 525 0320 52030000 		.4byte	0x352
+ 526 0324 07       		.uleb128 0x7
+ 527 0325 435200   		.ascii	"CR\000"
+ 528 0328 05       		.byte	0x5
+ 529 0329 9703     		.2byte	0x397
+ 530 032b 11       		.byte	0x11
+ 531 032c 87000000 		.4byte	0x87
+ 532 0330 02       		.byte	0x2
+ 533 0331 23       		.byte	0x23
+ 534 0332 00       		.uleb128 0
+ 535 0333 07       		.uleb128 0x7
+ 536 0334 535200   		.ascii	"SR\000"
+ 537 0337 05       		.byte	0x5
+ 538 0338 9803     		.2byte	0x398
+ 539 033a 11       		.byte	0x11
+ 540 033b 87000000 		.4byte	0x87
+ 541 033f 02       		.byte	0x2
+ 542 0340 23       		.byte	0x23
+ 543 0341 04       		.uleb128 0x4
+ 544 0342 07       		.uleb128 0x7
+ 545 0343 445200   		.ascii	"DR\000"
+ 546 0346 05       		.byte	0x5
+ 547 0347 9903     		.2byte	0x399
+ 548 0349 11       		.byte	0x11
+ 549 034a 87000000 		.4byte	0x87
+ 550 034e 02       		.byte	0x2
+ 551 034f 23       		.byte	0x23
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 26
+
+
+ 552 0350 08       		.uleb128 0x8
+ 553 0351 00       		.byte	0
+ 554 0352 09       		.uleb128 0x9
+ 555 0353 BB010000 		.4byte	.LASF49
+ 556 0357 05       		.byte	0x5
+ 557 0358 9A03     		.2byte	0x39a
+ 558 035a 03       		.byte	0x3
+ 559 035b 1A030000 		.4byte	0x31a
+ 560 035f 0A       		.uleb128 0xa
+ 561 0360 07       		.byte	0x7
+ 562 0361 01       		.byte	0x1
+ 563 0362 30000000 		.4byte	0x30
+ 564 0366 06       		.byte	0x6
+ 565 0367 D2       		.byte	0xd2
+ 566 0368 01       		.byte	0x1
+ 567 0369 7A030000 		.4byte	0x37a
+ 568 036d 0B       		.uleb128 0xb
+ 569 036e B5010000 		.4byte	.LASF50
+ 570 0372 00       		.byte	0
+ 571 0373 0B       		.uleb128 0xb
+ 572 0374 4C030000 		.4byte	.LASF51
+ 573 0378 01       		.byte	0x1
+ 574 0379 00       		.byte	0
+ 575 037a 03       		.uleb128 0x3
+ 576 037b 8A010000 		.4byte	.LASF52
+ 577 037f 06       		.byte	0x6
+ 578 0380 D5       		.byte	0xd5
+ 579 0381 03       		.byte	0x3
+ 580 0382 5F030000 		.4byte	0x35f
+ 581 0386 02       		.uleb128 0x2
+ 582 0387 08       		.byte	0x8
+ 583 0388 04       		.byte	0x4
+ 584 0389 C7010000 		.4byte	.LASF53
+ 585 038d 0C       		.uleb128 0xc
+ 586 038e 01       		.byte	0x1
+ 587 038f BB020000 		.4byte	.LASF58
+ 588 0393 01       		.byte	0x1
+ 589 0394 5B       		.byte	0x5b
+ 590 0395 0D       		.byte	0xd
+ 591 0396 01       		.byte	0x1
+ 592 0397 7A030000 		.4byte	0x37a
+ 593 039b 00000000 		.4byte	.LFB179
+ 594 039f 1C000000 		.4byte	.LFE179
+ 595 03a3 02       		.byte	0x2
+ 596 03a4 7D       		.byte	0x7d
+ 597 03a5 00       		.sleb128 0
+ 598 03a6 01       		.byte	0x1
+ 599 03a7 06040000 		.4byte	0x406
+ 600 03ab 0D       		.uleb128 0xd
+ 601 03ac A5000000 		.4byte	.LASF59
+ 602 03b0 01       		.byte	0x1
+ 603 03b1 5B       		.byte	0x5b
+ 604 03b2 28       		.byte	0x28
+ 605 03b3 06040000 		.4byte	0x406
+ 606 03b7 04000000 		.4byte	.LLST0
+ 607 03bb 00000000 		.4byte	.LVUS0
+ 608 03bf 0E       		.uleb128 0xe
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 27
+
+
+ 609 03c0 29040000 		.4byte	0x429
+ 610 03c4 00000000 		.4byte	.LBI6
+ 611 03c8 03       		.byte	.LVU3
+ 612 03c9 00000000 		.4byte	.LBB6
+ 613 03cd 0A000000 		.4byte	.LBE6
+ 614 03d1 01       		.byte	0x1
+ 615 03d2 61       		.byte	0x61
+ 616 03d3 03       		.byte	0x3
+ 617 03d4 E6030000 		.4byte	0x3e6
+ 618 03d8 0F       		.uleb128 0xf
+ 619 03d9 34040000 		.4byte	0x434
+ 620 03dd 27000000 		.4byte	.LLST1
+ 621 03e1 25000000 		.4byte	.LVUS1
+ 622 03e5 00       		.byte	0
+ 623 03e6 10       		.uleb128 0x10
+ 624 03e7 0C040000 		.4byte	0x40c
+ 625 03eb 0A000000 		.4byte	.LBI8
+ 626 03ef 02       		.byte	.LVU7
+ 627 03f0 00000000 		.4byte	.Ldebug_ranges0+0
+ 628 03f4 01       		.byte	0x1
+ 629 03f5 64       		.byte	0x64
+ 630 03f6 03       		.byte	0x3
+ 631 03f7 0F       		.uleb128 0xf
+ 632 03f8 1B040000 		.4byte	0x41b
+ 633 03fc 3F000000 		.4byte	.LLST2
+ 634 0400 3D000000 		.4byte	.LVUS2
+ 635 0404 00       		.byte	0
+ 636 0405 00       		.byte	0
+ 637 0406 11       		.uleb128 0x11
+ 638 0407 04       		.byte	0x4
+ 639 0408 52030000 		.4byte	0x352
+ 640 040c 12       		.uleb128 0x12
+ 641 040d 32030000 		.4byte	.LASF60
+ 642 0411 02       		.byte	0x2
+ 643 0412 0003     		.2byte	0x300
+ 644 0414 16       		.byte	0x16
+ 645 0415 01       		.byte	0x1
+ 646 0416 03       		.byte	0x3
+ 647 0417 29040000 		.4byte	0x429
+ 648 041b 13       		.uleb128 0x13
+ 649 041c 61000000 		.4byte	.LASF54
+ 650 0420 02       		.byte	0x2
+ 651 0421 0003     		.2byte	0x300
+ 652 0423 39       		.byte	0x39
+ 653 0424 7B000000 		.4byte	0x7b
+ 654 0428 00       		.byte	0
+ 655 0429 14       		.uleb128 0x14
+ 656 042a 2E000000 		.4byte	.LASF61
+ 657 042e 02       		.byte	0x2
+ 658 042f D102     		.2byte	0x2d1
+ 659 0431 16       		.byte	0x16
+ 660 0432 01       		.byte	0x1
+ 661 0433 03       		.byte	0x3
+ 662 0434 13       		.uleb128 0x13
+ 663 0435 61000000 		.4byte	.LASF54
+ 664 0439 02       		.byte	0x2
+ 665 043a D102     		.2byte	0x2d1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 28
+
+
+ 666 043c 37       		.byte	0x37
+ 667 043d 7B000000 		.4byte	0x7b
+ 668 0441 00       		.byte	0
+ 669 0442 00       		.byte	0
+ 670              		.section	.debug_abbrev,"",%progbits
+ 671              	.Ldebug_abbrev0:
+ 672 0000 01       		.uleb128 0x1
+ 673 0001 11       		.uleb128 0x11
+ 674 0002 01       		.byte	0x1
+ 675 0003 25       		.uleb128 0x25
+ 676 0004 0E       		.uleb128 0xe
+ 677 0005 13       		.uleb128 0x13
+ 678 0006 0B       		.uleb128 0xb
+ 679 0007 03       		.uleb128 0x3
+ 680 0008 0E       		.uleb128 0xe
+ 681 0009 1B       		.uleb128 0x1b
+ 682 000a 0E       		.uleb128 0xe
+ 683 000b 55       		.uleb128 0x55
+ 684 000c 06       		.uleb128 0x6
+ 685 000d 11       		.uleb128 0x11
+ 686 000e 01       		.uleb128 0x1
+ 687 000f 52       		.uleb128 0x52
+ 688 0010 01       		.uleb128 0x1
+ 689 0011 10       		.uleb128 0x10
+ 690 0012 06       		.uleb128 0x6
+ 691 0013 00       		.byte	0
+ 692 0014 00       		.byte	0
+ 693 0015 02       		.uleb128 0x2
+ 694 0016 24       		.uleb128 0x24
+ 695 0017 00       		.byte	0
+ 696 0018 0B       		.uleb128 0xb
+ 697 0019 0B       		.uleb128 0xb
+ 698 001a 3E       		.uleb128 0x3e
+ 699 001b 0B       		.uleb128 0xb
+ 700 001c 03       		.uleb128 0x3
+ 701 001d 0E       		.uleb128 0xe
+ 702 001e 00       		.byte	0
+ 703 001f 00       		.byte	0
+ 704 0020 03       		.uleb128 0x3
+ 705 0021 16       		.uleb128 0x16
+ 706 0022 00       		.byte	0
+ 707 0023 03       		.uleb128 0x3
+ 708 0024 0E       		.uleb128 0xe
+ 709 0025 3A       		.uleb128 0x3a
+ 710 0026 0B       		.uleb128 0xb
+ 711 0027 3B       		.uleb128 0x3b
+ 712 0028 0B       		.uleb128 0xb
+ 713 0029 39       		.uleb128 0x39
+ 714 002a 0B       		.uleb128 0xb
+ 715 002b 49       		.uleb128 0x49
+ 716 002c 13       		.uleb128 0x13
+ 717 002d 00       		.byte	0
+ 718 002e 00       		.byte	0
+ 719 002f 04       		.uleb128 0x4
+ 720 0030 24       		.uleb128 0x24
+ 721 0031 00       		.byte	0
+ 722 0032 0B       		.uleb128 0xb
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 29
+
+
+ 723 0033 0B       		.uleb128 0xb
+ 724 0034 3E       		.uleb128 0x3e
+ 725 0035 0B       		.uleb128 0xb
+ 726 0036 03       		.uleb128 0x3
+ 727 0037 08       		.uleb128 0x8
+ 728 0038 00       		.byte	0
+ 729 0039 00       		.byte	0
+ 730 003a 05       		.uleb128 0x5
+ 731 003b 35       		.uleb128 0x35
+ 732 003c 00       		.byte	0
+ 733 003d 49       		.uleb128 0x49
+ 734 003e 13       		.uleb128 0x13
+ 735 003f 00       		.byte	0
+ 736 0040 00       		.byte	0
+ 737 0041 06       		.uleb128 0x6
+ 738 0042 13       		.uleb128 0x13
+ 739 0043 01       		.byte	0x1
+ 740 0044 0B       		.uleb128 0xb
+ 741 0045 0B       		.uleb128 0xb
+ 742 0046 3A       		.uleb128 0x3a
+ 743 0047 0B       		.uleb128 0xb
+ 744 0048 3B       		.uleb128 0x3b
+ 745 0049 05       		.uleb128 0x5
+ 746 004a 39       		.uleb128 0x39
+ 747 004b 0B       		.uleb128 0xb
+ 748 004c 01       		.uleb128 0x1
+ 749 004d 13       		.uleb128 0x13
+ 750 004e 00       		.byte	0
+ 751 004f 00       		.byte	0
+ 752 0050 07       		.uleb128 0x7
+ 753 0051 0D       		.uleb128 0xd
+ 754 0052 00       		.byte	0
+ 755 0053 03       		.uleb128 0x3
+ 756 0054 08       		.uleb128 0x8
+ 757 0055 3A       		.uleb128 0x3a
+ 758 0056 0B       		.uleb128 0xb
+ 759 0057 3B       		.uleb128 0x3b
+ 760 0058 05       		.uleb128 0x5
+ 761 0059 39       		.uleb128 0x39
+ 762 005a 0B       		.uleb128 0xb
+ 763 005b 49       		.uleb128 0x49
+ 764 005c 13       		.uleb128 0x13
+ 765 005d 38       		.uleb128 0x38
+ 766 005e 0A       		.uleb128 0xa
+ 767 005f 00       		.byte	0
+ 768 0060 00       		.byte	0
+ 769 0061 08       		.uleb128 0x8
+ 770 0062 0D       		.uleb128 0xd
+ 771 0063 00       		.byte	0
+ 772 0064 03       		.uleb128 0x3
+ 773 0065 0E       		.uleb128 0xe
+ 774 0066 3A       		.uleb128 0x3a
+ 775 0067 0B       		.uleb128 0xb
+ 776 0068 3B       		.uleb128 0x3b
+ 777 0069 05       		.uleb128 0x5
+ 778 006a 39       		.uleb128 0x39
+ 779 006b 0B       		.uleb128 0xb
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 30
+
+
+ 780 006c 49       		.uleb128 0x49
+ 781 006d 13       		.uleb128 0x13
+ 782 006e 38       		.uleb128 0x38
+ 783 006f 0A       		.uleb128 0xa
+ 784 0070 00       		.byte	0
+ 785 0071 00       		.byte	0
+ 786 0072 09       		.uleb128 0x9
+ 787 0073 16       		.uleb128 0x16
+ 788 0074 00       		.byte	0
+ 789 0075 03       		.uleb128 0x3
+ 790 0076 0E       		.uleb128 0xe
+ 791 0077 3A       		.uleb128 0x3a
+ 792 0078 0B       		.uleb128 0xb
+ 793 0079 3B       		.uleb128 0x3b
+ 794 007a 05       		.uleb128 0x5
+ 795 007b 39       		.uleb128 0x39
+ 796 007c 0B       		.uleb128 0xb
+ 797 007d 49       		.uleb128 0x49
+ 798 007e 13       		.uleb128 0x13
+ 799 007f 00       		.byte	0
+ 800 0080 00       		.byte	0
+ 801 0081 0A       		.uleb128 0xa
+ 802 0082 04       		.uleb128 0x4
+ 803 0083 01       		.byte	0x1
+ 804 0084 3E       		.uleb128 0x3e
+ 805 0085 0B       		.uleb128 0xb
+ 806 0086 0B       		.uleb128 0xb
+ 807 0087 0B       		.uleb128 0xb
+ 808 0088 49       		.uleb128 0x49
+ 809 0089 13       		.uleb128 0x13
+ 810 008a 3A       		.uleb128 0x3a
+ 811 008b 0B       		.uleb128 0xb
+ 812 008c 3B       		.uleb128 0x3b
+ 813 008d 0B       		.uleb128 0xb
+ 814 008e 39       		.uleb128 0x39
+ 815 008f 0B       		.uleb128 0xb
+ 816 0090 01       		.uleb128 0x1
+ 817 0091 13       		.uleb128 0x13
+ 818 0092 00       		.byte	0
+ 819 0093 00       		.byte	0
+ 820 0094 0B       		.uleb128 0xb
+ 821 0095 28       		.uleb128 0x28
+ 822 0096 00       		.byte	0
+ 823 0097 03       		.uleb128 0x3
+ 824 0098 0E       		.uleb128 0xe
+ 825 0099 1C       		.uleb128 0x1c
+ 826 009a 0B       		.uleb128 0xb
+ 827 009b 00       		.byte	0
+ 828 009c 00       		.byte	0
+ 829 009d 0C       		.uleb128 0xc
+ 830 009e 2E       		.uleb128 0x2e
+ 831 009f 01       		.byte	0x1
+ 832 00a0 3F       		.uleb128 0x3f
+ 833 00a1 0C       		.uleb128 0xc
+ 834 00a2 03       		.uleb128 0x3
+ 835 00a3 0E       		.uleb128 0xe
+ 836 00a4 3A       		.uleb128 0x3a
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 31
+
+
+ 837 00a5 0B       		.uleb128 0xb
+ 838 00a6 3B       		.uleb128 0x3b
+ 839 00a7 0B       		.uleb128 0xb
+ 840 00a8 39       		.uleb128 0x39
+ 841 00a9 0B       		.uleb128 0xb
+ 842 00aa 27       		.uleb128 0x27
+ 843 00ab 0C       		.uleb128 0xc
+ 844 00ac 49       		.uleb128 0x49
+ 845 00ad 13       		.uleb128 0x13
+ 846 00ae 11       		.uleb128 0x11
+ 847 00af 01       		.uleb128 0x1
+ 848 00b0 12       		.uleb128 0x12
+ 849 00b1 01       		.uleb128 0x1
+ 850 00b2 40       		.uleb128 0x40
+ 851 00b3 0A       		.uleb128 0xa
+ 852 00b4 9742     		.uleb128 0x2117
+ 853 00b6 0C       		.uleb128 0xc
+ 854 00b7 01       		.uleb128 0x1
+ 855 00b8 13       		.uleb128 0x13
+ 856 00b9 00       		.byte	0
+ 857 00ba 00       		.byte	0
+ 858 00bb 0D       		.uleb128 0xd
+ 859 00bc 05       		.uleb128 0x5
+ 860 00bd 00       		.byte	0
+ 861 00be 03       		.uleb128 0x3
+ 862 00bf 0E       		.uleb128 0xe
+ 863 00c0 3A       		.uleb128 0x3a
+ 864 00c1 0B       		.uleb128 0xb
+ 865 00c2 3B       		.uleb128 0x3b
+ 866 00c3 0B       		.uleb128 0xb
+ 867 00c4 39       		.uleb128 0x39
+ 868 00c5 0B       		.uleb128 0xb
+ 869 00c6 49       		.uleb128 0x49
+ 870 00c7 13       		.uleb128 0x13
+ 871 00c8 02       		.uleb128 0x2
+ 872 00c9 06       		.uleb128 0x6
+ 873 00ca B742     		.uleb128 0x2137
+ 874 00cc 06       		.uleb128 0x6
+ 875 00cd 00       		.byte	0
+ 876 00ce 00       		.byte	0
+ 877 00cf 0E       		.uleb128 0xe
+ 878 00d0 1D       		.uleb128 0x1d
+ 879 00d1 01       		.byte	0x1
+ 880 00d2 31       		.uleb128 0x31
+ 881 00d3 13       		.uleb128 0x13
+ 882 00d4 52       		.uleb128 0x52
+ 883 00d5 01       		.uleb128 0x1
+ 884 00d6 B842     		.uleb128 0x2138
+ 885 00d8 0B       		.uleb128 0xb
+ 886 00d9 11       		.uleb128 0x11
+ 887 00da 01       		.uleb128 0x1
+ 888 00db 12       		.uleb128 0x12
+ 889 00dc 01       		.uleb128 0x1
+ 890 00dd 58       		.uleb128 0x58
+ 891 00de 0B       		.uleb128 0xb
+ 892 00df 59       		.uleb128 0x59
+ 893 00e0 0B       		.uleb128 0xb
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 32
+
+
+ 894 00e1 57       		.uleb128 0x57
+ 895 00e2 0B       		.uleb128 0xb
+ 896 00e3 01       		.uleb128 0x1
+ 897 00e4 13       		.uleb128 0x13
+ 898 00e5 00       		.byte	0
+ 899 00e6 00       		.byte	0
+ 900 00e7 0F       		.uleb128 0xf
+ 901 00e8 05       		.uleb128 0x5
+ 902 00e9 00       		.byte	0
+ 903 00ea 31       		.uleb128 0x31
+ 904 00eb 13       		.uleb128 0x13
+ 905 00ec 02       		.uleb128 0x2
+ 906 00ed 06       		.uleb128 0x6
+ 907 00ee B742     		.uleb128 0x2137
+ 908 00f0 06       		.uleb128 0x6
+ 909 00f1 00       		.byte	0
+ 910 00f2 00       		.byte	0
+ 911 00f3 10       		.uleb128 0x10
+ 912 00f4 1D       		.uleb128 0x1d
+ 913 00f5 01       		.byte	0x1
+ 914 00f6 31       		.uleb128 0x31
+ 915 00f7 13       		.uleb128 0x13
+ 916 00f8 52       		.uleb128 0x52
+ 917 00f9 01       		.uleb128 0x1
+ 918 00fa B842     		.uleb128 0x2138
+ 919 00fc 0B       		.uleb128 0xb
+ 920 00fd 55       		.uleb128 0x55
+ 921 00fe 06       		.uleb128 0x6
+ 922 00ff 58       		.uleb128 0x58
+ 923 0100 0B       		.uleb128 0xb
+ 924 0101 59       		.uleb128 0x59
+ 925 0102 0B       		.uleb128 0xb
+ 926 0103 57       		.uleb128 0x57
+ 927 0104 0B       		.uleb128 0xb
+ 928 0105 00       		.byte	0
+ 929 0106 00       		.byte	0
+ 930 0107 11       		.uleb128 0x11
+ 931 0108 0F       		.uleb128 0xf
+ 932 0109 00       		.byte	0
+ 933 010a 0B       		.uleb128 0xb
+ 934 010b 0B       		.uleb128 0xb
+ 935 010c 49       		.uleb128 0x49
+ 936 010d 13       		.uleb128 0x13
+ 937 010e 00       		.byte	0
+ 938 010f 00       		.byte	0
+ 939 0110 12       		.uleb128 0x12
+ 940 0111 2E       		.uleb128 0x2e
+ 941 0112 01       		.byte	0x1
+ 942 0113 03       		.uleb128 0x3
+ 943 0114 0E       		.uleb128 0xe
+ 944 0115 3A       		.uleb128 0x3a
+ 945 0116 0B       		.uleb128 0xb
+ 946 0117 3B       		.uleb128 0x3b
+ 947 0118 05       		.uleb128 0x5
+ 948 0119 39       		.uleb128 0x39
+ 949 011a 0B       		.uleb128 0xb
+ 950 011b 27       		.uleb128 0x27
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 33
+
+
+ 951 011c 0C       		.uleb128 0xc
+ 952 011d 20       		.uleb128 0x20
+ 953 011e 0B       		.uleb128 0xb
+ 954 011f 01       		.uleb128 0x1
+ 955 0120 13       		.uleb128 0x13
+ 956 0121 00       		.byte	0
+ 957 0122 00       		.byte	0
+ 958 0123 13       		.uleb128 0x13
+ 959 0124 05       		.uleb128 0x5
+ 960 0125 00       		.byte	0
+ 961 0126 03       		.uleb128 0x3
+ 962 0127 0E       		.uleb128 0xe
+ 963 0128 3A       		.uleb128 0x3a
+ 964 0129 0B       		.uleb128 0xb
+ 965 012a 3B       		.uleb128 0x3b
+ 966 012b 05       		.uleb128 0x5
+ 967 012c 39       		.uleb128 0x39
+ 968 012d 0B       		.uleb128 0xb
+ 969 012e 49       		.uleb128 0x49
+ 970 012f 13       		.uleb128 0x13
+ 971 0130 00       		.byte	0
+ 972 0131 00       		.byte	0
+ 973 0132 14       		.uleb128 0x14
+ 974 0133 2E       		.uleb128 0x2e
+ 975 0134 01       		.byte	0x1
+ 976 0135 03       		.uleb128 0x3
+ 977 0136 0E       		.uleb128 0xe
+ 978 0137 3A       		.uleb128 0x3a
+ 979 0138 0B       		.uleb128 0xb
+ 980 0139 3B       		.uleb128 0x3b
+ 981 013a 05       		.uleb128 0x5
+ 982 013b 39       		.uleb128 0x39
+ 983 013c 0B       		.uleb128 0xb
+ 984 013d 27       		.uleb128 0x27
+ 985 013e 0C       		.uleb128 0xc
+ 986 013f 20       		.uleb128 0x20
+ 987 0140 0B       		.uleb128 0xb
+ 988 0141 00       		.byte	0
+ 989 0142 00       		.byte	0
+ 990 0143 00       		.byte	0
+ 991              		.section	.debug_loc,"",%progbits
+ 992              	.Ldebug_loc0:
+ 993              	.LVUS0:
+ 994 0000 00       		.uleb128 0
+ 995 0001 00       		.uleb128 .LVU10
+ 996 0002 00       		.uleb128 .LVU10
+ 997 0003 00       		.uleb128 0
+ 998              	.LLST0:
+ 999 0004 00000000 		.4byte	.LVL0
+ 1000 0008 12000000 		.4byte	.LVL2
+ 1001 000c 0100     		.2byte	0x1
+ 1002 000e 50       		.byte	0x50
+ 1003 000f 12000000 		.4byte	.LVL2
+ 1004 0013 1C000000 		.4byte	.LFE179
+ 1005 0017 0400     		.2byte	0x4
+ 1006 0019 F3       		.byte	0xf3
+ 1007 001a 01       		.uleb128 0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 34
+
+
+ 1008 001b 50       		.byte	0x50
+ 1009 001c 9F       		.byte	0x9f
+ 1010 001d 00000000 		.4byte	0
+ 1011 0021 00000000 		.4byte	0
+ 1012              	.LVUS1:
+ 1013 0025 03       		.uleb128 .LVU3
+ 1014 0026 00       		.uleb128 .LVU5
+ 1015              	.LLST1:
+ 1016 0027 00000000 		.4byte	.LVL0
+ 1017 002b 0A000000 		.4byte	.LVL1
+ 1018 002f 0400     		.2byte	0x4
+ 1019 0031 40       		.byte	0x40
+ 1020 0032 3E       		.byte	0x3e
+ 1021 0033 24       		.byte	0x24
+ 1022 0034 9F       		.byte	0x9f
+ 1023 0035 00000000 		.4byte	0
+ 1024 0039 00000000 		.4byte	0
+ 1025              	.LVUS2:
+ 1026 003d 02       		.uleb128 .LVU7
+ 1027 003e 00       		.uleb128 .LVU11
+ 1028              	.LLST2:
+ 1029 003f 0A000000 		.4byte	.LVL1
+ 1030 0043 14000000 		.4byte	.LVL3
+ 1031 0047 0400     		.2byte	0x4
+ 1032 0049 40       		.byte	0x40
+ 1033 004a 3E       		.byte	0x3e
+ 1034 004b 24       		.byte	0x24
+ 1035 004c 9F       		.byte	0x9f
+ 1036 004d 00000000 		.4byte	0
+ 1037 0051 00000000 		.4byte	0
+ 1038              		.section	.debug_aranges,"",%progbits
+ 1039 0000 1C000000 		.4byte	0x1c
+ 1040 0004 0200     		.2byte	0x2
+ 1041 0006 00000000 		.4byte	.Ldebug_info0
+ 1042 000a 04       		.byte	0x4
+ 1043 000b 00       		.byte	0
+ 1044 000c 0000     		.2byte	0
+ 1045 000e 0000     		.2byte	0
+ 1046 0010 00000000 		.4byte	.LFB179
+ 1047 0014 1C000000 		.4byte	.LFE179-.LFB179
+ 1048 0018 00000000 		.4byte	0
+ 1049 001c 00000000 		.4byte	0
+ 1050              		.section	.debug_ranges,"",%progbits
+ 1051              	.Ldebug_ranges0:
+ 1052 0000 0A000000 		.4byte	.LBB8
+ 1053 0004 10000000 		.4byte	.LBE8
+ 1054 0008 12000000 		.4byte	.LBB11
+ 1055 000c 14000000 		.4byte	.LBE11
+ 1056 0010 00000000 		.4byte	0
+ 1057 0014 00000000 		.4byte	0
+ 1058 0018 00000000 		.4byte	.LFB179
+ 1059 001c 1C000000 		.4byte	.LFE179
+ 1060 0020 00000000 		.4byte	0
+ 1061 0024 00000000 		.4byte	0
+ 1062              		.section	.debug_line,"",%progbits
+ 1063              	.Ldebug_line0:
+ 1064 0000 9C010000 		.section	.debug_str,"MS",%progbits,1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 35
+
+
+ 1064      03004401 
+ 1064      00000201 
+ 1064      FB0E0D00 
+ 1064      01010101 
+ 1065              	.LASF13:
+ 1066 0000 504C4C43 		.ascii	"PLLCFGR\000"
+ 1066      46475200 
+ 1067              	.LASF24:
+ 1068 0008 41504231 		.ascii	"APB1RSTR1\000"
+ 1068      52535452 
+ 1068      3100
+ 1069              	.LASF25:
+ 1070 0012 41504231 		.ascii	"APB1RSTR2\000"
+ 1070      52535452 
+ 1070      3200
+ 1071              	.LASF29:
+ 1072 001c 41484232 		.ascii	"AHB2ENR\000"
+ 1072      454E5200 
+ 1073              	.LASF2:
+ 1074 0024 73686F72 		.ascii	"short int\000"
+ 1074      7420696E 
+ 1074      7400
+ 1075              	.LASF61:
+ 1076 002e 4C4C5F41 		.ascii	"LL_AHB2_GRP1_ForceReset\000"
+ 1076      4842325F 
+ 1076      47525031 
+ 1076      5F466F72 
+ 1076      63655265 
+ 1077              	.LASF46:
+ 1078 0046 42444352 		.ascii	"BDCR\000"
+ 1078      00
+ 1079              	.LASF44:
+ 1080 004b 43434950 		.ascii	"CCIPR\000"
+ 1080      5200
+ 1081              	.LASF9:
+ 1082 0051 5F5F7569 		.ascii	"__uint32_t\000"
+ 1082      6E743332 
+ 1082      5F7400
+ 1083              	.LASF18:
+ 1084 005c 43494352 		.ascii	"CICR\000"
+ 1084      00
+ 1085              	.LASF54:
+ 1086 0061 50657269 		.ascii	"Periphs\000"
+ 1086      70687300 
+ 1087              	.LASF20:
+ 1088 0069 41484231 		.ascii	"AHB1RSTR\000"
+ 1088      52535452 
+ 1088      00
+ 1089              	.LASF12:
+ 1090 0072 43464752 		.ascii	"CFGR\000"
+ 1090      00
+ 1091              	.LASF16:
+ 1092 0077 43494552 		.ascii	"CIER\000"
+ 1092      00
+ 1093              	.LASF56:
+ 1094 007c 73746D33 		.ascii	"stm32l432/lib/stm32l4xx_ll_rng.c\000"
+ 1094      326C3433 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 36
+
+
+ 1094      322F6C69 
+ 1094      622F7374 
+ 1094      6D33326C 
+ 1095              	.LASF30:
+ 1096 009d 41484233 		.ascii	"AHB3ENR\000"
+ 1096      454E5200 
+ 1097              	.LASF59:
+ 1098 00a5 524E4778 		.ascii	"RNGx\000"
+ 1098      00
+ 1099              	.LASF6:
+ 1100 00aa 6C6F6E67 		.ascii	"long long int\000"
+ 1100      206C6F6E 
+ 1100      6720696E 
+ 1100      7400
+ 1101              	.LASF55:
+ 1102 00b8 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
+ 1102      43313720 
+ 1102      31302E33 
+ 1102      2E312032 
+ 1102      30323130 
+ 1103 00eb 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
+ 1103      696E7465 
+ 1103      72776F72 
+ 1103      6B202D6D 
+ 1103      6370753D 
+ 1104 011e 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
+ 1104      202D6D66 
+ 1104      6C6F6174 
+ 1104      2D616269 
+ 1104      3D736F66 
+ 1105 0151 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
+ 1105      6174612D 
+ 1105      73656374 
+ 1105      696F6E73 
+ 1105      202D6666 
+ 1106              	.LASF41:
+ 1107 0176 41504231 		.ascii	"APB1SMENR2\000"
+ 1107      534D454E 
+ 1107      523200
+ 1108              	.LASF4:
+ 1109 0181 6C6F6E67 		.ascii	"long int\000"
+ 1109      20696E74 
+ 1109      00
+ 1110              	.LASF52:
+ 1111 018a 4572726F 		.ascii	"ErrorStatus\000"
+ 1111      72537461 
+ 1111      74757300 
+ 1112              	.LASF48:
+ 1113 0196 5243435F 		.ascii	"RCC_TypeDef\000"
+ 1113      54797065 
+ 1113      44656600 
+ 1114              	.LASF37:
+ 1115 01a2 41484232 		.ascii	"AHB2SMENR\000"
+ 1115      534D454E 
+ 1115      5200
+ 1116              	.LASF26:
+ 1117 01ac 41504232 		.ascii	"APB2RSTR\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 37
+
+
+ 1117      52535452 
+ 1117      00
+ 1118              	.LASF50:
+ 1119 01b5 4552524F 		.ascii	"ERROR\000"
+ 1119      5200
+ 1120              	.LASF49:
+ 1121 01bb 524E475F 		.ascii	"RNG_TypeDef\000"
+ 1121      54797065 
+ 1121      44656600 
+ 1122              	.LASF53:
+ 1123 01c7 6C6F6E67 		.ascii	"long double\000"
+ 1123      20646F75 
+ 1123      626C6500 
+ 1124              	.LASF1:
+ 1125 01d3 756E7369 		.ascii	"unsigned char\000"
+ 1125      676E6564 
+ 1125      20636861 
+ 1125      7200
+ 1126              	.LASF34:
+ 1127 01e1 41504232 		.ascii	"APB2ENR\000"
+ 1127      454E5200 
+ 1128              	.LASF47:
+ 1129 01e9 43525243 		.ascii	"CRRCR\000"
+ 1129      5200
+ 1130              	.LASF0:
+ 1131 01ef 7369676E 		.ascii	"signed char\000"
+ 1131      65642063 
+ 1131      68617200 
+ 1132              	.LASF7:
+ 1133 01fb 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 1133      206C6F6E 
+ 1133      6720756E 
+ 1133      7369676E 
+ 1133      65642069 
+ 1134              	.LASF10:
+ 1135 0212 75696E74 		.ascii	"uint32_t\000"
+ 1135      33325F74 
+ 1135      00
+ 1136              	.LASF40:
+ 1137 021b 41504231 		.ascii	"APB1SMENR1\000"
+ 1137      534D454E 
+ 1137      523100
+ 1138              	.LASF8:
+ 1139 0226 756E7369 		.ascii	"unsigned int\000"
+ 1139      676E6564 
+ 1139      20696E74 
+ 1139      00
+ 1140              	.LASF21:
+ 1141 0233 41484232 		.ascii	"AHB2RSTR\000"
+ 1141      52535452 
+ 1141      00
+ 1142              	.LASF5:
+ 1143 023c 6C6F6E67 		.ascii	"long unsigned int\000"
+ 1143      20756E73 
+ 1143      69676E65 
+ 1143      6420696E 
+ 1143      7400
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 38
+
+
+ 1144              	.LASF32:
+ 1145 024e 41504231 		.ascii	"APB1ENR1\000"
+ 1145      454E5231 
+ 1145      00
+ 1146              	.LASF33:
+ 1147 0257 41504231 		.ascii	"APB1ENR2\000"
+ 1147      454E5232 
+ 1147      00
+ 1148              	.LASF3:
+ 1149 0260 73686F72 		.ascii	"short unsigned int\000"
+ 1149      7420756E 
+ 1149      7369676E 
+ 1149      65642069 
+ 1149      6E7400
+ 1150              	.LASF11:
+ 1151 0273 49435343 		.ascii	"ICSCR\000"
+ 1151      5200
+ 1152              	.LASF42:
+ 1153 0279 41504232 		.ascii	"APB2SMENR\000"
+ 1153      534D454E 
+ 1153      5200
+ 1154              	.LASF57:
+ 1155 0283 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\NFC-SPI\\Ukey-stm32l432k"
+ 1155      73657273 
+ 1155      5C797077 
+ 1155      616E5C44 
+ 1155      65736B74 
+ 1156 02b1 622D6E66 		.ascii	"b-nfc-spi\000"
+ 1156      632D7370 
+ 1156      6900
+ 1157              	.LASF58:
+ 1158 02bb 4C4C5F52 		.ascii	"LL_RNG_DeInit\000"
+ 1158      4E475F44 
+ 1158      65496E69 
+ 1158      7400
+ 1159              	.LASF14:
+ 1160 02c9 504C4C53 		.ascii	"PLLSAI1CFGR\000"
+ 1160      41493143 
+ 1160      46475200 
+ 1161              	.LASF19:
+ 1162 02d5 52455345 		.ascii	"RESERVED0\000"
+ 1162      52564544 
+ 1162      3000
+ 1163              	.LASF23:
+ 1164 02df 52455345 		.ascii	"RESERVED1\000"
+ 1164      52564544 
+ 1164      3100
+ 1165              	.LASF27:
+ 1166 02e9 52455345 		.ascii	"RESERVED2\000"
+ 1166      52564544 
+ 1166      3200
+ 1167              	.LASF31:
+ 1168 02f3 52455345 		.ascii	"RESERVED3\000"
+ 1168      52564544 
+ 1168      3300
+ 1169              	.LASF35:
+ 1170 02fd 52455345 		.ascii	"RESERVED4\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 39
+
+
+ 1170      52564544 
+ 1170      3400
+ 1171              	.LASF39:
+ 1172 0307 52455345 		.ascii	"RESERVED5\000"
+ 1172      52564544 
+ 1172      3500
+ 1173              	.LASF43:
+ 1174 0311 52455345 		.ascii	"RESERVED6\000"
+ 1174      52564544 
+ 1174      3600
+ 1175              	.LASF45:
+ 1176 031b 52455345 		.ascii	"RESERVED7\000"
+ 1176      52564544 
+ 1176      3700
+ 1177              	.LASF17:
+ 1178 0325 43494652 		.ascii	"CIFR\000"
+ 1178      00
+ 1179              	.LASF28:
+ 1180 032a 41484231 		.ascii	"AHB1ENR\000"
+ 1180      454E5200 
+ 1181              	.LASF60:
+ 1182 0332 4C4C5F41 		.ascii	"LL_AHB2_GRP1_ReleaseReset\000"
+ 1182      4842325F 
+ 1182      47525031 
+ 1182      5F52656C 
+ 1182      65617365 
+ 1183              	.LASF51:
+ 1184 034c 53554343 		.ascii	"SUCCESS\000"
+ 1184      45535300 
+ 1185              	.LASF38:
+ 1186 0354 41484233 		.ascii	"AHB3SMENR\000"
+ 1186      534D454E 
+ 1186      5200
+ 1187              	.LASF36:
+ 1188 035e 41484231 		.ascii	"AHB1SMENR\000"
+ 1188      534D454E 
+ 1188      5200
+ 1189              	.LASF22:
+ 1190 0368 41484233 		.ascii	"AHB3RSTR\000"
+ 1190      52535452 
+ 1190      00
+ 1191              	.LASF15:
+ 1192 0371 52455345 		.ascii	"RESERVED\000"
+ 1192      52564544 
+ 1192      00
+ 1193              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s 			page 40
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32l4xx_ll_rng.c
+C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s:18     .text.LL_RNG_DeInit:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s:25     .text.LL_RNG_DeInit:00000000 LL_RNG_DeInit
+C:\Users\ypwan\AppData\Local\Temp\ccotMg8s.s:77     .text.LL_RNG_DeInit:00000018 $d
+
+NO UNDEFINED SYMBOLS

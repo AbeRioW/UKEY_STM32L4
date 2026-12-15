@@ -1,0 +1,4441 @@
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 2
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"stm32l4xx_hal_pcd_ex.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.HAL_PCDEx_PMAConfig,"ax",%progbits
+  18              		.align	1
+  19              		.p2align 2,,3
+  20              		.global	HAL_PCDEx_PMAConfig
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.type	HAL_PCDEx_PMAConfig, %function
+  25              	HAL_PCDEx_PMAConfig:
+  26              	.LVL0:
+  27              	.LFB123:
+  28              		.file 1 "stm32l432/lib/stm32l4xx_hal_pcd_ex.c"
+   1:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /**
+   2:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   ******************************************************************************
+   3:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @file    stm32l4xx_hal_pcd_ex.c
+   4:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @author  MCD Application Team
+   5:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @brief   PCD Extended HAL module driver.
+   6:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *          This file provides firmware functions to manage the following
+   7:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *          functionalities of the USB Peripheral Controller:
+   8:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *           + Extended features functions
+   9:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *
+  10:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   ******************************************************************************
+  11:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @attention
+  12:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *
+  13:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * <h2><center>&copy; COPYRIGHT(c) 2017 STMicroelectronics</center></h2>
+  14:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *
+  15:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * Redistribution and use in source and binary forms, with or without modification,
+  16:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * are permitted provided that the following conditions are met:
+  17:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *   1. Redistributions of source code must retain the above copyright notice,
+  18:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *      this list of conditions and the following disclaimer.
+  19:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *   2. Redistributions in binary form must reproduce the above copyright notice,
+  20:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *      this list of conditions and the following disclaimer in the documentation
+  21:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *      and/or other materials provided with the distribution.
+  22:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *   3. Neither the name of STMicroelectronics nor the names of its contributors
+  23:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *      may be used to endorse or promote products derived from this software
+  24:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *      without specific prior written permission.
+  25:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *
+  26:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  27:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  28:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+  29:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 2
+
+
+  30:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+  31:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+  32:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+  33:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+  34:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  35:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  36:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *
+  37:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   ******************************************************************************
+  38:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+  39:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+  40:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /* Includes ------------------------------------------------------------------*/
+  41:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #include "stm32l4xx_hal.h"
+  42:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+  43:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /** @addtogroup STM32L4xx_HAL_Driver
+  44:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @{
+  45:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+  46:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+  47:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /** @defgroup PCDEx PCDEx
+  48:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @brief PCD Extended HAL module driver
+  49:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @{
+  50:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+  51:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+  52:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #ifdef HAL_PCD_MODULE_ENABLED
+  53:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+  54:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #if defined (USB) || defined (USB_OTG_FS) || defined (USB_OTG_HS)
+  55:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+  56:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /* Private types -------------------------------------------------------------*/
+  57:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /* Private variables ---------------------------------------------------------*/
+  58:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /* Private constants ---------------------------------------------------------*/
+  59:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /* Private macros ------------------------------------------------------------*/
+  60:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /* Private functions ---------------------------------------------------------*/
+  61:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /* Exported functions --------------------------------------------------------*/
+  62:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+  63:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /** @defgroup PCDEx_Exported_Functions PCDEx Exported Functions
+  64:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @{
+  65:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+  66:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+  67:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /** @defgroup PCDEx_Exported_Functions_Group1 Peripheral Control functions
+  68:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @brief    PCDEx control functions
+  69:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****  *
+  70:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** @verbatim
+  71:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****  ===============================================================================
+  72:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****                  ##### Extended features functions #####
+  73:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****  ===============================================================================
+  74:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     [..]  This section provides functions allowing to:
+  75:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       (+) Update FIFO configuration
+  76:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+  77:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** @endverbatim
+  78:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @{
+  79:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+  80:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #if defined (USB_OTG_FS) || defined (USB_OTG_HS)
+  81:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /**
+  82:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @brief  Set Tx FIFO
+  83:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  hpcd PCD handle
+  84:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  fifo The number of Tx fifo
+  85:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  size Fifo size
+  86:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @retval HAL status
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 3
+
+
+  87:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+  88:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** HAL_StatusTypeDef HAL_PCDEx_SetTxFiFo(PCD_HandleTypeDef *hpcd, uint8_t fifo, uint16_t size)
+  89:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** {
+  90:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   uint8_t i;
+  91:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   uint32_t Tx_Offset;
+  92:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+  93:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   /*  TXn min size = 16 words. (n  : Transmit FIFO index)
+  94:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       When a TxFIFO is not used, the Configuration should be as follows:
+  95:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****           case 1 :  n > m    and Txn is not used    (n,m  : Transmit FIFO indexes)
+  96:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****          --> Txm can use the space allocated for Txn.
+  97:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****          case2  :  n < m    and Txn is not used    (n,m  : Transmit FIFO indexes)
+  98:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****          --> Txn should be configured with the minimum space of 16 words
+  99:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****      The FIFO is used optimally when used TxFIFOs are allocated in the top
+ 100:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****          of the FIFO.Ex: use EP1 and EP2 as IN instead of EP1 and EP3 as IN ones.
+ 101:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****      When DMA is used 3n * FIFO locations should be reserved for internal DMA registers */
+ 102:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 103:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   Tx_Offset = hpcd->Instance->GRXFSIZ;
+ 104:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 105:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   if (fifo == 0U)
+ 106:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 107:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     hpcd->Instance->DIEPTXF0_HNPTXFSIZ = ((uint32_t)size << 16) | Tx_Offset;
+ 108:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   }
+ 109:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   else
+ 110:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 111:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     Tx_Offset += (hpcd->Instance->DIEPTXF0_HNPTXFSIZ) >> 16;
+ 112:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     for (i = 0U; i < (fifo - 1U); i++)
+ 113:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     {
+ 114:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       Tx_Offset += (hpcd->Instance->DIEPTXF[i] >> 16);
+ 115:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     }
+ 116:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 117:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /* Multiply Tx_Size by 2 to get higher performance */
+ 118:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     hpcd->Instance->DIEPTXF[fifo - 1U] = ((uint32_t)size << 16) | Tx_Offset;
+ 119:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   }
+ 120:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 121:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   return HAL_OK;
+ 122:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+ 123:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 124:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /**
+ 125:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @brief  Set Rx FIFO
+ 126:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  hpcd PCD handle
+ 127:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  size Size of Rx fifo
+ 128:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @retval HAL status
+ 129:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+ 130:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** HAL_StatusTypeDef HAL_PCDEx_SetRxFiFo(PCD_HandleTypeDef *hpcd, uint16_t size)
+ 131:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** {
+ 132:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->Instance->GRXFSIZ = size;
+ 133:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 134:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   return HAL_OK;
+ 135:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+ 136:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 137:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /**
+ 138:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @brief  Activate LPM feature.
+ 139:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  hpcd PCD handle
+ 140:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @retval HAL status
+ 141:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+ 142:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** HAL_StatusTypeDef HAL_PCDEx_ActivateLPM(PCD_HandleTypeDef *hpcd)
+ 143:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** {
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 4
+
+
+ 144:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USB_OTG_GlobalTypeDef *USBx = hpcd->Instance;
+ 145:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 146:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->lpm_active = 1U;
+ 147:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->LPM_State = LPM_L0;
+ 148:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->GINTMSK |= USB_OTG_GINTMSK_LPMINTM;
+ 149:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->GLPMCFG |= (USB_OTG_GLPMCFG_LPMEN | USB_OTG_GLPMCFG_LPMACK | USB_OTG_GLPMCFG_ENBESL);
+ 150:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 151:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   return HAL_OK;
+ 152:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+ 153:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 154:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /**
+ 155:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @brief  Deactivate LPM feature.
+ 156:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  hpcd PCD handle
+ 157:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @retval HAL status
+ 158:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+ 159:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** HAL_StatusTypeDef HAL_PCDEx_DeActivateLPM(PCD_HandleTypeDef *hpcd)
+ 160:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** {
+ 161:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USB_OTG_GlobalTypeDef *USBx = hpcd->Instance;
+ 162:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 163:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->lpm_active = 0U;
+ 164:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->GINTMSK &= ~USB_OTG_GINTMSK_LPMINTM;
+ 165:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->GLPMCFG &= ~(USB_OTG_GLPMCFG_LPMEN | USB_OTG_GLPMCFG_LPMACK | USB_OTG_GLPMCFG_ENBESL);
+ 166:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 167:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   return HAL_OK;
+ 168:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+ 169:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 170:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /**
+ 171:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @brief  Handle BatteryCharging Process.
+ 172:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  hpcd PCD handle
+ 173:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @retval HAL status
+ 174:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+ 175:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** void HAL_PCDEx_BCD_VBUSDetect(PCD_HandleTypeDef *hpcd)
+ 176:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** {
+ 177:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USB_OTG_GlobalTypeDef *USBx = hpcd->Instance;
+ 178:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   uint32_t USBx_BASE = (uint32_t)USBx;
+ 179:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   uint32_t tickstart = HAL_GetTick();
+ 180:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 181:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   /* Start BCD When device is connected */
+ 182:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   if ((USBx_DEVICE->DCTL & USB_OTG_DCTL_SDIS) == USB_OTG_DCTL_SDIS)
+ 183:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 184:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /* Enable DCD : Data Contact Detect */
+ 185:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     USBx->GCCFG |= USB_OTG_GCCFG_DCDEN;
+ 186:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 187:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /* Wait Detect flag or a timeout is happen*/
+ 188:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     while ((USBx->GCCFG & USB_OTG_GCCFG_DCDET) == 0U)
+ 189:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     {
+ 190:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       /* Check for the Timeout */
+ 191:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       if ((HAL_GetTick() - tickstart) > 1000U)
+ 192:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       {
+ 193:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 194:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****         hpcd->BCDCallback(hpcd, PCD_BCD_ERROR);
+ 195:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #else
+ 196:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****         HAL_PCDEx_BCD_Callback(hpcd, PCD_BCD_ERROR);
+ 197:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 198:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 199:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****         return;
+ 200:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       }
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 5
+
+
+ 201:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     }
+ 202:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 203:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /* Right response got */
+ 204:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     HAL_Delay(100);
+ 205:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 206:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /* Check Detect flag*/
+ 207:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     if ((USBx->GCCFG & USB_OTG_GCCFG_DCDET) == USB_OTG_GCCFG_DCDET)
+ 208:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     {
+ 209:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 210:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       hpcd->BCDCallback(hpcd, PCD_BCD_CONTACT_DETECTION);
+ 211:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #else
+ 212:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       HAL_PCDEx_BCD_Callback(hpcd, PCD_BCD_CONTACT_DETECTION);
+ 213:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 214:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     }
+ 215:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 216:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /*Primary detection: checks if connected to Standard Downstream Port
+ 217:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     (without charging capability) */
+ 218:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     USBx->GCCFG &= ~ USB_OTG_GCCFG_DCDEN;
+ 219:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     USBx->GCCFG |=  USB_OTG_GCCFG_PDEN;
+ 220:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     HAL_Delay(100);
+ 221:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 222:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     if ((USBx->GCCFG & USB_OTG_GCCFG_PDET) == 0U)
+ 223:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     {
+ 224:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       /* Case of Standard Downstream Port */
+ 225:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 226:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       hpcd->BCDCallback(hpcd, PCD_BCD_STD_DOWNSTREAM_PORT);
+ 227:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #else
+ 228:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       HAL_PCDEx_BCD_Callback(hpcd, PCD_BCD_STD_DOWNSTREAM_PORT);
+ 229:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 230:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     }
+ 231:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     else
+ 232:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     {
+ 233:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       /* start secondary detection to check connection to Charging Downstream
+ 234:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       Port or Dedicated Charging Port */
+ 235:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       USBx->GCCFG &= ~ USB_OTG_GCCFG_PDEN;
+ 236:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       USBx->GCCFG |=  USB_OTG_GCCFG_SDEN;
+ 237:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       HAL_Delay(100);
+ 238:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 239:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       if ((USBx->GCCFG & USB_OTG_GCCFG_SDET) == USB_OTG_GCCFG_SDET)
+ 240:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       {
+ 241:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****         /* case Dedicated Charging Port  */
+ 242:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 243:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****         hpcd->BCDCallback(hpcd, PCD_BCD_DEDICATED_CHARGING_PORT);
+ 244:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #else
+ 245:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****         HAL_PCDEx_BCD_Callback(hpcd, PCD_BCD_DEDICATED_CHARGING_PORT);
+ 246:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 247:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       }
+ 248:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       else
+ 249:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       {
+ 250:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****         /* case Charging Downstream Port  */
+ 251:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 252:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****         hpcd->BCDCallback(hpcd, PCD_BCD_CHARGING_DOWNSTREAM_PORT);
+ 253:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #else
+ 254:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****         HAL_PCDEx_BCD_Callback(hpcd, PCD_BCD_CHARGING_DOWNSTREAM_PORT);
+ 255:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 256:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       }
+ 257:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     }
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 6
+
+
+ 258:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 259:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /* Battery Charging capability discovery finished */
+ 260:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     (void)HAL_PCDEx_DeActivateBCD(hpcd);
+ 261:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 262:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 263:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     hpcd->BCDCallback(hpcd, PCD_BCD_DISCOVERY_COMPLETED);
+ 264:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #else
+ 265:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     HAL_PCDEx_BCD_Callback(hpcd, PCD_BCD_DISCOVERY_COMPLETED);
+ 266:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 267:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   }
+ 268:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+ 269:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 270:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /**
+ 271:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @brief  Activate BatteryCharging feature.
+ 272:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  hpcd PCD handle
+ 273:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @retval HAL status
+ 274:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+ 275:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** HAL_StatusTypeDef HAL_PCDEx_ActivateBCD(PCD_HandleTypeDef *hpcd)
+ 276:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** {
+ 277:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USB_OTG_GlobalTypeDef *USBx = hpcd->Instance;
+ 278:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 279:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->battery_charging_active = 1U;
+ 280:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->GCCFG |= (USB_OTG_GCCFG_BCDEN);
+ 281:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 282:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   return HAL_OK;
+ 283:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+ 284:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 285:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /**
+ 286:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @brief  Deactivate BatteryCharging feature.
+ 287:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  hpcd PCD handle
+ 288:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @retval HAL status
+ 289:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+ 290:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** HAL_StatusTypeDef HAL_PCDEx_DeActivateBCD(PCD_HandleTypeDef *hpcd)
+ 291:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** {
+ 292:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USB_OTG_GlobalTypeDef *USBx = hpcd->Instance;
+ 293:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->battery_charging_active = 0U;
+ 294:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->GCCFG &= ~(USB_OTG_GCCFG_BCDEN);
+ 295:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   return HAL_OK;
+ 296:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+ 297:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USB_OTG_FS || USB_OTG_HS */
+ 298:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 299:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #if defined (USB)
+ 300:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /**
+ 301:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @brief  Configure PMA for EP
+ 302:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  hpcd  Device instance
+ 303:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  ep_addr endpoint address
+ 304:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  ep_kind endpoint Kind
+ 305:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *                  USB_SNG_BUF: Single Buffer used
+ 306:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *                  USB_DBL_BUF: Double Buffer used
+ 307:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  pmaadress: EP address in The PMA: In case of single buffer endpoint
+ 308:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *                   this parameter is 16-bit value providing the address
+ 309:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *                   in PMA allocated to endpoint.
+ 310:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *                   In case of double buffer endpoint this parameter
+ 311:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *                   is a 32-bit value providing the endpoint buffer 0 address
+ 312:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *                   in the LSB part of 32-bit value and endpoint buffer 1 address
+ 313:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   *                   in the MSB part of 32-bit value.
+ 314:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @retval HAL status
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 7
+
+
+ 315:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+ 316:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 317:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** HAL_StatusTypeDef  HAL_PCDEx_PMAConfig(PCD_HandleTypeDef *hpcd,
+ 318:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****                                        uint16_t ep_addr,
+ 319:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****                                        uint16_t ep_kind,
+ 320:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****                                        uint32_t pmaadress)
+ 321:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** {
+  29              		.loc 1 321 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+ 322:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   PCD_EPTypeDef *ep;
+  34              		.loc 1 322 3 view .LVU1
+ 323:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 324:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   /* initialize ep structure*/
+ 325:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   if ((0x80U & ep_addr) == 0x80U)
+  35              		.loc 1 325 3 view .LVU2
+  36              		.loc 1 325 6 is_stmt 0 view .LVU3
+  37 0000 11F0800F 		tst	r1, #128
+  38 0004 09D0     		beq	.L2
+ 326:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 327:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     ep = &hpcd->IN_ep[ep_addr & 0xFU];
+  39              		.loc 1 327 5 is_stmt 1 view .LVU4
+  40              		.loc 1 327 31 is_stmt 0 view .LVU5
+  41 0006 01F00F01 		and	r1, r1, #15
+  42              	.LVL1:
+  43              		.loc 1 327 8 view .LVU6
+  44 000a 00EB4110 		add	r0, r0, r1, lsl #5
+  45              	.LVL2:
+  46              		.loc 1 327 8 view .LVU7
+  47 000e 2830     		adds	r0, r0, #40
+  48              	.LVL3:
+ 328:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   }
+ 329:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   else
+ 330:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 331:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     ep = &hpcd->OUT_ep[ep_addr];
+ 332:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   }
+ 333:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 334:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   /* Here we check if the endpoint is single or double Buffer*/
+ 335:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   if (ep_kind == PCD_SNG_BUF)
+  49              		.loc 1 335 3 is_stmt 1 view .LVU8
+  50              		.loc 1 335 6 is_stmt 0 view .LVU9
+  51 0010 4AB9     		cbnz	r2, .L4
+  52              	.L7:
+ 336:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 337:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /* Single Buffer */
+ 338:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     ep->doublebuffer = 0U;
+  53              		.loc 1 338 5 is_stmt 1 view .LVU10
+  54              		.loc 1 338 22 is_stmt 0 view .LVU11
+  55 0012 0273     		strb	r2, [r0, #12]
+ 339:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /* Configure the PMA */
+ 340:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     ep->pmaadress = (uint16_t)pmaadress;
+  56              		.loc 1 340 5 is_stmt 1 view .LVU12
+  57              		.loc 1 340 21 is_stmt 0 view .LVU13
+  58 0014 C380     		strh	r3, [r0, #6]	@ movhi
+ 341:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   }
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 8
+
+
+ 342:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   else /* USB_DBL_BUF */
+ 343:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 344:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /* Double Buffer Endpoint */
+ 345:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     ep->doublebuffer = 1U;
+ 346:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /* Configure the PMA */
+ 347:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     ep->pmaaddr0 = (uint16_t)(pmaadress & 0xFFFFU);
+ 348:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     ep->pmaaddr1 = (uint16_t)((pmaadress & 0xFFFF0000U) >> 16);
+ 349:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   }
+ 350:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 351:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   return HAL_OK;
+  59              		.loc 1 351 3 is_stmt 1 view .LVU14
+ 352:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+  60              		.loc 1 352 1 is_stmt 0 view .LVU15
+  61 0016 0020     		movs	r0, #0
+  62              	.LVL4:
+  63              		.loc 1 352 1 view .LVU16
+  64 0018 7047     		bx	lr
+  65              	.LVL5:
+  66              	.L2:
+ 331:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   }
+  67              		.loc 1 331 5 is_stmt 1 view .LVU17
+ 331:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   }
+  68              		.loc 1 331 8 is_stmt 0 view .LVU18
+  69 001a 00EB4110 		add	r0, r0, r1, lsl #5
+  70              	.LVL6:
+ 331:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   }
+  71              		.loc 1 331 8 view .LVU19
+  72 001e 00F50A70 		add	r0, r0, #552
+  73              	.LVL7:
+ 335:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+  74              		.loc 1 335 3 is_stmt 1 view .LVU20
+ 335:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+  75              		.loc 1 335 6 is_stmt 0 view .LVU21
+  76 0022 002A     		cmp	r2, #0
+  77 0024 F5D0     		beq	.L7
+  78              	.LVL8:
+  79              	.L4:
+ 345:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /* Configure the PMA */
+  80              		.loc 1 345 5 is_stmt 1 view .LVU22
+ 345:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /* Configure the PMA */
+  81              		.loc 1 345 22 is_stmt 0 view .LVU23
+  82 0026 0122     		movs	r2, #1
+  83              	.LVL9:
+ 345:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /* Configure the PMA */
+  84              		.loc 1 345 22 view .LVU24
+  85 0028 0273     		strb	r2, [r0, #12]
+ 347:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     ep->pmaaddr1 = (uint16_t)((pmaadress & 0xFFFF0000U) >> 16);
+  86              		.loc 1 347 5 is_stmt 1 view .LVU25
+ 348:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   }
+  87              		.loc 1 348 5 view .LVU26
+ 347:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     ep->pmaaddr1 = (uint16_t)((pmaadress & 0xFFFF0000U) >> 16);
+  88              		.loc 1 347 18 is_stmt 0 view .LVU27
+  89 002a 8360     		str	r3, [r0, #8]
+ 351:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+  90              		.loc 1 351 3 is_stmt 1 view .LVU28
+  91              		.loc 1 352 1 is_stmt 0 view .LVU29
+  92 002c 0020     		movs	r0, #0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 9
+
+
+  93              	.LVL10:
+  94              		.loc 1 352 1 view .LVU30
+  95 002e 7047     		bx	lr
+  96              		.cfi_endproc
+  97              	.LFE123:
+  98              		.size	HAL_PCDEx_PMAConfig, .-HAL_PCDEx_PMAConfig
+  99              		.section	.text.HAL_PCDEx_ActivateBCD,"ax",%progbits
+ 100              		.align	1
+ 101              		.p2align 2,,3
+ 102              		.global	HAL_PCDEx_ActivateBCD
+ 103              		.syntax unified
+ 104              		.thumb
+ 105              		.thumb_func
+ 106              		.type	HAL_PCDEx_ActivateBCD, %function
+ 107              	HAL_PCDEx_ActivateBCD:
+ 108              	.LVL11:
+ 109              	.LFB124:
+ 353:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 354:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /**
+ 355:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @brief  Activate BatteryCharging feature.
+ 356:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  hpcd PCD handle
+ 357:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @retval HAL status
+ 358:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+ 359:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** HAL_StatusTypeDef HAL_PCDEx_ActivateBCD(PCD_HandleTypeDef *hpcd)
+ 360:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** {
+ 110              		.loc 1 360 1 is_stmt 1 view -0
+ 111              		.cfi_startproc
+ 112              		@ args = 0, pretend = 0, frame = 0
+ 113              		@ frame_needed = 0, uses_anonymous_args = 0
+ 114              		@ link register save eliminated.
+ 361:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USB_TypeDef *USBx = hpcd->Instance;
+ 115              		.loc 1 361 3 view .LVU32
+ 116              		.loc 1 361 16 is_stmt 0 view .LVU33
+ 117 0000 0268     		ldr	r2, [r0]
+ 118              	.LVL12:
+ 362:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->battery_charging_active = 1U;
+ 119              		.loc 1 362 3 is_stmt 1 view .LVU34
+ 120              		.loc 1 362 33 is_stmt 0 view .LVU35
+ 121 0002 0123     		movs	r3, #1
+ 122 0004 C0F86C34 		str	r3, [r0, #1132]
+ 363:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 364:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->BCDR |= (USB_BCDR_BCDEN);
+ 123              		.loc 1 364 3 is_stmt 1 view .LVU36
+ 124              		.loc 1 364 14 is_stmt 0 view .LVU37
+ 125 0008 B2F85830 		ldrh	r3, [r2, #88]
+ 126 000c 9BB2     		uxth	r3, r3
+ 127 000e 43F00103 		orr	r3, r3, #1
+ 128 0012 A2F85830 		strh	r3, [r2, #88]	@ movhi
+ 365:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   /* Enable DCD : Data Contact Detect */
+ 366:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->BCDR |= (USB_BCDR_DCDEN);
+ 129              		.loc 1 366 3 is_stmt 1 view .LVU38
+ 130              		.loc 1 366 14 is_stmt 0 view .LVU39
+ 131 0016 B2F85830 		ldrh	r3, [r2, #88]
+ 132 001a 9BB2     		uxth	r3, r3
+ 133 001c 43F00203 		orr	r3, r3, #2
+ 367:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 368:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   return HAL_OK;
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 10
+
+
+ 369:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+ 134              		.loc 1 369 1 view .LVU40
+ 135 0020 0020     		movs	r0, #0
+ 136              	.LVL13:
+ 366:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 137              		.loc 1 366 14 view .LVU41
+ 138 0022 A2F85830 		strh	r3, [r2, #88]	@ movhi
+ 368:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+ 139              		.loc 1 368 3 is_stmt 1 view .LVU42
+ 140              		.loc 1 369 1 is_stmt 0 view .LVU43
+ 141 0026 7047     		bx	lr
+ 142              		.cfi_endproc
+ 143              	.LFE124:
+ 144              		.size	HAL_PCDEx_ActivateBCD, .-HAL_PCDEx_ActivateBCD
+ 145              		.section	.text.HAL_PCDEx_DeActivateBCD,"ax",%progbits
+ 146              		.align	1
+ 147              		.p2align 2,,3
+ 148              		.global	HAL_PCDEx_DeActivateBCD
+ 149              		.syntax unified
+ 150              		.thumb
+ 151              		.thumb_func
+ 152              		.type	HAL_PCDEx_DeActivateBCD, %function
+ 153              	HAL_PCDEx_DeActivateBCD:
+ 154              	.LVL14:
+ 155              	.LFB125:
+ 370:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 371:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /**
+ 372:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @brief  Deactivate BatteryCharging feature.
+ 373:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  hpcd PCD handle
+ 374:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @retval HAL status
+ 375:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+ 376:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** HAL_StatusTypeDef HAL_PCDEx_DeActivateBCD(PCD_HandleTypeDef *hpcd)
+ 377:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** {
+ 156              		.loc 1 377 1 is_stmt 1 view -0
+ 157              		.cfi_startproc
+ 158              		@ args = 0, pretend = 0, frame = 0
+ 159              		@ frame_needed = 0, uses_anonymous_args = 0
+ 160              		@ link register save eliminated.
+ 378:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USB_TypeDef *USBx = hpcd->Instance;
+ 161              		.loc 1 378 3 view .LVU45
+ 377:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USB_TypeDef *USBx = hpcd->Instance;
+ 162              		.loc 1 377 1 is_stmt 0 view .LVU46
+ 163 0000 0346     		mov	r3, r0
+ 379:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->battery_charging_active = 0U;
+ 164              		.loc 1 379 33 view .LVU47
+ 165 0002 0020     		movs	r0, #0
+ 166              	.LVL15:
+ 378:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USB_TypeDef *USBx = hpcd->Instance;
+ 167              		.loc 1 378 16 view .LVU48
+ 168 0004 1A68     		ldr	r2, [r3]
+ 169              	.LVL16:
+ 170              		.loc 1 379 3 is_stmt 1 view .LVU49
+ 171              		.loc 1 379 33 is_stmt 0 view .LVU50
+ 172 0006 C3F86C04 		str	r0, [r3, #1132]
+ 380:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 381:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->BCDR &= ~(USB_BCDR_BCDEN);
+ 173              		.loc 1 381 3 is_stmt 1 view .LVU51
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 11
+
+
+ 174              		.loc 1 381 14 is_stmt 0 view .LVU52
+ 175 000a B2F85830 		ldrh	r3, [r2, #88]
+ 176              	.LVL17:
+ 177              		.loc 1 381 14 view .LVU53
+ 178 000e 23F00103 		bic	r3, r3, #1
+ 179 0012 1B04     		lsls	r3, r3, #16
+ 180 0014 1B0C     		lsrs	r3, r3, #16
+ 181 0016 A2F85830 		strh	r3, [r2, #88]	@ movhi
+ 382:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 383:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   return HAL_OK;
+ 182              		.loc 1 383 3 is_stmt 1 view .LVU54
+ 384:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+ 183              		.loc 1 384 1 is_stmt 0 view .LVU55
+ 184 001a 7047     		bx	lr
+ 185              		.cfi_endproc
+ 186              	.LFE125:
+ 187              		.size	HAL_PCDEx_DeActivateBCD, .-HAL_PCDEx_DeActivateBCD
+ 188              		.section	.text.HAL_PCDEx_ActivateLPM,"ax",%progbits
+ 189              		.align	1
+ 190              		.p2align 2,,3
+ 191              		.global	HAL_PCDEx_ActivateLPM
+ 192              		.syntax unified
+ 193              		.thumb
+ 194              		.thumb_func
+ 195              		.type	HAL_PCDEx_ActivateLPM, %function
+ 196              	HAL_PCDEx_ActivateLPM:
+ 197              	.LVL18:
+ 198              	.LFB127:
+ 385:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 386:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /**
+ 387:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @brief  Handle BatteryCharging Process.
+ 388:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  hpcd PCD handle
+ 389:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @retval HAL status
+ 390:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+ 391:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** void HAL_PCDEx_BCD_VBUSDetect(PCD_HandleTypeDef *hpcd)
+ 392:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** {
+ 393:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USB_TypeDef *USBx = hpcd->Instance;
+ 394:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   uint32_t tickstart = HAL_GetTick();
+ 395:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 396:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   /* Wait Detect flag or a timeout is happen*/
+ 397:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   while ((USBx->BCDR & USB_BCDR_DCDET) == 0U)
+ 398:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 399:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /* Check for the Timeout */
+ 400:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     if ((HAL_GetTick() - tickstart) > 1000U)
+ 401:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     {
+ 402:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 403:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       hpcd->BCDCallback(hpcd, PCD_BCD_ERROR);
+ 404:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #else
+ 405:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       HAL_PCDEx_BCD_Callback(hpcd, PCD_BCD_ERROR);
+ 406:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 407:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 408:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       return;
+ 409:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     }
+ 410:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   }
+ 411:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 412:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   HAL_Delay(300U);
+ 413:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 12
+
+
+ 414:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   /* Data Pin Contact ? Check Detect flag */
+ 415:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   if ((USBx->BCDR & USB_BCDR_DCDET) == USB_BCDR_DCDET)
+ 416:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 417:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 418:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     hpcd->BCDCallback(hpcd, PCD_BCD_CONTACT_DETECTION);
+ 419:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #else
+ 420:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     HAL_PCDEx_BCD_Callback(hpcd, PCD_BCD_CONTACT_DETECTION);
+ 421:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 422:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   }
+ 423:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   /* Primary detection: checks if connected to Standard Downstream Port
+ 424:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   (without charging capability) */
+ 425:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->BCDR &= ~(USB_BCDR_DCDEN);
+ 426:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->BCDR |= (USB_BCDR_PDEN);
+ 427:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   HAL_Delay(300U);
+ 428:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 429:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   /* If Charger detect ? */
+ 430:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   if ((USBx->BCDR & USB_BCDR_PDET) == USB_BCDR_PDET)
+ 431:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 432:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /* Start secondary detection to check connection to Charging Downstream
+ 433:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     Port or Dedicated Charging Port */
+ 434:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     USBx->BCDR &= ~(USB_BCDR_PDEN);
+ 435:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     USBx->BCDR |= (USB_BCDR_SDEN);
+ 436:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     HAL_Delay(300U);
+ 437:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 438:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /* If CDP ? */
+ 439:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     if ((USBx->BCDR & USB_BCDR_SDET) == USB_BCDR_SDET)
+ 440:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     {
+ 441:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       /* Dedicated Downstream Port DCP */
+ 442:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 443:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       hpcd->BCDCallback(hpcd, PCD_BCD_DEDICATED_CHARGING_PORT);
+ 444:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #else
+ 445:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       HAL_PCDEx_BCD_Callback(hpcd, PCD_BCD_DEDICATED_CHARGING_PORT);
+ 446:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 447:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     }
+ 448:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     else
+ 449:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     {
+ 450:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       /* Charging Downstream Port CDP */
+ 451:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 452:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       hpcd->BCDCallback(hpcd, PCD_BCD_CHARGING_DOWNSTREAM_PORT);
+ 453:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #else
+ 454:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****       HAL_PCDEx_BCD_Callback(hpcd, PCD_BCD_CHARGING_DOWNSTREAM_PORT);
+ 455:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 456:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     }
+ 457:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   }
+ 458:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   else /* NO */
+ 459:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 460:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     /* Standard Downstream Port */
+ 461:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 462:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     hpcd->BCDCallback(hpcd, PCD_BCD_STD_DOWNSTREAM_PORT);
+ 463:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #else
+ 464:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     HAL_PCDEx_BCD_Callback(hpcd, PCD_BCD_STD_DOWNSTREAM_PORT);
+ 465:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 466:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   }
+ 467:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 468:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   /* Battery Charging capability discovery finished Start Enumeration */
+ 469:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   (void)HAL_PCDEx_DeActivateBCD(hpcd);
+ 470:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 13
+
+
+ 471:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->BCDCallback(hpcd, PCD_BCD_DISCOVERY_COMPLETED);
+ 472:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #else
+ 473:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   HAL_PCDEx_BCD_Callback(hpcd, PCD_BCD_DISCOVERY_COMPLETED);
+ 474:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 475:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+ 476:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 477:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /**
+ 478:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @brief  Activate LPM feature.
+ 479:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  hpcd PCD handle
+ 480:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @retval HAL status
+ 481:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+ 482:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** HAL_StatusTypeDef HAL_PCDEx_ActivateLPM(PCD_HandleTypeDef *hpcd)
+ 483:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** {
+ 199              		.loc 1 483 1 is_stmt 1 view -0
+ 200              		.cfi_startproc
+ 201              		@ args = 0, pretend = 0, frame = 0
+ 202              		@ frame_needed = 0, uses_anonymous_args = 0
+ 203              		@ link register save eliminated.
+ 484:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 485:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USB_TypeDef *USBx = hpcd->Instance;
+ 204              		.loc 1 485 3 view .LVU57
+ 483:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 205              		.loc 1 483 1 is_stmt 0 view .LVU58
+ 206 0000 0246     		mov	r2, r0
+ 486:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->lpm_active = 1U;
+ 487:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->LPM_State = LPM_L0;
+ 207              		.loc 1 487 19 view .LVU59
+ 208 0002 0020     		movs	r0, #0
+ 209              	.LVL19:
+ 485:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->lpm_active = 1U;
+ 210              		.loc 1 485 16 view .LVU60
+ 211 0004 1168     		ldr	r1, [r2]
+ 212              	.LVL20:
+ 486:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->lpm_active = 1U;
+ 213              		.loc 1 486 3 is_stmt 1 view .LVU61
+ 483:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 214              		.loc 1 483 1 is_stmt 0 view .LVU62
+ 215 0006 10B4     		push	{r4}
+ 216              	.LCFI0:
+ 217              		.cfi_def_cfa_offset 4
+ 218              		.cfi_offset 4, -4
+ 219              		.loc 1 487 19 view .LVU63
+ 220 0008 82F86004 		strb	r0, [r2, #1120]
+ 488:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 489:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->LPMCSR |= USB_LPMCSR_LMPEN;
+ 221              		.loc 1 489 16 view .LVU64
+ 222 000c B1F85430 		ldrh	r3, [r1, #84]
+ 486:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->LPM_State = LPM_L0;
+ 223              		.loc 1 486 20 view .LVU65
+ 224 0010 0124     		movs	r4, #1
+ 225              		.loc 1 489 16 view .LVU66
+ 226 0012 9BB2     		uxth	r3, r3
+ 227 0014 2343     		orrs	r3, r3, r4
+ 486:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->LPM_State = LPM_L0;
+ 228              		.loc 1 486 20 view .LVU67
+ 229 0016 C2F86844 		str	r4, [r2, #1128]
+ 487:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 14
+
+
+ 230              		.loc 1 487 3 is_stmt 1 view .LVU68
+ 231              		.loc 1 489 3 view .LVU69
+ 232              		.loc 1 489 16 is_stmt 0 view .LVU70
+ 233 001a A1F85430 		strh	r3, [r1, #84]	@ movhi
+ 490:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->LPMCSR |= USB_LPMCSR_LPMACK;
+ 234              		.loc 1 490 3 is_stmt 1 view .LVU71
+ 235              		.loc 1 490 16 is_stmt 0 view .LVU72
+ 236 001e B1F85430 		ldrh	r3, [r1, #84]
+ 491:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 492:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   return HAL_OK;
+ 493:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+ 237              		.loc 1 493 1 view .LVU73
+ 238 0022 10BC     		pop	{r4}
+ 239              	.LCFI1:
+ 240              		.cfi_restore 4
+ 241              		.cfi_def_cfa_offset 0
+ 490:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->LPMCSR |= USB_LPMCSR_LPMACK;
+ 242              		.loc 1 490 16 view .LVU74
+ 243 0024 9BB2     		uxth	r3, r3
+ 244 0026 43F00203 		orr	r3, r3, #2
+ 245 002a A1F85430 		strh	r3, [r1, #84]	@ movhi
+ 492:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+ 246              		.loc 1 492 3 is_stmt 1 view .LVU75
+ 247              		.loc 1 493 1 is_stmt 0 view .LVU76
+ 248 002e 7047     		bx	lr
+ 249              		.cfi_endproc
+ 250              	.LFE127:
+ 251              		.size	HAL_PCDEx_ActivateLPM, .-HAL_PCDEx_ActivateLPM
+ 252              		.section	.text.HAL_PCDEx_DeActivateLPM,"ax",%progbits
+ 253              		.align	1
+ 254              		.p2align 2,,3
+ 255              		.global	HAL_PCDEx_DeActivateLPM
+ 256              		.syntax unified
+ 257              		.thumb
+ 258              		.thumb_func
+ 259              		.type	HAL_PCDEx_DeActivateLPM, %function
+ 260              	HAL_PCDEx_DeActivateLPM:
+ 261              	.LVL21:
+ 262              	.LFB128:
+ 494:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 495:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /**
+ 496:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @brief  Deactivate LPM feature.
+ 497:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  hpcd PCD handle
+ 498:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @retval HAL status
+ 499:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+ 500:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** HAL_StatusTypeDef HAL_PCDEx_DeActivateLPM(PCD_HandleTypeDef *hpcd)
+ 501:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** {
+ 263              		.loc 1 501 1 is_stmt 1 view -0
+ 264              		.cfi_startproc
+ 265              		@ args = 0, pretend = 0, frame = 0
+ 266              		@ frame_needed = 0, uses_anonymous_args = 0
+ 267              		@ link register save eliminated.
+ 502:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USB_TypeDef *USBx = hpcd->Instance;
+ 268              		.loc 1 502 3 view .LVU78
+ 501:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USB_TypeDef *USBx = hpcd->Instance;
+ 269              		.loc 1 501 1 is_stmt 0 view .LVU79
+ 270 0000 0346     		mov	r3, r0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 15
+
+
+ 503:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 504:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->lpm_active = 0U;
+ 271              		.loc 1 504 20 view .LVU80
+ 272 0002 0020     		movs	r0, #0
+ 273              	.LVL22:
+ 502:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 274              		.loc 1 502 16 view .LVU81
+ 275 0004 1A68     		ldr	r2, [r3]
+ 276              	.LVL23:
+ 277              		.loc 1 504 3 is_stmt 1 view .LVU82
+ 278              		.loc 1 504 20 is_stmt 0 view .LVU83
+ 279 0006 C3F86804 		str	r0, [r3, #1128]
+ 505:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 506:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->LPMCSR &= ~(USB_LPMCSR_LMPEN);
+ 280              		.loc 1 506 3 is_stmt 1 view .LVU84
+ 281              		.loc 1 506 16 is_stmt 0 view .LVU85
+ 282 000a B2F85430 		ldrh	r3, [r2, #84]
+ 283              	.LVL24:
+ 284              		.loc 1 506 16 view .LVU86
+ 285 000e 23F00103 		bic	r3, r3, #1
+ 286 0012 1B04     		lsls	r3, r3, #16
+ 287 0014 1B0C     		lsrs	r3, r3, #16
+ 288 0016 A2F85430 		strh	r3, [r2, #84]	@ movhi
+ 507:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->LPMCSR &= ~(USB_LPMCSR_LPMACK);
+ 289              		.loc 1 507 3 is_stmt 1 view .LVU87
+ 290              		.loc 1 507 16 is_stmt 0 view .LVU88
+ 291 001a B2F85430 		ldrh	r3, [r2, #84]
+ 292 001e 23F00203 		bic	r3, r3, #2
+ 293 0022 1B04     		lsls	r3, r3, #16
+ 294 0024 1B0C     		lsrs	r3, r3, #16
+ 295 0026 A2F85430 		strh	r3, [r2, #84]	@ movhi
+ 508:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 509:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   return HAL_OK;
+ 296              		.loc 1 509 3 is_stmt 1 view .LVU89
+ 510:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+ 297              		.loc 1 510 1 is_stmt 0 view .LVU90
+ 298 002a 7047     		bx	lr
+ 299              		.cfi_endproc
+ 300              	.LFE128:
+ 301              		.size	HAL_PCDEx_DeActivateLPM, .-HAL_PCDEx_DeActivateLPM
+ 302              		.section	.text.HAL_PCDEx_LPM_Callback,"ax",%progbits
+ 303              		.align	1
+ 304              		.p2align 2,,3
+ 305              		.weak	HAL_PCDEx_LPM_Callback
+ 306              		.syntax unified
+ 307              		.thumb
+ 308              		.thumb_func
+ 309              		.type	HAL_PCDEx_LPM_Callback, %function
+ 310              	HAL_PCDEx_LPM_Callback:
+ 311              	.LVL25:
+ 312              	.LFB129:
+ 511:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USB */
+ 512:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 513:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** /**
+ 514:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @brief  Send LPM message to user layer callback.
+ 515:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  hpcd PCD handle
+ 516:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @param  msg LPM message
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 16
+
+
+ 517:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   * @retval HAL status
+ 518:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   */
+ 519:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** __weak void HAL_PCDEx_LPM_Callback(PCD_HandleTypeDef *hpcd, PCD_LPM_MsgTypeDef msg)
+ 520:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** {
+ 313              		.loc 1 520 1 is_stmt 1 view -0
+ 314              		.cfi_startproc
+ 315              		@ args = 0, pretend = 0, frame = 0
+ 316              		@ frame_needed = 0, uses_anonymous_args = 0
+ 317              		@ link register save eliminated.
+ 521:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   /* Prevent unused argument(s) compilation warning */
+ 522:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   UNUSED(hpcd);
+ 318              		.loc 1 522 3 view .LVU92
+ 523:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   UNUSED(msg);
+ 319              		.loc 1 523 3 view .LVU93
+ 524:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 525:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   /* NOTE : This function should not be modified, when the callback is needed,
+ 526:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****             the HAL_PCDEx_LPM_Callback could be implemented in the user file
+ 527:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****    */
+ 528:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+ 320              		.loc 1 528 1 is_stmt 0 view .LVU94
+ 321 0000 7047     		bx	lr
+ 322              		.cfi_endproc
+ 323              	.LFE129:
+ 324              		.size	HAL_PCDEx_LPM_Callback, .-HAL_PCDEx_LPM_Callback
+ 325              		.section	.text.HAL_PCDEx_BCD_Callback,"ax",%progbits
+ 326              		.align	1
+ 327              		.p2align 2,,3
+ 328              		.weak	HAL_PCDEx_BCD_Callback
+ 329              		.syntax unified
+ 330              		.thumb
+ 331              		.thumb_func
+ 332              		.type	HAL_PCDEx_BCD_Callback, %function
+ 333              	HAL_PCDEx_BCD_Callback:
+ 334              	.LFB132:
+ 335              		.cfi_startproc
+ 336              		@ args = 0, pretend = 0, frame = 0
+ 337              		@ frame_needed = 0, uses_anonymous_args = 0
+ 338              		@ link register save eliminated.
+ 339 0000 7047     		bx	lr
+ 340              		.cfi_endproc
+ 341              	.LFE132:
+ 342              		.size	HAL_PCDEx_BCD_Callback, .-HAL_PCDEx_BCD_Callback
+ 343 0002 00BF     		.section	.text.HAL_PCDEx_BCD_VBUSDetect,"ax",%progbits
+ 344              		.align	1
+ 345              		.p2align 2,,3
+ 346              		.global	HAL_PCDEx_BCD_VBUSDetect
+ 347              		.syntax unified
+ 348              		.thumb
+ 349              		.thumb_func
+ 350              		.type	HAL_PCDEx_BCD_VBUSDetect, %function
+ 351              	HAL_PCDEx_BCD_VBUSDetect:
+ 352              	.LVL26:
+ 353              	.LFB126:
+ 392:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USB_TypeDef *USBx = hpcd->Instance;
+ 354              		.loc 1 392 1 is_stmt 1 view -0
+ 355              		.cfi_startproc
+ 356              		@ args = 0, pretend = 0, frame = 0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 17
+
+
+ 357              		@ frame_needed = 0, uses_anonymous_args = 0
+ 393:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   uint32_t tickstart = HAL_GetTick();
+ 358              		.loc 1 393 3 view .LVU96
+ 392:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USB_TypeDef *USBx = hpcd->Instance;
+ 359              		.loc 1 392 1 is_stmt 0 view .LVU97
+ 360 0000 70B5     		push	{r4, r5, r6, lr}
+ 361              	.LCFI2:
+ 362              		.cfi_def_cfa_offset 16
+ 363              		.cfi_offset 4, -16
+ 364              		.cfi_offset 5, -12
+ 365              		.cfi_offset 6, -8
+ 366              		.cfi_offset 14, -4
+ 393:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   uint32_t tickstart = HAL_GetTick();
+ 367              		.loc 1 393 16 view .LVU98
+ 368 0002 0468     		ldr	r4, [r0]
+ 369              	.LVL27:
+ 394:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 370              		.loc 1 394 3 is_stmt 1 view .LVU99
+ 392:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USB_TypeDef *USBx = hpcd->Instance;
+ 371              		.loc 1 392 1 is_stmt 0 view .LVU100
+ 372 0004 0646     		mov	r6, r0
+ 394:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 373              		.loc 1 394 24 view .LVU101
+ 374 0006 FFF7FEFF 		bl	HAL_GetTick
+ 375              	.LVL28:
+ 394:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 376              		.loc 1 394 24 view .LVU102
+ 377 000a 0546     		mov	r5, r0
+ 378              	.LVL29:
+ 397:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 379              		.loc 1 397 3 is_stmt 1 view .LVU103
+ 397:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 380              		.loc 1 397 9 is_stmt 0 view .LVU104
+ 381 000c 05E0     		b	.L15
+ 382              	.LVL30:
+ 383              	.L17:
+ 400:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     {
+ 384              		.loc 1 400 10 view .LVU105
+ 385 000e FFF7FEFF 		bl	HAL_GetTick
+ 386              	.LVL31:
+ 400:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     {
+ 387              		.loc 1 400 24 view .LVU106
+ 388 0012 401B     		subs	r0, r0, r5
+ 400:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     {
+ 389              		.loc 1 400 8 view .LVU107
+ 390 0014 B0F57A7F 		cmp	r0, #1000
+ 391 0018 53D8     		bhi	.L26
+ 392              	.L15:
+ 400:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     {
+ 393              		.loc 1 400 5 is_stmt 1 view .LVU108
+ 397:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 394              		.loc 1 397 9 view .LVU109
+ 397:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 395              		.loc 1 397 15 is_stmt 0 view .LVU110
+ 396 001a B4F85830 		ldrh	r3, [r4, #88]
+ 397:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 397              		.loc 1 397 9 view .LVU111
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 18
+
+
+ 398 001e D806     		lsls	r0, r3, #27
+ 399 0020 F5D5     		bpl	.L17
+ 412:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 400              		.loc 1 412 3 is_stmt 1 view .LVU112
+ 401 0022 4FF49670 		mov	r0, #300
+ 402 0026 FFF7FEFF 		bl	HAL_Delay
+ 403              	.LVL32:
+ 415:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 404              		.loc 1 415 3 view .LVU113
+ 415:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 405              		.loc 1 415 12 is_stmt 0 view .LVU114
+ 406 002a B4F85830 		ldrh	r3, [r4, #88]
+ 415:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 407              		.loc 1 415 6 view .LVU115
+ 408 002e D906     		lsls	r1, r3, #27
+ 409 0030 4CD4     		bmi	.L27
+ 410              	.L18:
+ 425:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->BCDR |= (USB_BCDR_PDEN);
+ 411              		.loc 1 425 3 is_stmt 1 view .LVU116
+ 425:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   USBx->BCDR |= (USB_BCDR_PDEN);
+ 412              		.loc 1 425 14 is_stmt 0 view .LVU117
+ 413 0032 B4F85830 		ldrh	r3, [r4, #88]
+ 414 0036 23F00203 		bic	r3, r3, #2
+ 415 003a 1B04     		lsls	r3, r3, #16
+ 416 003c 1B0C     		lsrs	r3, r3, #16
+ 417 003e A4F85830 		strh	r3, [r4, #88]	@ movhi
+ 426:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   HAL_Delay(300U);
+ 418              		.loc 1 426 3 is_stmt 1 view .LVU118
+ 426:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   HAL_Delay(300U);
+ 419              		.loc 1 426 14 is_stmt 0 view .LVU119
+ 420 0042 B4F85830 		ldrh	r3, [r4, #88]
+ 421 0046 9BB2     		uxth	r3, r3
+ 422 0048 43F00403 		orr	r3, r3, #4
+ 423 004c A4F85830 		strh	r3, [r4, #88]	@ movhi
+ 427:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 424              		.loc 1 427 3 is_stmt 1 view .LVU120
+ 425 0050 4FF49670 		mov	r0, #300
+ 426 0054 FFF7FEFF 		bl	HAL_Delay
+ 427              	.LVL33:
+ 430:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 428              		.loc 1 430 3 view .LVU121
+ 430:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 429              		.loc 1 430 12 is_stmt 0 view .LVU122
+ 430 0058 B4F85830 		ldrh	r3, [r4, #88]
+ 430:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   {
+ 431              		.loc 1 430 6 view .LVU123
+ 432 005c 9A06     		lsls	r2, r3, #26
+ 433 005e 13D4     		bmi	.L28
+ 464:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 434              		.loc 1 464 5 is_stmt 1 view .LVU124
+ 435 0060 FD21     		movs	r1, #253
+ 436 0062 3046     		mov	r0, r6
+ 437 0064 FFF7FEFF 		bl	HAL_PCDEx_BCD_Callback
+ 438              	.LVL34:
+ 439              	.L21:
+ 469:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #if (USE_HAL_PCD_REGISTER_CALLBACKS == 1U)
+ 440              		.loc 1 469 3 view .LVU125
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 19
+
+
+ 441              	.LBB4:
+ 442              	.LBI4:
+ 376:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** {
+ 443              		.loc 1 376 19 view .LVU126
+ 444              	.LBB5:
+ 378:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->battery_charging_active = 0U;
+ 445              		.loc 1 378 3 view .LVU127
+ 378:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****   hpcd->battery_charging_active = 0U;
+ 446              		.loc 1 378 16 is_stmt 0 view .LVU128
+ 447 0068 3268     		ldr	r2, [r6]
+ 448              	.LVL35:
+ 379:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 449              		.loc 1 379 3 is_stmt 1 view .LVU129
+ 381:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 450              		.loc 1 381 14 is_stmt 0 view .LVU130
+ 451 006a B2F85830 		ldrh	r3, [r2, #88]
+ 452 006e 23F00103 		bic	r3, r3, #1
+ 453 0072 1B04     		lsls	r3, r3, #16
+ 379:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 454              		.loc 1 379 33 view .LVU131
+ 455 0074 0021     		movs	r1, #0
+ 381:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 456              		.loc 1 381 14 view .LVU132
+ 457 0076 1B0C     		lsrs	r3, r3, #16
+ 379:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 458              		.loc 1 379 33 view .LVU133
+ 459 0078 C6F86C14 		str	r1, [r6, #1132]
+ 381:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 460              		.loc 1 381 3 is_stmt 1 view .LVU134
+ 461              	.LBE5:
+ 462              	.LBE4:
+ 473:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 463              		.loc 1 473 3 is_stmt 0 view .LVU135
+ 464 007c 3046     		mov	r0, r6
+ 465              	.LBB7:
+ 466              	.LBB6:
+ 381:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 467              		.loc 1 381 14 view .LVU136
+ 468 007e A2F85830 		strh	r3, [r2, #88]	@ movhi
+ 383:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+ 469              		.loc 1 383 3 is_stmt 1 view .LVU137
+ 470              	.LVL36:
+ 383:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** }
+ 471              		.loc 1 383 3 is_stmt 0 view .LVU138
+ 472              	.LBE6:
+ 473              	.LBE7:
+ 473:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 474              		.loc 1 473 3 is_stmt 1 view .LVU139
+ 475 0082 FFF7FEFF 		bl	HAL_PCDEx_BCD_Callback
+ 476              	.LVL37:
+ 475:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 477              		.loc 1 475 1 is_stmt 0 view .LVU140
+ 478 0086 70BD     		pop	{r4, r5, r6, pc}
+ 479              	.LVL38:
+ 480              	.L28:
+ 434:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     USBx->BCDR |= (USB_BCDR_SDEN);
+ 481              		.loc 1 434 5 is_stmt 1 view .LVU141
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 20
+
+
+ 434:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     USBx->BCDR |= (USB_BCDR_SDEN);
+ 482              		.loc 1 434 16 is_stmt 0 view .LVU142
+ 483 0088 B4F85830 		ldrh	r3, [r4, #88]
+ 484 008c 23F00403 		bic	r3, r3, #4
+ 485 0090 1B04     		lsls	r3, r3, #16
+ 486 0092 1B0C     		lsrs	r3, r3, #16
+ 487 0094 A4F85830 		strh	r3, [r4, #88]	@ movhi
+ 435:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     HAL_Delay(300U);
+ 488              		.loc 1 435 5 is_stmt 1 view .LVU143
+ 435:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     HAL_Delay(300U);
+ 489              		.loc 1 435 16 is_stmt 0 view .LVU144
+ 490 0098 B4F85830 		ldrh	r3, [r4, #88]
+ 491 009c 9BB2     		uxth	r3, r3
+ 492 009e 43F00803 		orr	r3, r3, #8
+ 493 00a2 A4F85830 		strh	r3, [r4, #88]	@ movhi
+ 436:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 494              		.loc 1 436 5 is_stmt 1 view .LVU145
+ 495 00a6 4FF49670 		mov	r0, #300
+ 496 00aa FFF7FEFF 		bl	HAL_Delay
+ 497              	.LVL39:
+ 439:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     {
+ 498              		.loc 1 439 5 view .LVU146
+ 439:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     {
+ 499              		.loc 1 439 14 is_stmt 0 view .LVU147
+ 500 00ae B4F85830 		ldrh	r3, [r4, #88]
+ 439:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     {
+ 501              		.loc 1 439 8 view .LVU148
+ 502 00b2 5B06     		lsls	r3, r3, #25
+ 445:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 503              		.loc 1 445 7 is_stmt 1 view .LVU149
+ 504 00b4 4CBF     		ite	mi
+ 505 00b6 FB21     		movmi	r1, #251
+ 454:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 506              		.loc 1 454 7 view .LVU150
+ 507 00b8 FC21     		movpl	r1, #252
+ 508 00ba 3046     		mov	r0, r6
+ 509 00bc FFF7FEFF 		bl	HAL_PCDEx_BCD_Callback
+ 510              	.LVL40:
+ 511 00c0 D2E7     		b	.L21
+ 512              	.L26:
+ 405:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 513              		.loc 1 405 7 view .LVU151
+ 514 00c2 FF21     		movs	r1, #255
+ 515 00c4 3046     		mov	r0, r6
+ 516 00c6 FFF7FEFF 		bl	HAL_PCDEx_BCD_Callback
+ 517              	.LVL41:
+ 408:stm32l432/lib/stm32l4xx_hal_pcd_ex.c ****     }
+ 518              		.loc 1 408 7 view .LVU152
+ 475:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** 
+ 519              		.loc 1 475 1 is_stmt 0 view .LVU153
+ 520 00ca 70BD     		pop	{r4, r5, r6, pc}
+ 521              	.LVL42:
+ 522              	.L27:
+ 420:stm32l432/lib/stm32l4xx_hal_pcd_ex.c **** #endif /* USE_HAL_PCD_REGISTER_CALLBACKS */
+ 523              		.loc 1 420 5 is_stmt 1 view .LVU154
+ 524 00cc FE21     		movs	r1, #254
+ 525 00ce 3046     		mov	r0, r6
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 21
+
+
+ 526 00d0 FFF7FEFF 		bl	HAL_PCDEx_BCD_Callback
+ 527              	.LVL43:
+ 528 00d4 ADE7     		b	.L18
+ 529              		.cfi_endproc
+ 530              	.LFE126:
+ 531              		.size	HAL_PCDEx_BCD_VBUSDetect, .-HAL_PCDEx_BCD_VBUSDetect
+ 532 00d6 00BF     		.text
+ 533              	.Letext0:
+ 534              		.file 2 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\machine\\
+ 535              		.file 3 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\sys\\_std
+ 536              		.file 4 "./stm32l432/lib/cmsis/stm32l432xx.h"
+ 537              		.file 5 "stm32l432/lib/stm32l4xx_hal_def.h"
+ 538              		.file 6 "stm32l432/lib/stm32l4xx_ll_usb.h"
+ 539              		.file 7 "stm32l432/lib/stm32l4xx_hal_pcd.h"
+ 540              		.file 8 "stm32l432/lib/stm32l4xx_hal.h"
+ 541              		.section	.debug_info,"",%progbits
+ 542              	.Ldebug_info0:
+ 543 0000 9A0A0000 		.4byte	0xa9a
+ 544 0004 0200     		.2byte	0x2
+ 545 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 546 000a 04       		.byte	0x4
+ 547 000b 01       		.uleb128 0x1
+ 548 000c D4000000 		.4byte	.LASF127
+ 549 0010 0C       		.byte	0xc
+ 550 0011 57020000 		.4byte	.LASF128
+ 551 0015 5E000000 		.4byte	.LASF129
+ 552 0019 18000000 		.4byte	.Ldebug_ranges0+0x18
+ 553 001d 00000000 		.4byte	0
+ 554 0021 00000000 		.4byte	0
+ 555 0025 00000000 		.4byte	.Ldebug_line0
+ 556 0029 02       		.uleb128 0x2
+ 557 002a 01       		.byte	0x1
+ 558 002b 06       		.byte	0x6
+ 559 002c E9010000 		.4byte	.LASF0
+ 560 0030 03       		.uleb128 0x3
+ 561 0031 96000000 		.4byte	.LASF3
+ 562 0035 02       		.byte	0x2
+ 563 0036 2B       		.byte	0x2b
+ 564 0037 18       		.byte	0x18
+ 565 0038 3C000000 		.4byte	0x3c
+ 566 003c 02       		.uleb128 0x2
+ 567 003d 01       		.byte	0x1
+ 568 003e 08       		.byte	0x8
+ 569 003f 10050000 		.4byte	.LASF1
+ 570 0043 02       		.uleb128 0x2
+ 571 0044 02       		.byte	0x2
+ 572 0045 05       		.byte	0x5
+ 573 0046 47050000 		.4byte	.LASF2
+ 574 004a 03       		.uleb128 0x3
+ 575 004b 1B060000 		.4byte	.LASF4
+ 576 004f 02       		.byte	0x2
+ 577 0050 39       		.byte	0x39
+ 578 0051 19       		.byte	0x19
+ 579 0052 56000000 		.4byte	0x56
+ 580 0056 02       		.uleb128 0x2
+ 581 0057 02       		.byte	0x2
+ 582 0058 07       		.byte	0x7
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 22
+
+
+ 583 0059 95030000 		.4byte	.LASF5
+ 584 005d 02       		.uleb128 0x2
+ 585 005e 04       		.byte	0x4
+ 586 005f 05       		.byte	0x5
+ 587 0060 19020000 		.4byte	.LASF6
+ 588 0064 03       		.uleb128 0x3
+ 589 0065 B8020000 		.4byte	.LASF7
+ 590 0069 02       		.byte	0x2
+ 591 006a 4F       		.byte	0x4f
+ 592 006b 19       		.byte	0x19
+ 593 006c 70000000 		.4byte	0x70
+ 594 0070 02       		.uleb128 0x2
+ 595 0071 04       		.byte	0x4
+ 596 0072 07       		.byte	0x7
+ 597 0073 54030000 		.4byte	.LASF8
+ 598 0077 02       		.uleb128 0x2
+ 599 0078 08       		.byte	0x8
+ 600 0079 05       		.byte	0x5
+ 601 007a DB010000 		.4byte	.LASF9
+ 602 007e 02       		.uleb128 0x2
+ 603 007f 08       		.byte	0x8
+ 604 0080 07       		.byte	0x7
+ 605 0081 BD000000 		.4byte	.LASF10
+ 606 0085 04       		.uleb128 0x4
+ 607 0086 04       		.byte	0x4
+ 608 0087 05       		.byte	0x5
+ 609 0088 696E7400 		.ascii	"int\000"
+ 610 008c 02       		.uleb128 0x2
+ 611 008d 04       		.byte	0x4
+ 612 008e 07       		.byte	0x7
+ 613 008f 10030000 		.4byte	.LASF11
+ 614 0093 03       		.uleb128 0x3
+ 615 0094 01070000 		.4byte	.LASF12
+ 616 0098 03       		.byte	0x3
+ 617 0099 18       		.byte	0x18
+ 618 009a 13       		.byte	0x13
+ 619 009b 30000000 		.4byte	0x30
+ 620 009f 05       		.uleb128 0x5
+ 621 00a0 93000000 		.4byte	0x93
+ 622 00a4 03       		.uleb128 0x3
+ 623 00a5 87020000 		.4byte	.LASF13
+ 624 00a9 03       		.byte	0x3
+ 625 00aa 24       		.byte	0x24
+ 626 00ab 14       		.byte	0x14
+ 627 00ac 4A000000 		.4byte	0x4a
+ 628 00b0 05       		.uleb128 0x5
+ 629 00b1 A4000000 		.4byte	0xa4
+ 630 00b5 03       		.uleb128 0x3
+ 631 00b6 9F060000 		.4byte	.LASF14
+ 632 00ba 03       		.byte	0x3
+ 633 00bb 30       		.byte	0x30
+ 634 00bc 14       		.byte	0x14
+ 635 00bd 64000000 		.4byte	0x64
+ 636 00c1 05       		.uleb128 0x5
+ 637 00c2 B5000000 		.4byte	0xb5
+ 638 00c6 06       		.uleb128 0x6
+ 639 00c7 B5000000 		.4byte	0xb5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 23
+
+
+ 640 00cb D6000000 		.4byte	0xd6
+ 641 00cf 07       		.uleb128 0x7
+ 642 00d0 8C000000 		.4byte	0x8c
+ 643 00d4 0B       		.byte	0xb
+ 644 00d5 00       		.byte	0
+ 645 00d6 08       		.uleb128 0x8
+ 646 00d7 5C       		.byte	0x5c
+ 647 00d8 04       		.byte	0x4
+ 648 00d9 6303     		.2byte	0x363
+ 649 00db 09       		.byte	0x9
+ 650 00dc C1020000 		.4byte	0x2c1
+ 651 00e0 09       		.uleb128 0x9
+ 652 00e1 DB060000 		.4byte	.LASF15
+ 653 00e5 04       		.byte	0x4
+ 654 00e6 6503     		.2byte	0x365
+ 655 00e8 11       		.byte	0x11
+ 656 00e9 B0000000 		.4byte	0xb0
+ 657 00ed 02       		.byte	0x2
+ 658 00ee 23       		.byte	0x23
+ 659 00ef 00       		.uleb128 0
+ 660 00f0 09       		.uleb128 0x9
+ 661 00f1 A4040000 		.4byte	.LASF16
+ 662 00f5 04       		.byte	0x4
+ 663 00f6 6603     		.2byte	0x366
+ 664 00f8 11       		.byte	0x11
+ 665 00f9 B0000000 		.4byte	0xb0
+ 666 00fd 02       		.byte	0x2
+ 667 00fe 23       		.byte	0x23
+ 668 00ff 02       		.uleb128 0x2
+ 669 0100 09       		.uleb128 0x9
+ 670 0101 3A000000 		.4byte	.LASF17
+ 671 0105 04       		.byte	0x4
+ 672 0106 6703     		.2byte	0x367
+ 673 0108 11       		.byte	0x11
+ 674 0109 B0000000 		.4byte	0xb0
+ 675 010d 02       		.byte	0x2
+ 676 010e 23       		.byte	0x23
+ 677 010f 04       		.uleb128 0x4
+ 678 0110 09       		.uleb128 0x9
+ 679 0111 AE040000 		.4byte	.LASF18
+ 680 0115 04       		.byte	0x4
+ 681 0116 6803     		.2byte	0x368
+ 682 0118 11       		.byte	0x11
+ 683 0119 B0000000 		.4byte	0xb0
+ 684 011d 02       		.byte	0x2
+ 685 011e 23       		.byte	0x23
+ 686 011f 06       		.uleb128 0x6
+ 687 0120 09       		.uleb128 0x9
+ 688 0121 F5010000 		.4byte	.LASF19
+ 689 0125 04       		.byte	0x4
+ 690 0126 6903     		.2byte	0x369
+ 691 0128 11       		.byte	0x11
+ 692 0129 B0000000 		.4byte	0xb0
+ 693 012d 02       		.byte	0x2
+ 694 012e 23       		.byte	0x23
+ 695 012f 08       		.uleb128 0x8
+ 696 0130 09       		.uleb128 0x9
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 24
+
+
+ 697 0131 B8040000 		.4byte	.LASF20
+ 698 0135 04       		.byte	0x4
+ 699 0136 6A03     		.2byte	0x36a
+ 700 0138 11       		.byte	0x11
+ 701 0139 B0000000 		.4byte	0xb0
+ 702 013d 02       		.byte	0x2
+ 703 013e 23       		.byte	0x23
+ 704 013f 0A       		.uleb128 0xa
+ 705 0140 09       		.uleb128 0x9
+ 706 0141 35000000 		.4byte	.LASF21
+ 707 0145 04       		.byte	0x4
+ 708 0146 6B03     		.2byte	0x36b
+ 709 0148 11       		.byte	0x11
+ 710 0149 B0000000 		.4byte	0xb0
+ 711 014d 02       		.byte	0x2
+ 712 014e 23       		.byte	0x23
+ 713 014f 0C       		.uleb128 0xc
+ 714 0150 09       		.uleb128 0x9
+ 715 0151 E7050000 		.4byte	.LASF22
+ 716 0155 04       		.byte	0x4
+ 717 0156 6C03     		.2byte	0x36c
+ 718 0158 11       		.byte	0x11
+ 719 0159 B0000000 		.4byte	0xb0
+ 720 015d 02       		.byte	0x2
+ 721 015e 23       		.byte	0x23
+ 722 015f 0E       		.uleb128 0xe
+ 723 0160 09       		.uleb128 0x9
+ 724 0161 D0010000 		.4byte	.LASF23
+ 725 0165 04       		.byte	0x4
+ 726 0166 6D03     		.2byte	0x36d
+ 727 0168 11       		.byte	0x11
+ 728 0169 B0000000 		.4byte	0xb0
+ 729 016d 02       		.byte	0x2
+ 730 016e 23       		.byte	0x23
+ 731 016f 10       		.uleb128 0x10
+ 732 0170 09       		.uleb128 0x9
+ 733 0171 CE040000 		.4byte	.LASF24
+ 734 0175 04       		.byte	0x4
+ 735 0176 6E03     		.2byte	0x36e
+ 736 0178 11       		.byte	0x11
+ 737 0179 B0000000 		.4byte	0xb0
+ 738 017d 02       		.byte	0x2
+ 739 017e 23       		.byte	0x23
+ 740 017f 12       		.uleb128 0x12
+ 741 0180 09       		.uleb128 0x9
+ 742 0181 7E040000 		.4byte	.LASF25
+ 743 0185 04       		.byte	0x4
+ 744 0186 6F03     		.2byte	0x36f
+ 745 0188 11       		.byte	0x11
+ 746 0189 B0000000 		.4byte	0xb0
+ 747 018d 02       		.byte	0x2
+ 748 018e 23       		.byte	0x23
+ 749 018f 14       		.uleb128 0x14
+ 750 0190 09       		.uleb128 0x9
+ 751 0191 D8040000 		.4byte	.LASF26
+ 752 0195 04       		.byte	0x4
+ 753 0196 7003     		.2byte	0x370
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 25
+
+
+ 754 0198 11       		.byte	0x11
+ 755 0199 B0000000 		.4byte	0xb0
+ 756 019d 02       		.byte	0x2
+ 757 019e 23       		.byte	0x23
+ 758 019f 16       		.uleb128 0x16
+ 759 01a0 09       		.uleb128 0x9
+ 760 01a1 51050000 		.4byte	.LASF27
+ 761 01a5 04       		.byte	0x4
+ 762 01a6 7103     		.2byte	0x371
+ 763 01a8 11       		.byte	0x11
+ 764 01a9 B0000000 		.4byte	0xb0
+ 765 01ad 02       		.byte	0x2
+ 766 01ae 23       		.byte	0x23
+ 767 01af 18       		.uleb128 0x18
+ 768 01b0 09       		.uleb128 0x9
+ 769 01b1 E2040000 		.4byte	.LASF28
+ 770 01b5 04       		.byte	0x4
+ 771 01b6 7203     		.2byte	0x372
+ 772 01b8 11       		.byte	0x11
+ 773 01b9 B0000000 		.4byte	0xb0
+ 774 01bd 02       		.byte	0x2
+ 775 01be 23       		.byte	0x23
+ 776 01bf 1A       		.uleb128 0x1a
+ 777 01c0 09       		.uleb128 0x9
+ 778 01c1 1D030000 		.4byte	.LASF29
+ 779 01c5 04       		.byte	0x4
+ 780 01c6 7303     		.2byte	0x373
+ 781 01c8 11       		.byte	0x11
+ 782 01c9 B0000000 		.4byte	0xb0
+ 783 01cd 02       		.byte	0x2
+ 784 01ce 23       		.byte	0x23
+ 785 01cf 1C       		.uleb128 0x1c
+ 786 01d0 09       		.uleb128 0x9
+ 787 01d1 EC040000 		.4byte	.LASF30
+ 788 01d5 04       		.byte	0x4
+ 789 01d6 7403     		.2byte	0x374
+ 790 01d8 11       		.byte	0x11
+ 791 01d9 D1020000 		.4byte	0x2d1
+ 792 01dd 02       		.byte	0x2
+ 793 01de 23       		.byte	0x23
+ 794 01df 1E       		.uleb128 0x1e
+ 795 01e0 09       		.uleb128 0x9
+ 796 01e1 52020000 		.4byte	.LASF31
+ 797 01e5 04       		.byte	0x4
+ 798 01e6 7503     		.2byte	0x375
+ 799 01e8 11       		.byte	0x11
+ 800 01e9 B0000000 		.4byte	0xb0
+ 801 01ed 02       		.byte	0x2
+ 802 01ee 23       		.byte	0x23
+ 803 01ef 40       		.uleb128 0x40
+ 804 01f0 09       		.uleb128 0x9
+ 805 01f1 F6040000 		.4byte	.LASF32
+ 806 01f5 04       		.byte	0x4
+ 807 01f6 7603     		.2byte	0x376
+ 808 01f8 11       		.byte	0x11
+ 809 01f9 B0000000 		.4byte	0xb0
+ 810 01fd 02       		.byte	0x2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 26
+
+
+ 811 01fe 23       		.byte	0x23
+ 812 01ff 42       		.uleb128 0x42
+ 813 0200 09       		.uleb128 0x9
+ 814 0201 04020000 		.4byte	.LASF33
+ 815 0205 04       		.byte	0x4
+ 816 0206 7703     		.2byte	0x377
+ 817 0208 11       		.byte	0x11
+ 818 0209 B0000000 		.4byte	0xb0
+ 819 020d 02       		.byte	0x2
+ 820 020e 23       		.byte	0x23
+ 821 020f 44       		.uleb128 0x44
+ 822 0210 09       		.uleb128 0x9
+ 823 0211 00050000 		.4byte	.LASF34
+ 824 0215 04       		.byte	0x4
+ 825 0216 7803     		.2byte	0x378
+ 826 0218 11       		.byte	0x11
+ 827 0219 B0000000 		.4byte	0xb0
+ 828 021d 02       		.byte	0x2
+ 829 021e 23       		.byte	0x23
+ 830 021f 46       		.uleb128 0x46
+ 831 0220 0A       		.uleb128 0xa
+ 832 0221 464E5200 		.ascii	"FNR\000"
+ 833 0225 04       		.byte	0x4
+ 834 0226 7903     		.2byte	0x379
+ 835 0228 11       		.byte	0x11
+ 836 0229 B0000000 		.4byte	0xb0
+ 837 022d 02       		.byte	0x2
+ 838 022e 23       		.byte	0x23
+ 839 022f 48       		.uleb128 0x48
+ 840 0230 09       		.uleb128 0x9
+ 841 0231 30060000 		.4byte	.LASF35
+ 842 0235 04       		.byte	0x4
+ 843 0236 7A03     		.2byte	0x37a
+ 844 0238 11       		.byte	0x11
+ 845 0239 B0000000 		.4byte	0xb0
+ 846 023d 02       		.byte	0x2
+ 847 023e 23       		.byte	0x23
+ 848 023f 4A       		.uleb128 0x4a
+ 849 0240 09       		.uleb128 0x9
+ 850 0241 8F060000 		.4byte	.LASF36
+ 851 0245 04       		.byte	0x4
+ 852 0246 7B03     		.2byte	0x37b
+ 853 0248 11       		.byte	0x11
+ 854 0249 B0000000 		.4byte	0xb0
+ 855 024d 02       		.byte	0x2
+ 856 024e 23       		.byte	0x23
+ 857 024f 4C       		.uleb128 0x4c
+ 858 0250 09       		.uleb128 0x9
+ 859 0251 3A060000 		.4byte	.LASF37
+ 860 0255 04       		.byte	0x4
+ 861 0256 7C03     		.2byte	0x37c
+ 862 0258 11       		.byte	0x11
+ 863 0259 B0000000 		.4byte	0xb0
+ 864 025d 02       		.byte	0x2
+ 865 025e 23       		.byte	0x23
+ 866 025f 4E       		.uleb128 0x4e
+ 867 0260 09       		.uleb128 0x9
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 27
+
+
+ 868 0261 09030000 		.4byte	.LASF38
+ 869 0265 04       		.byte	0x4
+ 870 0266 7D03     		.2byte	0x37d
+ 871 0268 11       		.byte	0x11
+ 872 0269 B0000000 		.4byte	0xb0
+ 873 026d 02       		.byte	0x2
+ 874 026e 23       		.byte	0x23
+ 875 026f 50       		.uleb128 0x50
+ 876 0270 09       		.uleb128 0x9
+ 877 0271 1E050000 		.4byte	.LASF39
+ 878 0275 04       		.byte	0x4
+ 879 0276 7E03     		.2byte	0x37e
+ 880 0278 11       		.byte	0x11
+ 881 0279 B0000000 		.4byte	0xb0
+ 882 027d 02       		.byte	0x2
+ 883 027e 23       		.byte	0x23
+ 884 027f 52       		.uleb128 0x52
+ 885 0280 09       		.uleb128 0x9
+ 886 0281 8E030000 		.4byte	.LASF40
+ 887 0285 04       		.byte	0x4
+ 888 0286 7F03     		.2byte	0x37f
+ 889 0288 11       		.byte	0x11
+ 890 0289 B0000000 		.4byte	0xb0
+ 891 028d 02       		.byte	0x2
+ 892 028e 23       		.byte	0x23
+ 893 028f 54       		.uleb128 0x54
+ 894 0290 09       		.uleb128 0x9
+ 895 0291 28050000 		.4byte	.LASF41
+ 896 0295 04       		.byte	0x4
+ 897 0296 8003     		.2byte	0x380
+ 898 0298 11       		.byte	0x11
+ 899 0299 B0000000 		.4byte	0xb0
+ 900 029d 02       		.byte	0x2
+ 901 029e 23       		.byte	0x23
+ 902 029f 56       		.uleb128 0x56
+ 903 02a0 09       		.uleb128 0x9
+ 904 02a1 22020000 		.4byte	.LASF42
+ 905 02a5 04       		.byte	0x4
+ 906 02a6 8103     		.2byte	0x381
+ 907 02a8 11       		.byte	0x11
+ 908 02a9 B0000000 		.4byte	0xb0
+ 909 02ad 02       		.byte	0x2
+ 910 02ae 23       		.byte	0x23
+ 911 02af 58       		.uleb128 0x58
+ 912 02b0 09       		.uleb128 0x9
+ 913 02b1 32050000 		.4byte	.LASF43
+ 914 02b5 04       		.byte	0x4
+ 915 02b6 8203     		.2byte	0x382
+ 916 02b8 11       		.byte	0x11
+ 917 02b9 B0000000 		.4byte	0xb0
+ 918 02bd 02       		.byte	0x2
+ 919 02be 23       		.byte	0x23
+ 920 02bf 5A       		.uleb128 0x5a
+ 921 02c0 00       		.byte	0
+ 922 02c1 06       		.uleb128 0x6
+ 923 02c2 B0000000 		.4byte	0xb0
+ 924 02c6 D1020000 		.4byte	0x2d1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 28
+
+
+ 925 02ca 07       		.uleb128 0x7
+ 926 02cb 8C000000 		.4byte	0x8c
+ 927 02cf 10       		.byte	0x10
+ 928 02d0 00       		.byte	0
+ 929 02d1 05       		.uleb128 0x5
+ 930 02d2 C1020000 		.4byte	0x2c1
+ 931 02d6 0B       		.uleb128 0xb
+ 932 02d7 39070000 		.4byte	.LASF44
+ 933 02db 04       		.byte	0x4
+ 934 02dc 8303     		.2byte	0x383
+ 935 02de 03       		.byte	0x3
+ 936 02df D6000000 		.4byte	0xd6
+ 937 02e3 02       		.uleb128 0x2
+ 938 02e4 08       		.byte	0x8
+ 939 02e5 04       		.byte	0x4
+ 940 02e6 0F060000 		.4byte	.LASF45
+ 941 02ea 0C       		.uleb128 0xc
+ 942 02eb 07       		.byte	0x7
+ 943 02ec 01       		.byte	0x1
+ 944 02ed 3C000000 		.4byte	0x3c
+ 945 02f1 05       		.byte	0x5
+ 946 02f2 38       		.byte	0x38
+ 947 02f3 01       		.byte	0x1
+ 948 02f4 11030000 		.4byte	0x311
+ 949 02f8 0D       		.uleb128 0xd
+ 950 02f9 66030000 		.4byte	.LASF46
+ 951 02fd 00       		.byte	0
+ 952 02fe 0D       		.uleb128 0xd
+ 953 02ff 05060000 		.4byte	.LASF47
+ 954 0303 01       		.byte	0x1
+ 955 0304 0D       		.uleb128 0xd
+ 956 0305 A0000000 		.4byte	.LASF48
+ 957 0309 02       		.byte	0x2
+ 958 030a 0D       		.uleb128 0xd
+ 959 030b EF020000 		.4byte	.LASF49
+ 960 030f 03       		.byte	0x3
+ 961 0310 00       		.byte	0
+ 962 0311 03       		.uleb128 0x3
+ 963 0312 F2030000 		.4byte	.LASF50
+ 964 0316 05       		.byte	0x5
+ 965 0317 3D       		.byte	0x3d
+ 966 0318 03       		.byte	0x3
+ 967 0319 EA020000 		.4byte	0x2ea
+ 968 031d 0C       		.uleb128 0xc
+ 969 031e 07       		.byte	0x7
+ 970 031f 01       		.byte	0x1
+ 971 0320 3C000000 		.4byte	0x3c
+ 972 0324 05       		.byte	0x5
+ 973 0325 43       		.byte	0x43
+ 974 0326 01       		.byte	0x1
+ 975 0327 38030000 		.4byte	0x338
+ 976 032b 0D       		.uleb128 0xd
+ 977 032c 2C070000 		.4byte	.LASF51
+ 978 0330 00       		.byte	0
+ 979 0331 0D       		.uleb128 0xd
+ 980 0332 6A040000 		.4byte	.LASF52
+ 981 0336 01       		.byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 29
+
+
+ 982 0337 00       		.byte	0
+ 983 0338 03       		.uleb128 0x3
+ 984 0339 09020000 		.4byte	.LASF53
+ 985 033d 05       		.byte	0x5
+ 986 033e 46       		.byte	0x46
+ 987 033f 03       		.byte	0x3
+ 988 0340 1D030000 		.4byte	0x31d
+ 989 0344 0E       		.uleb128 0xe
+ 990 0345 04       		.byte	0x4
+ 991 0346 0F       		.uleb128 0xf
+ 992 0347 20       		.byte	0x20
+ 993 0348 06       		.byte	0x6
+ 994 0349 E7       		.byte	0xe7
+ 995 034a 09       		.byte	0x9
+ 996 034b C8030000 		.4byte	0x3c8
+ 997 034f 10       		.uleb128 0x10
+ 998 0350 C2010000 		.4byte	.LASF54
+ 999 0354 06       		.byte	0x6
+ 1000 0355 E9       		.byte	0xe9
+ 1001 0356 0C       		.byte	0xc
+ 1002 0357 B5000000 		.4byte	0xb5
+ 1003 035b 02       		.byte	0x2
+ 1004 035c 23       		.byte	0x23
+ 1005 035d 00       		.uleb128 0
+ 1006 035e 10       		.uleb128 0x10
+ 1007 035f 26070000 		.4byte	.LASF55
+ 1008 0363 06       		.byte	0x6
+ 1009 0364 ED       		.byte	0xed
+ 1010 0365 0C       		.byte	0xc
+ 1011 0366 B5000000 		.4byte	0xb5
+ 1012 036a 02       		.byte	0x2
+ 1013 036b 23       		.byte	0x23
+ 1014 036c 04       		.uleb128 0x4
+ 1015 036d 10       		.uleb128 0x10
+ 1016 036e 6A060000 		.4byte	.LASF56
+ 1017 0372 06       		.byte	0x6
+ 1018 0373 F0       		.byte	0xf0
+ 1019 0374 0C       		.byte	0xc
+ 1020 0375 B5000000 		.4byte	0xb5
+ 1021 0379 02       		.byte	0x2
+ 1022 037a 23       		.byte	0x23
+ 1023 037b 08       		.uleb128 0x8
+ 1024 037c 10       		.uleb128 0x10
+ 1025 037d E4020000 		.4byte	.LASF57
+ 1026 0381 06       		.byte	0x6
+ 1027 0382 F3       		.byte	0xf3
+ 1028 0383 0C       		.byte	0xc
+ 1029 0384 B5000000 		.4byte	0xb5
+ 1030 0388 02       		.byte	0x2
+ 1031 0389 23       		.byte	0x23
+ 1032 038a 0C       		.uleb128 0xc
+ 1033 038b 10       		.uleb128 0x10
+ 1034 038c BC060000 		.4byte	.LASF58
+ 1035 0390 06       		.byte	0x6
+ 1036 0391 F6       		.byte	0xf6
+ 1037 0392 0C       		.byte	0xc
+ 1038 0393 B5000000 		.4byte	0xb5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 30
+
+
+ 1039 0397 02       		.byte	0x2
+ 1040 0398 23       		.byte	0x23
+ 1041 0399 10       		.uleb128 0x10
+ 1042 039a 10       		.uleb128 0x10
+ 1043 039b 5D070000 		.4byte	.LASF59
+ 1044 039f 06       		.byte	0x6
+ 1045 03a0 F8       		.byte	0xf8
+ 1046 03a1 0C       		.byte	0xc
+ 1047 03a2 B5000000 		.4byte	0xb5
+ 1048 03a6 02       		.byte	0x2
+ 1049 03a7 23       		.byte	0x23
+ 1050 03a8 14       		.uleb128 0x14
+ 1051 03a9 10       		.uleb128 0x10
+ 1052 03aa E0060000 		.4byte	.LASF60
+ 1053 03ae 06       		.byte	0x6
+ 1054 03af FA       		.byte	0xfa
+ 1055 03b0 0C       		.byte	0xc
+ 1056 03b1 B5000000 		.4byte	0xb5
+ 1057 03b5 02       		.byte	0x2
+ 1058 03b6 23       		.byte	0x23
+ 1059 03b7 18       		.uleb128 0x18
+ 1060 03b8 10       		.uleb128 0x10
+ 1061 03b9 CF050000 		.4byte	.LASF61
+ 1062 03bd 06       		.byte	0x6
+ 1063 03be FC       		.byte	0xfc
+ 1064 03bf 0C       		.byte	0xc
+ 1065 03c0 B5000000 		.4byte	0xb5
+ 1066 03c4 02       		.byte	0x2
+ 1067 03c5 23       		.byte	0x23
+ 1068 03c6 1C       		.uleb128 0x1c
+ 1069 03c7 00       		.byte	0
+ 1070 03c8 03       		.uleb128 0x3
+ 1071 03c9 A4050000 		.4byte	.LASF62
+ 1072 03cd 06       		.byte	0x6
+ 1073 03ce FD       		.byte	0xfd
+ 1074 03cf 03       		.byte	0x3
+ 1075 03d0 46030000 		.4byte	0x346
+ 1076 03d4 0F       		.uleb128 0xf
+ 1077 03d5 20       		.byte	0x20
+ 1078 03d6 06       		.byte	0x6
+ 1079 03d7 FF       		.byte	0xff
+ 1080 03d8 09       		.byte	0x9
+ 1081 03d9 BE040000 		.4byte	0x4be
+ 1082 03dd 0A       		.uleb128 0xa
+ 1083 03de 6E756D00 		.ascii	"num\000"
+ 1084 03e2 06       		.byte	0x6
+ 1085 03e3 0101     		.2byte	0x101
+ 1086 03e5 0D       		.byte	0xd
+ 1087 03e6 93000000 		.4byte	0x93
+ 1088 03ea 02       		.byte	0x2
+ 1089 03eb 23       		.byte	0x23
+ 1090 03ec 00       		.uleb128 0
+ 1091 03ed 09       		.uleb128 0x9
+ 1092 03ee 0A050000 		.4byte	.LASF63
+ 1093 03f2 06       		.byte	0x6
+ 1094 03f3 0401     		.2byte	0x104
+ 1095 03f5 0D       		.byte	0xd
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 31
+
+
+ 1096 03f6 93000000 		.4byte	0x93
+ 1097 03fa 02       		.byte	0x2
+ 1098 03fb 23       		.byte	0x23
+ 1099 03fc 01       		.uleb128 0x1
+ 1100 03fd 09       		.uleb128 0x9
+ 1101 03fe DB020000 		.4byte	.LASF64
+ 1102 0402 06       		.byte	0x6
+ 1103 0403 0701     		.2byte	0x107
+ 1104 0405 0D       		.byte	0xd
+ 1105 0406 93000000 		.4byte	0x93
+ 1106 040a 02       		.byte	0x2
+ 1107 040b 23       		.byte	0x23
+ 1108 040c 02       		.uleb128 0x2
+ 1109 040d 09       		.uleb128 0x9
+ 1110 040e A9000000 		.4byte	.LASF65
+ 1111 0412 06       		.byte	0x6
+ 1112 0413 0A01     		.2byte	0x10a
+ 1113 0415 0D       		.byte	0xd
+ 1114 0416 93000000 		.4byte	0x93
+ 1115 041a 02       		.byte	0x2
+ 1116 041b 23       		.byte	0x23
+ 1117 041c 03       		.uleb128 0x3
+ 1118 041d 09       		.uleb128 0x9
+ 1119 041e 79050000 		.4byte	.LASF66
+ 1120 0422 06       		.byte	0x6
+ 1121 0423 0D01     		.2byte	0x10d
+ 1122 0425 0D       		.byte	0xd
+ 1123 0426 93000000 		.4byte	0x93
+ 1124 042a 02       		.byte	0x2
+ 1125 042b 23       		.byte	0x23
+ 1126 042c 04       		.uleb128 0x4
+ 1127 042d 09       		.uleb128 0x9
+ 1128 042e 09070000 		.4byte	.LASF67
+ 1129 0432 06       		.byte	0x6
+ 1130 0433 1001     		.2byte	0x110
+ 1131 0435 0D       		.byte	0xd
+ 1132 0436 A4000000 		.4byte	0xa4
+ 1133 043a 02       		.byte	0x2
+ 1134 043b 23       		.byte	0x23
+ 1135 043c 06       		.uleb128 0x6
+ 1136 043d 09       		.uleb128 0x9
+ 1137 043e 61040000 		.4byte	.LASF68
+ 1138 0442 06       		.byte	0x6
+ 1139 0443 1301     		.2byte	0x113
+ 1140 0445 0D       		.byte	0xd
+ 1141 0446 A4000000 		.4byte	0xa4
+ 1142 044a 02       		.byte	0x2
+ 1143 044b 23       		.byte	0x23
+ 1144 044c 08       		.uleb128 0x8
+ 1145 044d 09       		.uleb128 0x9
+ 1146 044e 75040000 		.4byte	.LASF69
+ 1147 0452 06       		.byte	0x6
+ 1148 0453 1601     		.2byte	0x116
+ 1149 0455 0D       		.byte	0xd
+ 1150 0456 A4000000 		.4byte	0xa4
+ 1151 045a 02       		.byte	0x2
+ 1152 045b 23       		.byte	0x23
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 32
+
+
+ 1153 045c 0A       		.uleb128 0xa
+ 1154 045d 09       		.uleb128 0x9
+ 1155 045e 90020000 		.4byte	.LASF70
+ 1156 0462 06       		.byte	0x6
+ 1157 0463 1901     		.2byte	0x119
+ 1158 0465 0D       		.byte	0xd
+ 1159 0466 93000000 		.4byte	0x93
+ 1160 046a 02       		.byte	0x2
+ 1161 046b 23       		.byte	0x23
+ 1162 046c 0C       		.uleb128 0xc
+ 1163 046d 09       		.uleb128 0x9
+ 1164 046e 52000000 		.4byte	.LASF71
+ 1165 0472 06       		.byte	0x6
+ 1166 0473 1C01     		.2byte	0x11c
+ 1167 0475 0D       		.byte	0xd
+ 1168 0476 A4000000 		.4byte	0xa4
+ 1169 047a 02       		.byte	0x2
+ 1170 047b 23       		.byte	0x23
+ 1171 047c 0E       		.uleb128 0xe
+ 1172 047d 09       		.uleb128 0x9
+ 1173 047e 9A040000 		.4byte	.LASF72
+ 1174 0482 06       		.byte	0x6
+ 1175 0483 2001     		.2byte	0x120
+ 1176 0485 0D       		.byte	0xd
+ 1177 0486 B5000000 		.4byte	0xb5
+ 1178 048a 02       		.byte	0x2
+ 1179 048b 23       		.byte	0x23
+ 1180 048c 10       		.uleb128 0x10
+ 1181 048d 09       		.uleb128 0x9
+ 1182 048e 95060000 		.4byte	.LASF73
+ 1183 0492 06       		.byte	0x6
+ 1184 0493 2301     		.2byte	0x123
+ 1185 0495 0E       		.byte	0xe
+ 1186 0496 BE040000 		.4byte	0x4be
+ 1187 049a 02       		.byte	0x2
+ 1188 049b 23       		.byte	0x23
+ 1189 049c 14       		.uleb128 0x14
+ 1190 049d 09       		.uleb128 0x9
+ 1191 049e 3A040000 		.4byte	.LASF74
+ 1192 04a2 06       		.byte	0x6
+ 1193 04a3 2501     		.2byte	0x125
+ 1194 04a5 0D       		.byte	0xd
+ 1195 04a6 B5000000 		.4byte	0xb5
+ 1196 04aa 02       		.byte	0x2
+ 1197 04ab 23       		.byte	0x23
+ 1198 04ac 18       		.uleb128 0x18
+ 1199 04ad 09       		.uleb128 0x9
+ 1200 04ae 7C020000 		.4byte	.LASF75
+ 1201 04b2 06       		.byte	0x6
+ 1202 04b3 2701     		.2byte	0x127
+ 1203 04b5 0D       		.byte	0xd
+ 1204 04b6 B5000000 		.4byte	0xb5
+ 1205 04ba 02       		.byte	0x2
+ 1206 04bb 23       		.byte	0x23
+ 1207 04bc 1C       		.uleb128 0x1c
+ 1208 04bd 00       		.byte	0
+ 1209 04be 11       		.uleb128 0x11
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 33
+
+
+ 1210 04bf 04       		.byte	0x4
+ 1211 04c0 93000000 		.4byte	0x93
+ 1212 04c4 0B       		.uleb128 0xb
+ 1213 04c5 FB020000 		.4byte	.LASF76
+ 1214 04c9 06       		.byte	0x6
+ 1215 04ca 2901     		.2byte	0x129
+ 1216 04cc 03       		.byte	0x3
+ 1217 04cd D4030000 		.4byte	0x3d4
+ 1218 04d1 0C       		.uleb128 0xc
+ 1219 04d2 07       		.byte	0x7
+ 1220 04d3 01       		.byte	0x1
+ 1221 04d4 3C000000 		.4byte	0x3c
+ 1222 04d8 07       		.byte	0x7
+ 1223 04d9 42       		.byte	0x42
+ 1224 04da 01       		.byte	0x1
+ 1225 04db FE040000 		.4byte	0x4fe
+ 1226 04df 0D       		.uleb128 0xd
+ 1227 04e0 6E070000 		.4byte	.LASF77
+ 1228 04e4 00       		.byte	0
+ 1229 04e5 0D       		.uleb128 0xd
+ 1230 04e6 AE010000 		.4byte	.LASF78
+ 1231 04ea 01       		.byte	0x1
+ 1232 04eb 0D       		.uleb128 0xd
+ 1233 04ec C7060000 		.4byte	.LASF79
+ 1234 04f0 02       		.byte	0x2
+ 1235 04f1 0D       		.uleb128 0xd
+ 1236 04f2 05000000 		.4byte	.LASF80
+ 1237 04f6 03       		.byte	0x3
+ 1238 04f7 0D       		.uleb128 0xd
+ 1239 04f8 EB060000 		.4byte	.LASF81
+ 1240 04fc 04       		.byte	0x4
+ 1241 04fd 00       		.byte	0
+ 1242 04fe 03       		.uleb128 0x3
+ 1243 04ff E1030000 		.4byte	.LASF82
+ 1244 0503 07       		.byte	0x7
+ 1245 0504 48       		.byte	0x48
+ 1246 0505 03       		.byte	0x3
+ 1247 0506 D1040000 		.4byte	0x4d1
+ 1248 050a 05       		.uleb128 0x5
+ 1249 050b FE040000 		.4byte	0x4fe
+ 1250 050f 0C       		.uleb128 0xc
+ 1251 0510 07       		.byte	0x7
+ 1252 0511 01       		.byte	0x1
+ 1253 0512 3C000000 		.4byte	0x3c
+ 1254 0516 07       		.byte	0x7
+ 1255 0517 4C       		.byte	0x4c
+ 1256 0518 01       		.byte	0x1
+ 1257 0519 36050000 		.4byte	0x536
+ 1258 051d 0D       		.uleb128 0xd
+ 1259 051e 22030000 		.4byte	.LASF83
+ 1260 0522 00       		.byte	0
+ 1261 0523 0D       		.uleb128 0xd
+ 1262 0524 29030000 		.4byte	.LASF84
+ 1263 0528 01       		.byte	0x1
+ 1264 0529 0D       		.uleb128 0xd
+ 1265 052a 30030000 		.4byte	.LASF85
+ 1266 052e 02       		.byte	0x2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 34
+
+
+ 1267 052f 0D       		.uleb128 0xd
+ 1268 0530 37030000 		.4byte	.LASF86
+ 1269 0534 03       		.byte	0x3
+ 1270 0535 00       		.byte	0
+ 1271 0536 03       		.uleb128 0x3
+ 1272 0537 A8030000 		.4byte	.LASF87
+ 1273 053b 07       		.byte	0x7
+ 1274 053c 51       		.byte	0x51
+ 1275 053d 03       		.byte	0x3
+ 1276 053e 0F050000 		.4byte	0x50f
+ 1277 0542 0C       		.uleb128 0xc
+ 1278 0543 07       		.byte	0x7
+ 1279 0544 01       		.byte	0x1
+ 1280 0545 3C000000 		.4byte	0x3c
+ 1281 0549 07       		.byte	0x7
+ 1282 054a 54       		.byte	0x54
+ 1283 054b 01       		.byte	0x1
+ 1284 054c 5D050000 		.4byte	0x55d
+ 1285 0550 0D       		.uleb128 0xd
+ 1286 0551 44060000 		.4byte	.LASF88
+ 1287 0555 00       		.byte	0
+ 1288 0556 0D       		.uleb128 0xd
+ 1289 0557 43040000 		.4byte	.LASF89
+ 1290 055b 01       		.byte	0x1
+ 1291 055c 00       		.byte	0
+ 1292 055d 03       		.uleb128 0x3
+ 1293 055e 3F020000 		.4byte	.LASF90
+ 1294 0562 07       		.byte	0x7
+ 1295 0563 57       		.byte	0x57
+ 1296 0564 03       		.byte	0x3
+ 1297 0565 42050000 		.4byte	0x542
+ 1298 0569 0C       		.uleb128 0xc
+ 1299 056a 07       		.byte	0x7
+ 1300 056b 01       		.byte	0x1
+ 1301 056c 3C000000 		.4byte	0x3c
+ 1302 0570 07       		.byte	0x7
+ 1303 0571 5A       		.byte	0x5a
+ 1304 0572 01       		.byte	0x1
+ 1305 0573 9C050000 		.4byte	0x59c
+ 1306 0577 0D       		.uleb128 0xd
+ 1307 0578 04040000 		.4byte	.LASF91
+ 1308 057c FF       		.byte	0xff
+ 1309 057d 0D       		.uleb128 0xd
+ 1310 057e BD030000 		.4byte	.LASF92
+ 1311 0582 FE       		.byte	0xfe
+ 1312 0583 0D       		.uleb128 0xd
+ 1313 0584 92010000 		.4byte	.LASF93
+ 1314 0588 FD       		.byte	0xfd
+ 1315 0589 0D       		.uleb128 0xd
+ 1316 058a 6D030000 		.4byte	.LASF94
+ 1317 058e FC       		.byte	0xfc
+ 1318 058f 0D       		.uleb128 0xd
+ 1319 0590 12040000 		.4byte	.LASF95
+ 1320 0594 FB       		.byte	0xfb
+ 1321 0595 0D       		.uleb128 0xd
+ 1322 0596 B3050000 		.4byte	.LASF96
+ 1323 059a 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 35
+
+
+ 1324 059b 00       		.byte	0
+ 1325 059c 03       		.uleb128 0x3
+ 1326 059d 13070000 		.4byte	.LASF97
+ 1327 05a1 07       		.byte	0x7
+ 1328 05a2 62       		.byte	0x62
+ 1329 05a3 03       		.byte	0x3
+ 1330 05a4 69050000 		.4byte	0x569
+ 1331 05a8 03       		.uleb128 0x3
+ 1332 05a9 C2040000 		.4byte	.LASF98
+ 1333 05ad 07       		.byte	0x7
+ 1334 05ae 81       		.byte	0x81
+ 1335 05af 1C       		.byte	0x1c
+ 1336 05b0 D6020000 		.4byte	0x2d6
+ 1337 05b4 03       		.uleb128 0x3
+ 1338 05b5 88050000 		.4byte	.LASF99
+ 1339 05b9 07       		.byte	0x7
+ 1340 05ba 82       		.byte	0x82
+ 1341 05bb 1C       		.byte	0x1c
+ 1342 05bc C8030000 		.4byte	0x3c8
+ 1343 05c0 03       		.uleb128 0x3
+ 1344 05c1 44000000 		.4byte	.LASF100
+ 1345 05c5 07       		.byte	0x7
+ 1346 05c6 83       		.byte	0x83
+ 1347 05c7 1C       		.byte	0x1c
+ 1348 05c8 C4040000 		.4byte	0x4c4
+ 1349 05cc 12       		.uleb128 0x12
+ 1350 05cd F1050000 		.4byte	.LASF130
+ 1351 05d1 7404     		.2byte	0x474
+ 1352 05d3 07       		.byte	0x7
+ 1353 05d4 89       		.byte	0x89
+ 1354 05d5 10       		.byte	0x10
+ 1355 05d6 B7060000 		.4byte	0x6b7
+ 1356 05da 10       		.uleb128 0x10
+ 1357 05db B4000000 		.4byte	.LASF101
+ 1358 05df 07       		.byte	0x7
+ 1359 05e0 8B       		.byte	0x8b
+ 1360 05e1 1C       		.byte	0x1c
+ 1361 05e2 B7060000 		.4byte	0x6b7
+ 1362 05e6 02       		.byte	0x2
+ 1363 05e7 23       		.byte	0x23
+ 1364 05e8 00       		.uleb128 0
+ 1365 05e9 10       		.uleb128 0x10
+ 1366 05ea 95040000 		.4byte	.LASF102
+ 1367 05ee 07       		.byte	0x7
+ 1368 05ef 8C       		.byte	0x8c
+ 1369 05f0 1B       		.byte	0x1b
+ 1370 05f1 B4050000 		.4byte	0x5b4
+ 1371 05f5 02       		.byte	0x2
+ 1372 05f6 23       		.byte	0x23
+ 1373 05f7 04       		.uleb128 0x4
+ 1374 05f8 10       		.uleb128 0x10
+ 1375 05f9 98050000 		.4byte	.LASF103
+ 1376 05fd 07       		.byte	0x7
+ 1377 05fe 8D       		.byte	0x8d
+ 1378 05ff 1B       		.byte	0x1b
+ 1379 0600 9F000000 		.4byte	0x9f
+ 1380 0604 02       		.byte	0x2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 36
+
+
+ 1381 0605 23       		.byte	0x23
+ 1382 0606 24       		.uleb128 0x24
+ 1383 0607 10       		.uleb128 0x10
+ 1384 0608 AE000000 		.4byte	.LASF104
+ 1385 060c 07       		.byte	0x7
+ 1386 060d 8E       		.byte	0x8e
+ 1387 060e 1B       		.byte	0x1b
+ 1388 060f BD060000 		.4byte	0x6bd
+ 1389 0613 02       		.byte	0x2
+ 1390 0614 23       		.byte	0x23
+ 1391 0615 28       		.uleb128 0x28
+ 1392 0616 10       		.uleb128 0x10
+ 1393 0617 56060000 		.4byte	.LASF105
+ 1394 061b 07       		.byte	0x7
+ 1395 061c 8F       		.byte	0x8f
+ 1396 061d 1B       		.byte	0x1b
+ 1397 061e BD060000 		.4byte	0x6bd
+ 1398 0622 03       		.byte	0x3
+ 1399 0623 23       		.byte	0x23
+ 1400 0624 A804     		.uleb128 0x228
+ 1401 0626 10       		.uleb128 0x10
+ 1402 0627 B3020000 		.4byte	.LASF106
+ 1403 062b 07       		.byte	0x7
+ 1404 062c 90       		.byte	0x90
+ 1405 062d 1B       		.byte	0x1b
+ 1406 062e 38030000 		.4byte	0x338
+ 1407 0632 03       		.byte	0x3
+ 1408 0633 23       		.byte	0x23
+ 1409 0634 A808     		.uleb128 0x428
+ 1410 0636 10       		.uleb128 0x10
+ 1411 0637 18000000 		.4byte	.LASF107
+ 1412 063b 07       		.byte	0x7
+ 1413 063c 91       		.byte	0x91
+ 1414 063d 1B       		.byte	0x1b
+ 1415 063e 0A050000 		.4byte	0x50a
+ 1416 0642 03       		.byte	0x3
+ 1417 0643 23       		.byte	0x23
+ 1418 0644 A908     		.uleb128 0x429
+ 1419 0646 10       		.uleb128 0x10
+ 1420 0647 D7030000 		.4byte	.LASF108
+ 1421 064b 07       		.byte	0x7
+ 1422 064c 92       		.byte	0x92
+ 1423 064d 1B       		.byte	0x1b
+ 1424 064e C1000000 		.4byte	0xc1
+ 1425 0652 03       		.byte	0x3
+ 1426 0653 23       		.byte	0x23
+ 1427 0654 AC08     		.uleb128 0x42c
+ 1428 0656 10       		.uleb128 0x10
+ 1429 0657 D5010000 		.4byte	.LASF109
+ 1430 065b 07       		.byte	0x7
+ 1431 065c 93       		.byte	0x93
+ 1432 065d 1B       		.byte	0x1b
+ 1433 065e C6000000 		.4byte	0xc6
+ 1434 0662 03       		.byte	0x3
+ 1435 0663 23       		.byte	0x23
+ 1436 0664 B008     		.uleb128 0x430
+ 1437 0666 10       		.uleb128 0x10
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 37
+
+
+ 1438 0667 FA010000 		.4byte	.LASF110
+ 1439 066b 07       		.byte	0x7
+ 1440 066c 94       		.byte	0x94
+ 1441 066d 1B       		.byte	0x1b
+ 1442 066e 36050000 		.4byte	0x536
+ 1443 0672 03       		.byte	0x3
+ 1444 0673 23       		.byte	0x23
+ 1445 0674 E008     		.uleb128 0x460
+ 1446 0676 10       		.uleb128 0x10
+ 1447 0677 5D060000 		.4byte	.LASF111
+ 1448 067b 07       		.byte	0x7
+ 1449 067c 95       		.byte	0x95
+ 1450 067d 1B       		.byte	0x1b
+ 1451 067e B5000000 		.4byte	0xb5
+ 1452 0682 03       		.byte	0x3
+ 1453 0683 23       		.byte	0x23
+ 1454 0684 E408     		.uleb128 0x464
+ 1455 0686 10       		.uleb128 0x10
+ 1456 0687 3C050000 		.4byte	.LASF112
+ 1457 068b 07       		.byte	0x7
+ 1458 068c 98       		.byte	0x98
+ 1459 068d 0C       		.byte	0xc
+ 1460 068e B5000000 		.4byte	0xb5
+ 1461 0692 03       		.byte	0x3
+ 1462 0693 23       		.byte	0x23
+ 1463 0694 E808     		.uleb128 0x468
+ 1464 0696 10       		.uleb128 0x10
+ 1465 0697 45070000 		.4byte	.LASF113
+ 1466 069b 07       		.byte	0x7
+ 1467 069c 9B       		.byte	0x9b
+ 1468 069d 0C       		.byte	0xc
+ 1469 069e B5000000 		.4byte	0xb5
+ 1470 06a2 03       		.byte	0x3
+ 1471 06a3 23       		.byte	0x23
+ 1472 06a4 EC08     		.uleb128 0x46c
+ 1473 06a6 10       		.uleb128 0x10
+ 1474 06a7 72060000 		.4byte	.LASF114
+ 1475 06ab 07       		.byte	0x7
+ 1476 06ac 9D       		.byte	0x9d
+ 1477 06ad 1C       		.byte	0x1c
+ 1478 06ae 44030000 		.4byte	0x344
+ 1479 06b2 03       		.byte	0x3
+ 1480 06b3 23       		.byte	0x23
+ 1481 06b4 F008     		.uleb128 0x470
+ 1482 06b6 00       		.byte	0
+ 1483 06b7 11       		.uleb128 0x11
+ 1484 06b8 04       		.byte	0x4
+ 1485 06b9 A8050000 		.4byte	0x5a8
+ 1486 06bd 06       		.uleb128 0x6
+ 1487 06be C0050000 		.4byte	0x5c0
+ 1488 06c2 CD060000 		.4byte	0x6cd
+ 1489 06c6 07       		.uleb128 0x7
+ 1490 06c7 8C000000 		.4byte	0x8c
+ 1491 06cb 0F       		.byte	0xf
+ 1492 06cc 00       		.byte	0
+ 1493 06cd 03       		.uleb128 0x3
+ 1494 06ce 83040000 		.4byte	.LASF115
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 38
+
+
+ 1495 06d2 07       		.byte	0x7
+ 1496 06d3 B2       		.byte	0xb2
+ 1497 06d4 03       		.byte	0x3
+ 1498 06d5 CC050000 		.4byte	0x5cc
+ 1499 06d9 13       		.uleb128 0x13
+ 1500 06da 01       		.byte	0x1
+ 1501 06db 1E000000 		.4byte	.LASF131
+ 1502 06df 01       		.byte	0x1
+ 1503 06e0 1802     		.2byte	0x218
+ 1504 06e2 0D       		.byte	0xd
+ 1505 06e3 01       		.byte	0x1
+ 1506 06e4 03070000 		.4byte	0x703
+ 1507 06e8 14       		.uleb128 0x14
+ 1508 06e9 00000000 		.4byte	.LASF116
+ 1509 06ed 01       		.byte	0x1
+ 1510 06ee 1802     		.2byte	0x218
+ 1511 06f0 37       		.byte	0x37
+ 1512 06f1 03070000 		.4byte	0x703
+ 1513 06f5 15       		.uleb128 0x15
+ 1514 06f6 6D736700 		.ascii	"msg\000"
+ 1515 06fa 01       		.byte	0x1
+ 1516 06fb 1802     		.2byte	0x218
+ 1517 06fd 50       		.byte	0x50
+ 1518 06fe 9C050000 		.4byte	0x59c
+ 1519 0702 00       		.byte	0
+ 1520 0703 11       		.uleb128 0x11
+ 1521 0704 04       		.byte	0x4
+ 1522 0705 CD060000 		.4byte	0x6cd
+ 1523 0709 16       		.uleb128 0x16
+ 1524 070a 01       		.byte	0x1
+ 1525 070b 78060000 		.4byte	.LASF132
+ 1526 070f 01       		.byte	0x1
+ 1527 0710 0702     		.2byte	0x207
+ 1528 0712 0D       		.byte	0xd
+ 1529 0713 01       		.byte	0x1
+ 1530 0714 01       		.byte	0x1
+ 1531 0715 34070000 		.4byte	0x734
+ 1532 0719 14       		.uleb128 0x14
+ 1533 071a 00000000 		.4byte	.LASF116
+ 1534 071e 01       		.byte	0x1
+ 1535 071f 0702     		.2byte	0x207
+ 1536 0721 37       		.byte	0x37
+ 1537 0722 03070000 		.4byte	0x703
+ 1538 0726 15       		.uleb128 0x15
+ 1539 0727 6D736700 		.ascii	"msg\000"
+ 1540 072b 01       		.byte	0x1
+ 1541 072c 0702     		.2byte	0x207
+ 1542 072e 50       		.byte	0x50
+ 1543 072f 5D050000 		.4byte	0x55d
+ 1544 0733 00       		.byte	0
+ 1545 0734 17       		.uleb128 0x17
+ 1546 0735 01       		.byte	0x1
+ 1547 0736 27020000 		.4byte	.LASF117
+ 1548 073a 01       		.byte	0x1
+ 1549 073b F401     		.2byte	0x1f4
+ 1550 073d 13       		.byte	0x13
+ 1551 073e 01       		.byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 39
+
+
+ 1552 073f 11030000 		.4byte	0x311
+ 1553 0743 00000000 		.4byte	.LFB128
+ 1554 0747 2C000000 		.4byte	.LFE128
+ 1555 074b 02       		.byte	0x2
+ 1556 074c 7D       		.byte	0x7d
+ 1557 074d 00       		.sleb128 0
+ 1558 074e 01       		.byte	0x1
+ 1559 074f 7E070000 		.4byte	0x77e
+ 1560 0753 18       		.uleb128 0x18
+ 1561 0754 00000000 		.4byte	.LASF116
+ 1562 0758 01       		.byte	0x1
+ 1563 0759 F401     		.2byte	0x1f4
+ 1564 075b 3E       		.byte	0x3e
+ 1565 075c 03070000 		.4byte	0x703
+ 1566 0760 06000000 		.4byte	.LLST11
+ 1567 0764 00000000 		.4byte	.LVUS11
+ 1568 0768 19       		.uleb128 0x19
+ 1569 0769 3F000000 		.4byte	.LASF119
+ 1570 076d 01       		.byte	0x1
+ 1571 076e F601     		.2byte	0x1f6
+ 1572 0770 10       		.byte	0x10
+ 1573 0771 7E070000 		.4byte	0x77e
+ 1574 0775 34000000 		.4byte	.LLST12
+ 1575 0779 32000000 		.4byte	.LVUS12
+ 1576 077d 00       		.byte	0
+ 1577 077e 11       		.uleb128 0x11
+ 1578 077f 04       		.byte	0x4
+ 1579 0780 D6020000 		.4byte	0x2d6
+ 1580 0784 1A       		.uleb128 0x1a
+ 1581 0785 01       		.byte	0x1
+ 1582 0786 9D020000 		.4byte	.LASF118
+ 1583 078a 01       		.byte	0x1
+ 1584 078b E201     		.2byte	0x1e2
+ 1585 078d 13       		.byte	0x13
+ 1586 078e 01       		.byte	0x1
+ 1587 078f 11030000 		.4byte	0x311
+ 1588 0793 00000000 		.4byte	.LFB127
+ 1589 0797 30000000 		.4byte	.LFE127
+ 1590 079b 47000000 		.4byte	.LLST8
+ 1591 079f 01       		.byte	0x1
+ 1592 07a0 CF070000 		.4byte	0x7cf
+ 1593 07a4 18       		.uleb128 0x18
+ 1594 07a5 00000000 		.4byte	.LASF116
+ 1595 07a9 01       		.byte	0x1
+ 1596 07aa E201     		.2byte	0x1e2
+ 1597 07ac 3C       		.byte	0x3c
+ 1598 07ad 03070000 		.4byte	0x703
+ 1599 07b1 77000000 		.4byte	.LLST9
+ 1600 07b5 73000000 		.4byte	.LVUS9
+ 1601 07b9 19       		.uleb128 0x19
+ 1602 07ba 3F000000 		.4byte	.LASF119
+ 1603 07be 01       		.byte	0x1
+ 1604 07bf E501     		.2byte	0x1e5
+ 1605 07c1 10       		.byte	0x10
+ 1606 07c2 7E070000 		.4byte	0x77e
+ 1607 07c6 97000000 		.4byte	.LLST10
+ 1608 07ca 95000000 		.4byte	.LVUS10
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 40
+
+
+ 1609 07ce 00       		.byte	0
+ 1610 07cf 1B       		.uleb128 0x1b
+ 1611 07d0 01       		.byte	0x1
+ 1612 07d1 60050000 		.4byte	.LASF133
+ 1613 07d5 01       		.byte	0x1
+ 1614 07d6 8701     		.2byte	0x187
+ 1615 07d8 06       		.byte	0x6
+ 1616 07d9 01       		.byte	0x1
+ 1617 07da 00000000 		.4byte	.LFB126
+ 1618 07de D6000000 		.4byte	.LFE126
+ 1619 07e2 AA000000 		.4byte	.LLST13
+ 1620 07e6 01       		.byte	0x1
+ 1621 07e7 2A090000 		.4byte	0x92a
+ 1622 07eb 18       		.uleb128 0x18
+ 1623 07ec 00000000 		.4byte	.LASF116
+ 1624 07f0 01       		.byte	0x1
+ 1625 07f1 8701     		.2byte	0x187
+ 1626 07f3 32       		.byte	0x32
+ 1627 07f4 03070000 		.4byte	0x703
+ 1628 07f8 CE000000 		.4byte	.LLST14
+ 1629 07fc CA000000 		.4byte	.LVUS14
+ 1630 0800 19       		.uleb128 0x19
+ 1631 0801 3F000000 		.4byte	.LASF119
+ 1632 0805 01       		.byte	0x1
+ 1633 0806 8901     		.2byte	0x189
+ 1634 0808 10       		.byte	0x10
+ 1635 0809 7E070000 		.4byte	0x77e
+ 1636 080d EE000000 		.4byte	.LLST15
+ 1637 0811 EC000000 		.4byte	.LVUS15
+ 1638 0815 19       		.uleb128 0x19
+ 1639 0816 56050000 		.4byte	.LASF120
+ 1640 081a 01       		.byte	0x1
+ 1641 081b 8A01     		.2byte	0x18a
+ 1642 081d 0C       		.byte	0xc
+ 1643 081e B5000000 		.4byte	0xb5
+ 1644 0822 05010000 		.4byte	.LLST16
+ 1645 0826 01010000 		.4byte	.LVUS16
+ 1646 082a 1C       		.uleb128 0x1c
+ 1647 082b 2A090000 		.4byte	0x92a
+ 1648 082f 68000000 		.4byte	.LBI4
+ 1649 0833 01       		.byte	.LVU126
+ 1650 0834 00000000 		.4byte	.Ldebug_ranges0+0
+ 1651 0838 01       		.byte	0x1
+ 1652 0839 D501     		.2byte	0x1d5
+ 1653 083b 09       		.byte	0x9
+ 1654 083c 61080000 		.4byte	0x861
+ 1655 0840 1D       		.uleb128 0x1d
+ 1656 0841 3E090000 		.4byte	0x93e
+ 1657 0845 25010000 		.4byte	.LLST17
+ 1658 0849 23010000 		.4byte	.LVUS17
+ 1659 084d 1E       		.uleb128 0x1e
+ 1660 084e 00000000 		.4byte	.Ldebug_ranges0+0
+ 1661 0852 1F       		.uleb128 0x1f
+ 1662 0853 4B090000 		.4byte	0x94b
+ 1663 0857 3A010000 		.4byte	.LLST18
+ 1664 085b 38010000 		.4byte	.LVUS18
+ 1665 085f 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 41
+
+
+ 1666 0860 00       		.byte	0
+ 1667 0861 20       		.uleb128 0x20
+ 1668 0862 0A000000 		.4byte	.LVL28
+ 1669 0866 7F0A0000 		.4byte	0xa7f
+ 1670 086a 20       		.uleb128 0x20
+ 1671 086b 12000000 		.4byte	.LVL31
+ 1672 086f 7F0A0000 		.4byte	0xa7f
+ 1673 0873 21       		.uleb128 0x21
+ 1674 0874 2A000000 		.4byte	.LVL32
+ 1675 0878 8E0A0000 		.4byte	0xa8e
+ 1676 087c 88080000 		.4byte	0x888
+ 1677 0880 22       		.uleb128 0x22
+ 1678 0881 01       		.byte	0x1
+ 1679 0882 50       		.byte	0x50
+ 1680 0883 03       		.byte	0x3
+ 1681 0884 0A       		.byte	0xa
+ 1682 0885 2C01     		.2byte	0x12c
+ 1683 0887 00       		.byte	0
+ 1684 0888 21       		.uleb128 0x21
+ 1685 0889 58000000 		.4byte	.LVL33
+ 1686 088d 8E0A0000 		.4byte	0xa8e
+ 1687 0891 9D080000 		.4byte	0x89d
+ 1688 0895 22       		.uleb128 0x22
+ 1689 0896 01       		.byte	0x1
+ 1690 0897 50       		.byte	0x50
+ 1691 0898 03       		.byte	0x3
+ 1692 0899 0A       		.byte	0xa
+ 1693 089a 2C01     		.2byte	0x12c
+ 1694 089c 00       		.byte	0
+ 1695 089d 21       		.uleb128 0x21
+ 1696 089e 68000000 		.4byte	.LVL34
+ 1697 08a2 D9060000 		.4byte	0x6d9
+ 1698 08a6 B7080000 		.4byte	0x8b7
+ 1699 08aa 22       		.uleb128 0x22
+ 1700 08ab 01       		.byte	0x1
+ 1701 08ac 50       		.byte	0x50
+ 1702 08ad 02       		.byte	0x2
+ 1703 08ae 76       		.byte	0x76
+ 1704 08af 00       		.sleb128 0
+ 1705 08b0 22       		.uleb128 0x22
+ 1706 08b1 01       		.byte	0x1
+ 1707 08b2 51       		.byte	0x51
+ 1708 08b3 02       		.byte	0x2
+ 1709 08b4 09       		.byte	0x9
+ 1710 08b5 FD       		.byte	0xfd
+ 1711 08b6 00       		.byte	0
+ 1712 08b7 21       		.uleb128 0x21
+ 1713 08b8 86000000 		.4byte	.LVL37
+ 1714 08bc D9060000 		.4byte	0x6d9
+ 1715 08c0 D0080000 		.4byte	0x8d0
+ 1716 08c4 22       		.uleb128 0x22
+ 1717 08c5 01       		.byte	0x1
+ 1718 08c6 50       		.byte	0x50
+ 1719 08c7 02       		.byte	0x2
+ 1720 08c8 76       		.byte	0x76
+ 1721 08c9 00       		.sleb128 0
+ 1722 08ca 22       		.uleb128 0x22
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 42
+
+
+ 1723 08cb 01       		.byte	0x1
+ 1724 08cc 51       		.byte	0x51
+ 1725 08cd 01       		.byte	0x1
+ 1726 08ce 30       		.byte	0x30
+ 1727 08cf 00       		.byte	0
+ 1728 08d0 21       		.uleb128 0x21
+ 1729 08d1 AE000000 		.4byte	.LVL39
+ 1730 08d5 8E0A0000 		.4byte	0xa8e
+ 1731 08d9 E5080000 		.4byte	0x8e5
+ 1732 08dd 22       		.uleb128 0x22
+ 1733 08de 01       		.byte	0x1
+ 1734 08df 50       		.byte	0x50
+ 1735 08e0 03       		.byte	0x3
+ 1736 08e1 0A       		.byte	0xa
+ 1737 08e2 2C01     		.2byte	0x12c
+ 1738 08e4 00       		.byte	0
+ 1739 08e5 21       		.uleb128 0x21
+ 1740 08e6 C0000000 		.4byte	.LVL40
+ 1741 08ea D9060000 		.4byte	0x6d9
+ 1742 08ee F9080000 		.4byte	0x8f9
+ 1743 08f2 22       		.uleb128 0x22
+ 1744 08f3 01       		.byte	0x1
+ 1745 08f4 50       		.byte	0x50
+ 1746 08f5 02       		.byte	0x2
+ 1747 08f6 76       		.byte	0x76
+ 1748 08f7 00       		.sleb128 0
+ 1749 08f8 00       		.byte	0
+ 1750 08f9 21       		.uleb128 0x21
+ 1751 08fa CA000000 		.4byte	.LVL41
+ 1752 08fe D9060000 		.4byte	0x6d9
+ 1753 0902 13090000 		.4byte	0x913
+ 1754 0906 22       		.uleb128 0x22
+ 1755 0907 01       		.byte	0x1
+ 1756 0908 50       		.byte	0x50
+ 1757 0909 02       		.byte	0x2
+ 1758 090a 76       		.byte	0x76
+ 1759 090b 00       		.sleb128 0
+ 1760 090c 22       		.uleb128 0x22
+ 1761 090d 01       		.byte	0x1
+ 1762 090e 51       		.byte	0x51
+ 1763 090f 02       		.byte	0x2
+ 1764 0910 09       		.byte	0x9
+ 1765 0911 FF       		.byte	0xff
+ 1766 0912 00       		.byte	0
+ 1767 0913 23       		.uleb128 0x23
+ 1768 0914 D4000000 		.4byte	.LVL43
+ 1769 0918 D9060000 		.4byte	0x6d9
+ 1770 091c 22       		.uleb128 0x22
+ 1771 091d 01       		.byte	0x1
+ 1772 091e 50       		.byte	0x50
+ 1773 091f 02       		.byte	0x2
+ 1774 0920 76       		.byte	0x76
+ 1775 0921 00       		.sleb128 0
+ 1776 0922 22       		.uleb128 0x22
+ 1777 0923 01       		.byte	0x1
+ 1778 0924 51       		.byte	0x51
+ 1779 0925 02       		.byte	0x2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 43
+
+
+ 1780 0926 09       		.byte	0x9
+ 1781 0927 FE       		.byte	0xfe
+ 1782 0928 00       		.byte	0
+ 1783 0929 00       		.byte	0
+ 1784 092a 24       		.uleb128 0x24
+ 1785 092b 01       		.byte	0x1
+ 1786 092c C3020000 		.4byte	.LASF134
+ 1787 0930 01       		.byte	0x1
+ 1788 0931 7801     		.2byte	0x178
+ 1789 0933 13       		.byte	0x13
+ 1790 0934 01       		.byte	0x1
+ 1791 0935 11030000 		.4byte	0x311
+ 1792 0939 01       		.byte	0x1
+ 1793 093a 59090000 		.4byte	0x959
+ 1794 093e 14       		.uleb128 0x14
+ 1795 093f 00000000 		.4byte	.LASF116
+ 1796 0943 01       		.byte	0x1
+ 1797 0944 7801     		.2byte	0x178
+ 1798 0946 3E       		.byte	0x3e
+ 1799 0947 03070000 		.4byte	0x703
+ 1800 094b 25       		.uleb128 0x25
+ 1801 094c 3F000000 		.4byte	.LASF119
+ 1802 0950 01       		.byte	0x1
+ 1803 0951 7A01     		.2byte	0x17a
+ 1804 0953 10       		.byte	0x10
+ 1805 0954 7E070000 		.4byte	0x77e
+ 1806 0958 00       		.byte	0
+ 1807 0959 17       		.uleb128 0x17
+ 1808 095a 01       		.byte	0x1
+ 1809 095b 3E030000 		.4byte	.LASF121
+ 1810 095f 01       		.byte	0x1
+ 1811 0960 6701     		.2byte	0x167
+ 1812 0962 13       		.byte	0x13
+ 1813 0963 01       		.byte	0x1
+ 1814 0964 11030000 		.4byte	0x311
+ 1815 0968 00000000 		.4byte	.LFB124
+ 1816 096c 28000000 		.4byte	.LFE124
+ 1817 0970 02       		.byte	0x2
+ 1818 0971 7D       		.byte	0x7d
+ 1819 0972 00       		.sleb128 0
+ 1820 0973 01       		.byte	0x1
+ 1821 0974 A3090000 		.4byte	0x9a3
+ 1822 0978 18       		.uleb128 0x18
+ 1823 0979 00000000 		.4byte	.LASF116
+ 1824 097d 01       		.byte	0x1
+ 1825 097e 6701     		.2byte	0x167
+ 1826 0980 3C       		.byte	0x3c
+ 1827 0981 03070000 		.4byte	0x703
+ 1828 0985 51010000 		.4byte	.LLST4
+ 1829 0989 4D010000 		.4byte	.LVUS4
+ 1830 098d 19       		.uleb128 0x19
+ 1831 098e 3F000000 		.4byte	.LASF119
+ 1832 0992 01       		.byte	0x1
+ 1833 0993 6901     		.2byte	0x169
+ 1834 0995 10       		.byte	0x10
+ 1835 0996 7E070000 		.4byte	0x77e
+ 1836 099a 74010000 		.4byte	.LLST5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 44
+
+
+ 1837 099e 72010000 		.4byte	.LVUS5
+ 1838 09a2 00       		.byte	0
+ 1839 09a3 17       		.uleb128 0x17
+ 1840 09a4 01       		.byte	0x1
+ 1841 09a5 A8060000 		.4byte	.LASF122
+ 1842 09a9 01       		.byte	0x1
+ 1843 09aa 3D01     		.2byte	0x13d
+ 1844 09ac 14       		.byte	0x14
+ 1845 09ad 01       		.byte	0x1
+ 1846 09ae 11030000 		.4byte	0x311
+ 1847 09b2 00000000 		.4byte	.LFB123
+ 1848 09b6 30000000 		.4byte	.LFE123
+ 1849 09ba 02       		.byte	0x2
+ 1850 09bb 7D       		.byte	0x7d
+ 1851 09bc 00       		.sleb128 0
+ 1852 09bd 01       		.byte	0x1
+ 1853 09be 250A0000 		.4byte	0xa25
+ 1854 09c2 18       		.uleb128 0x18
+ 1855 09c3 00000000 		.4byte	.LASF116
+ 1856 09c7 01       		.byte	0x1
+ 1857 09c8 3D01     		.2byte	0x13d
+ 1858 09ca 3B       		.byte	0x3b
+ 1859 09cb 03070000 		.4byte	0x703
+ 1860 09cf 8F010000 		.4byte	.LLST0
+ 1861 09d3 87010000 		.4byte	.LVUS0
+ 1862 09d7 18       		.uleb128 0x18
+ 1863 09d8 62060000 		.4byte	.LASF123
+ 1864 09dc 01       		.byte	0x1
+ 1865 09dd 3E01     		.2byte	0x13e
+ 1866 09df 31       		.byte	0x31
+ 1867 09e0 A4000000 		.4byte	0xa4
+ 1868 09e4 D1010000 		.4byte	.LLST1
+ 1869 09e8 C9010000 		.4byte	.LVUS1
+ 1870 09ec 18       		.uleb128 0x18
+ 1871 09ed 32040000 		.4byte	.LASF124
+ 1872 09f1 01       		.byte	0x1
+ 1873 09f2 3F01     		.2byte	0x13f
+ 1874 09f4 31       		.byte	0x31
+ 1875 09f5 A4000000 		.4byte	0xa4
+ 1876 09f9 0F020000 		.4byte	.LLST2
+ 1877 09fd 0B020000 		.4byte	.LVUS2
+ 1878 0a01 26       		.uleb128 0x26
+ 1879 0a02 09070000 		.4byte	.LASF67
+ 1880 0a06 01       		.byte	0x1
+ 1881 0a07 4001     		.2byte	0x140
+ 1882 0a09 31       		.byte	0x31
+ 1883 0a0a B5000000 		.4byte	0xb5
+ 1884 0a0e 01       		.byte	0x1
+ 1885 0a0f 53       		.byte	0x53
+ 1886 0a10 27       		.uleb128 0x27
+ 1887 0a11 657000   		.ascii	"ep\000"
+ 1888 0a14 01       		.byte	0x1
+ 1889 0a15 4201     		.2byte	0x142
+ 1890 0a17 12       		.byte	0x12
+ 1891 0a18 250A0000 		.4byte	0xa25
+ 1892 0a1c 34020000 		.4byte	.LLST3
+ 1893 0a20 30020000 		.4byte	.LVUS3
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 45
+
+
+ 1894 0a24 00       		.byte	0
+ 1895 0a25 11       		.uleb128 0x11
+ 1896 0a26 04       		.byte	0x4
+ 1897 0a27 C0050000 		.4byte	0x5c0
+ 1898 0a2b 28       		.uleb128 0x28
+ 1899 0a2c 2A090000 		.4byte	0x92a
+ 1900 0a30 00000000 		.4byte	.LFB125
+ 1901 0a34 1C000000 		.4byte	.LFE125
+ 1902 0a38 02       		.byte	0x2
+ 1903 0a39 7D       		.byte	0x7d
+ 1904 0a3a 00       		.sleb128 0
+ 1905 0a3b 01       		.byte	0x1
+ 1906 0a3c 5B0A0000 		.4byte	0xa5b
+ 1907 0a40 1D       		.uleb128 0x1d
+ 1908 0a41 3E090000 		.4byte	0x93e
+ 1909 0a45 58020000 		.4byte	.LLST6
+ 1910 0a49 52020000 		.4byte	.LVUS6
+ 1911 0a4d 1F       		.uleb128 0x1f
+ 1912 0a4e 4B090000 		.4byte	0x94b
+ 1913 0a52 86020000 		.4byte	.LLST7
+ 1914 0a56 84020000 		.4byte	.LVUS7
+ 1915 0a5a 00       		.byte	0
+ 1916 0a5b 28       		.uleb128 0x28
+ 1917 0a5c 09070000 		.4byte	0x709
+ 1918 0a60 00000000 		.4byte	.LFB129
+ 1919 0a64 02000000 		.4byte	.LFE129
+ 1920 0a68 02       		.byte	0x2
+ 1921 0a69 7D       		.byte	0x7d
+ 1922 0a6a 00       		.sleb128 0
+ 1923 0a6b 01       		.byte	0x1
+ 1924 0a6c 7F0A0000 		.4byte	0xa7f
+ 1925 0a70 29       		.uleb128 0x29
+ 1926 0a71 19070000 		.4byte	0x719
+ 1927 0a75 01       		.byte	0x1
+ 1928 0a76 50       		.byte	0x50
+ 1929 0a77 29       		.uleb128 0x29
+ 1930 0a78 26070000 		.4byte	0x726
+ 1931 0a7c 01       		.byte	0x1
+ 1932 0a7d 51       		.byte	0x51
+ 1933 0a7e 00       		.byte	0
+ 1934 0a7f 2A       		.uleb128 0x2a
+ 1935 0a80 01       		.byte	0x1
+ 1936 0a81 01       		.byte	0x1
+ 1937 0a82 55040000 		.4byte	.LASF125
+ 1938 0a86 55040000 		.4byte	.LASF125
+ 1939 0a8a 08       		.byte	0x8
+ 1940 0a8b 6402     		.2byte	0x264
+ 1941 0a8d 0A       		.byte	0xa
+ 1942 0a8e 2A       		.uleb128 0x2a
+ 1943 0a8f 01       		.byte	0x1
+ 1944 0a90 01       		.byte	0x1
+ 1945 0a91 26060000 		.4byte	.LASF126
+ 1946 0a95 26060000 		.4byte	.LASF126
+ 1947 0a99 08       		.byte	0x8
+ 1948 0a9a 6302     		.2byte	0x263
+ 1949 0a9c 06       		.byte	0x6
+ 1950 0a9d 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 46
+
+
+ 1951              		.section	.debug_abbrev,"",%progbits
+ 1952              	.Ldebug_abbrev0:
+ 1953 0000 01       		.uleb128 0x1
+ 1954 0001 11       		.uleb128 0x11
+ 1955 0002 01       		.byte	0x1
+ 1956 0003 25       		.uleb128 0x25
+ 1957 0004 0E       		.uleb128 0xe
+ 1958 0005 13       		.uleb128 0x13
+ 1959 0006 0B       		.uleb128 0xb
+ 1960 0007 03       		.uleb128 0x3
+ 1961 0008 0E       		.uleb128 0xe
+ 1962 0009 1B       		.uleb128 0x1b
+ 1963 000a 0E       		.uleb128 0xe
+ 1964 000b 55       		.uleb128 0x55
+ 1965 000c 06       		.uleb128 0x6
+ 1966 000d 11       		.uleb128 0x11
+ 1967 000e 01       		.uleb128 0x1
+ 1968 000f 52       		.uleb128 0x52
+ 1969 0010 01       		.uleb128 0x1
+ 1970 0011 10       		.uleb128 0x10
+ 1971 0012 06       		.uleb128 0x6
+ 1972 0013 00       		.byte	0
+ 1973 0014 00       		.byte	0
+ 1974 0015 02       		.uleb128 0x2
+ 1975 0016 24       		.uleb128 0x24
+ 1976 0017 00       		.byte	0
+ 1977 0018 0B       		.uleb128 0xb
+ 1978 0019 0B       		.uleb128 0xb
+ 1979 001a 3E       		.uleb128 0x3e
+ 1980 001b 0B       		.uleb128 0xb
+ 1981 001c 03       		.uleb128 0x3
+ 1982 001d 0E       		.uleb128 0xe
+ 1983 001e 00       		.byte	0
+ 1984 001f 00       		.byte	0
+ 1985 0020 03       		.uleb128 0x3
+ 1986 0021 16       		.uleb128 0x16
+ 1987 0022 00       		.byte	0
+ 1988 0023 03       		.uleb128 0x3
+ 1989 0024 0E       		.uleb128 0xe
+ 1990 0025 3A       		.uleb128 0x3a
+ 1991 0026 0B       		.uleb128 0xb
+ 1992 0027 3B       		.uleb128 0x3b
+ 1993 0028 0B       		.uleb128 0xb
+ 1994 0029 39       		.uleb128 0x39
+ 1995 002a 0B       		.uleb128 0xb
+ 1996 002b 49       		.uleb128 0x49
+ 1997 002c 13       		.uleb128 0x13
+ 1998 002d 00       		.byte	0
+ 1999 002e 00       		.byte	0
+ 2000 002f 04       		.uleb128 0x4
+ 2001 0030 24       		.uleb128 0x24
+ 2002 0031 00       		.byte	0
+ 2003 0032 0B       		.uleb128 0xb
+ 2004 0033 0B       		.uleb128 0xb
+ 2005 0034 3E       		.uleb128 0x3e
+ 2006 0035 0B       		.uleb128 0xb
+ 2007 0036 03       		.uleb128 0x3
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 47
+
+
+ 2008 0037 08       		.uleb128 0x8
+ 2009 0038 00       		.byte	0
+ 2010 0039 00       		.byte	0
+ 2011 003a 05       		.uleb128 0x5
+ 2012 003b 35       		.uleb128 0x35
+ 2013 003c 00       		.byte	0
+ 2014 003d 49       		.uleb128 0x49
+ 2015 003e 13       		.uleb128 0x13
+ 2016 003f 00       		.byte	0
+ 2017 0040 00       		.byte	0
+ 2018 0041 06       		.uleb128 0x6
+ 2019 0042 01       		.uleb128 0x1
+ 2020 0043 01       		.byte	0x1
+ 2021 0044 49       		.uleb128 0x49
+ 2022 0045 13       		.uleb128 0x13
+ 2023 0046 01       		.uleb128 0x1
+ 2024 0047 13       		.uleb128 0x13
+ 2025 0048 00       		.byte	0
+ 2026 0049 00       		.byte	0
+ 2027 004a 07       		.uleb128 0x7
+ 2028 004b 21       		.uleb128 0x21
+ 2029 004c 00       		.byte	0
+ 2030 004d 49       		.uleb128 0x49
+ 2031 004e 13       		.uleb128 0x13
+ 2032 004f 2F       		.uleb128 0x2f
+ 2033 0050 0B       		.uleb128 0xb
+ 2034 0051 00       		.byte	0
+ 2035 0052 00       		.byte	0
+ 2036 0053 08       		.uleb128 0x8
+ 2037 0054 13       		.uleb128 0x13
+ 2038 0055 01       		.byte	0x1
+ 2039 0056 0B       		.uleb128 0xb
+ 2040 0057 0B       		.uleb128 0xb
+ 2041 0058 3A       		.uleb128 0x3a
+ 2042 0059 0B       		.uleb128 0xb
+ 2043 005a 3B       		.uleb128 0x3b
+ 2044 005b 05       		.uleb128 0x5
+ 2045 005c 39       		.uleb128 0x39
+ 2046 005d 0B       		.uleb128 0xb
+ 2047 005e 01       		.uleb128 0x1
+ 2048 005f 13       		.uleb128 0x13
+ 2049 0060 00       		.byte	0
+ 2050 0061 00       		.byte	0
+ 2051 0062 09       		.uleb128 0x9
+ 2052 0063 0D       		.uleb128 0xd
+ 2053 0064 00       		.byte	0
+ 2054 0065 03       		.uleb128 0x3
+ 2055 0066 0E       		.uleb128 0xe
+ 2056 0067 3A       		.uleb128 0x3a
+ 2057 0068 0B       		.uleb128 0xb
+ 2058 0069 3B       		.uleb128 0x3b
+ 2059 006a 05       		.uleb128 0x5
+ 2060 006b 39       		.uleb128 0x39
+ 2061 006c 0B       		.uleb128 0xb
+ 2062 006d 49       		.uleb128 0x49
+ 2063 006e 13       		.uleb128 0x13
+ 2064 006f 38       		.uleb128 0x38
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 48
+
+
+ 2065 0070 0A       		.uleb128 0xa
+ 2066 0071 00       		.byte	0
+ 2067 0072 00       		.byte	0
+ 2068 0073 0A       		.uleb128 0xa
+ 2069 0074 0D       		.uleb128 0xd
+ 2070 0075 00       		.byte	0
+ 2071 0076 03       		.uleb128 0x3
+ 2072 0077 08       		.uleb128 0x8
+ 2073 0078 3A       		.uleb128 0x3a
+ 2074 0079 0B       		.uleb128 0xb
+ 2075 007a 3B       		.uleb128 0x3b
+ 2076 007b 05       		.uleb128 0x5
+ 2077 007c 39       		.uleb128 0x39
+ 2078 007d 0B       		.uleb128 0xb
+ 2079 007e 49       		.uleb128 0x49
+ 2080 007f 13       		.uleb128 0x13
+ 2081 0080 38       		.uleb128 0x38
+ 2082 0081 0A       		.uleb128 0xa
+ 2083 0082 00       		.byte	0
+ 2084 0083 00       		.byte	0
+ 2085 0084 0B       		.uleb128 0xb
+ 2086 0085 16       		.uleb128 0x16
+ 2087 0086 00       		.byte	0
+ 2088 0087 03       		.uleb128 0x3
+ 2089 0088 0E       		.uleb128 0xe
+ 2090 0089 3A       		.uleb128 0x3a
+ 2091 008a 0B       		.uleb128 0xb
+ 2092 008b 3B       		.uleb128 0x3b
+ 2093 008c 05       		.uleb128 0x5
+ 2094 008d 39       		.uleb128 0x39
+ 2095 008e 0B       		.uleb128 0xb
+ 2096 008f 49       		.uleb128 0x49
+ 2097 0090 13       		.uleb128 0x13
+ 2098 0091 00       		.byte	0
+ 2099 0092 00       		.byte	0
+ 2100 0093 0C       		.uleb128 0xc
+ 2101 0094 04       		.uleb128 0x4
+ 2102 0095 01       		.byte	0x1
+ 2103 0096 3E       		.uleb128 0x3e
+ 2104 0097 0B       		.uleb128 0xb
+ 2105 0098 0B       		.uleb128 0xb
+ 2106 0099 0B       		.uleb128 0xb
+ 2107 009a 49       		.uleb128 0x49
+ 2108 009b 13       		.uleb128 0x13
+ 2109 009c 3A       		.uleb128 0x3a
+ 2110 009d 0B       		.uleb128 0xb
+ 2111 009e 3B       		.uleb128 0x3b
+ 2112 009f 0B       		.uleb128 0xb
+ 2113 00a0 39       		.uleb128 0x39
+ 2114 00a1 0B       		.uleb128 0xb
+ 2115 00a2 01       		.uleb128 0x1
+ 2116 00a3 13       		.uleb128 0x13
+ 2117 00a4 00       		.byte	0
+ 2118 00a5 00       		.byte	0
+ 2119 00a6 0D       		.uleb128 0xd
+ 2120 00a7 28       		.uleb128 0x28
+ 2121 00a8 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 49
+
+
+ 2122 00a9 03       		.uleb128 0x3
+ 2123 00aa 0E       		.uleb128 0xe
+ 2124 00ab 1C       		.uleb128 0x1c
+ 2125 00ac 0B       		.uleb128 0xb
+ 2126 00ad 00       		.byte	0
+ 2127 00ae 00       		.byte	0
+ 2128 00af 0E       		.uleb128 0xe
+ 2129 00b0 0F       		.uleb128 0xf
+ 2130 00b1 00       		.byte	0
+ 2131 00b2 0B       		.uleb128 0xb
+ 2132 00b3 0B       		.uleb128 0xb
+ 2133 00b4 00       		.byte	0
+ 2134 00b5 00       		.byte	0
+ 2135 00b6 0F       		.uleb128 0xf
+ 2136 00b7 13       		.uleb128 0x13
+ 2137 00b8 01       		.byte	0x1
+ 2138 00b9 0B       		.uleb128 0xb
+ 2139 00ba 0B       		.uleb128 0xb
+ 2140 00bb 3A       		.uleb128 0x3a
+ 2141 00bc 0B       		.uleb128 0xb
+ 2142 00bd 3B       		.uleb128 0x3b
+ 2143 00be 0B       		.uleb128 0xb
+ 2144 00bf 39       		.uleb128 0x39
+ 2145 00c0 0B       		.uleb128 0xb
+ 2146 00c1 01       		.uleb128 0x1
+ 2147 00c2 13       		.uleb128 0x13
+ 2148 00c3 00       		.byte	0
+ 2149 00c4 00       		.byte	0
+ 2150 00c5 10       		.uleb128 0x10
+ 2151 00c6 0D       		.uleb128 0xd
+ 2152 00c7 00       		.byte	0
+ 2153 00c8 03       		.uleb128 0x3
+ 2154 00c9 0E       		.uleb128 0xe
+ 2155 00ca 3A       		.uleb128 0x3a
+ 2156 00cb 0B       		.uleb128 0xb
+ 2157 00cc 3B       		.uleb128 0x3b
+ 2158 00cd 0B       		.uleb128 0xb
+ 2159 00ce 39       		.uleb128 0x39
+ 2160 00cf 0B       		.uleb128 0xb
+ 2161 00d0 49       		.uleb128 0x49
+ 2162 00d1 13       		.uleb128 0x13
+ 2163 00d2 38       		.uleb128 0x38
+ 2164 00d3 0A       		.uleb128 0xa
+ 2165 00d4 00       		.byte	0
+ 2166 00d5 00       		.byte	0
+ 2167 00d6 11       		.uleb128 0x11
+ 2168 00d7 0F       		.uleb128 0xf
+ 2169 00d8 00       		.byte	0
+ 2170 00d9 0B       		.uleb128 0xb
+ 2171 00da 0B       		.uleb128 0xb
+ 2172 00db 49       		.uleb128 0x49
+ 2173 00dc 13       		.uleb128 0x13
+ 2174 00dd 00       		.byte	0
+ 2175 00de 00       		.byte	0
+ 2176 00df 12       		.uleb128 0x12
+ 2177 00e0 13       		.uleb128 0x13
+ 2178 00e1 01       		.byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 50
+
+
+ 2179 00e2 03       		.uleb128 0x3
+ 2180 00e3 0E       		.uleb128 0xe
+ 2181 00e4 0B       		.uleb128 0xb
+ 2182 00e5 05       		.uleb128 0x5
+ 2183 00e6 3A       		.uleb128 0x3a
+ 2184 00e7 0B       		.uleb128 0xb
+ 2185 00e8 3B       		.uleb128 0x3b
+ 2186 00e9 0B       		.uleb128 0xb
+ 2187 00ea 39       		.uleb128 0x39
+ 2188 00eb 0B       		.uleb128 0xb
+ 2189 00ec 01       		.uleb128 0x1
+ 2190 00ed 13       		.uleb128 0x13
+ 2191 00ee 00       		.byte	0
+ 2192 00ef 00       		.byte	0
+ 2193 00f0 13       		.uleb128 0x13
+ 2194 00f1 2E       		.uleb128 0x2e
+ 2195 00f2 01       		.byte	0x1
+ 2196 00f3 3F       		.uleb128 0x3f
+ 2197 00f4 0C       		.uleb128 0xc
+ 2198 00f5 03       		.uleb128 0x3
+ 2199 00f6 0E       		.uleb128 0xe
+ 2200 00f7 3A       		.uleb128 0x3a
+ 2201 00f8 0B       		.uleb128 0xb
+ 2202 00f9 3B       		.uleb128 0x3b
+ 2203 00fa 05       		.uleb128 0x5
+ 2204 00fb 39       		.uleb128 0x39
+ 2205 00fc 0B       		.uleb128 0xb
+ 2206 00fd 27       		.uleb128 0x27
+ 2207 00fe 0C       		.uleb128 0xc
+ 2208 00ff 01       		.uleb128 0x1
+ 2209 0100 13       		.uleb128 0x13
+ 2210 0101 00       		.byte	0
+ 2211 0102 00       		.byte	0
+ 2212 0103 14       		.uleb128 0x14
+ 2213 0104 05       		.uleb128 0x5
+ 2214 0105 00       		.byte	0
+ 2215 0106 03       		.uleb128 0x3
+ 2216 0107 0E       		.uleb128 0xe
+ 2217 0108 3A       		.uleb128 0x3a
+ 2218 0109 0B       		.uleb128 0xb
+ 2219 010a 3B       		.uleb128 0x3b
+ 2220 010b 05       		.uleb128 0x5
+ 2221 010c 39       		.uleb128 0x39
+ 2222 010d 0B       		.uleb128 0xb
+ 2223 010e 49       		.uleb128 0x49
+ 2224 010f 13       		.uleb128 0x13
+ 2225 0110 00       		.byte	0
+ 2226 0111 00       		.byte	0
+ 2227 0112 15       		.uleb128 0x15
+ 2228 0113 05       		.uleb128 0x5
+ 2229 0114 00       		.byte	0
+ 2230 0115 03       		.uleb128 0x3
+ 2231 0116 08       		.uleb128 0x8
+ 2232 0117 3A       		.uleb128 0x3a
+ 2233 0118 0B       		.uleb128 0xb
+ 2234 0119 3B       		.uleb128 0x3b
+ 2235 011a 05       		.uleb128 0x5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 51
+
+
+ 2236 011b 39       		.uleb128 0x39
+ 2237 011c 0B       		.uleb128 0xb
+ 2238 011d 49       		.uleb128 0x49
+ 2239 011e 13       		.uleb128 0x13
+ 2240 011f 00       		.byte	0
+ 2241 0120 00       		.byte	0
+ 2242 0121 16       		.uleb128 0x16
+ 2243 0122 2E       		.uleb128 0x2e
+ 2244 0123 01       		.byte	0x1
+ 2245 0124 3F       		.uleb128 0x3f
+ 2246 0125 0C       		.uleb128 0xc
+ 2247 0126 03       		.uleb128 0x3
+ 2248 0127 0E       		.uleb128 0xe
+ 2249 0128 3A       		.uleb128 0x3a
+ 2250 0129 0B       		.uleb128 0xb
+ 2251 012a 3B       		.uleb128 0x3b
+ 2252 012b 05       		.uleb128 0x5
+ 2253 012c 39       		.uleb128 0x39
+ 2254 012d 0B       		.uleb128 0xb
+ 2255 012e 27       		.uleb128 0x27
+ 2256 012f 0C       		.uleb128 0xc
+ 2257 0130 20       		.uleb128 0x20
+ 2258 0131 0B       		.uleb128 0xb
+ 2259 0132 01       		.uleb128 0x1
+ 2260 0133 13       		.uleb128 0x13
+ 2261 0134 00       		.byte	0
+ 2262 0135 00       		.byte	0
+ 2263 0136 17       		.uleb128 0x17
+ 2264 0137 2E       		.uleb128 0x2e
+ 2265 0138 01       		.byte	0x1
+ 2266 0139 3F       		.uleb128 0x3f
+ 2267 013a 0C       		.uleb128 0xc
+ 2268 013b 03       		.uleb128 0x3
+ 2269 013c 0E       		.uleb128 0xe
+ 2270 013d 3A       		.uleb128 0x3a
+ 2271 013e 0B       		.uleb128 0xb
+ 2272 013f 3B       		.uleb128 0x3b
+ 2273 0140 05       		.uleb128 0x5
+ 2274 0141 39       		.uleb128 0x39
+ 2275 0142 0B       		.uleb128 0xb
+ 2276 0143 27       		.uleb128 0x27
+ 2277 0144 0C       		.uleb128 0xc
+ 2278 0145 49       		.uleb128 0x49
+ 2279 0146 13       		.uleb128 0x13
+ 2280 0147 11       		.uleb128 0x11
+ 2281 0148 01       		.uleb128 0x1
+ 2282 0149 12       		.uleb128 0x12
+ 2283 014a 01       		.uleb128 0x1
+ 2284 014b 40       		.uleb128 0x40
+ 2285 014c 0A       		.uleb128 0xa
+ 2286 014d 9742     		.uleb128 0x2117
+ 2287 014f 0C       		.uleb128 0xc
+ 2288 0150 01       		.uleb128 0x1
+ 2289 0151 13       		.uleb128 0x13
+ 2290 0152 00       		.byte	0
+ 2291 0153 00       		.byte	0
+ 2292 0154 18       		.uleb128 0x18
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 52
+
+
+ 2293 0155 05       		.uleb128 0x5
+ 2294 0156 00       		.byte	0
+ 2295 0157 03       		.uleb128 0x3
+ 2296 0158 0E       		.uleb128 0xe
+ 2297 0159 3A       		.uleb128 0x3a
+ 2298 015a 0B       		.uleb128 0xb
+ 2299 015b 3B       		.uleb128 0x3b
+ 2300 015c 05       		.uleb128 0x5
+ 2301 015d 39       		.uleb128 0x39
+ 2302 015e 0B       		.uleb128 0xb
+ 2303 015f 49       		.uleb128 0x49
+ 2304 0160 13       		.uleb128 0x13
+ 2305 0161 02       		.uleb128 0x2
+ 2306 0162 06       		.uleb128 0x6
+ 2307 0163 B742     		.uleb128 0x2137
+ 2308 0165 06       		.uleb128 0x6
+ 2309 0166 00       		.byte	0
+ 2310 0167 00       		.byte	0
+ 2311 0168 19       		.uleb128 0x19
+ 2312 0169 34       		.uleb128 0x34
+ 2313 016a 00       		.byte	0
+ 2314 016b 03       		.uleb128 0x3
+ 2315 016c 0E       		.uleb128 0xe
+ 2316 016d 3A       		.uleb128 0x3a
+ 2317 016e 0B       		.uleb128 0xb
+ 2318 016f 3B       		.uleb128 0x3b
+ 2319 0170 05       		.uleb128 0x5
+ 2320 0171 39       		.uleb128 0x39
+ 2321 0172 0B       		.uleb128 0xb
+ 2322 0173 49       		.uleb128 0x49
+ 2323 0174 13       		.uleb128 0x13
+ 2324 0175 02       		.uleb128 0x2
+ 2325 0176 06       		.uleb128 0x6
+ 2326 0177 B742     		.uleb128 0x2137
+ 2327 0179 06       		.uleb128 0x6
+ 2328 017a 00       		.byte	0
+ 2329 017b 00       		.byte	0
+ 2330 017c 1A       		.uleb128 0x1a
+ 2331 017d 2E       		.uleb128 0x2e
+ 2332 017e 01       		.byte	0x1
+ 2333 017f 3F       		.uleb128 0x3f
+ 2334 0180 0C       		.uleb128 0xc
+ 2335 0181 03       		.uleb128 0x3
+ 2336 0182 0E       		.uleb128 0xe
+ 2337 0183 3A       		.uleb128 0x3a
+ 2338 0184 0B       		.uleb128 0xb
+ 2339 0185 3B       		.uleb128 0x3b
+ 2340 0186 05       		.uleb128 0x5
+ 2341 0187 39       		.uleb128 0x39
+ 2342 0188 0B       		.uleb128 0xb
+ 2343 0189 27       		.uleb128 0x27
+ 2344 018a 0C       		.uleb128 0xc
+ 2345 018b 49       		.uleb128 0x49
+ 2346 018c 13       		.uleb128 0x13
+ 2347 018d 11       		.uleb128 0x11
+ 2348 018e 01       		.uleb128 0x1
+ 2349 018f 12       		.uleb128 0x12
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 53
+
+
+ 2350 0190 01       		.uleb128 0x1
+ 2351 0191 40       		.uleb128 0x40
+ 2352 0192 06       		.uleb128 0x6
+ 2353 0193 9742     		.uleb128 0x2117
+ 2354 0195 0C       		.uleb128 0xc
+ 2355 0196 01       		.uleb128 0x1
+ 2356 0197 13       		.uleb128 0x13
+ 2357 0198 00       		.byte	0
+ 2358 0199 00       		.byte	0
+ 2359 019a 1B       		.uleb128 0x1b
+ 2360 019b 2E       		.uleb128 0x2e
+ 2361 019c 01       		.byte	0x1
+ 2362 019d 3F       		.uleb128 0x3f
+ 2363 019e 0C       		.uleb128 0xc
+ 2364 019f 03       		.uleb128 0x3
+ 2365 01a0 0E       		.uleb128 0xe
+ 2366 01a1 3A       		.uleb128 0x3a
+ 2367 01a2 0B       		.uleb128 0xb
+ 2368 01a3 3B       		.uleb128 0x3b
+ 2369 01a4 05       		.uleb128 0x5
+ 2370 01a5 39       		.uleb128 0x39
+ 2371 01a6 0B       		.uleb128 0xb
+ 2372 01a7 27       		.uleb128 0x27
+ 2373 01a8 0C       		.uleb128 0xc
+ 2374 01a9 11       		.uleb128 0x11
+ 2375 01aa 01       		.uleb128 0x1
+ 2376 01ab 12       		.uleb128 0x12
+ 2377 01ac 01       		.uleb128 0x1
+ 2378 01ad 40       		.uleb128 0x40
+ 2379 01ae 06       		.uleb128 0x6
+ 2380 01af 9742     		.uleb128 0x2117
+ 2381 01b1 0C       		.uleb128 0xc
+ 2382 01b2 01       		.uleb128 0x1
+ 2383 01b3 13       		.uleb128 0x13
+ 2384 01b4 00       		.byte	0
+ 2385 01b5 00       		.byte	0
+ 2386 01b6 1C       		.uleb128 0x1c
+ 2387 01b7 1D       		.uleb128 0x1d
+ 2388 01b8 01       		.byte	0x1
+ 2389 01b9 31       		.uleb128 0x31
+ 2390 01ba 13       		.uleb128 0x13
+ 2391 01bb 52       		.uleb128 0x52
+ 2392 01bc 01       		.uleb128 0x1
+ 2393 01bd B842     		.uleb128 0x2138
+ 2394 01bf 0B       		.uleb128 0xb
+ 2395 01c0 55       		.uleb128 0x55
+ 2396 01c1 06       		.uleb128 0x6
+ 2397 01c2 58       		.uleb128 0x58
+ 2398 01c3 0B       		.uleb128 0xb
+ 2399 01c4 59       		.uleb128 0x59
+ 2400 01c5 05       		.uleb128 0x5
+ 2401 01c6 57       		.uleb128 0x57
+ 2402 01c7 0B       		.uleb128 0xb
+ 2403 01c8 01       		.uleb128 0x1
+ 2404 01c9 13       		.uleb128 0x13
+ 2405 01ca 00       		.byte	0
+ 2406 01cb 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 54
+
+
+ 2407 01cc 1D       		.uleb128 0x1d
+ 2408 01cd 05       		.uleb128 0x5
+ 2409 01ce 00       		.byte	0
+ 2410 01cf 31       		.uleb128 0x31
+ 2411 01d0 13       		.uleb128 0x13
+ 2412 01d1 02       		.uleb128 0x2
+ 2413 01d2 06       		.uleb128 0x6
+ 2414 01d3 B742     		.uleb128 0x2137
+ 2415 01d5 06       		.uleb128 0x6
+ 2416 01d6 00       		.byte	0
+ 2417 01d7 00       		.byte	0
+ 2418 01d8 1E       		.uleb128 0x1e
+ 2419 01d9 0B       		.uleb128 0xb
+ 2420 01da 01       		.byte	0x1
+ 2421 01db 55       		.uleb128 0x55
+ 2422 01dc 06       		.uleb128 0x6
+ 2423 01dd 00       		.byte	0
+ 2424 01de 00       		.byte	0
+ 2425 01df 1F       		.uleb128 0x1f
+ 2426 01e0 34       		.uleb128 0x34
+ 2427 01e1 00       		.byte	0
+ 2428 01e2 31       		.uleb128 0x31
+ 2429 01e3 13       		.uleb128 0x13
+ 2430 01e4 02       		.uleb128 0x2
+ 2431 01e5 06       		.uleb128 0x6
+ 2432 01e6 B742     		.uleb128 0x2137
+ 2433 01e8 06       		.uleb128 0x6
+ 2434 01e9 00       		.byte	0
+ 2435 01ea 00       		.byte	0
+ 2436 01eb 20       		.uleb128 0x20
+ 2437 01ec 898201   		.uleb128 0x4109
+ 2438 01ef 00       		.byte	0
+ 2439 01f0 11       		.uleb128 0x11
+ 2440 01f1 01       		.uleb128 0x1
+ 2441 01f2 31       		.uleb128 0x31
+ 2442 01f3 13       		.uleb128 0x13
+ 2443 01f4 00       		.byte	0
+ 2444 01f5 00       		.byte	0
+ 2445 01f6 21       		.uleb128 0x21
+ 2446 01f7 898201   		.uleb128 0x4109
+ 2447 01fa 01       		.byte	0x1
+ 2448 01fb 11       		.uleb128 0x11
+ 2449 01fc 01       		.uleb128 0x1
+ 2450 01fd 31       		.uleb128 0x31
+ 2451 01fe 13       		.uleb128 0x13
+ 2452 01ff 01       		.uleb128 0x1
+ 2453 0200 13       		.uleb128 0x13
+ 2454 0201 00       		.byte	0
+ 2455 0202 00       		.byte	0
+ 2456 0203 22       		.uleb128 0x22
+ 2457 0204 8A8201   		.uleb128 0x410a
+ 2458 0207 00       		.byte	0
+ 2459 0208 02       		.uleb128 0x2
+ 2460 0209 0A       		.uleb128 0xa
+ 2461 020a 9142     		.uleb128 0x2111
+ 2462 020c 0A       		.uleb128 0xa
+ 2463 020d 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 55
+
+
+ 2464 020e 00       		.byte	0
+ 2465 020f 23       		.uleb128 0x23
+ 2466 0210 898201   		.uleb128 0x4109
+ 2467 0213 01       		.byte	0x1
+ 2468 0214 11       		.uleb128 0x11
+ 2469 0215 01       		.uleb128 0x1
+ 2470 0216 31       		.uleb128 0x31
+ 2471 0217 13       		.uleb128 0x13
+ 2472 0218 00       		.byte	0
+ 2473 0219 00       		.byte	0
+ 2474 021a 24       		.uleb128 0x24
+ 2475 021b 2E       		.uleb128 0x2e
+ 2476 021c 01       		.byte	0x1
+ 2477 021d 3F       		.uleb128 0x3f
+ 2478 021e 0C       		.uleb128 0xc
+ 2479 021f 03       		.uleb128 0x3
+ 2480 0220 0E       		.uleb128 0xe
+ 2481 0221 3A       		.uleb128 0x3a
+ 2482 0222 0B       		.uleb128 0xb
+ 2483 0223 3B       		.uleb128 0x3b
+ 2484 0224 05       		.uleb128 0x5
+ 2485 0225 39       		.uleb128 0x39
+ 2486 0226 0B       		.uleb128 0xb
+ 2487 0227 27       		.uleb128 0x27
+ 2488 0228 0C       		.uleb128 0xc
+ 2489 0229 49       		.uleb128 0x49
+ 2490 022a 13       		.uleb128 0x13
+ 2491 022b 20       		.uleb128 0x20
+ 2492 022c 0B       		.uleb128 0xb
+ 2493 022d 01       		.uleb128 0x1
+ 2494 022e 13       		.uleb128 0x13
+ 2495 022f 00       		.byte	0
+ 2496 0230 00       		.byte	0
+ 2497 0231 25       		.uleb128 0x25
+ 2498 0232 34       		.uleb128 0x34
+ 2499 0233 00       		.byte	0
+ 2500 0234 03       		.uleb128 0x3
+ 2501 0235 0E       		.uleb128 0xe
+ 2502 0236 3A       		.uleb128 0x3a
+ 2503 0237 0B       		.uleb128 0xb
+ 2504 0238 3B       		.uleb128 0x3b
+ 2505 0239 05       		.uleb128 0x5
+ 2506 023a 39       		.uleb128 0x39
+ 2507 023b 0B       		.uleb128 0xb
+ 2508 023c 49       		.uleb128 0x49
+ 2509 023d 13       		.uleb128 0x13
+ 2510 023e 00       		.byte	0
+ 2511 023f 00       		.byte	0
+ 2512 0240 26       		.uleb128 0x26
+ 2513 0241 05       		.uleb128 0x5
+ 2514 0242 00       		.byte	0
+ 2515 0243 03       		.uleb128 0x3
+ 2516 0244 0E       		.uleb128 0xe
+ 2517 0245 3A       		.uleb128 0x3a
+ 2518 0246 0B       		.uleb128 0xb
+ 2519 0247 3B       		.uleb128 0x3b
+ 2520 0248 05       		.uleb128 0x5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 56
+
+
+ 2521 0249 39       		.uleb128 0x39
+ 2522 024a 0B       		.uleb128 0xb
+ 2523 024b 49       		.uleb128 0x49
+ 2524 024c 13       		.uleb128 0x13
+ 2525 024d 02       		.uleb128 0x2
+ 2526 024e 0A       		.uleb128 0xa
+ 2527 024f 00       		.byte	0
+ 2528 0250 00       		.byte	0
+ 2529 0251 27       		.uleb128 0x27
+ 2530 0252 34       		.uleb128 0x34
+ 2531 0253 00       		.byte	0
+ 2532 0254 03       		.uleb128 0x3
+ 2533 0255 08       		.uleb128 0x8
+ 2534 0256 3A       		.uleb128 0x3a
+ 2535 0257 0B       		.uleb128 0xb
+ 2536 0258 3B       		.uleb128 0x3b
+ 2537 0259 05       		.uleb128 0x5
+ 2538 025a 39       		.uleb128 0x39
+ 2539 025b 0B       		.uleb128 0xb
+ 2540 025c 49       		.uleb128 0x49
+ 2541 025d 13       		.uleb128 0x13
+ 2542 025e 02       		.uleb128 0x2
+ 2543 025f 06       		.uleb128 0x6
+ 2544 0260 B742     		.uleb128 0x2137
+ 2545 0262 06       		.uleb128 0x6
+ 2546 0263 00       		.byte	0
+ 2547 0264 00       		.byte	0
+ 2548 0265 28       		.uleb128 0x28
+ 2549 0266 2E       		.uleb128 0x2e
+ 2550 0267 01       		.byte	0x1
+ 2551 0268 31       		.uleb128 0x31
+ 2552 0269 13       		.uleb128 0x13
+ 2553 026a 11       		.uleb128 0x11
+ 2554 026b 01       		.uleb128 0x1
+ 2555 026c 12       		.uleb128 0x12
+ 2556 026d 01       		.uleb128 0x1
+ 2557 026e 40       		.uleb128 0x40
+ 2558 026f 0A       		.uleb128 0xa
+ 2559 0270 9742     		.uleb128 0x2117
+ 2560 0272 0C       		.uleb128 0xc
+ 2561 0273 01       		.uleb128 0x1
+ 2562 0274 13       		.uleb128 0x13
+ 2563 0275 00       		.byte	0
+ 2564 0276 00       		.byte	0
+ 2565 0277 29       		.uleb128 0x29
+ 2566 0278 05       		.uleb128 0x5
+ 2567 0279 00       		.byte	0
+ 2568 027a 31       		.uleb128 0x31
+ 2569 027b 13       		.uleb128 0x13
+ 2570 027c 02       		.uleb128 0x2
+ 2571 027d 0A       		.uleb128 0xa
+ 2572 027e 00       		.byte	0
+ 2573 027f 00       		.byte	0
+ 2574 0280 2A       		.uleb128 0x2a
+ 2575 0281 2E       		.uleb128 0x2e
+ 2576 0282 00       		.byte	0
+ 2577 0283 3F       		.uleb128 0x3f
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 57
+
+
+ 2578 0284 0C       		.uleb128 0xc
+ 2579 0285 3C       		.uleb128 0x3c
+ 2580 0286 0C       		.uleb128 0xc
+ 2581 0287 8740     		.uleb128 0x2007
+ 2582 0289 0E       		.uleb128 0xe
+ 2583 028a 03       		.uleb128 0x3
+ 2584 028b 0E       		.uleb128 0xe
+ 2585 028c 3A       		.uleb128 0x3a
+ 2586 028d 0B       		.uleb128 0xb
+ 2587 028e 3B       		.uleb128 0x3b
+ 2588 028f 05       		.uleb128 0x5
+ 2589 0290 39       		.uleb128 0x39
+ 2590 0291 0B       		.uleb128 0xb
+ 2591 0292 00       		.byte	0
+ 2592 0293 00       		.byte	0
+ 2593 0294 00       		.byte	0
+ 2594              		.section	.debug_loc,"",%progbits
+ 2595              	.Ldebug_loc0:
+ 2596              	.LVUS11:
+ 2597 0000 00       		.uleb128 0
+ 2598 0001 00       		.uleb128 .LVU81
+ 2599 0002 00       		.uleb128 .LVU81
+ 2600 0003 00       		.uleb128 .LVU86
+ 2601 0004 00       		.uleb128 .LVU86
+ 2602 0005 00       		.uleb128 0
+ 2603              	.LLST11:
+ 2604 0006 00000000 		.4byte	.LVL21
+ 2605 000a 04000000 		.4byte	.LVL22
+ 2606 000e 0100     		.2byte	0x1
+ 2607 0010 50       		.byte	0x50
+ 2608 0011 04000000 		.4byte	.LVL22
+ 2609 0015 0E000000 		.4byte	.LVL24
+ 2610 0019 0100     		.2byte	0x1
+ 2611 001b 53       		.byte	0x53
+ 2612 001c 0E000000 		.4byte	.LVL24
+ 2613 0020 2C000000 		.4byte	.LFE128
+ 2614 0024 0400     		.2byte	0x4
+ 2615 0026 F3       		.byte	0xf3
+ 2616 0027 01       		.uleb128 0x1
+ 2617 0028 50       		.byte	0x50
+ 2618 0029 9F       		.byte	0x9f
+ 2619 002a 00000000 		.4byte	0
+ 2620 002e 00000000 		.4byte	0
+ 2621              	.LVUS12:
+ 2622 0032 00       		.uleb128 .LVU82
+ 2623 0033 00       		.uleb128 0
+ 2624              	.LLST12:
+ 2625 0034 06000000 		.4byte	.LVL23
+ 2626 0038 2C000000 		.4byte	.LFE128
+ 2627 003c 0100     		.2byte	0x1
+ 2628 003e 52       		.byte	0x52
+ 2629 003f 00000000 		.4byte	0
+ 2630 0043 00000000 		.4byte	0
+ 2631              	.LLST8:
+ 2632 0047 00000000 		.4byte	.LFB127
+ 2633 004b 08000000 		.4byte	.LCFI0
+ 2634 004f 0200     		.2byte	0x2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 58
+
+
+ 2635 0051 7D       		.byte	0x7d
+ 2636 0052 00       		.sleb128 0
+ 2637 0053 08000000 		.4byte	.LCFI0
+ 2638 0057 24000000 		.4byte	.LCFI1
+ 2639 005b 0200     		.2byte	0x2
+ 2640 005d 7D       		.byte	0x7d
+ 2641 005e 04       		.sleb128 4
+ 2642 005f 24000000 		.4byte	.LCFI1
+ 2643 0063 30000000 		.4byte	.LFE127
+ 2644 0067 0200     		.2byte	0x2
+ 2645 0069 7D       		.byte	0x7d
+ 2646 006a 00       		.sleb128 0
+ 2647 006b 00000000 		.4byte	0
+ 2648 006f 00000000 		.4byte	0
+ 2649              	.LVUS9:
+ 2650 0073 00       		.uleb128 0
+ 2651 0074 00       		.uleb128 .LVU60
+ 2652 0075 00       		.uleb128 .LVU60
+ 2653 0076 00       		.uleb128 0
+ 2654              	.LLST9:
+ 2655 0077 00000000 		.4byte	.LVL18
+ 2656 007b 04000000 		.4byte	.LVL19
+ 2657 007f 0100     		.2byte	0x1
+ 2658 0081 50       		.byte	0x50
+ 2659 0082 04000000 		.4byte	.LVL19
+ 2660 0086 30000000 		.4byte	.LFE127
+ 2661 008a 0100     		.2byte	0x1
+ 2662 008c 52       		.byte	0x52
+ 2663 008d 00000000 		.4byte	0
+ 2664 0091 00000000 		.4byte	0
+ 2665              	.LVUS10:
+ 2666 0095 00       		.uleb128 .LVU61
+ 2667 0096 00       		.uleb128 0
+ 2668              	.LLST10:
+ 2669 0097 06000000 		.4byte	.LVL20
+ 2670 009b 30000000 		.4byte	.LFE127
+ 2671 009f 0100     		.2byte	0x1
+ 2672 00a1 51       		.byte	0x51
+ 2673 00a2 00000000 		.4byte	0
+ 2674 00a6 00000000 		.4byte	0
+ 2675              	.LLST13:
+ 2676 00aa 00000000 		.4byte	.LFB126
+ 2677 00ae 02000000 		.4byte	.LCFI2
+ 2678 00b2 0200     		.2byte	0x2
+ 2679 00b4 7D       		.byte	0x7d
+ 2680 00b5 00       		.sleb128 0
+ 2681 00b6 02000000 		.4byte	.LCFI2
+ 2682 00ba D6000000 		.4byte	.LFE126
+ 2683 00be 0200     		.2byte	0x2
+ 2684 00c0 7D       		.byte	0x7d
+ 2685 00c1 10       		.sleb128 16
+ 2686 00c2 00000000 		.4byte	0
+ 2687 00c6 00000000 		.4byte	0
+ 2688              	.LVUS14:
+ 2689 00ca 00       		.uleb128 0
+ 2690 00cb 00       		.uleb128 .LVU102
+ 2691 00cc 00       		.uleb128 .LVU102
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 59
+
+
+ 2692 00cd 00       		.uleb128 0
+ 2693              	.LLST14:
+ 2694 00ce 00000000 		.4byte	.LVL26
+ 2695 00d2 09000000 		.4byte	.LVL28-1
+ 2696 00d6 0100     		.2byte	0x1
+ 2697 00d8 50       		.byte	0x50
+ 2698 00d9 09000000 		.4byte	.LVL28-1
+ 2699 00dd D6000000 		.4byte	.LFE126
+ 2700 00e1 0100     		.2byte	0x1
+ 2701 00e3 56       		.byte	0x56
+ 2702 00e4 00000000 		.4byte	0
+ 2703 00e8 00000000 		.4byte	0
+ 2704              	.LVUS15:
+ 2705 00ec 00       		.uleb128 .LVU99
+ 2706 00ed 00       		.uleb128 0
+ 2707              	.LLST15:
+ 2708 00ee 04000000 		.4byte	.LVL27
+ 2709 00f2 D6000000 		.4byte	.LFE126
+ 2710 00f6 0100     		.2byte	0x1
+ 2711 00f8 54       		.byte	0x54
+ 2712 00f9 00000000 		.4byte	0
+ 2713 00fd 00000000 		.4byte	0
+ 2714              	.LVUS16:
+ 2715 0101 00       		.uleb128 .LVU103
+ 2716 0102 00       		.uleb128 .LVU105
+ 2717 0103 00       		.uleb128 .LVU105
+ 2718 0104 00       		.uleb128 0
+ 2719              	.LLST16:
+ 2720 0105 0C000000 		.4byte	.LVL29
+ 2721 0109 0E000000 		.4byte	.LVL30
+ 2722 010d 0100     		.2byte	0x1
+ 2723 010f 50       		.byte	0x50
+ 2724 0110 0E000000 		.4byte	.LVL30
+ 2725 0114 D6000000 		.4byte	.LFE126
+ 2726 0118 0100     		.2byte	0x1
+ 2727 011a 55       		.byte	0x55
+ 2728 011b 00000000 		.4byte	0
+ 2729 011f 00000000 		.4byte	0
+ 2730              	.LVUS17:
+ 2731 0123 01       		.uleb128 .LVU126
+ 2732 0124 01       		.uleb128 .LVU138
+ 2733              	.LLST17:
+ 2734 0125 68000000 		.4byte	.LVL34
+ 2735 0129 82000000 		.4byte	.LVL36
+ 2736 012d 0100     		.2byte	0x1
+ 2737 012f 56       		.byte	0x56
+ 2738 0130 00000000 		.4byte	0
+ 2739 0134 00000000 		.4byte	0
+ 2740              	.LVUS18:
+ 2741 0138 00       		.uleb128 .LVU129
+ 2742 0139 01       		.uleb128 .LVU138
+ 2743              	.LLST18:
+ 2744 013a 6A000000 		.4byte	.LVL35
+ 2745 013e 82000000 		.4byte	.LVL36
+ 2746 0142 0100     		.2byte	0x1
+ 2747 0144 52       		.byte	0x52
+ 2748 0145 00000000 		.4byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 60
+
+
+ 2749 0149 00000000 		.4byte	0
+ 2750              	.LVUS4:
+ 2751 014d 00       		.uleb128 0
+ 2752 014e 00       		.uleb128 .LVU41
+ 2753 014f 00       		.uleb128 .LVU41
+ 2754 0150 00       		.uleb128 0
+ 2755              	.LLST4:
+ 2756 0151 00000000 		.4byte	.LVL11
+ 2757 0155 22000000 		.4byte	.LVL13
+ 2758 0159 0100     		.2byte	0x1
+ 2759 015b 50       		.byte	0x50
+ 2760 015c 22000000 		.4byte	.LVL13
+ 2761 0160 28000000 		.4byte	.LFE124
+ 2762 0164 0400     		.2byte	0x4
+ 2763 0166 F3       		.byte	0xf3
+ 2764 0167 01       		.uleb128 0x1
+ 2765 0168 50       		.byte	0x50
+ 2766 0169 9F       		.byte	0x9f
+ 2767 016a 00000000 		.4byte	0
+ 2768 016e 00000000 		.4byte	0
+ 2769              	.LVUS5:
+ 2770 0172 00       		.uleb128 .LVU34
+ 2771 0173 00       		.uleb128 0
+ 2772              	.LLST5:
+ 2773 0174 02000000 		.4byte	.LVL12
+ 2774 0178 28000000 		.4byte	.LFE124
+ 2775 017c 0100     		.2byte	0x1
+ 2776 017e 52       		.byte	0x52
+ 2777 017f 00000000 		.4byte	0
+ 2778 0183 00000000 		.4byte	0
+ 2779              	.LVUS0:
+ 2780 0187 00       		.uleb128 0
+ 2781 0188 00       		.uleb128 .LVU7
+ 2782 0189 00       		.uleb128 .LVU7
+ 2783 018a 00       		.uleb128 .LVU17
+ 2784 018b 00       		.uleb128 .LVU17
+ 2785 018c 00       		.uleb128 .LVU19
+ 2786 018d 00       		.uleb128 .LVU19
+ 2787 018e 00       		.uleb128 0
+ 2788              	.LLST0:
+ 2789 018f 00000000 		.4byte	.LVL0
+ 2790 0193 0E000000 		.4byte	.LVL2
+ 2791 0197 0100     		.2byte	0x1
+ 2792 0199 50       		.byte	0x50
+ 2793 019a 0E000000 		.4byte	.LVL2
+ 2794 019e 1A000000 		.4byte	.LVL5
+ 2795 01a2 0400     		.2byte	0x4
+ 2796 01a4 F3       		.byte	0xf3
+ 2797 01a5 01       		.uleb128 0x1
+ 2798 01a6 50       		.byte	0x50
+ 2799 01a7 9F       		.byte	0x9f
+ 2800 01a8 1A000000 		.4byte	.LVL5
+ 2801 01ac 1E000000 		.4byte	.LVL6
+ 2802 01b0 0100     		.2byte	0x1
+ 2803 01b2 50       		.byte	0x50
+ 2804 01b3 1E000000 		.4byte	.LVL6
+ 2805 01b7 30000000 		.4byte	.LFE123
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 61
+
+
+ 2806 01bb 0400     		.2byte	0x4
+ 2807 01bd F3       		.byte	0xf3
+ 2808 01be 01       		.uleb128 0x1
+ 2809 01bf 50       		.byte	0x50
+ 2810 01c0 9F       		.byte	0x9f
+ 2811 01c1 00000000 		.4byte	0
+ 2812 01c5 00000000 		.4byte	0
+ 2813              	.LVUS1:
+ 2814 01c9 00       		.uleb128 0
+ 2815 01ca 00       		.uleb128 .LVU6
+ 2816 01cb 00       		.uleb128 .LVU6
+ 2817 01cc 00       		.uleb128 .LVU17
+ 2818 01cd 00       		.uleb128 .LVU17
+ 2819 01ce 00       		.uleb128 .LVU22
+ 2820 01cf 00       		.uleb128 .LVU22
+ 2821 01d0 00       		.uleb128 0
+ 2822              	.LLST1:
+ 2823 01d1 00000000 		.4byte	.LVL0
+ 2824 01d5 0A000000 		.4byte	.LVL1
+ 2825 01d9 0100     		.2byte	0x1
+ 2826 01db 51       		.byte	0x51
+ 2827 01dc 0A000000 		.4byte	.LVL1
+ 2828 01e0 1A000000 		.4byte	.LVL5
+ 2829 01e4 0400     		.2byte	0x4
+ 2830 01e6 F3       		.byte	0xf3
+ 2831 01e7 01       		.uleb128 0x1
+ 2832 01e8 51       		.byte	0x51
+ 2833 01e9 9F       		.byte	0x9f
+ 2834 01ea 1A000000 		.4byte	.LVL5
+ 2835 01ee 26000000 		.4byte	.LVL8
+ 2836 01f2 0100     		.2byte	0x1
+ 2837 01f4 51       		.byte	0x51
+ 2838 01f5 26000000 		.4byte	.LVL8
+ 2839 01f9 30000000 		.4byte	.LFE123
+ 2840 01fd 0400     		.2byte	0x4
+ 2841 01ff F3       		.byte	0xf3
+ 2842 0200 01       		.uleb128 0x1
+ 2843 0201 51       		.byte	0x51
+ 2844 0202 9F       		.byte	0x9f
+ 2845 0203 00000000 		.4byte	0
+ 2846 0207 00000000 		.4byte	0
+ 2847              	.LVUS2:
+ 2848 020b 00       		.uleb128 0
+ 2849 020c 00       		.uleb128 .LVU24
+ 2850 020d 00       		.uleb128 .LVU24
+ 2851 020e 00       		.uleb128 0
+ 2852              	.LLST2:
+ 2853 020f 00000000 		.4byte	.LVL0
+ 2854 0213 28000000 		.4byte	.LVL9
+ 2855 0217 0100     		.2byte	0x1
+ 2856 0219 52       		.byte	0x52
+ 2857 021a 28000000 		.4byte	.LVL9
+ 2858 021e 30000000 		.4byte	.LFE123
+ 2859 0222 0400     		.2byte	0x4
+ 2860 0224 F3       		.byte	0xf3
+ 2861 0225 01       		.uleb128 0x1
+ 2862 0226 52       		.byte	0x52
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 62
+
+
+ 2863 0227 9F       		.byte	0x9f
+ 2864 0228 00000000 		.4byte	0
+ 2865 022c 00000000 		.4byte	0
+ 2866              	.LVUS3:
+ 2867 0230 00       		.uleb128 .LVU8
+ 2868 0231 00       		.uleb128 .LVU16
+ 2869 0232 00       		.uleb128 .LVU20
+ 2870 0233 00       		.uleb128 .LVU30
+ 2871              	.LLST3:
+ 2872 0234 10000000 		.4byte	.LVL3
+ 2873 0238 18000000 		.4byte	.LVL4
+ 2874 023c 0100     		.2byte	0x1
+ 2875 023e 50       		.byte	0x50
+ 2876 023f 22000000 		.4byte	.LVL7
+ 2877 0243 2E000000 		.4byte	.LVL10
+ 2878 0247 0100     		.2byte	0x1
+ 2879 0249 50       		.byte	0x50
+ 2880 024a 00000000 		.4byte	0
+ 2881 024e 00000000 		.4byte	0
+ 2882              	.LVUS6:
+ 2883 0252 00       		.uleb128 0
+ 2884 0253 00       		.uleb128 .LVU48
+ 2885 0254 00       		.uleb128 .LVU48
+ 2886 0255 00       		.uleb128 .LVU53
+ 2887 0256 00       		.uleb128 .LVU53
+ 2888 0257 00       		.uleb128 0
+ 2889              	.LLST6:
+ 2890 0258 00000000 		.4byte	.LVL14
+ 2891 025c 04000000 		.4byte	.LVL15
+ 2892 0260 0100     		.2byte	0x1
+ 2893 0262 50       		.byte	0x50
+ 2894 0263 04000000 		.4byte	.LVL15
+ 2895 0267 0E000000 		.4byte	.LVL17
+ 2896 026b 0100     		.2byte	0x1
+ 2897 026d 53       		.byte	0x53
+ 2898 026e 0E000000 		.4byte	.LVL17
+ 2899 0272 1C000000 		.4byte	.LFE125
+ 2900 0276 0400     		.2byte	0x4
+ 2901 0278 F3       		.byte	0xf3
+ 2902 0279 01       		.uleb128 0x1
+ 2903 027a 50       		.byte	0x50
+ 2904 027b 9F       		.byte	0x9f
+ 2905 027c 00000000 		.4byte	0
+ 2906 0280 00000000 		.4byte	0
+ 2907              	.LVUS7:
+ 2908 0284 00       		.uleb128 .LVU49
+ 2909 0285 00       		.uleb128 0
+ 2910              	.LLST7:
+ 2911 0286 06000000 		.4byte	.LVL16
+ 2912 028a 1C000000 		.4byte	.LFE125
+ 2913 028e 0100     		.2byte	0x1
+ 2914 0290 52       		.byte	0x52
+ 2915 0291 00000000 		.4byte	0
+ 2916 0295 00000000 		.4byte	0
+ 2917              		.section	.debug_aranges,"",%progbits
+ 2918 0000 4C000000 		.4byte	0x4c
+ 2919 0004 0200     		.2byte	0x2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 63
+
+
+ 2920 0006 00000000 		.4byte	.Ldebug_info0
+ 2921 000a 04       		.byte	0x4
+ 2922 000b 00       		.byte	0
+ 2923 000c 0000     		.2byte	0
+ 2924 000e 0000     		.2byte	0
+ 2925 0010 00000000 		.4byte	.LFB123
+ 2926 0014 30000000 		.4byte	.LFE123-.LFB123
+ 2927 0018 00000000 		.4byte	.LFB124
+ 2928 001c 28000000 		.4byte	.LFE124-.LFB124
+ 2929 0020 00000000 		.4byte	.LFB125
+ 2930 0024 1C000000 		.4byte	.LFE125-.LFB125
+ 2931 0028 00000000 		.4byte	.LFB127
+ 2932 002c 30000000 		.4byte	.LFE127-.LFB127
+ 2933 0030 00000000 		.4byte	.LFB128
+ 2934 0034 2C000000 		.4byte	.LFE128-.LFB128
+ 2935 0038 00000000 		.4byte	.LFB129
+ 2936 003c 02000000 		.4byte	.LFE129-.LFB129
+ 2937 0040 00000000 		.4byte	.LFB126
+ 2938 0044 D6000000 		.4byte	.LFE126-.LFB126
+ 2939 0048 00000000 		.4byte	0
+ 2940 004c 00000000 		.4byte	0
+ 2941              		.section	.debug_ranges,"",%progbits
+ 2942              	.Ldebug_ranges0:
+ 2943 0000 68000000 		.4byte	.LBB4
+ 2944 0004 7C000000 		.4byte	.LBE4
+ 2945 0008 7E000000 		.4byte	.LBB7
+ 2946 000c 82000000 		.4byte	.LBE7
+ 2947 0010 00000000 		.4byte	0
+ 2948 0014 00000000 		.4byte	0
+ 2949 0018 00000000 		.4byte	.LFB123
+ 2950 001c 30000000 		.4byte	.LFE123
+ 2951 0020 00000000 		.4byte	.LFB124
+ 2952 0024 28000000 		.4byte	.LFE124
+ 2953 0028 00000000 		.4byte	.LFB125
+ 2954 002c 1C000000 		.4byte	.LFE125
+ 2955 0030 00000000 		.4byte	.LFB127
+ 2956 0034 30000000 		.4byte	.LFE127
+ 2957 0038 00000000 		.4byte	.LFB128
+ 2958 003c 2C000000 		.4byte	.LFE128
+ 2959 0040 00000000 		.4byte	.LFB129
+ 2960 0044 02000000 		.4byte	.LFE129
+ 2961 0048 00000000 		.4byte	.LFB126
+ 2962 004c D6000000 		.4byte	.LFE126
+ 2963 0050 00000000 		.4byte	0
+ 2964 0054 00000000 		.4byte	0
+ 2965              		.section	.debug_line,"",%progbits
+ 2966              	.Ldebug_line0:
+ 2967 0000 0D040000 		.section	.debug_str,"MS",%progbits,1
+ 2967      03007A01 
+ 2967      00000201 
+ 2967      FB0E0D00 
+ 2967      01010101 
+ 2968              	.LASF116:
+ 2969 0000 68706364 		.ascii	"hpcd\000"
+ 2969      00
+ 2970              	.LASF80:
+ 2971 0005 48414C5F 		.ascii	"HAL_PCD_STATE_BUSY\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 64
+
+
+ 2971      5043445F 
+ 2971      53544154 
+ 2971      455F4255 
+ 2971      535900
+ 2972              	.LASF107:
+ 2973 0018 53746174 		.ascii	"State\000"
+ 2973      6500
+ 2974              	.LASF131:
+ 2975 001e 48414C5F 		.ascii	"HAL_PCDEx_BCD_Callback\000"
+ 2975      50434445 
+ 2975      785F4243 
+ 2975      445F4361 
+ 2975      6C6C6261 
+ 2976              	.LASF21:
+ 2977 0035 45503352 		.ascii	"EP3R\000"
+ 2977      00
+ 2978              	.LASF17:
+ 2979 003a 45503152 		.ascii	"EP1R\000"
+ 2979      00
+ 2980              	.LASF119:
+ 2981 003f 55534278 		.ascii	"USBx\000"
+ 2981      00
+ 2982              	.LASF100:
+ 2983 0044 5043445F 		.ascii	"PCD_EPTypeDef\000"
+ 2983      45505479 
+ 2983      70654465 
+ 2983      6600
+ 2984              	.LASF71:
+ 2985 0052 74785F66 		.ascii	"tx_fifo_num\000"
+ 2985      69666F5F 
+ 2985      6E756D00 
+ 2986              	.LASF129:
+ 2987 005e 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\NFC-SPI\\Ukey-stm32l432k"
+ 2987      73657273 
+ 2987      5C797077 
+ 2987      616E5C44 
+ 2987      65736B74 
+ 2988 008c 622D6E66 		.ascii	"b-nfc-spi\000"
+ 2988      632D7370 
+ 2988      6900
+ 2989              	.LASF3:
+ 2990 0096 5F5F7569 		.ascii	"__uint8_t\000"
+ 2990      6E74385F 
+ 2990      7400
+ 2991              	.LASF48:
+ 2992 00a0 48414C5F 		.ascii	"HAL_BUSY\000"
+ 2992      42555359 
+ 2992      00
+ 2993              	.LASF65:
+ 2994 00a9 74797065 		.ascii	"type\000"
+ 2994      00
+ 2995              	.LASF104:
+ 2996 00ae 494E5F65 		.ascii	"IN_ep\000"
+ 2996      7000
+ 2997              	.LASF101:
+ 2998 00b4 496E7374 		.ascii	"Instance\000"
+ 2998      616E6365 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 65
+
+
+ 2998      00
+ 2999              	.LASF10:
+ 3000 00bd 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 3000      206C6F6E 
+ 3000      6720756E 
+ 3000      7369676E 
+ 3000      65642069 
+ 3001              	.LASF127:
+ 3002 00d4 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
+ 3002      43313720 
+ 3002      31302E33 
+ 3002      2E312032 
+ 3002      30323130 
+ 3003 0107 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
+ 3003      696E7465 
+ 3003      72776F72 
+ 3003      6B202D6D 
+ 3003      6370753D 
+ 3004 013a 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
+ 3004      202D6D66 
+ 3004      6C6F6174 
+ 3004      2D616269 
+ 3004      3D736F66 
+ 3005 016d 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
+ 3005      6174612D 
+ 3005      73656374 
+ 3005      696F6E73 
+ 3005      202D6666 
+ 3006              	.LASF93:
+ 3007 0192 5043445F 		.ascii	"PCD_BCD_STD_DOWNSTREAM_PORT\000"
+ 3007      4243445F 
+ 3007      5354445F 
+ 3007      444F574E 
+ 3007      53545245 
+ 3008              	.LASF78:
+ 3009 01ae 48414C5F 		.ascii	"HAL_PCD_STATE_READY\000"
+ 3009      5043445F 
+ 3009      53544154 
+ 3009      455F5245 
+ 3009      41445900 
+ 3010              	.LASF54:
+ 3011 01c2 6465765F 		.ascii	"dev_endpoints\000"
+ 3011      656E6470 
+ 3011      6F696E74 
+ 3011      7300
+ 3012              	.LASF23:
+ 3013 01d0 45503452 		.ascii	"EP4R\000"
+ 3013      00
+ 3014              	.LASF109:
+ 3015 01d5 53657475 		.ascii	"Setup\000"
+ 3015      7000
+ 3016              	.LASF9:
+ 3017 01db 6C6F6E67 		.ascii	"long long int\000"
+ 3017      206C6F6E 
+ 3017      6720696E 
+ 3017      7400
+ 3018              	.LASF0:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 66
+
+
+ 3019 01e9 7369676E 		.ascii	"signed char\000"
+ 3019      65642063 
+ 3019      68617200 
+ 3020              	.LASF19:
+ 3021 01f5 45503252 		.ascii	"EP2R\000"
+ 3021      00
+ 3022              	.LASF110:
+ 3023 01fa 4C504D5F 		.ascii	"LPM_State\000"
+ 3023      53746174 
+ 3023      6500
+ 3024              	.LASF33:
+ 3025 0204 49535452 		.ascii	"ISTR\000"
+ 3025      00
+ 3026              	.LASF53:
+ 3027 0209 48414C5F 		.ascii	"HAL_LockTypeDef\000"
+ 3027      4C6F636B 
+ 3027      54797065 
+ 3027      44656600 
+ 3028              	.LASF6:
+ 3029 0219 6C6F6E67 		.ascii	"long int\000"
+ 3029      20696E74 
+ 3029      00
+ 3030              	.LASF42:
+ 3031 0222 42434452 		.ascii	"BCDR\000"
+ 3031      00
+ 3032              	.LASF117:
+ 3033 0227 48414C5F 		.ascii	"HAL_PCDEx_DeActivateLPM\000"
+ 3033      50434445 
+ 3033      785F4465 
+ 3033      41637469 
+ 3033      76617465 
+ 3034              	.LASF90:
+ 3035 023f 5043445F 		.ascii	"PCD_LPM_MsgTypeDef\000"
+ 3035      4C504D5F 
+ 3035      4D736754 
+ 3035      79706544 
+ 3035      656600
+ 3036              	.LASF31:
+ 3037 0252 434E5452 		.ascii	"CNTR\000"
+ 3037      00
+ 3038              	.LASF128:
+ 3039 0257 73746D33 		.ascii	"stm32l432/lib/stm32l4xx_hal_pcd_ex.c\000"
+ 3039      326C3433 
+ 3039      322F6C69 
+ 3039      622F7374 
+ 3039      6D33326C 
+ 3040              	.LASF75:
+ 3041 027c 78666572 		.ascii	"xfer_count\000"
+ 3041      5F636F75 
+ 3041      6E7400
+ 3042              	.LASF13:
+ 3043 0287 75696E74 		.ascii	"uint16_t\000"
+ 3043      31365F74 
+ 3043      00
+ 3044              	.LASF70:
+ 3045 0290 646F7562 		.ascii	"doublebuffer\000"
+ 3045      6C656275 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 67
+
+
+ 3045      66666572 
+ 3045      00
+ 3046              	.LASF118:
+ 3047 029d 48414C5F 		.ascii	"HAL_PCDEx_ActivateLPM\000"
+ 3047      50434445 
+ 3047      785F4163 
+ 3047      74697661 
+ 3047      74654C50 
+ 3048              	.LASF106:
+ 3049 02b3 4C6F636B 		.ascii	"Lock\000"
+ 3049      00
+ 3050              	.LASF7:
+ 3051 02b8 5F5F7569 		.ascii	"__uint32_t\000"
+ 3051      6E743332 
+ 3051      5F7400
+ 3052              	.LASF134:
+ 3053 02c3 48414C5F 		.ascii	"HAL_PCDEx_DeActivateBCD\000"
+ 3053      50434445 
+ 3053      785F4465 
+ 3053      41637469 
+ 3053      76617465 
+ 3054              	.LASF64:
+ 3055 02db 69735F73 		.ascii	"is_stall\000"
+ 3055      74616C6C 
+ 3055      00
+ 3056              	.LASF57:
+ 3057 02e4 7068795F 		.ascii	"phy_itface\000"
+ 3057      69746661 
+ 3057      636500
+ 3058              	.LASF49:
+ 3059 02ef 48414C5F 		.ascii	"HAL_TIMEOUT\000"
+ 3059      54494D45 
+ 3059      4F555400 
+ 3060              	.LASF76:
+ 3061 02fb 5553425F 		.ascii	"USB_EPTypeDef\000"
+ 3061      45505479 
+ 3061      70654465 
+ 3061      6600
+ 3062              	.LASF38:
+ 3063 0309 42544142 		.ascii	"BTABLE\000"
+ 3063      4C4500
+ 3064              	.LASF11:
+ 3065 0310 756E7369 		.ascii	"unsigned int\000"
+ 3065      676E6564 
+ 3065      20696E74 
+ 3065      00
+ 3066              	.LASF29:
+ 3067 031d 45503752 		.ascii	"EP7R\000"
+ 3067      00
+ 3068              	.LASF83:
+ 3069 0322 4C504D5F 		.ascii	"LPM_L0\000"
+ 3069      4C3000
+ 3070              	.LASF84:
+ 3071 0329 4C504D5F 		.ascii	"LPM_L1\000"
+ 3071      4C3100
+ 3072              	.LASF85:
+ 3073 0330 4C504D5F 		.ascii	"LPM_L2\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 68
+
+
+ 3073      4C3200
+ 3074              	.LASF86:
+ 3075 0337 4C504D5F 		.ascii	"LPM_L3\000"
+ 3075      4C3300
+ 3076              	.LASF121:
+ 3077 033e 48414C5F 		.ascii	"HAL_PCDEx_ActivateBCD\000"
+ 3077      50434445 
+ 3077      785F4163 
+ 3077      74697661 
+ 3077      74654243 
+ 3078              	.LASF8:
+ 3079 0354 6C6F6E67 		.ascii	"long unsigned int\000"
+ 3079      20756E73 
+ 3079      69676E65 
+ 3079      6420696E 
+ 3079      7400
+ 3080              	.LASF46:
+ 3081 0366 48414C5F 		.ascii	"HAL_OK\000"
+ 3081      4F4B00
+ 3082              	.LASF94:
+ 3083 036d 5043445F 		.ascii	"PCD_BCD_CHARGING_DOWNSTREAM_PORT\000"
+ 3083      4243445F 
+ 3083      43484152 
+ 3083      47494E47 
+ 3083      5F444F57 
+ 3084              	.LASF40:
+ 3085 038e 4C504D43 		.ascii	"LPMCSR\000"
+ 3085      535200
+ 3086              	.LASF5:
+ 3087 0395 73686F72 		.ascii	"short unsigned int\000"
+ 3087      7420756E 
+ 3087      7369676E 
+ 3087      65642069 
+ 3087      6E7400
+ 3088              	.LASF87:
+ 3089 03a8 5043445F 		.ascii	"PCD_LPM_StateTypeDef\000"
+ 3089      4C504D5F 
+ 3089      53746174 
+ 3089      65547970 
+ 3089      65446566 
+ 3090              	.LASF92:
+ 3091 03bd 5043445F 		.ascii	"PCD_BCD_CONTACT_DETECTION\000"
+ 3091      4243445F 
+ 3091      434F4E54 
+ 3091      4143545F 
+ 3091      44455445 
+ 3092              	.LASF108:
+ 3093 03d7 4572726F 		.ascii	"ErrorCode\000"
+ 3093      72436F64 
+ 3093      6500
+ 3094              	.LASF82:
+ 3095 03e1 5043445F 		.ascii	"PCD_StateTypeDef\000"
+ 3095      53746174 
+ 3095      65547970 
+ 3095      65446566 
+ 3095      00
+ 3096              	.LASF50:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 69
+
+
+ 3097 03f2 48414C5F 		.ascii	"HAL_StatusTypeDef\000"
+ 3097      53746174 
+ 3097      75735479 
+ 3097      70654465 
+ 3097      6600
+ 3098              	.LASF91:
+ 3099 0404 5043445F 		.ascii	"PCD_BCD_ERROR\000"
+ 3099      4243445F 
+ 3099      4552524F 
+ 3099      5200
+ 3100              	.LASF95:
+ 3101 0412 5043445F 		.ascii	"PCD_BCD_DEDICATED_CHARGING_PORT\000"
+ 3101      4243445F 
+ 3101      44454449 
+ 3101      43415445 
+ 3101      445F4348 
+ 3102              	.LASF124:
+ 3103 0432 65705F6B 		.ascii	"ep_kind\000"
+ 3103      696E6400 
+ 3104              	.LASF74:
+ 3105 043a 78666572 		.ascii	"xfer_len\000"
+ 3105      5F6C656E 
+ 3105      00
+ 3106              	.LASF89:
+ 3107 0443 5043445F 		.ascii	"PCD_LPM_L1_ACTIVE\000"
+ 3107      4C504D5F 
+ 3107      4C315F41 
+ 3107      43544956 
+ 3107      4500
+ 3108              	.LASF125:
+ 3109 0455 48414C5F 		.ascii	"HAL_GetTick\000"
+ 3109      47657454 
+ 3109      69636B00 
+ 3110              	.LASF68:
+ 3111 0461 706D6161 		.ascii	"pmaaddr0\000"
+ 3111      64647230 
+ 3111      00
+ 3112              	.LASF52:
+ 3113 046a 48414C5F 		.ascii	"HAL_LOCKED\000"
+ 3113      4C4F434B 
+ 3113      454400
+ 3114              	.LASF69:
+ 3115 0475 706D6161 		.ascii	"pmaaddr1\000"
+ 3115      64647231 
+ 3115      00
+ 3116              	.LASF25:
+ 3117 047e 45503552 		.ascii	"EP5R\000"
+ 3117      00
+ 3118              	.LASF115:
+ 3119 0483 5043445F 		.ascii	"PCD_HandleTypeDef\000"
+ 3119      48616E64 
+ 3119      6C655479 
+ 3119      70654465 
+ 3119      6600
+ 3120              	.LASF102:
+ 3121 0495 496E6974 		.ascii	"Init\000"
+ 3121      00
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 70
+
+
+ 3122              	.LASF72:
+ 3123 049a 6D617870 		.ascii	"maxpacket\000"
+ 3123      61636B65 
+ 3123      7400
+ 3124              	.LASF16:
+ 3125 04a4 52455345 		.ascii	"RESERVED0\000"
+ 3125      52564544 
+ 3125      3000
+ 3126              	.LASF18:
+ 3127 04ae 52455345 		.ascii	"RESERVED1\000"
+ 3127      52564544 
+ 3127      3100
+ 3128              	.LASF20:
+ 3129 04b8 52455345 		.ascii	"RESERVED2\000"
+ 3129      52564544 
+ 3129      3200
+ 3130              	.LASF98:
+ 3131 04c2 5043445F 		.ascii	"PCD_TypeDef\000"
+ 3131      54797065 
+ 3131      44656600 
+ 3132              	.LASF24:
+ 3133 04ce 52455345 		.ascii	"RESERVED4\000"
+ 3133      52564544 
+ 3133      3400
+ 3134              	.LASF26:
+ 3135 04d8 52455345 		.ascii	"RESERVED5\000"
+ 3135      52564544 
+ 3135      3500
+ 3136              	.LASF28:
+ 3137 04e2 52455345 		.ascii	"RESERVED6\000"
+ 3137      52564544 
+ 3137      3600
+ 3138              	.LASF30:
+ 3139 04ec 52455345 		.ascii	"RESERVED7\000"
+ 3139      52564544 
+ 3139      3700
+ 3140              	.LASF32:
+ 3141 04f6 52455345 		.ascii	"RESERVED8\000"
+ 3141      52564544 
+ 3141      3800
+ 3142              	.LASF34:
+ 3143 0500 52455345 		.ascii	"RESERVED9\000"
+ 3143      52564544 
+ 3143      3900
+ 3144              	.LASF63:
+ 3145 050a 69735F69 		.ascii	"is_in\000"
+ 3145      6E00
+ 3146              	.LASF1:
+ 3147 0510 756E7369 		.ascii	"unsigned char\000"
+ 3147      676E6564 
+ 3147      20636861 
+ 3147      7200
+ 3148              	.LASF39:
+ 3149 051e 52455345 		.ascii	"RESERVEDC\000"
+ 3149      52564544 
+ 3149      4300
+ 3150              	.LASF41:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 71
+
+
+ 3151 0528 52455345 		.ascii	"RESERVEDD\000"
+ 3151      52564544 
+ 3151      4400
+ 3152              	.LASF43:
+ 3153 0532 52455345 		.ascii	"RESERVEDE\000"
+ 3153      52564544 
+ 3153      4500
+ 3154              	.LASF112:
+ 3155 053c 6C706D5F 		.ascii	"lpm_active\000"
+ 3155      61637469 
+ 3155      766500
+ 3156              	.LASF2:
+ 3157 0547 73686F72 		.ascii	"short int\000"
+ 3157      7420696E 
+ 3157      7400
+ 3158              	.LASF27:
+ 3159 0551 45503652 		.ascii	"EP6R\000"
+ 3159      00
+ 3160              	.LASF120:
+ 3161 0556 7469636B 		.ascii	"tickstart\000"
+ 3161      73746172 
+ 3161      7400
+ 3162              	.LASF133:
+ 3163 0560 48414C5F 		.ascii	"HAL_PCDEx_BCD_VBUSDetect\000"
+ 3163      50434445 
+ 3163      785F4243 
+ 3163      445F5642 
+ 3163      55534465 
+ 3164              	.LASF66:
+ 3165 0579 64617461 		.ascii	"data_pid_start\000"
+ 3165      5F706964 
+ 3165      5F737461 
+ 3165      727400
+ 3166              	.LASF99:
+ 3167 0588 5043445F 		.ascii	"PCD_InitTypeDef\000"
+ 3167      496E6974 
+ 3167      54797065 
+ 3167      44656600 
+ 3168              	.LASF103:
+ 3169 0598 5553425F 		.ascii	"USB_Address\000"
+ 3169      41646472 
+ 3169      65737300 
+ 3170              	.LASF62:
+ 3171 05a4 5553425F 		.ascii	"USB_CfgTypeDef\000"
+ 3171      43666754 
+ 3171      79706544 
+ 3171      656600
+ 3172              	.LASF96:
+ 3173 05b3 5043445F 		.ascii	"PCD_BCD_DISCOVERY_COMPLETED\000"
+ 3173      4243445F 
+ 3173      44495343 
+ 3173      4F564552 
+ 3173      595F434F 
+ 3174              	.LASF61:
+ 3175 05cf 62617474 		.ascii	"battery_charging_enable\000"
+ 3175      6572795F 
+ 3175      63686172 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 72
+
+
+ 3175      67696E67 
+ 3175      5F656E61 
+ 3176              	.LASF22:
+ 3177 05e7 52455345 		.ascii	"RESERVED3\000"
+ 3177      52564544 
+ 3177      3300
+ 3178              	.LASF130:
+ 3179 05f1 5F5F5043 		.ascii	"__PCD_HandleTypeDef\000"
+ 3179      445F4861 
+ 3179      6E646C65 
+ 3179      54797065 
+ 3179      44656600 
+ 3180              	.LASF47:
+ 3181 0605 48414C5F 		.ascii	"HAL_ERROR\000"
+ 3181      4552524F 
+ 3181      5200
+ 3182              	.LASF45:
+ 3183 060f 6C6F6E67 		.ascii	"long double\000"
+ 3183      20646F75 
+ 3183      626C6500 
+ 3184              	.LASF4:
+ 3185 061b 5F5F7569 		.ascii	"__uint16_t\000"
+ 3185      6E743136 
+ 3185      5F7400
+ 3186              	.LASF126:
+ 3187 0626 48414C5F 		.ascii	"HAL_Delay\000"
+ 3187      44656C61 
+ 3187      7900
+ 3188              	.LASF35:
+ 3189 0630 52455345 		.ascii	"RESERVEDA\000"
+ 3189      52564544 
+ 3189      4100
+ 3190              	.LASF37:
+ 3191 063a 52455345 		.ascii	"RESERVEDB\000"
+ 3191      52564544 
+ 3191      4200
+ 3192              	.LASF88:
+ 3193 0644 5043445F 		.ascii	"PCD_LPM_L0_ACTIVE\000"
+ 3193      4C504D5F 
+ 3193      4C305F41 
+ 3193      43544956 
+ 3193      4500
+ 3194              	.LASF105:
+ 3195 0656 4F55545F 		.ascii	"OUT_ep\000"
+ 3195      657000
+ 3196              	.LASF111:
+ 3197 065d 4245534C 		.ascii	"BESL\000"
+ 3197      00
+ 3198              	.LASF123:
+ 3199 0662 65705F61 		.ascii	"ep_addr\000"
+ 3199      64647200 
+ 3200              	.LASF56:
+ 3201 066a 6570305F 		.ascii	"ep0_mps\000"
+ 3201      6D707300 
+ 3202              	.LASF114:
+ 3203 0672 70446174 		.ascii	"pData\000"
+ 3203      6100
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 73
+
+
+ 3204              	.LASF132:
+ 3205 0678 48414C5F 		.ascii	"HAL_PCDEx_LPM_Callback\000"
+ 3205      50434445 
+ 3205      785F4C50 
+ 3205      4D5F4361 
+ 3205      6C6C6261 
+ 3206              	.LASF36:
+ 3207 068f 44414444 		.ascii	"DADDR\000"
+ 3207      5200
+ 3208              	.LASF73:
+ 3209 0695 78666572 		.ascii	"xfer_buff\000"
+ 3209      5F627566 
+ 3209      6600
+ 3210              	.LASF14:
+ 3211 069f 75696E74 		.ascii	"uint32_t\000"
+ 3211      33325F74 
+ 3211      00
+ 3212              	.LASF122:
+ 3213 06a8 48414C5F 		.ascii	"HAL_PCDEx_PMAConfig\000"
+ 3213      50434445 
+ 3213      785F504D 
+ 3213      41436F6E 
+ 3213      66696700 
+ 3214              	.LASF58:
+ 3215 06bc 536F665F 		.ascii	"Sof_enable\000"
+ 3215      656E6162 
+ 3215      6C6500
+ 3216              	.LASF79:
+ 3217 06c7 48414C5F 		.ascii	"HAL_PCD_STATE_ERROR\000"
+ 3217      5043445F 
+ 3217      53544154 
+ 3217      455F4552 
+ 3217      524F5200 
+ 3218              	.LASF15:
+ 3219 06db 45503052 		.ascii	"EP0R\000"
+ 3219      00
+ 3220              	.LASF60:
+ 3221 06e0 6C706D5F 		.ascii	"lpm_enable\000"
+ 3221      656E6162 
+ 3221      6C6500
+ 3222              	.LASF81:
+ 3223 06eb 48414C5F 		.ascii	"HAL_PCD_STATE_TIMEOUT\000"
+ 3223      5043445F 
+ 3223      53544154 
+ 3223      455F5449 
+ 3223      4D454F55 
+ 3224              	.LASF12:
+ 3225 0701 75696E74 		.ascii	"uint8_t\000"
+ 3225      385F7400 
+ 3226              	.LASF67:
+ 3227 0709 706D6161 		.ascii	"pmaadress\000"
+ 3227      64726573 
+ 3227      7300
+ 3228              	.LASF97:
+ 3229 0713 5043445F 		.ascii	"PCD_BCD_MsgTypeDef\000"
+ 3229      4243445F 
+ 3229      4D736754 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 74
+
+
+ 3229      79706544 
+ 3229      656600
+ 3230              	.LASF55:
+ 3231 0726 73706565 		.ascii	"speed\000"
+ 3231      6400
+ 3232              	.LASF51:
+ 3233 072c 48414C5F 		.ascii	"HAL_UNLOCKED\000"
+ 3233      554E4C4F 
+ 3233      434B4544 
+ 3233      00
+ 3234              	.LASF44:
+ 3235 0739 5553425F 		.ascii	"USB_TypeDef\000"
+ 3235      54797065 
+ 3235      44656600 
+ 3236              	.LASF113:
+ 3237 0745 62617474 		.ascii	"battery_charging_active\000"
+ 3237      6572795F 
+ 3237      63686172 
+ 3237      67696E67 
+ 3237      5F616374 
+ 3238              	.LASF59:
+ 3239 075d 6C6F775F 		.ascii	"low_power_enable\000"
+ 3239      706F7765 
+ 3239      725F656E 
+ 3239      61626C65 
+ 3239      00
+ 3240              	.LASF77:
+ 3241 076e 48414C5F 		.ascii	"HAL_PCD_STATE_RESET\000"
+ 3241      5043445F 
+ 3241      53544154 
+ 3241      455F5245 
+ 3241      53455400 
+ 3242              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s 			page 75
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32l4xx_hal_pcd_ex.c
+C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s:18     .text.HAL_PCDEx_PMAConfig:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s:25     .text.HAL_PCDEx_PMAConfig:00000000 HAL_PCDEx_PMAConfig
+C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s:100    .text.HAL_PCDEx_ActivateBCD:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s:107    .text.HAL_PCDEx_ActivateBCD:00000000 HAL_PCDEx_ActivateBCD
+C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s:146    .text.HAL_PCDEx_DeActivateBCD:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s:153    .text.HAL_PCDEx_DeActivateBCD:00000000 HAL_PCDEx_DeActivateBCD
+C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s:189    .text.HAL_PCDEx_ActivateLPM:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s:196    .text.HAL_PCDEx_ActivateLPM:00000000 HAL_PCDEx_ActivateLPM
+C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s:253    .text.HAL_PCDEx_DeActivateLPM:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s:260    .text.HAL_PCDEx_DeActivateLPM:00000000 HAL_PCDEx_DeActivateLPM
+C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s:303    .text.HAL_PCDEx_LPM_Callback:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s:310    .text.HAL_PCDEx_LPM_Callback:00000000 HAL_PCDEx_LPM_Callback
+C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s:326    .text.HAL_PCDEx_BCD_Callback:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s:333    .text.HAL_PCDEx_BCD_Callback:00000000 HAL_PCDEx_BCD_Callback
+C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s:344    .text.HAL_PCDEx_BCD_VBUSDetect:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccIA25Md.s:351    .text.HAL_PCDEx_BCD_VBUSDetect:00000000 HAL_PCDEx_BCD_VBUSDetect
+
+UNDEFINED SYMBOLS
+HAL_GetTick
+HAL_Delay

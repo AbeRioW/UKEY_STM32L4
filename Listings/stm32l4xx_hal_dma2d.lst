@@ -1,0 +1,509 @@
+ARM GAS  C:\Users\test\AppData\Local\Temp\cc0L0J8q.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 6
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"stm32l4xx_hal_dma2d.c"
+  12              		.text
+  13              	.Ltext0:
+  14              		.cfi_sections	.debug_frame
+  15              	.Letext0:
+  16              		.file 1 "c:\\keil_v5\\arm\\gcc\\8 2019-q3-update\\arm-none-eabi\\include\\machine\\_default_types.
+  17              		.file 2 "c:\\keil_v5\\arm\\gcc\\8 2019-q3-update\\arm-none-eabi\\include\\sys\\_stdint.h"
+  18              		.file 3 "./targets/stm32l432/src/cmsis/core_cm4.h"
+  19              		.file 4 "./targets/stm32l432/src/cmsis/system_stm32l4xx.h"
+  20              		.file 5 "targets/stm32l432/lib/stm32l4xx_hal.h"
+  21              		.section	.debug_info,"",%progbits
+  22              	.Ldebug_info0:
+  23 0000 58010000 		.4byte	0x158
+  24 0004 0200     		.2byte	0x2
+  25 0006 00000000 		.4byte	.Ldebug_abbrev0
+  26 000a 04       		.byte	0x4
+  27 000b 01       		.uleb128 0x1
+  28 000c 47000000 		.4byte	.LASF22
+  29 0010 0C       		.byte	0xc
+  30 0011 D3010000 		.4byte	.LASF23
+  31 0015 69010000 		.4byte	.LASF24
+  32 0019 00000000 		.4byte	.Ldebug_line0
+  33 001d 02       		.uleb128 0x2
+  34 001e 01       		.byte	0x1
+  35 001f 06       		.byte	0x6
+  36 0020 15020000 		.4byte	.LASF0
+  37 0024 03       		.uleb128 0x3
+  38 0025 5F010000 		.4byte	.LASF4
+  39 0029 01       		.byte	0x1
+  40 002a 2B       		.byte	0x2b
+  41 002b 18       		.byte	0x18
+  42 002c 30000000 		.4byte	0x30
+  43 0030 02       		.uleb128 0x2
+  44 0031 01       		.byte	0x1
+  45 0032 08       		.byte	0x8
+  46 0033 9E010000 		.4byte	.LASF1
+  47 0037 02       		.uleb128 0x2
+  48 0038 02       		.byte	0x2
+  49 0039 05       		.byte	0x5
+  50 003a 37020000 		.4byte	.LASF2
+  51 003e 02       		.uleb128 0x2
+  52 003f 02       		.byte	0x2
+  53 0040 07       		.byte	0x7
+  54 0041 0E000000 		.4byte	.LASF3
+  55 0045 03       		.uleb128 0x3
+  56 0046 21020000 		.4byte	.LASF5
+  57 004a 01       		.byte	0x1
+ARM GAS  C:\Users\test\AppData\Local\Temp\cc0L0J8q.s 			page 2
+
+
+  58 004b 4D       		.byte	0x4d
+  59 004c 18       		.byte	0x18
+  60 004d 51000000 		.4byte	0x51
+  61 0051 02       		.uleb128 0x2
+  62 0052 04       		.byte	0x4
+  63 0053 05       		.byte	0x5
+  64 0054 FF010000 		.4byte	.LASF6
+  65 0058 03       		.uleb128 0x3
+  66 0059 3C000000 		.4byte	.LASF7
+  67 005d 01       		.byte	0x1
+  68 005e 4F       		.byte	0x4f
+  69 005f 19       		.byte	0x19
+  70 0060 64000000 		.4byte	0x64
+  71 0064 02       		.uleb128 0x2
+  72 0065 04       		.byte	0x4
+  73 0066 07       		.byte	0x7
+  74 0067 28010000 		.4byte	.LASF8
+  75 006b 02       		.uleb128 0x2
+  76 006c 08       		.byte	0x8
+  77 006d 05       		.byte	0x5
+  78 006e 00000000 		.4byte	.LASF9
+  79 0072 02       		.uleb128 0x2
+  80 0073 08       		.byte	0x8
+  81 0074 07       		.byte	0x7
+  82 0075 48010000 		.4byte	.LASF10
+  83 0079 04       		.uleb128 0x4
+  84 007a 04       		.byte	0x4
+  85 007b 05       		.byte	0x5
+  86 007c 696E7400 		.ascii	"int\000"
+  87 0080 02       		.uleb128 0x2
+  88 0081 04       		.byte	0x4
+  89 0082 07       		.byte	0x7
+  90 0083 21000000 		.4byte	.LASF11
+  91 0087 03       		.uleb128 0x3
+  92 0088 96010000 		.4byte	.LASF12
+  93 008c 02       		.byte	0x2
+  94 008d 18       		.byte	0x18
+  95 008e 13       		.byte	0x13
+  96 008f 24000000 		.4byte	0x24
+  97 0093 05       		.uleb128 0x5
+  98 0094 87000000 		.4byte	0x87
+  99 0098 03       		.uleb128 0x3
+ 100 0099 41020000 		.4byte	.LASF13
+ 101 009d 02       		.byte	0x2
+ 102 009e 2C       		.byte	0x2c
+ 103 009f 13       		.byte	0x13
+ 104 00a0 45000000 		.4byte	0x45
+ 105 00a4 06       		.uleb128 0x6
+ 106 00a5 98000000 		.4byte	0x98
+ 107 00a9 03       		.uleb128 0x3
+ 108 00aa AC010000 		.4byte	.LASF14
+ 109 00ae 02       		.byte	0x2
+ 110 00af 30       		.byte	0x30
+ 111 00b0 14       		.byte	0x14
+ 112 00b1 58000000 		.4byte	0x58
+ 113 00b5 06       		.uleb128 0x6
+ 114 00b6 A9000000 		.4byte	0xa9
+ARM GAS  C:\Users\test\AppData\Local\Temp\cc0L0J8q.s 			page 3
+
+
+ 115 00ba 05       		.uleb128 0x5
+ 116 00bb A9000000 		.4byte	0xa9
+ 117 00bf 07       		.uleb128 0x7
+ 118 00c0 08020000 		.4byte	.LASF15
+ 119 00c4 03       		.byte	0x3
+ 120 00c5 4407     		.2byte	0x744
+ 121 00c7 19       		.byte	0x19
+ 122 00c8 A4000000 		.4byte	0xa4
+ 123 00cc 01       		.byte	0x1
+ 124 00cd 01       		.byte	0x1
+ 125 00ce 08       		.uleb128 0x8
+ 126 00cf B5010000 		.4byte	.LASF16
+ 127 00d3 04       		.byte	0x4
+ 128 00d4 4A       		.byte	0x4a
+ 129 00d5 11       		.byte	0x11
+ 130 00d6 A9000000 		.4byte	0xa9
+ 131 00da 01       		.byte	0x1
+ 132 00db 01       		.byte	0x1
+ 133 00dc 09       		.uleb128 0x9
+ 134 00dd 93000000 		.4byte	0x93
+ 135 00e1 EC000000 		.4byte	0xec
+ 136 00e5 0A       		.uleb128 0xa
+ 137 00e6 80000000 		.4byte	0x80
+ 138 00ea 0F       		.byte	0xf
+ 139 00eb 00       		.byte	0
+ 140 00ec 05       		.uleb128 0x5
+ 141 00ed DC000000 		.4byte	0xdc
+ 142 00f1 08       		.uleb128 0x8
+ 143 00f2 3A010000 		.4byte	.LASF17
+ 144 00f6 04       		.byte	0x4
+ 145 00f7 4C       		.byte	0x4c
+ 146 00f8 17       		.byte	0x17
+ 147 00f9 EC000000 		.4byte	0xec
+ 148 00fd 01       		.byte	0x1
+ 149 00fe 01       		.byte	0x1
+ 150 00ff 09       		.uleb128 0x9
+ 151 0100 93000000 		.4byte	0x93
+ 152 0104 0F010000 		.4byte	0x10f
+ 153 0108 0A       		.uleb128 0xa
+ 154 0109 80000000 		.4byte	0x80
+ 155 010d 07       		.byte	0x7
+ 156 010e 00       		.byte	0
+ 157 010f 05       		.uleb128 0x5
+ 158 0110 FF000000 		.4byte	0xff
+ 159 0114 08       		.uleb128 0x8
+ 160 0115 C5010000 		.4byte	.LASF18
+ 161 0119 04       		.byte	0x4
+ 162 011a 4D       		.byte	0x4d
+ 163 011b 17       		.byte	0x17
+ 164 011c 0F010000 		.4byte	0x10f
+ 165 0120 01       		.byte	0x1
+ 166 0121 01       		.byte	0x1
+ 167 0122 09       		.uleb128 0x9
+ 168 0123 BA000000 		.4byte	0xba
+ 169 0127 32010000 		.4byte	0x132
+ 170 012b 0A       		.uleb128 0xa
+ 171 012c 80000000 		.4byte	0x80
+ARM GAS  C:\Users\test\AppData\Local\Temp\cc0L0J8q.s 			page 4
+
+
+ 172 0130 0B       		.byte	0xb
+ 173 0131 00       		.byte	0
+ 174 0132 05       		.uleb128 0x5
+ 175 0133 22010000 		.4byte	0x122
+ 176 0137 08       		.uleb128 0x8
+ 177 0138 2E000000 		.4byte	.LASF19
+ 178 013c 04       		.byte	0x4
+ 179 013d 4E       		.byte	0x4e
+ 180 013e 17       		.byte	0x17
+ 181 013f 32010000 		.4byte	0x132
+ 182 0143 01       		.byte	0x1
+ 183 0144 01       		.byte	0x1
+ 184 0145 02       		.uleb128 0x2
+ 185 0146 08       		.byte	0x8
+ 186 0147 04       		.byte	0x4
+ 187 0148 2B020000 		.4byte	.LASF20
+ 188 014c 07       		.uleb128 0x7
+ 189 014d 21010000 		.4byte	.LASF21
+ 190 0151 05       		.byte	0x5
+ 191 0152 3E02     		.2byte	0x23e
+ 192 0154 16       		.byte	0x16
+ 193 0155 B5000000 		.4byte	0xb5
+ 194 0159 01       		.byte	0x1
+ 195 015a 01       		.byte	0x1
+ 196 015b 00       		.byte	0
+ 197              		.section	.debug_abbrev,"",%progbits
+ 198              	.Ldebug_abbrev0:
+ 199 0000 01       		.uleb128 0x1
+ 200 0001 11       		.uleb128 0x11
+ 201 0002 01       		.byte	0x1
+ 202 0003 25       		.uleb128 0x25
+ 203 0004 0E       		.uleb128 0xe
+ 204 0005 13       		.uleb128 0x13
+ 205 0006 0B       		.uleb128 0xb
+ 206 0007 03       		.uleb128 0x3
+ 207 0008 0E       		.uleb128 0xe
+ 208 0009 1B       		.uleb128 0x1b
+ 209 000a 0E       		.uleb128 0xe
+ 210 000b 10       		.uleb128 0x10
+ 211 000c 06       		.uleb128 0x6
+ 212 000d 00       		.byte	0
+ 213 000e 00       		.byte	0
+ 214 000f 02       		.uleb128 0x2
+ 215 0010 24       		.uleb128 0x24
+ 216 0011 00       		.byte	0
+ 217 0012 0B       		.uleb128 0xb
+ 218 0013 0B       		.uleb128 0xb
+ 219 0014 3E       		.uleb128 0x3e
+ 220 0015 0B       		.uleb128 0xb
+ 221 0016 03       		.uleb128 0x3
+ 222 0017 0E       		.uleb128 0xe
+ 223 0018 00       		.byte	0
+ 224 0019 00       		.byte	0
+ 225 001a 03       		.uleb128 0x3
+ 226 001b 16       		.uleb128 0x16
+ 227 001c 00       		.byte	0
+ 228 001d 03       		.uleb128 0x3
+ARM GAS  C:\Users\test\AppData\Local\Temp\cc0L0J8q.s 			page 5
+
+
+ 229 001e 0E       		.uleb128 0xe
+ 230 001f 3A       		.uleb128 0x3a
+ 231 0020 0B       		.uleb128 0xb
+ 232 0021 3B       		.uleb128 0x3b
+ 233 0022 0B       		.uleb128 0xb
+ 234 0023 39       		.uleb128 0x39
+ 235 0024 0B       		.uleb128 0xb
+ 236 0025 49       		.uleb128 0x49
+ 237 0026 13       		.uleb128 0x13
+ 238 0027 00       		.byte	0
+ 239 0028 00       		.byte	0
+ 240 0029 04       		.uleb128 0x4
+ 241 002a 24       		.uleb128 0x24
+ 242 002b 00       		.byte	0
+ 243 002c 0B       		.uleb128 0xb
+ 244 002d 0B       		.uleb128 0xb
+ 245 002e 3E       		.uleb128 0x3e
+ 246 002f 0B       		.uleb128 0xb
+ 247 0030 03       		.uleb128 0x3
+ 248 0031 08       		.uleb128 0x8
+ 249 0032 00       		.byte	0
+ 250 0033 00       		.byte	0
+ 251 0034 05       		.uleb128 0x5
+ 252 0035 26       		.uleb128 0x26
+ 253 0036 00       		.byte	0
+ 254 0037 49       		.uleb128 0x49
+ 255 0038 13       		.uleb128 0x13
+ 256 0039 00       		.byte	0
+ 257 003a 00       		.byte	0
+ 258 003b 06       		.uleb128 0x6
+ 259 003c 35       		.uleb128 0x35
+ 260 003d 00       		.byte	0
+ 261 003e 49       		.uleb128 0x49
+ 262 003f 13       		.uleb128 0x13
+ 263 0040 00       		.byte	0
+ 264 0041 00       		.byte	0
+ 265 0042 07       		.uleb128 0x7
+ 266 0043 34       		.uleb128 0x34
+ 267 0044 00       		.byte	0
+ 268 0045 03       		.uleb128 0x3
+ 269 0046 0E       		.uleb128 0xe
+ 270 0047 3A       		.uleb128 0x3a
+ 271 0048 0B       		.uleb128 0xb
+ 272 0049 3B       		.uleb128 0x3b
+ 273 004a 05       		.uleb128 0x5
+ 274 004b 39       		.uleb128 0x39
+ 275 004c 0B       		.uleb128 0xb
+ 276 004d 49       		.uleb128 0x49
+ 277 004e 13       		.uleb128 0x13
+ 278 004f 3F       		.uleb128 0x3f
+ 279 0050 0C       		.uleb128 0xc
+ 280 0051 3C       		.uleb128 0x3c
+ 281 0052 0C       		.uleb128 0xc
+ 282 0053 00       		.byte	0
+ 283 0054 00       		.byte	0
+ 284 0055 08       		.uleb128 0x8
+ 285 0056 34       		.uleb128 0x34
+ARM GAS  C:\Users\test\AppData\Local\Temp\cc0L0J8q.s 			page 6
+
+
+ 286 0057 00       		.byte	0
+ 287 0058 03       		.uleb128 0x3
+ 288 0059 0E       		.uleb128 0xe
+ 289 005a 3A       		.uleb128 0x3a
+ 290 005b 0B       		.uleb128 0xb
+ 291 005c 3B       		.uleb128 0x3b
+ 292 005d 0B       		.uleb128 0xb
+ 293 005e 39       		.uleb128 0x39
+ 294 005f 0B       		.uleb128 0xb
+ 295 0060 49       		.uleb128 0x49
+ 296 0061 13       		.uleb128 0x13
+ 297 0062 3F       		.uleb128 0x3f
+ 298 0063 0C       		.uleb128 0xc
+ 299 0064 3C       		.uleb128 0x3c
+ 300 0065 0C       		.uleb128 0xc
+ 301 0066 00       		.byte	0
+ 302 0067 00       		.byte	0
+ 303 0068 09       		.uleb128 0x9
+ 304 0069 01       		.uleb128 0x1
+ 305 006a 01       		.byte	0x1
+ 306 006b 49       		.uleb128 0x49
+ 307 006c 13       		.uleb128 0x13
+ 308 006d 01       		.uleb128 0x1
+ 309 006e 13       		.uleb128 0x13
+ 310 006f 00       		.byte	0
+ 311 0070 00       		.byte	0
+ 312 0071 0A       		.uleb128 0xa
+ 313 0072 21       		.uleb128 0x21
+ 314 0073 00       		.byte	0
+ 315 0074 49       		.uleb128 0x49
+ 316 0075 13       		.uleb128 0x13
+ 317 0076 2F       		.uleb128 0x2f
+ 318 0077 0B       		.uleb128 0xb
+ 319 0078 00       		.byte	0
+ 320 0079 00       		.byte	0
+ 321 007a 00       		.byte	0
+ 322              		.section	.debug_aranges,"",%progbits
+ 323 0000 14000000 		.4byte	0x14
+ 324 0004 0200     		.2byte	0x2
+ 325 0006 00000000 		.4byte	.Ldebug_info0
+ 326 000a 04       		.byte	0x4
+ 327 000b 00       		.byte	0
+ 328 000c 0000     		.2byte	0
+ 329 000e 0000     		.2byte	0
+ 330 0010 00000000 		.4byte	0
+ 331 0014 00000000 		.4byte	0
+ 332              		.section	.debug_line,"",%progbits
+ 333              	.Ldebug_line0:
+ 334 0000 25010000 		.section	.debug_str,"MS",%progbits,1
+ 334      03001F01 
+ 334      00000201 
+ 334      FB0E0D00 
+ 334      01010101 
+ 335              	.LASF9:
+ 336 0000 6C6F6E67 		.ascii	"long long int\000"
+ 336      206C6F6E 
+ 336      6720696E 
+ARM GAS  C:\Users\test\AppData\Local\Temp\cc0L0J8q.s 			page 7
+
+
+ 336      7400
+ 337              	.LASF3:
+ 338 000e 73686F72 		.ascii	"short unsigned int\000"
+ 338      7420756E 
+ 338      7369676E 
+ 338      65642069 
+ 338      6E7400
+ 339              	.LASF11:
+ 340 0021 756E7369 		.ascii	"unsigned int\000"
+ 340      676E6564 
+ 340      20696E74 
+ 340      00
+ 341              	.LASF19:
+ 342 002e 4D534952 		.ascii	"MSIRangeTable\000"
+ 342      616E6765 
+ 342      5461626C 
+ 342      6500
+ 343              	.LASF7:
+ 344 003c 5F5F7569 		.ascii	"__uint32_t\000"
+ 344      6E743332 
+ 344      5F7400
+ 345              	.LASF22:
+ 346 0047 474E5520 		.ascii	"GNU C17 8.3.1 20190703 (release) [gcc-8-branch revi"
+ 346      43313720 
+ 346      382E332E 
+ 346      31203230 
+ 346      31393037 
+ 347 007a 73696F6E 		.ascii	"sion 273027] -mcpu=cortex-m4 -mapcs-frame -mthumb-i"
+ 347      20323733 
+ 347      3032375D 
+ 347      202D6D63 
+ 347      70753D63 
+ 348 00ad 6E746572 		.ascii	"nterwork -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -"
+ 348      776F726B 
+ 348      202D6D63 
+ 348      70753D63 
+ 348      6F727465 
+ 349 00e0 6D617263 		.ascii	"march=armv7e-m -gdwarf-2 -O0 -fdata-sections -ffunc"
+ 349      683D6172 
+ 349      6D763765 
+ 349      2D6D202D 
+ 349      67647761 
+ 350 0113 74696F6E 		.ascii	"tion-sections\000"
+ 350      2D736563 
+ 350      74696F6E 
+ 350      7300
+ 351              	.LASF21:
+ 352 0121 75775469 		.ascii	"uwTick\000"
+ 352      636B00
+ 353              	.LASF8:
+ 354 0128 6C6F6E67 		.ascii	"long unsigned int\000"
+ 354      20756E73 
+ 354      69676E65 
+ 354      6420696E 
+ 354      7400
+ 355              	.LASF17:
+ 356 013a 41484250 		.ascii	"AHBPrescTable\000"
+ARM GAS  C:\Users\test\AppData\Local\Temp\cc0L0J8q.s 			page 8
+
+
+ 356      72657363 
+ 356      5461626C 
+ 356      6500
+ 357              	.LASF10:
+ 358 0148 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 358      206C6F6E 
+ 358      6720756E 
+ 358      7369676E 
+ 358      65642069 
+ 359              	.LASF4:
+ 360 015f 5F5F7569 		.ascii	"__uint8_t\000"
+ 360      6E74385F 
+ 360      7400
+ 361              	.LASF24:
+ 362 0169 463A5C57 		.ascii	"F:\\WorkSpace\\usbkey\\expert_program\\usbmaster\000"
+ 362      6F726B53 
+ 362      70616365 
+ 362      5C757362 
+ 362      6B65795C 
+ 363              	.LASF12:
+ 364 0196 75696E74 		.ascii	"uint8_t\000"
+ 364      385F7400 
+ 365              	.LASF1:
+ 366 019e 756E7369 		.ascii	"unsigned char\000"
+ 366      676E6564 
+ 366      20636861 
+ 366      7200
+ 367              	.LASF14:
+ 368 01ac 75696E74 		.ascii	"uint32_t\000"
+ 368      33325F74 
+ 368      00
+ 369              	.LASF16:
+ 370 01b5 53797374 		.ascii	"SystemCoreClock\000"
+ 370      656D436F 
+ 370      7265436C 
+ 370      6F636B00 
+ 371              	.LASF18:
+ 372 01c5 41504250 		.ascii	"APBPrescTable\000"
+ 372      72657363 
+ 372      5461626C 
+ 372      6500
+ 373              	.LASF23:
+ 374 01d3 74617267 		.ascii	"targets/stm32l432/lib/stm32l4xx_hal_dma2d.c\000"
+ 374      6574732F 
+ 374      73746D33 
+ 374      326C3433 
+ 374      322F6C69 
+ 375              	.LASF6:
+ 376 01ff 6C6F6E67 		.ascii	"long int\000"
+ 376      20696E74 
+ 376      00
+ 377              	.LASF15:
+ 378 0208 49544D5F 		.ascii	"ITM_RxBuffer\000"
+ 378      52784275 
+ 378      66666572 
+ 378      00
+ 379              	.LASF0:
+ARM GAS  C:\Users\test\AppData\Local\Temp\cc0L0J8q.s 			page 9
+
+
+ 380 0215 7369676E 		.ascii	"signed char\000"
+ 380      65642063 
+ 380      68617200 
+ 381              	.LASF5:
+ 382 0221 5F5F696E 		.ascii	"__int32_t\000"
+ 382      7433325F 
+ 382      7400
+ 383              	.LASF20:
+ 384 022b 6C6F6E67 		.ascii	"long double\000"
+ 384      20646F75 
+ 384      626C6500 
+ 385              	.LASF2:
+ 386 0237 73686F72 		.ascii	"short int\000"
+ 386      7420696E 
+ 386      7400
+ 387              	.LASF13:
+ 388 0241 696E7433 		.ascii	"int32_t\000"
+ 388      325F7400 
+ 389              		.ident	"GCC: (GNU Tools for Arm Embedded Processors 8-2019-q3-update) 8.3.1 20190703 (release) [gc
+ARM GAS  C:\Users\test\AppData\Local\Temp\cc0L0J8q.s 			page 10
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32l4xx_hal_dma2d.c
+
+NO UNDEFINED SYMBOLS

@@ -1,0 +1,1892 @@
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 2
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"attestation.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.device_get_attestation_key,"ax",%progbits
+  18              		.align	1
+  19              		.p2align 2,,3
+  20              		.global	device_get_attestation_key
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.type	device_get_attestation_key, %function
+  25              	device_get_attestation_key:
+  26              	.LFB52:
+  27              		.file 1 "stm32l432/user/attestation.c"
+   1:stm32l432/user/attestation.c **** #include <stdint.h>
+   2:stm32l432/user/attestation.c **** #include <string.h>
+   3:stm32l432/user/attestation.c **** #include "crypto.h"
+   4:stm32l432/user/attestation.c **** #include "memory_layout.h"
+   5:stm32l432/user/attestation.c **** #include "device.h"
+   6:stm32l432/user/attestation.c **** #include "sense.h"
+   7:stm32l432/user/attestation.c **** #include "log.h"
+   8:stm32l432/user/attestation.c **** 
+   9:stm32l432/user/attestation.c **** const uint8_t attestation_ukey_cert_der[] =
+  10:stm32l432/user/attestation.c **** "\x30\x82\x01\xb2\x30\x82\x01\x58\xa0\x03\x02\x01\x02\x02\x04\x78"
+  11:stm32l432/user/attestation.c **** "\x68\xa0\xb0\x30\x0a\x06\x08\x2a\x86\x48\xce\x3d\x04\x03\x02\x30"
+  12:stm32l432/user/attestation.c **** "\x1b\x31\x19\x30\x17\x06\x03\x55\x04\x03\x13\x10\x4a\x44\x54\x20"
+  13:stm32l432/user/attestation.c **** "\x55\x4b\x45\x59\x20\x52\x4f\x4f\x54\x20\x43\x41\x30\x20\x17\x0d"
+  14:stm32l432/user/attestation.c **** "\x32\x30\x31\x32\x32\x38\x30\x30\x30\x30\x30\x30\x5a\x18\x0f\x32"
+  15:stm32l432/user/attestation.c **** "\x30\x35\x30\x31\x32\x32\x38\x30\x30\x30\x30\x30\x30\x5a\x30\x5b"
+  16:stm32l432/user/attestation.c **** "\x31\x0b\x30\x09\x06\x03\x55\x04\x06\x13\x02\x43\x4e\x31\x0d\x30"
+  17:stm32l432/user/attestation.c **** "\x0b\x06\x03\x55\x04\x0a\x0c\x04\x55\x4b\x45\x59\x31\x22\x30\x20"
+  18:stm32l432/user/attestation.c **** "\x06\x03\x55\x04\x0b\x0c\x19\x41\x75\x74\x68\x65\x6e\x74\x69\x63"
+  19:stm32l432/user/attestation.c **** "\x61\x74\x6f\x72\x20\x41\x74\x74\x65\x73\x74\x61\x74\x69\x6f\x6e"
+  20:stm32l432/user/attestation.c **** "\x31\x19\x30\x17\x06\x03\x55\x04\x03\x0c\x10\x4a\x44\x54\x20\x55"
+  21:stm32l432/user/attestation.c **** "\x4b\x45\x59\x20\x52\x4f\x4f\x54\x20\x43\x41\x30\x59\x30\x13\x06"
+  22:stm32l432/user/attestation.c **** "\x07\x2a\x86\x48\xce\x3d\x02\x01\x06\x08\x2a\x86\x48\xce\x3d\x03"
+  23:stm32l432/user/attestation.c **** "\x01\x07\x03\x42\x00\x04\x39\xbe\x26\x83\xf5\x95\x8a\x9a\xaf\x97"
+  24:stm32l432/user/attestation.c **** "\xc8\x1c\x2b\xb6\xc2\xcb\xb4\x30\xc8\xe3\x4d\x2d\x95\xa3\x34\x5c"
+  25:stm32l432/user/attestation.c **** "\xa8\xa1\x39\xdd\x7b\x77\xd5\x41\xe5\x59\xfe\xa9\x1f\x82\xd1\xf7"
+  26:stm32l432/user/attestation.c **** "\xc5\x58\x0b\xbe\x43\x42\x2c\xc5\x22\x40\xa9\x67\xb3\x75\xf4\x76"
+  27:stm32l432/user/attestation.c **** "\xbe\x97\xc3\x64\x76\x2e\xa3\x48\x30\x46\x30\x13\x06\x0b\x2b\x06"
+  28:stm32l432/user/attestation.c **** "\x01\x04\x01\x82\xe5\x1c\x02\x01\x01\x04\x04\x03\x02\x04\x30\x30"
+  29:stm32l432/user/attestation.c **** "\x21\x06\x0b\x2b\x06\x01\x04\x01\x82\xe5\x1c\x01\x01\x04\x04\x12"
+  30:stm32l432/user/attestation.c **** "\x04\x10\x9a\xf7\xf4\x6a\xea\x52\x4a\xa3\xb8\xc3\x9f\xd4\x84\xc2"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 2
+
+
+  31:stm32l432/user/attestation.c **** "\xaf\x12\x30\x0c\x06\x03\x55\x1d\x13\x01\x01\xff\x04\x02\x30\x00"
+  32:stm32l432/user/attestation.c **** "\x30\x0a\x06\x08\x2a\x86\x48\xce\x3d\x04\x03\x02\x03\x48\x00\x30"
+  33:stm32l432/user/attestation.c **** "\x45\x02\x21\x00\xac\xb1\x9b\xa4\xf9\xc1\xc2\x56\x59\x26\xc0\xbb"
+  34:stm32l432/user/attestation.c **** "\x59\xbb\x32\x6a\xf5\xd4\x37\x3e\x06\xea\x6e\x21\xf1\xaf\xdb\x07"
+  35:stm32l432/user/attestation.c **** "\x0c\xb6\x0c\xc5\x02\x20\x0c\x05\xcd\xbb\x50\x74\xcb\x3e\x0a\xd9"
+  36:stm32l432/user/attestation.c **** "\x71\x3e\xc5\x2b\x59\x85\x1d\x42\xdc\x0e\x8b\x96\xd1\x70\xb8\xff"
+  37:stm32l432/user/attestation.c **** "\xf4\xa8\xce\x19\x22\x2c";
+  38:stm32l432/user/attestation.c **** 
+  39:stm32l432/user/attestation.c **** 
+  40:stm32l432/user/attestation.c **** 
+  41:stm32l432/user/attestation.c **** const uint16_t attestation_ukey_cert_der_size = sizeof(attestation_ukey_cert_der)-1;
+  42:stm32l432/user/attestation.c **** 
+  43:stm32l432/user/attestation.c **** 
+  44:stm32l432/user/attestation.c **** uint8_t * device_get_attestation_key(){
+  28              		.loc 1 44 39 view -0
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 0
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32              		@ link register save eliminated.
+  45:stm32l432/user/attestation.c ****     flash_attestation_page * page =(flash_attestation_page *)ATTESTATION_PAGE_ADDR;
+  33              		.loc 1 45 5 view .LVU1
+  34              	.LVL0:
+  46:stm32l432/user/attestation.c ****     return page->attestation_key;
+  35              		.loc 1 46 5 view .LVU2
+  47:stm32l432/user/attestation.c **** }
+  36              		.loc 1 47 1 is_stmt 0 view .LVU3
+  37 0000 0048     		ldr	r0, .L3
+  38 0002 7047     		bx	lr
+  39              	.L4:
+  40              		.align	2
+  41              	.L3:
+  42 0004 00880108 		.word	134318080
+  43              		.cfi_endproc
+  44              	.LFE52:
+  45              		.size	device_get_attestation_key, .-device_get_attestation_key
+  46              		.section	.text.device_attestation_cert_der_get_size,"ax",%progbits
+  47              		.align	1
+  48              		.p2align 2,,3
+  49              		.global	device_attestation_cert_der_get_size
+  50              		.syntax unified
+  51              		.thumb
+  52              		.thumb_func
+  53              		.type	device_attestation_cert_der_get_size, %function
+  54              	device_attestation_cert_der_get_size:
+  55              	.LFB53:
+  48:stm32l432/user/attestation.c **** 
+  49:stm32l432/user/attestation.c **** uint16_t device_attestation_cert_der_get_size(){
+  56              		.loc 1 49 48 is_stmt 1 view -0
+  57              		.cfi_startproc
+  58              		@ args = 0, pretend = 0, frame = 0
+  59              		@ frame_needed = 0, uses_anonymous_args = 0
+  60              		@ link register save eliminated.
+  50:stm32l432/user/attestation.c ****     uint16_t sz = (uint16_t)((flash_attestation_page *)ATTESTATION_PAGE_ADDR)->attestation_cert_siz
+  61              		.loc 1 50 5 view .LVU5
+  62              	.LVL1:
+  51:stm32l432/user/attestation.c ****     return sz;
+  63              		.loc 1 51 5 view .LVU6
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 3
+
+
+  50:stm32l432/user/attestation.c ****     uint16_t sz = (uint16_t)((flash_attestation_page *)ATTESTATION_PAGE_ADDR)->attestation_cert_siz
+  64              		.loc 1 50 78 is_stmt 0 view .LVU7
+  65 0000 014B     		ldr	r3, .L6
+  52:stm32l432/user/attestation.c **** }
+  66              		.loc 1 52 1 view .LVU8
+  67 0002 188D     		ldrh	r0, [r3, #40]
+  68 0004 7047     		bx	lr
+  69              	.L7:
+  70 0006 00BF     		.align	2
+  71              	.L6:
+  72 0008 00880108 		.word	134318080
+  73              		.cfi_endproc
+  74              	.LFE53:
+  75              		.size	device_attestation_cert_der_get_size, .-device_attestation_cert_der_get_size
+  76              		.section	.rodata.device_attestation_read_cert_der.str1.4,"aMS",%progbits,1
+  77              		.align	2
+  78              	.LC0:
+  79 0000 EA09156C 		.ascii	"\352\011\025l\206HW*\250\215\000"
+  79      8648572A 
+  79      A88D00
+  80 000b 00       		.align	2
+  81              	.LC1:
+  82 000c 3433385A 		.ascii	"438Z\030\01720691118192438\000"
+  82      180F3230 
+  82      36393131 
+  82      31383139 
+  82      32343338 
+  83 0021 000000   		.align	2
+  84              	.LC2:
+  85 0024 6D7B412B 		.ascii	"m{A+\377W\360\003\275[9J\367\251-m\313\236-\210\277"
+  85      FF57F003 
+  85      BD5B394A 
+  85      F7A92D6D 
+  85      CB9E2D88 
+  86 0039 B393C566 		.ascii	"\263\223\305f;\321\2744\372\\L\002 Y\001I9\033\267\251"
+  86      3BD1BC34 
+  86      FA5C4C02 
+  86      20590149 
+  86      391BB7A9 
+  87 004d 1CED4978 		.ascii	"\034\355IxO\222\251a\024\245n\226?)\002\223\340]\342"
+  87      4F92A961 
+  87      14A56E96 
+  87      3F290293 
+  87      E05DE2
+  88 0060 75D060D9 		.ascii	"u\320`\331t\302\000"
+  88      74C200
+  89 0067 00       		.align	2
+  90              	.LC3:
+  91 0068 3530325A 		.ascii	"502Z\030\01720691118192502\000"
+  91      180F3230 
+  91      36393131 
+  91      31383139 
+  91      32353032 
+  92 007d 000000   		.align	2
+  93              	.LC4:
+  94 0080 4D08C89D 		.ascii	"M\010\310\235\304PIpHM\320\022\331|b^k\323\204\3256"
+  94      C4504970 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 4
+
+
+  94      484DD012 
+  94      D97C625E 
+  94      6BD384D5 
+  95 0095 42FE868E 		.ascii	"B\376\206\216z#Y\240 \360\305\002 _p\223aZ\344 \317"
+  95      7A2359A0 
+  95      20F0C502 
+  95      205F7093 
+  95      615AE420 
+  96 00aa B98AF5DD 		.ascii	"\271\212\365\335\207\320Hm}Y\357\236\016\021\243\216"
+  96      87D0486D 
+  96      7D59EF9E 
+  96      0E11A38E 
+  97 00ba F7E3E2F5 		.ascii	"\367\343\342\36557\231\032\000"
+  97      3537991A 
+  97      00
+  98              		.section	.text.device_attestation_read_cert_der,"ax",%progbits
+  99              		.align	1
+ 100              		.p2align 2,,3
+ 101              		.global	device_attestation_read_cert_der
+ 102              		.syntax unified
+ 103              		.thumb
+ 104              		.thumb_func
+ 105              		.type	device_attestation_read_cert_der, %function
+ 106              	device_attestation_read_cert_der:
+ 107              	.LVL2:
+ 108              	.LFB54:
+  53:stm32l432/user/attestation.c **** 
+  54:stm32l432/user/attestation.c **** void device_attestation_read_cert_der(uint8_t * dst){
+ 109              		.loc 1 54 53 is_stmt 1 view -0
+ 110              		.cfi_startproc
+ 111              		@ args = 0, pretend = 0, frame = 0
+ 112              		@ frame_needed = 0, uses_anonymous_args = 0
+  55:stm32l432/user/attestation.c ****     const uint8_t * der = ((flash_attestation_page *)ATTESTATION_PAGE_ADDR)->attestation_cert;
+ 113              		.loc 1 55 5 view .LVU10
+  56:stm32l432/user/attestation.c ****     uint16_t sz = device_attestation_cert_der_get_size();
+ 114              		.loc 1 56 5 view .LVU11
+ 115              	.LBB4:
+ 116              	.LBI4:
+  49:stm32l432/user/attestation.c ****     uint16_t sz = (uint16_t)((flash_attestation_page *)ATTESTATION_PAGE_ADDR)->attestation_cert_siz
+ 117              		.loc 1 49 10 view .LVU12
+ 118              	.LBB5:
+  50:stm32l432/user/attestation.c ****     return sz;
+ 119              		.loc 1 50 5 view .LVU13
+  51:stm32l432/user/attestation.c **** }
+ 120              		.loc 1 51 5 view .LVU14
+  51:stm32l432/user/attestation.c **** }
+ 121              		.loc 1 51 5 is_stmt 0 view .LVU15
+ 122              	.LBE5:
+ 123              	.LBE4:
+  57:stm32l432/user/attestation.c ****     memmove(dst, der, sz);
+ 124              		.loc 1 57 5 is_stmt 1 view .LVU16
+  54:stm32l432/user/attestation.c ****     const uint8_t * der = ((flash_attestation_page *)ATTESTATION_PAGE_ADDR)->attestation_cert;
+ 125              		.loc 1 54 53 is_stmt 0 view .LVU17
+ 126 0000 38B5     		push	{r3, r4, r5, lr}
+ 127              	.LCFI0:
+ 128              		.cfi_def_cfa_offset 16
+ 129              		.cfi_offset 3, -16
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 5
+
+
+ 130              		.cfi_offset 4, -12
+ 131              		.cfi_offset 5, -8
+ 132              		.cfi_offset 14, -4
+ 133              	.LBB7:
+ 134              	.LBB6:
+  50:stm32l432/user/attestation.c ****     return sz;
+ 135              		.loc 1 50 78 view .LVU18
+ 136 0002 1E4B     		ldr	r3, .L19
+ 137              	.LBE6:
+ 138              	.LBE7:
+ 139              		.loc 1 57 5 view .LVU19
+ 140 0004 1E49     		ldr	r1, .L19+4
+ 141 0006 1A8D     		ldrh	r2, [r3, #40]
+  54:stm32l432/user/attestation.c ****     const uint8_t * der = ((flash_attestation_page *)ATTESTATION_PAGE_ADDR)->attestation_cert;
+ 142              		.loc 1 54 53 view .LVU20
+ 143 0008 0446     		mov	r4, r0
+ 144              		.loc 1 57 5 view .LVU21
+ 145 000a FFF7FEFF 		bl	memmove
+ 146              	.LVL3:
+  58:stm32l432/user/attestation.c **** 
+  59:stm32l432/user/attestation.c ****     // Overwrite respective x509 fields if Tap or Somu.
+  60:stm32l432/user/attestation.c ****     if (memcmp(dst + 0x2c6, "\xea\x09\x15\x6c\x86\x48\x57\x2a\xa8\x8d", 10) == 0){
+ 147              		.loc 1 60 5 is_stmt 1 view .LVU22
+ 148              		.loc 1 60 9 is_stmt 0 view .LVU23
+ 149 000e 1D49     		ldr	r1, .L19+8
+ 150 0010 0A22     		movs	r2, #10
+ 151 0012 04F2C620 		addw	r0, r4, #710
+ 152 0016 FFF7FEFF 		bl	memcmp
+ 153              	.LVL4:
+ 154              		.loc 1 60 8 view .LVU24
+ 155 001a 00B1     		cbz	r0, .L17
+ 156              	.L8:
+  61:stm32l432/user/attestation.c ****         if (device_is_nfc()){
+  62:stm32l432/user/attestation.c ****             dst[0x2a2] = 0x89;//tap aaguid byte
+  63:stm32l432/user/attestation.c ****             memmove(dst + 0xac, "\x34\x33\x38\x5a\x18\x0f\x32\x30\x36\x39\x31\x31\x31\x38\x31\x39\x
+  64:stm32l432/user/attestation.c ****             memmove(dst + 0x2c5, "\x6d\x7b\x41\x2b\xff\x57\xf0\x03\xbd\x5b\x39\x4a\xf7\xa9\x2d\x6d\
+  65:stm32l432/user/attestation.c ****         } else if (tsc_sensor_exists()) {
+  66:stm32l432/user/attestation.c ****             dst[0x2a2] = 0x98;//somu aaguid byte
+  67:stm32l432/user/attestation.c ****             memmove(dst + 0xac, "\x35\x30\x32\x5a\x18\x0f\x32\x30\x36\x39\x31\x31\x31\x38\x31\x39\x
+  68:stm32l432/user/attestation.c ****             memmove(dst + 0x2c5, "\x4d\x08\xc8\x9d\xc4\x50\x49\x70\x48\x4d\xd0\x12\xd9\x7c\x62\x5e\
+  69:stm32l432/user/attestation.c ****         }
+  70:stm32l432/user/attestation.c ****     }
+  71:stm32l432/user/attestation.c **** }
+ 157              		.loc 1 71 1 view .LVU25
+ 158 001c 38BD     		pop	{r3, r4, r5, pc}
+ 159              	.LVL5:
+ 160              	.L17:
+  61:stm32l432/user/attestation.c ****         if (device_is_nfc()){
+ 161              		.loc 1 61 9 is_stmt 1 view .LVU26
+  61:stm32l432/user/attestation.c ****         if (device_is_nfc()){
+ 162              		.loc 1 61 13 is_stmt 0 view .LVU27
+ 163 001e FFF7FEFF 		bl	device_is_nfc
+ 164              	.LVL6:
+  61:stm32l432/user/attestation.c ****         if (device_is_nfc()){
+ 165              		.loc 1 61 12 view .LVU28
+ 166 0022 D8B9     		cbnz	r0, .L18
+  65:stm32l432/user/attestation.c ****             dst[0x2a2] = 0x98;//somu aaguid byte
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 6
+
+
+ 167              		.loc 1 65 16 is_stmt 1 view .LVU29
+  65:stm32l432/user/attestation.c ****             dst[0x2a2] = 0x98;//somu aaguid byte
+ 168              		.loc 1 65 20 is_stmt 0 view .LVU30
+ 169 0024 FFF7FEFF 		bl	tsc_sensor_exists
+ 170              	.LVL7:
+  65:stm32l432/user/attestation.c ****             dst[0x2a2] = 0x98;//somu aaguid byte
+ 171              		.loc 1 65 19 view .LVU31
+ 172 0028 0028     		cmp	r0, #0
+ 173 002a F7D0     		beq	.L8
+  66:stm32l432/user/attestation.c ****             memmove(dst + 0xac, "\x35\x30\x32\x5a\x18\x0f\x32\x30\x36\x39\x31\x31\x31\x38\x31\x39\x
+ 174              		.loc 1 66 13 is_stmt 1 view .LVU32
+  67:stm32l432/user/attestation.c ****             memmove(dst + 0x2c5, "\x4d\x08\xc8\x9d\xc4\x50\x49\x70\x48\x4d\xd0\x12\xd9\x7c\x62\x5e\
+ 175              		.loc 1 67 13 is_stmt 0 view .LVU33
+ 176 002c 164D     		ldr	r5, .L19+12
+  66:stm32l432/user/attestation.c ****             memmove(dst + 0xac, "\x35\x30\x32\x5a\x18\x0f\x32\x30\x36\x39\x31\x31\x31\x38\x31\x39\x
+ 177              		.loc 1 66 24 view .LVU34
+ 178 002e 9823     		movs	r3, #152
+ 179 0030 84F8A232 		strb	r3, [r4, #674]
+  67:stm32l432/user/attestation.c ****             memmove(dst + 0x2c5, "\x4d\x08\xc8\x9d\xc4\x50\x49\x70\x48\x4d\xd0\x12\xd9\x7c\x62\x5e\
+ 180              		.loc 1 67 13 is_stmt 1 view .LVU35
+ 181 0034 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
+ 182 0036 C4F8AC00 		str	r0, [r4, #172]	@ unaligned
+ 183 003a C4F8B010 		str	r1, [r4, #176]	@ unaligned
+ 184 003e 2868     		ldr	r0, [r5]
+  68:stm32l432/user/attestation.c ****         }
+ 185              		.loc 1 68 13 is_stmt 0 view .LVU36
+ 186 0040 1249     		ldr	r1, .L19+16
+  67:stm32l432/user/attestation.c ****             memmove(dst + 0x2c5, "\x4d\x08\xc8\x9d\xc4\x50\x49\x70\x48\x4d\xd0\x12\xd9\x7c\x62\x5e\
+ 187              		.loc 1 67 13 view .LVU37
+ 188 0042 C4F8B420 		str	r2, [r4, #180]	@ unaligned
+ 189 0046 C4F8BC00 		str	r0, [r4, #188]	@ unaligned
+  68:stm32l432/user/attestation.c ****         }
+ 190              		.loc 1 68 13 is_stmt 1 view .LVU38
+ 191              	.L16:
+  67:stm32l432/user/attestation.c ****             memmove(dst + 0x2c5, "\x4d\x08\xc8\x9d\xc4\x50\x49\x70\x48\x4d\xd0\x12\xd9\x7c\x62\x5e\
+ 192              		.loc 1 67 13 is_stmt 0 view .LVU39
+ 193 004a C4F8B830 		str	r3, [r4, #184]	@ unaligned
+  68:stm32l432/user/attestation.c ****         }
+ 194              		.loc 1 68 13 view .LVU40
+ 195 004e 04F2C520 		addw	r0, r4, #709
+ 196 0052 4222     		movs	r2, #66
+ 197              		.loc 1 71 1 view .LVU41
+ 198 0054 BDE83840 		pop	{r3, r4, r5, lr}
+ 199              	.LCFI1:
+ 200              		.cfi_remember_state
+ 201              		.cfi_restore 14
+ 202              		.cfi_restore 5
+ 203              		.cfi_restore 4
+ 204              		.cfi_restore 3
+ 205              		.cfi_def_cfa_offset 0
+ 206              	.LVL8:
+  68:stm32l432/user/attestation.c ****         }
+ 207              		.loc 1 68 13 view .LVU42
+ 208 0058 FFF7FEBF 		b	memcpy
+ 209              	.LVL9:
+ 210              	.L18:
+ 211              	.LCFI2:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 7
+
+
+ 212              		.cfi_restore_state
+  62:stm32l432/user/attestation.c ****             memmove(dst + 0xac, "\x34\x33\x38\x5a\x18\x0f\x32\x30\x36\x39\x31\x31\x31\x38\x31\x39\x
+ 213              		.loc 1 62 13 is_stmt 1 view .LVU43
+  63:stm32l432/user/attestation.c ****             memmove(dst + 0x2c5, "\x6d\x7b\x41\x2b\xff\x57\xf0\x03\xbd\x5b\x39\x4a\xf7\xa9\x2d\x6d\
+ 214              		.loc 1 63 13 is_stmt 0 view .LVU44
+ 215 005c 0C4D     		ldr	r5, .L19+20
+  62:stm32l432/user/attestation.c ****             memmove(dst + 0xac, "\x34\x33\x38\x5a\x18\x0f\x32\x30\x36\x39\x31\x31\x31\x38\x31\x39\x
+ 216              		.loc 1 62 24 view .LVU45
+ 217 005e 8923     		movs	r3, #137
+ 218 0060 84F8A232 		strb	r3, [r4, #674]
+  63:stm32l432/user/attestation.c ****             memmove(dst + 0x2c5, "\x6d\x7b\x41\x2b\xff\x57\xf0\x03\xbd\x5b\x39\x4a\xf7\xa9\x2d\x6d\
+ 219              		.loc 1 63 13 is_stmt 1 view .LVU46
+ 220 0064 0FCD     		ldmia	r5!, {r0, r1, r2, r3}
+ 221 0066 C4F8AC00 		str	r0, [r4, #172]	@ unaligned
+ 222 006a 2868     		ldr	r0, [r5]
+ 223 006c C4F8B010 		str	r1, [r4, #176]	@ unaligned
+ 224 0070 C4F8B420 		str	r2, [r4, #180]	@ unaligned
+  64:stm32l432/user/attestation.c ****         } else if (tsc_sensor_exists()) {
+ 225              		.loc 1 64 13 is_stmt 0 view .LVU47
+ 226 0074 0749     		ldr	r1, .L19+24
+  63:stm32l432/user/attestation.c ****             memmove(dst + 0x2c5, "\x6d\x7b\x41\x2b\xff\x57\xf0\x03\xbd\x5b\x39\x4a\xf7\xa9\x2d\x6d\
+ 227              		.loc 1 63 13 view .LVU48
+ 228 0076 C4F8BC00 		str	r0, [r4, #188]	@ unaligned
+  64:stm32l432/user/attestation.c ****         } else if (tsc_sensor_exists()) {
+ 229              		.loc 1 64 13 is_stmt 1 view .LVU49
+ 230 007a E6E7     		b	.L16
+ 231              	.L20:
+ 232              		.align	2
+ 233              	.L19:
+ 234 007c 00880108 		.word	134318080
+ 235 0080 30880108 		.word	134318128
+ 236 0084 00000000 		.word	.LC0
+ 237 0088 68000000 		.word	.LC3
+ 238 008c 80000000 		.word	.LC4
+ 239 0090 0C000000 		.word	.LC1
+ 240 0094 24000000 		.word	.LC2
+ 241              		.cfi_endproc
+ 242              	.LFE54:
+ 243              		.size	device_attestation_read_cert_der, .-device_attestation_read_cert_der
+ 244              		.global	attestation_ukey_cert_der_size
+ 245              		.global	attestation_ukey_cert_der
+ 246              		.section	.rodata.attestation_ukey_cert_der,"a"
+ 247              		.align	2
+ 248              		.type	attestation_ukey_cert_der, %object
+ 249              		.size	attestation_ukey_cert_der, 439
+ 250              	attestation_ukey_cert_der:
+ 251 0000 308201B2 		.ascii	"0\202\001\2620\202\001X\240\003\002\001\002\002\004"
+ 251      30820158 
+ 251      A0030201 
+ 251      020204
+ 252 000f 7868A0B0 		.ascii	"xh\240\2600\012\006\010*\206H\316=\004\003\0020\033"
+ 252      300A0608 
+ 252      2A8648CE 
+ 252      3D040302 
+ 252      301B
+ 253 0021 31193017 		.ascii	"1\0310\027\006\003U\004\003\023\020JDT UKEY ROOT CA"
+ 253      06035504 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 8
+
+
+ 253      0313104A 
+ 253      44542055 
+ 253      4B455920 
+ 254 003c 3020170D 		.ascii	"0 \027\015201228000000Z\030\01720501228000000Z0[1\013"
+ 254      32303132 
+ 254      32383030 
+ 254      30303030 
+ 254      5A180F32 
+ 255 0062 30090603 		.ascii	"0\011\006\003U\004\006\023\002CN1\0150\013\006\003U"
+ 255      55040613 
+ 255      02434E31 
+ 255      0D300B06 
+ 255      0355
+ 256 0074 040A0C04 		.ascii	"\004\012\014\004UKEY1\"0 \006\003U\004\013\014\031A"
+ 256      554B4559 
+ 256      31223020 
+ 256      06035504 
+ 256      0B0C1941 
+ 257 0088 75746865 		.ascii	"uthenticator Attestation1\0310\027\006\003U\004\003"
+ 257      6E746963 
+ 257      61746F72 
+ 257      20417474 
+ 257      65737461 
+ 258 00a9 0C104A44 		.ascii	"\014\020JDT UKEY ROOT CA0Y0\023\006\007*\206H\316=\002"
+ 258      5420554B 
+ 258      45592052 
+ 258      4F4F5420 
+ 258      43413059 
+ 259 00c7 0106082A 		.ascii	"\001\006\010*\206H\316=\003\001\007\003B\000\0049\276"
+ 259      8648CE3D 
+ 259      03010703 
+ 259      42000439 
+ 259      BE
+ 260 00d8 2683F595 		.ascii	"&\203\365\225\212\232\257\227\310\034+\266\302\313\264"
+ 260      8A9AAF97 
+ 260      C81C2BB6 
+ 260      C2CBB4
+ 261 00e7 30C8E34D 		.ascii	"0\310\343M-\225\2434\\\250\2419\335{w\325A\345Y\376"
+ 261      2D95A334 
+ 261      5CA8A139 
+ 261      DD7B77D5 
+ 261      41E559FE 
+ 262 00fb A91F82D1 		.ascii	"\251\037\202\321\367\305X\013\276CB,\305\"@\251g\263"
+ 262      F7C5580B 
+ 262      BE43422C 
+ 262      C52240A9 
+ 262      67B3
+ 263 010d 75F476BE 		.ascii	"u\364v\276\227\303dv.\243H0F0\023\006\013+\006\001\004"
+ 263      97C36476 
+ 263      2EA34830 
+ 263      46301306 
+ 263      0B2B0601 
+ 264 0122 0182E51C 		.ascii	"\001\202\345\034\002\001\001\004\004\003\002\00400!"
+ 264      02010104 
+ 264      04030204 
+ 264      303021
+ 265 0131 060B2B06 		.ascii	"\006\013+\006\001\004\001\202\345\034\001\001\004\004"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 9
+
+
+ 265      01040182 
+ 265      E51C0101 
+ 265      0404
+ 266 013f 1204109A 		.ascii	"\022\004\020\232\367\364j\352RJ\243\270\303\237\324"
+ 266      F7F46AEA 
+ 266      524AA3B8 
+ 266      C39FD4
+ 267 014e 84C2AF12 		.ascii	"\204\302\257\0220\014\006\003U\035\023\001\001\377\004"
+ 267      300C0603 
+ 267      551D1301 
+ 267      01FF04
+ 268 015d 02300030 		.ascii	"\0020\0000\012\006\010*\206H\316=\004\003\002\003H\000"
+ 268      0A06082A 
+ 268      8648CE3D 
+ 268      04030203 
+ 268      4800
+ 269 016f 30450221 		.ascii	"0E\002!\000\254\261\233\244\371\301\302VY&\300\273Y"
+ 269      00ACB19B 
+ 269      A4F9C1C2 
+ 269      565926C0 
+ 269      BB59
+ 270 0181 BB326AF5 		.ascii	"\2732j\365\3247>\006\352n!\361\257\333\007\014\266\014"
+ 270      D4373E06 
+ 270      EA6E21F1 
+ 270      AFDB070C 
+ 270      B60C
+ 271 0193 C502200C 		.ascii	"\305\002 \014\005\315\273Pt\313>\012\331q>\305+Y\205"
+ 271      05CDBB50 
+ 271      74CB3E0A 
+ 271      D9713EC5 
+ 271      2B5985
+ 272 01a6 1D42DC0E 		.ascii	"\035B\334\016\213\226\321p\270\377\364\250\316\031\""
+ 272      8B96D170 
+ 272      B8FFF4A8 
+ 272      CE1922
+ 273 01b5 2C00     		.ascii	",\000"
+ 274              		.section	.rodata.attestation_ukey_cert_der_size,"a"
+ 275              		.align	1
+ 276              		.type	attestation_ukey_cert_der_size, %object
+ 277              		.size	attestation_ukey_cert_der_size, 2
+ 278              	attestation_ukey_cert_der_size:
+ 279 0000 B601     		.short	438
+ 280              		.text
+ 281              	.Letext0:
+ 282              		.file 2 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\machine\\
+ 283              		.file 3 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\sys\\_std
+ 284              		.file 4 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\lib\\gcc\\arm-none-eabi\\10.3.1\\
+ 285              		.file 5 "stm32l432/user/memory_layout.h"
+ 286              		.file 6 "./tinycbor/src/cbor.h"
+ 287              		.file 7 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\string.h"
+ 288              		.file 8 "stm32l432/user/device.h"
+ 289              		.file 9 "stm32l432/user/sense.h"
+ 290              		.file 10 "<built-in>"
+ 291              		.section	.debug_info,"",%progbits
+ 292              	.Ldebug_info0:
+ 293 0000 56030000 		.4byte	0x356
+ 294 0004 0200     		.2byte	0x2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 10
+
+
+ 295 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 296 000a 04       		.byte	0x4
+ 297 000b 01       		.uleb128 0x1
+ 298 000c 27000000 		.4byte	.LASF37
+ 299 0010 0C       		.byte	0xc
+ 300 0011 ED020000 		.4byte	.LASF38
+ 301 0015 E5000000 		.4byte	.LASF39
+ 302 0019 18000000 		.4byte	.Ldebug_ranges0+0x18
+ 303 001d 00000000 		.4byte	0
+ 304 0021 00000000 		.4byte	0
+ 305 0025 00000000 		.4byte	.Ldebug_line0
+ 306 0029 02       		.uleb128 0x2
+ 307 002a 08       		.byte	0x8
+ 308 002b 07       		.byte	0x7
+ 309 002c 32010000 		.4byte	.LASF0
+ 310 0030 02       		.uleb128 0x2
+ 311 0031 02       		.byte	0x2
+ 312 0032 07       		.byte	0x7
+ 313 0033 7F010000 		.4byte	.LASF1
+ 314 0037 02       		.uleb128 0x2
+ 315 0038 01       		.byte	0x1
+ 316 0039 06       		.byte	0x6
+ 317 003a 36020000 		.4byte	.LASF2
+ 318 003e 03       		.uleb128 0x3
+ 319 003f 16000000 		.4byte	.LASF5
+ 320 0043 02       		.byte	0x2
+ 321 0044 2B       		.byte	0x2b
+ 322 0045 18       		.byte	0x18
+ 323 0046 4A000000 		.4byte	0x4a
+ 324 004a 02       		.uleb128 0x2
+ 325 004b 01       		.byte	0x1
+ 326 004c 08       		.byte	0x8
+ 327 004d 49010000 		.4byte	.LASF3
+ 328 0051 02       		.uleb128 0x2
+ 329 0052 02       		.byte	0x2
+ 330 0053 05       		.byte	0x5
+ 331 0054 C8020000 		.4byte	.LASF4
+ 332 0058 03       		.uleb128 0x3
+ 333 0059 B4010000 		.4byte	.LASF6
+ 334 005d 02       		.byte	0x2
+ 335 005e 39       		.byte	0x39
+ 336 005f 19       		.byte	0x19
+ 337 0060 30000000 		.4byte	0x30
+ 338 0064 02       		.uleb128 0x2
+ 339 0065 04       		.byte	0x4
+ 340 0066 05       		.byte	0x5
+ 341 0067 0A030000 		.4byte	.LASF7
+ 342 006b 02       		.uleb128 0x2
+ 343 006c 04       		.byte	0x4
+ 344 006d 07       		.byte	0x7
+ 345 006e 6D010000 		.4byte	.LASF8
+ 346 0072 02       		.uleb128 0x2
+ 347 0073 08       		.byte	0x8
+ 348 0074 05       		.byte	0x5
+ 349 0075 00000000 		.4byte	.LASF9
+ 350 0079 03       		.uleb128 0x3
+ 351 007a D2020000 		.4byte	.LASF10
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 11
+
+
+ 352 007e 02       		.byte	0x2
+ 353 007f 69       		.byte	0x69
+ 354 0080 19       		.byte	0x19
+ 355 0081 29000000 		.4byte	0x29
+ 356 0085 04       		.uleb128 0x4
+ 357 0086 04       		.byte	0x4
+ 358 0087 05       		.byte	0x5
+ 359 0088 696E7400 		.ascii	"int\000"
+ 360 008c 02       		.uleb128 0x2
+ 361 008d 04       		.byte	0x4
+ 362 008e 07       		.byte	0x7
+ 363 008f E4010000 		.4byte	.LASF11
+ 364 0093 03       		.uleb128 0x3
+ 365 0094 1D020000 		.4byte	.LASF12
+ 366 0098 03       		.byte	0x3
+ 367 0099 18       		.byte	0x18
+ 368 009a 13       		.byte	0x13
+ 369 009b 3E000000 		.4byte	0x3e
+ 370 009f 05       		.uleb128 0x5
+ 371 00a0 93000000 		.4byte	0x93
+ 372 00a4 03       		.uleb128 0x3
+ 373 00a5 DD020000 		.4byte	.LASF13
+ 374 00a9 03       		.byte	0x3
+ 375 00aa 24       		.byte	0x24
+ 376 00ab 14       		.byte	0x14
+ 377 00ac 58000000 		.4byte	0x58
+ 378 00b0 05       		.uleb128 0x5
+ 379 00b1 A4000000 		.4byte	0xa4
+ 380 00b5 03       		.uleb128 0x3
+ 381 00b6 24010000 		.4byte	.LASF14
+ 382 00ba 03       		.byte	0x3
+ 383 00bb 3C       		.byte	0x3c
+ 384 00bc 14       		.byte	0x14
+ 385 00bd 79000000 		.4byte	0x79
+ 386 00c1 03       		.uleb128 0x3
+ 387 00c2 20000000 		.4byte	.LASF15
+ 388 00c6 04       		.byte	0x4
+ 389 00c7 D1       		.byte	0xd1
+ 390 00c8 17       		.byte	0x17
+ 391 00c9 8C000000 		.4byte	0x8c
+ 392 00cd 05       		.uleb128 0x5
+ 393 00ce C1000000 		.4byte	0xc1
+ 394 00d2 02       		.uleb128 0x2
+ 395 00d3 08       		.byte	0x8
+ 396 00d4 04       		.byte	0x4
+ 397 00d5 13030000 		.4byte	.LASF16
+ 398 00d9 02       		.uleb128 0x2
+ 399 00da 01       		.byte	0x1
+ 400 00db 08       		.byte	0x8
+ 401 00dc A2020000 		.4byte	.LASF17
+ 402 00e0 06       		.uleb128 0x6
+ 403 00e1 42020000 		.4byte	.LASF22
+ 404 00e5 0008     		.2byte	0x800
+ 405 00e7 05       		.byte	0x5
+ 406 00e8 43       		.byte	0x43
+ 407 00e9 08       		.byte	0x8
+ 408 00ea 2B010000 		.4byte	0x12b
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 12
+
+
+ 409 00ee 07       		.uleb128 0x7
+ 410 00ef 92010000 		.4byte	.LASF18
+ 411 00f3 05       		.byte	0x5
+ 412 00f4 44       		.byte	0x44
+ 413 00f5 0B       		.byte	0xb
+ 414 00f6 2B010000 		.4byte	0x12b
+ 415 00fa 02       		.byte	0x2
+ 416 00fb 23       		.byte	0x23
+ 417 00fc 00       		.uleb128 0
+ 418 00fd 07       		.uleb128 0x7
+ 419 00fe 73020000 		.4byte	.LASF19
+ 420 0102 05       		.byte	0x5
+ 421 0103 46       		.byte	0x46
+ 422 0104 0C       		.byte	0xc
+ 423 0105 B5000000 		.4byte	0xb5
+ 424 0109 02       		.byte	0x2
+ 425 010a 23       		.byte	0x23
+ 426 010b 20       		.uleb128 0x20
+ 427 010c 07       		.uleb128 0x7
+ 428 010d 57010000 		.4byte	.LASF20
+ 429 0111 05       		.byte	0x5
+ 430 0112 47       		.byte	0x47
+ 431 0113 0C       		.byte	0xc
+ 432 0114 B5000000 		.4byte	0xb5
+ 433 0118 02       		.byte	0x2
+ 434 0119 23       		.byte	0x23
+ 435 011a 28       		.uleb128 0x28
+ 436 011b 07       		.uleb128 0x7
+ 437 011c 0C020000 		.4byte	.LASF21
+ 438 0120 05       		.byte	0x5
+ 439 0121 48       		.byte	0x48
+ 440 0122 0B       		.byte	0xb
+ 441 0123 3B010000 		.4byte	0x13b
+ 442 0127 02       		.byte	0x2
+ 443 0128 23       		.byte	0x23
+ 444 0129 30       		.uleb128 0x30
+ 445 012a 00       		.byte	0
+ 446 012b 08       		.uleb128 0x8
+ 447 012c 93000000 		.4byte	0x93
+ 448 0130 3B010000 		.4byte	0x13b
+ 449 0134 09       		.uleb128 0x9
+ 450 0135 8C000000 		.4byte	0x8c
+ 451 0139 1F       		.byte	0x1f
+ 452 013a 00       		.byte	0
+ 453 013b 08       		.uleb128 0x8
+ 454 013c 93000000 		.4byte	0x93
+ 455 0140 4C010000 		.4byte	0x14c
+ 456 0144 0A       		.uleb128 0xa
+ 457 0145 8C000000 		.4byte	0x8c
+ 458 0149 CF07     		.2byte	0x7cf
+ 459 014b 00       		.byte	0
+ 460 014c 03       		.uleb128 0x3
+ 461 014d 42020000 		.4byte	.LASF22
+ 462 0151 05       		.byte	0x5
+ 463 0152 4B       		.byte	0x4b
+ 464 0153 27       		.byte	0x27
+ 465 0154 E0000000 		.4byte	0xe0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 13
+
+
+ 466 0158 0B       		.uleb128 0xb
+ 467 0159 04       		.byte	0x4
+ 468 015a 93000000 		.4byte	0x93
+ 469 015e 0B       		.uleb128 0xb
+ 470 015f 04       		.byte	0x4
+ 471 0160 9F000000 		.4byte	0x9f
+ 472 0164 0C       		.uleb128 0xc
+ 473 0165 2D030000 		.4byte	.LASF26
+ 474 0169 06       		.byte	0x6
+ 475 016a D9       		.byte	0xd9
+ 476 016b 15       		.byte	0x15
+ 477 016c CD000000 		.4byte	0xcd
+ 478 0170 FFFFFFFF 		.4byte	0xffffffff
+ 479 0174 02       		.uleb128 0x2
+ 480 0175 01       		.byte	0x1
+ 481 0176 02       		.byte	0x2
+ 482 0177 42030000 		.4byte	.LASF23
+ 483 017b 08       		.uleb128 0x8
+ 484 017c 9F000000 		.4byte	0x9f
+ 485 0180 8C010000 		.4byte	0x18c
+ 486 0184 0A       		.uleb128 0xa
+ 487 0185 8C000000 		.4byte	0x8c
+ 488 0189 B601     		.2byte	0x1b6
+ 489 018b 00       		.byte	0
+ 490 018c 05       		.uleb128 0x5
+ 491 018d 7B010000 		.4byte	0x17b
+ 492 0191 0D       		.uleb128 0xd
+ 493 0192 59020000 		.4byte	.LASF24
+ 494 0196 01       		.byte	0x1
+ 495 0197 09       		.byte	0x9
+ 496 0198 0F       		.byte	0xf
+ 497 0199 8C010000 		.4byte	0x18c
+ 498 019d 01       		.byte	0x1
+ 499 019e 05       		.byte	0x5
+ 500 019f 03       		.byte	0x3
+ 501 01a0 00000000 		.4byte	attestation_ukey_cert_der
+ 502 01a4 0D       		.uleb128 0xd
+ 503 01a5 83020000 		.4byte	.LASF25
+ 504 01a9 01       		.byte	0x1
+ 505 01aa 29       		.byte	0x29
+ 506 01ab 10       		.byte	0x10
+ 507 01ac B0000000 		.4byte	0xb0
+ 508 01b0 01       		.byte	0x1
+ 509 01b1 05       		.byte	0x5
+ 510 01b2 03       		.byte	0x3
+ 511 01b3 00000000 		.4byte	attestation_ukey_cert_der_size
+ 512 01b7 0E       		.uleb128 0xe
+ 513 01b8 01       		.byte	0x1
+ 514 01b9 A7020000 		.4byte	.LASF27
+ 515 01bd 01       		.byte	0x1
+ 516 01be 36       		.byte	0x36
+ 517 01bf 06       		.byte	0x6
+ 518 01c0 01       		.byte	0x1
+ 519 01c1 00000000 		.4byte	.LFB54
+ 520 01c5 98000000 		.4byte	.LFE54
+ 521 01c9 00000000 		.4byte	.LLST1
+ 522 01cd 01       		.byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 14
+
+
+ 523 01ce A0020000 		.4byte	0x2a0
+ 524 01d2 0F       		.uleb128 0xf
+ 525 01d3 64737400 		.ascii	"dst\000"
+ 526 01d7 01       		.byte	0x1
+ 527 01d8 36       		.byte	0x36
+ 528 01d9 31       		.byte	0x31
+ 529 01da 58010000 		.4byte	0x158
+ 530 01de 42000000 		.4byte	.LLST2
+ 531 01e2 38000000 		.4byte	.LVUS2
+ 532 01e6 10       		.uleb128 0x10
+ 533 01e7 64657200 		.ascii	"der\000"
+ 534 01eb 01       		.byte	0x1
+ 535 01ec 37       		.byte	0x37
+ 536 01ed 15       		.byte	0x15
+ 537 01ee 5E010000 		.4byte	0x15e
+ 538 01f2 30880108 		.4byte	0x8018830
+ 539 01f6 11       		.uleb128 0x11
+ 540 01f7 737A00   		.ascii	"sz\000"
+ 541 01fa 01       		.byte	0x1
+ 542 01fb 38       		.byte	0x38
+ 543 01fc 0E       		.byte	0xe
+ 544 01fd A4000000 		.4byte	0xa4
+ 545 0201 89000000 		.4byte	.LLST3
+ 546 0205 87000000 		.4byte	.LVUS3
+ 547 0209 12       		.uleb128 0x12
+ 548 020a A0020000 		.4byte	0x2a0
+ 549 020e 00000000 		.4byte	.LBI4
+ 550 0212 03       		.byte	.LVU12
+ 551 0213 00000000 		.4byte	.Ldebug_ranges0+0
+ 552 0217 01       		.byte	0x1
+ 553 0218 38       		.byte	0x38
+ 554 0219 13       		.byte	0x13
+ 555 021a 32020000 		.4byte	0x232
+ 556 021e 13       		.uleb128 0x13
+ 557 021f 00000000 		.4byte	.Ldebug_ranges0+0
+ 558 0223 14       		.uleb128 0x14
+ 559 0224 B2020000 		.4byte	0x2b2
+ 560 0228 AA000000 		.4byte	.LLST4
+ 561 022c A8000000 		.4byte	.LVUS4
+ 562 0230 00       		.byte	0
+ 563 0231 00       		.byte	0
+ 564 0232 15       		.uleb128 0x15
+ 565 0233 0E000000 		.4byte	.LVL3
+ 566 0237 15030000 		.4byte	0x315
+ 567 023b 4F020000 		.4byte	0x24f
+ 568 023f 16       		.uleb128 0x16
+ 569 0240 01       		.byte	0x1
+ 570 0241 50       		.byte	0x50
+ 571 0242 02       		.byte	0x2
+ 572 0243 74       		.byte	0x74
+ 573 0244 00       		.sleb128 0
+ 574 0245 16       		.uleb128 0x16
+ 575 0246 01       		.byte	0x1
+ 576 0247 51       		.byte	0x51
+ 577 0248 05       		.byte	0x5
+ 578 0249 0C       		.byte	0xc
+ 579 024a 30880108 		.4byte	0x8018830
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 15
+
+
+ 580 024e 00       		.byte	0
+ 581 024f 15       		.uleb128 0x15
+ 582 0250 1A000000 		.4byte	.LVL4
+ 583 0254 23030000 		.4byte	0x323
+ 584 0258 72020000 		.4byte	0x272
+ 585 025c 16       		.uleb128 0x16
+ 586 025d 01       		.byte	0x1
+ 587 025e 50       		.byte	0x50
+ 588 025f 03       		.byte	0x3
+ 589 0260 74       		.byte	0x74
+ 590 0261 C605     		.sleb128 710
+ 591 0263 16       		.uleb128 0x16
+ 592 0264 01       		.byte	0x1
+ 593 0265 51       		.byte	0x51
+ 594 0266 05       		.byte	0x5
+ 595 0267 03       		.byte	0x3
+ 596 0268 00000000 		.4byte	.LC0
+ 597 026c 16       		.uleb128 0x16
+ 598 026d 01       		.byte	0x1
+ 599 026e 52       		.byte	0x52
+ 600 026f 01       		.byte	0x1
+ 601 0270 3A       		.byte	0x3a
+ 602 0271 00       		.byte	0
+ 603 0272 17       		.uleb128 0x17
+ 604 0273 22000000 		.4byte	.LVL6
+ 605 0277 30030000 		.4byte	0x330
+ 606 027b 17       		.uleb128 0x17
+ 607 027c 28000000 		.4byte	.LVL7
+ 608 0280 3E030000 		.4byte	0x33e
+ 609 0284 18       		.uleb128 0x18
+ 610 0285 5C000000 		.4byte	.LVL9
+ 611 0289 01       		.byte	0x1
+ 612 028a 4C030000 		.4byte	0x34c
+ 613 028e 16       		.uleb128 0x16
+ 614 028f 01       		.byte	0x1
+ 615 0290 50       		.byte	0x50
+ 616 0291 06       		.byte	0x6
+ 617 0292 F3       		.byte	0xf3
+ 618 0293 01       		.uleb128 0x1
+ 619 0294 50       		.byte	0x50
+ 620 0295 23       		.byte	0x23
+ 621 0296 C505     		.uleb128 0x2c5
+ 622 0298 16       		.uleb128 0x16
+ 623 0299 01       		.byte	0x1
+ 624 029a 52       		.byte	0x52
+ 625 029b 02       		.byte	0x2
+ 626 029c 08       		.byte	0x8
+ 627 029d 42       		.byte	0x42
+ 628 029e 00       		.byte	0
+ 629 029f 00       		.byte	0
+ 630 02a0 19       		.uleb128 0x19
+ 631 02a1 01       		.byte	0x1
+ 632 02a2 BF010000 		.4byte	.LASF40
+ 633 02a6 01       		.byte	0x1
+ 634 02a7 31       		.byte	0x31
+ 635 02a8 0A       		.byte	0xa
+ 636 02a9 A4000000 		.4byte	0xa4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 16
+
+
+ 637 02ad 01       		.byte	0x1
+ 638 02ae BE020000 		.4byte	0x2be
+ 639 02b2 1A       		.uleb128 0x1a
+ 640 02b3 737A00   		.ascii	"sz\000"
+ 641 02b6 01       		.byte	0x1
+ 642 02b7 32       		.byte	0x32
+ 643 02b8 0E       		.byte	0xe
+ 644 02b9 A4000000 		.4byte	0xa4
+ 645 02bd 00       		.byte	0
+ 646 02be 1B       		.uleb128 0x1b
+ 647 02bf 01       		.byte	0x1
+ 648 02c0 F1010000 		.4byte	.LASF28
+ 649 02c4 01       		.byte	0x1
+ 650 02c5 2C       		.byte	0x2c
+ 651 02c6 0B       		.byte	0xb
+ 652 02c7 58010000 		.4byte	0x158
+ 653 02cb 00000000 		.4byte	.LFB52
+ 654 02cf 08000000 		.4byte	.LFE52
+ 655 02d3 02       		.byte	0x2
+ 656 02d4 7D       		.byte	0x7d
+ 657 02d5 00       		.sleb128 0
+ 658 02d6 01       		.byte	0x1
+ 659 02d7 EC020000 		.4byte	0x2ec
+ 660 02db 0C       		.uleb128 0xc
+ 661 02dc 2D010000 		.4byte	.LASF29
+ 662 02e0 01       		.byte	0x1
+ 663 02e1 2D       		.byte	0x2d
+ 664 02e2 1E       		.byte	0x1e
+ 665 02e3 EC020000 		.4byte	0x2ec
+ 666 02e7 00880108 		.4byte	0x8018800
+ 667 02eb 00       		.byte	0
+ 668 02ec 0B       		.uleb128 0xb
+ 669 02ed 04       		.byte	0x4
+ 670 02ee 4C010000 		.4byte	0x14c
+ 671 02f2 1C       		.uleb128 0x1c
+ 672 02f3 A0020000 		.4byte	0x2a0
+ 673 02f7 00000000 		.4byte	.LFB53
+ 674 02fb 0C000000 		.4byte	.LFE53
+ 675 02ff 02       		.byte	0x2
+ 676 0300 7D       		.byte	0x7d
+ 677 0301 00       		.sleb128 0
+ 678 0302 01       		.byte	0x1
+ 679 0303 15030000 		.4byte	0x315
+ 680 0307 14       		.uleb128 0x14
+ 681 0308 B2020000 		.4byte	0x2b2
+ 682 030c CB000000 		.4byte	.LLST0
+ 683 0310 C9000000 		.4byte	.LVUS0
+ 684 0314 00       		.byte	0
+ 685 0315 1D       		.uleb128 0x1d
+ 686 0316 01       		.byte	0x1
+ 687 0317 01       		.byte	0x1
+ 688 0318 0E000000 		.4byte	.LASF30
+ 689 031c 0E000000 		.4byte	.LASF30
+ 690 0320 07       		.byte	0x7
+ 691 0321 20       		.byte	0x20
+ 692 0322 09       		.byte	0x9
+ 693 0323 1E       		.uleb128 0x1e
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 17
+
+
+ 694 0324 01       		.byte	0x1
+ 695 0325 01       		.byte	0x1
+ 696 0326 1D010000 		.4byte	.LASF33
+ 697 032a 48030000 		.4byte	.LASF35
+ 698 032e 0A       		.byte	0xa
+ 699 032f 00       		.byte	0
+ 700 0330 1D       		.uleb128 0x1d
+ 701 0331 01       		.byte	0x1
+ 702 0332 01       		.byte	0x1
+ 703 0333 1F030000 		.4byte	.LASF31
+ 704 0337 1F030000 		.4byte	.LASF31
+ 705 033b 08       		.byte	0x8
+ 706 033c C2       		.byte	0xc2
+ 707 033d 05       		.byte	0x5
+ 708 033e 1D       		.uleb128 0x1d
+ 709 033f 01       		.byte	0x1
+ 710 0340 01       		.byte	0x1
+ 711 0341 A2010000 		.4byte	.LASF32
+ 712 0345 A2010000 		.4byte	.LASF32
+ 713 0349 09       		.byte	0x9
+ 714 034a 08       		.byte	0x8
+ 715 034b 05       		.byte	0x5
+ 716 034c 1E       		.uleb128 0x1e
+ 717 034d 01       		.byte	0x1
+ 718 034e 01       		.byte	0x1
+ 719 034f E6020000 		.4byte	.LASF34
+ 720 0353 25020000 		.4byte	.LASF36
+ 721 0357 0A       		.byte	0xa
+ 722 0358 00       		.byte	0
+ 723 0359 00       		.byte	0
+ 724              		.section	.debug_abbrev,"",%progbits
+ 725              	.Ldebug_abbrev0:
+ 726 0000 01       		.uleb128 0x1
+ 727 0001 11       		.uleb128 0x11
+ 728 0002 01       		.byte	0x1
+ 729 0003 25       		.uleb128 0x25
+ 730 0004 0E       		.uleb128 0xe
+ 731 0005 13       		.uleb128 0x13
+ 732 0006 0B       		.uleb128 0xb
+ 733 0007 03       		.uleb128 0x3
+ 734 0008 0E       		.uleb128 0xe
+ 735 0009 1B       		.uleb128 0x1b
+ 736 000a 0E       		.uleb128 0xe
+ 737 000b 55       		.uleb128 0x55
+ 738 000c 06       		.uleb128 0x6
+ 739 000d 11       		.uleb128 0x11
+ 740 000e 01       		.uleb128 0x1
+ 741 000f 52       		.uleb128 0x52
+ 742 0010 01       		.uleb128 0x1
+ 743 0011 10       		.uleb128 0x10
+ 744 0012 06       		.uleb128 0x6
+ 745 0013 00       		.byte	0
+ 746 0014 00       		.byte	0
+ 747 0015 02       		.uleb128 0x2
+ 748 0016 24       		.uleb128 0x24
+ 749 0017 00       		.byte	0
+ 750 0018 0B       		.uleb128 0xb
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 18
+
+
+ 751 0019 0B       		.uleb128 0xb
+ 752 001a 3E       		.uleb128 0x3e
+ 753 001b 0B       		.uleb128 0xb
+ 754 001c 03       		.uleb128 0x3
+ 755 001d 0E       		.uleb128 0xe
+ 756 001e 00       		.byte	0
+ 757 001f 00       		.byte	0
+ 758 0020 03       		.uleb128 0x3
+ 759 0021 16       		.uleb128 0x16
+ 760 0022 00       		.byte	0
+ 761 0023 03       		.uleb128 0x3
+ 762 0024 0E       		.uleb128 0xe
+ 763 0025 3A       		.uleb128 0x3a
+ 764 0026 0B       		.uleb128 0xb
+ 765 0027 3B       		.uleb128 0x3b
+ 766 0028 0B       		.uleb128 0xb
+ 767 0029 39       		.uleb128 0x39
+ 768 002a 0B       		.uleb128 0xb
+ 769 002b 49       		.uleb128 0x49
+ 770 002c 13       		.uleb128 0x13
+ 771 002d 00       		.byte	0
+ 772 002e 00       		.byte	0
+ 773 002f 04       		.uleb128 0x4
+ 774 0030 24       		.uleb128 0x24
+ 775 0031 00       		.byte	0
+ 776 0032 0B       		.uleb128 0xb
+ 777 0033 0B       		.uleb128 0xb
+ 778 0034 3E       		.uleb128 0x3e
+ 779 0035 0B       		.uleb128 0xb
+ 780 0036 03       		.uleb128 0x3
+ 781 0037 08       		.uleb128 0x8
+ 782 0038 00       		.byte	0
+ 783 0039 00       		.byte	0
+ 784 003a 05       		.uleb128 0x5
+ 785 003b 26       		.uleb128 0x26
+ 786 003c 00       		.byte	0
+ 787 003d 49       		.uleb128 0x49
+ 788 003e 13       		.uleb128 0x13
+ 789 003f 00       		.byte	0
+ 790 0040 00       		.byte	0
+ 791 0041 06       		.uleb128 0x6
+ 792 0042 13       		.uleb128 0x13
+ 793 0043 01       		.byte	0x1
+ 794 0044 03       		.uleb128 0x3
+ 795 0045 0E       		.uleb128 0xe
+ 796 0046 0B       		.uleb128 0xb
+ 797 0047 05       		.uleb128 0x5
+ 798 0048 3A       		.uleb128 0x3a
+ 799 0049 0B       		.uleb128 0xb
+ 800 004a 3B       		.uleb128 0x3b
+ 801 004b 0B       		.uleb128 0xb
+ 802 004c 39       		.uleb128 0x39
+ 803 004d 0B       		.uleb128 0xb
+ 804 004e 01       		.uleb128 0x1
+ 805 004f 13       		.uleb128 0x13
+ 806 0050 00       		.byte	0
+ 807 0051 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 19
+
+
+ 808 0052 07       		.uleb128 0x7
+ 809 0053 0D       		.uleb128 0xd
+ 810 0054 00       		.byte	0
+ 811 0055 03       		.uleb128 0x3
+ 812 0056 0E       		.uleb128 0xe
+ 813 0057 3A       		.uleb128 0x3a
+ 814 0058 0B       		.uleb128 0xb
+ 815 0059 3B       		.uleb128 0x3b
+ 816 005a 0B       		.uleb128 0xb
+ 817 005b 39       		.uleb128 0x39
+ 818 005c 0B       		.uleb128 0xb
+ 819 005d 49       		.uleb128 0x49
+ 820 005e 13       		.uleb128 0x13
+ 821 005f 38       		.uleb128 0x38
+ 822 0060 0A       		.uleb128 0xa
+ 823 0061 00       		.byte	0
+ 824 0062 00       		.byte	0
+ 825 0063 08       		.uleb128 0x8
+ 826 0064 01       		.uleb128 0x1
+ 827 0065 01       		.byte	0x1
+ 828 0066 49       		.uleb128 0x49
+ 829 0067 13       		.uleb128 0x13
+ 830 0068 01       		.uleb128 0x1
+ 831 0069 13       		.uleb128 0x13
+ 832 006a 00       		.byte	0
+ 833 006b 00       		.byte	0
+ 834 006c 09       		.uleb128 0x9
+ 835 006d 21       		.uleb128 0x21
+ 836 006e 00       		.byte	0
+ 837 006f 49       		.uleb128 0x49
+ 838 0070 13       		.uleb128 0x13
+ 839 0071 2F       		.uleb128 0x2f
+ 840 0072 0B       		.uleb128 0xb
+ 841 0073 00       		.byte	0
+ 842 0074 00       		.byte	0
+ 843 0075 0A       		.uleb128 0xa
+ 844 0076 21       		.uleb128 0x21
+ 845 0077 00       		.byte	0
+ 846 0078 49       		.uleb128 0x49
+ 847 0079 13       		.uleb128 0x13
+ 848 007a 2F       		.uleb128 0x2f
+ 849 007b 05       		.uleb128 0x5
+ 850 007c 00       		.byte	0
+ 851 007d 00       		.byte	0
+ 852 007e 0B       		.uleb128 0xb
+ 853 007f 0F       		.uleb128 0xf
+ 854 0080 00       		.byte	0
+ 855 0081 0B       		.uleb128 0xb
+ 856 0082 0B       		.uleb128 0xb
+ 857 0083 49       		.uleb128 0x49
+ 858 0084 13       		.uleb128 0x13
+ 859 0085 00       		.byte	0
+ 860 0086 00       		.byte	0
+ 861 0087 0C       		.uleb128 0xc
+ 862 0088 34       		.uleb128 0x34
+ 863 0089 00       		.byte	0
+ 864 008a 03       		.uleb128 0x3
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 20
+
+
+ 865 008b 0E       		.uleb128 0xe
+ 866 008c 3A       		.uleb128 0x3a
+ 867 008d 0B       		.uleb128 0xb
+ 868 008e 3B       		.uleb128 0x3b
+ 869 008f 0B       		.uleb128 0xb
+ 870 0090 39       		.uleb128 0x39
+ 871 0091 0B       		.uleb128 0xb
+ 872 0092 49       		.uleb128 0x49
+ 873 0093 13       		.uleb128 0x13
+ 874 0094 1C       		.uleb128 0x1c
+ 875 0095 06       		.uleb128 0x6
+ 876 0096 00       		.byte	0
+ 877 0097 00       		.byte	0
+ 878 0098 0D       		.uleb128 0xd
+ 879 0099 34       		.uleb128 0x34
+ 880 009a 00       		.byte	0
+ 881 009b 03       		.uleb128 0x3
+ 882 009c 0E       		.uleb128 0xe
+ 883 009d 3A       		.uleb128 0x3a
+ 884 009e 0B       		.uleb128 0xb
+ 885 009f 3B       		.uleb128 0x3b
+ 886 00a0 0B       		.uleb128 0xb
+ 887 00a1 39       		.uleb128 0x39
+ 888 00a2 0B       		.uleb128 0xb
+ 889 00a3 49       		.uleb128 0x49
+ 890 00a4 13       		.uleb128 0x13
+ 891 00a5 3F       		.uleb128 0x3f
+ 892 00a6 0C       		.uleb128 0xc
+ 893 00a7 02       		.uleb128 0x2
+ 894 00a8 0A       		.uleb128 0xa
+ 895 00a9 00       		.byte	0
+ 896 00aa 00       		.byte	0
+ 897 00ab 0E       		.uleb128 0xe
+ 898 00ac 2E       		.uleb128 0x2e
+ 899 00ad 01       		.byte	0x1
+ 900 00ae 3F       		.uleb128 0x3f
+ 901 00af 0C       		.uleb128 0xc
+ 902 00b0 03       		.uleb128 0x3
+ 903 00b1 0E       		.uleb128 0xe
+ 904 00b2 3A       		.uleb128 0x3a
+ 905 00b3 0B       		.uleb128 0xb
+ 906 00b4 3B       		.uleb128 0x3b
+ 907 00b5 0B       		.uleb128 0xb
+ 908 00b6 39       		.uleb128 0x39
+ 909 00b7 0B       		.uleb128 0xb
+ 910 00b8 27       		.uleb128 0x27
+ 911 00b9 0C       		.uleb128 0xc
+ 912 00ba 11       		.uleb128 0x11
+ 913 00bb 01       		.uleb128 0x1
+ 914 00bc 12       		.uleb128 0x12
+ 915 00bd 01       		.uleb128 0x1
+ 916 00be 40       		.uleb128 0x40
+ 917 00bf 06       		.uleb128 0x6
+ 918 00c0 9742     		.uleb128 0x2117
+ 919 00c2 0C       		.uleb128 0xc
+ 920 00c3 01       		.uleb128 0x1
+ 921 00c4 13       		.uleb128 0x13
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 21
+
+
+ 922 00c5 00       		.byte	0
+ 923 00c6 00       		.byte	0
+ 924 00c7 0F       		.uleb128 0xf
+ 925 00c8 05       		.uleb128 0x5
+ 926 00c9 00       		.byte	0
+ 927 00ca 03       		.uleb128 0x3
+ 928 00cb 08       		.uleb128 0x8
+ 929 00cc 3A       		.uleb128 0x3a
+ 930 00cd 0B       		.uleb128 0xb
+ 931 00ce 3B       		.uleb128 0x3b
+ 932 00cf 0B       		.uleb128 0xb
+ 933 00d0 39       		.uleb128 0x39
+ 934 00d1 0B       		.uleb128 0xb
+ 935 00d2 49       		.uleb128 0x49
+ 936 00d3 13       		.uleb128 0x13
+ 937 00d4 02       		.uleb128 0x2
+ 938 00d5 06       		.uleb128 0x6
+ 939 00d6 B742     		.uleb128 0x2137
+ 940 00d8 06       		.uleb128 0x6
+ 941 00d9 00       		.byte	0
+ 942 00da 00       		.byte	0
+ 943 00db 10       		.uleb128 0x10
+ 944 00dc 34       		.uleb128 0x34
+ 945 00dd 00       		.byte	0
+ 946 00de 03       		.uleb128 0x3
+ 947 00df 08       		.uleb128 0x8
+ 948 00e0 3A       		.uleb128 0x3a
+ 949 00e1 0B       		.uleb128 0xb
+ 950 00e2 3B       		.uleb128 0x3b
+ 951 00e3 0B       		.uleb128 0xb
+ 952 00e4 39       		.uleb128 0x39
+ 953 00e5 0B       		.uleb128 0xb
+ 954 00e6 49       		.uleb128 0x49
+ 955 00e7 13       		.uleb128 0x13
+ 956 00e8 1C       		.uleb128 0x1c
+ 957 00e9 06       		.uleb128 0x6
+ 958 00ea 00       		.byte	0
+ 959 00eb 00       		.byte	0
+ 960 00ec 11       		.uleb128 0x11
+ 961 00ed 34       		.uleb128 0x34
+ 962 00ee 00       		.byte	0
+ 963 00ef 03       		.uleb128 0x3
+ 964 00f0 08       		.uleb128 0x8
+ 965 00f1 3A       		.uleb128 0x3a
+ 966 00f2 0B       		.uleb128 0xb
+ 967 00f3 3B       		.uleb128 0x3b
+ 968 00f4 0B       		.uleb128 0xb
+ 969 00f5 39       		.uleb128 0x39
+ 970 00f6 0B       		.uleb128 0xb
+ 971 00f7 49       		.uleb128 0x49
+ 972 00f8 13       		.uleb128 0x13
+ 973 00f9 02       		.uleb128 0x2
+ 974 00fa 06       		.uleb128 0x6
+ 975 00fb B742     		.uleb128 0x2137
+ 976 00fd 06       		.uleb128 0x6
+ 977 00fe 00       		.byte	0
+ 978 00ff 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 22
+
+
+ 979 0100 12       		.uleb128 0x12
+ 980 0101 1D       		.uleb128 0x1d
+ 981 0102 01       		.byte	0x1
+ 982 0103 31       		.uleb128 0x31
+ 983 0104 13       		.uleb128 0x13
+ 984 0105 52       		.uleb128 0x52
+ 985 0106 01       		.uleb128 0x1
+ 986 0107 B842     		.uleb128 0x2138
+ 987 0109 0B       		.uleb128 0xb
+ 988 010a 55       		.uleb128 0x55
+ 989 010b 06       		.uleb128 0x6
+ 990 010c 58       		.uleb128 0x58
+ 991 010d 0B       		.uleb128 0xb
+ 992 010e 59       		.uleb128 0x59
+ 993 010f 0B       		.uleb128 0xb
+ 994 0110 57       		.uleb128 0x57
+ 995 0111 0B       		.uleb128 0xb
+ 996 0112 01       		.uleb128 0x1
+ 997 0113 13       		.uleb128 0x13
+ 998 0114 00       		.byte	0
+ 999 0115 00       		.byte	0
+ 1000 0116 13       		.uleb128 0x13
+ 1001 0117 0B       		.uleb128 0xb
+ 1002 0118 01       		.byte	0x1
+ 1003 0119 55       		.uleb128 0x55
+ 1004 011a 06       		.uleb128 0x6
+ 1005 011b 00       		.byte	0
+ 1006 011c 00       		.byte	0
+ 1007 011d 14       		.uleb128 0x14
+ 1008 011e 34       		.uleb128 0x34
+ 1009 011f 00       		.byte	0
+ 1010 0120 31       		.uleb128 0x31
+ 1011 0121 13       		.uleb128 0x13
+ 1012 0122 02       		.uleb128 0x2
+ 1013 0123 06       		.uleb128 0x6
+ 1014 0124 B742     		.uleb128 0x2137
+ 1015 0126 06       		.uleb128 0x6
+ 1016 0127 00       		.byte	0
+ 1017 0128 00       		.byte	0
+ 1018 0129 15       		.uleb128 0x15
+ 1019 012a 898201   		.uleb128 0x4109
+ 1020 012d 01       		.byte	0x1
+ 1021 012e 11       		.uleb128 0x11
+ 1022 012f 01       		.uleb128 0x1
+ 1023 0130 31       		.uleb128 0x31
+ 1024 0131 13       		.uleb128 0x13
+ 1025 0132 01       		.uleb128 0x1
+ 1026 0133 13       		.uleb128 0x13
+ 1027 0134 00       		.byte	0
+ 1028 0135 00       		.byte	0
+ 1029 0136 16       		.uleb128 0x16
+ 1030 0137 8A8201   		.uleb128 0x410a
+ 1031 013a 00       		.byte	0
+ 1032 013b 02       		.uleb128 0x2
+ 1033 013c 0A       		.uleb128 0xa
+ 1034 013d 9142     		.uleb128 0x2111
+ 1035 013f 0A       		.uleb128 0xa
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 23
+
+
+ 1036 0140 00       		.byte	0
+ 1037 0141 00       		.byte	0
+ 1038 0142 17       		.uleb128 0x17
+ 1039 0143 898201   		.uleb128 0x4109
+ 1040 0146 00       		.byte	0
+ 1041 0147 11       		.uleb128 0x11
+ 1042 0148 01       		.uleb128 0x1
+ 1043 0149 31       		.uleb128 0x31
+ 1044 014a 13       		.uleb128 0x13
+ 1045 014b 00       		.byte	0
+ 1046 014c 00       		.byte	0
+ 1047 014d 18       		.uleb128 0x18
+ 1048 014e 898201   		.uleb128 0x4109
+ 1049 0151 01       		.byte	0x1
+ 1050 0152 11       		.uleb128 0x11
+ 1051 0153 01       		.uleb128 0x1
+ 1052 0154 9542     		.uleb128 0x2115
+ 1053 0156 0C       		.uleb128 0xc
+ 1054 0157 31       		.uleb128 0x31
+ 1055 0158 13       		.uleb128 0x13
+ 1056 0159 00       		.byte	0
+ 1057 015a 00       		.byte	0
+ 1058 015b 19       		.uleb128 0x19
+ 1059 015c 2E       		.uleb128 0x2e
+ 1060 015d 01       		.byte	0x1
+ 1061 015e 3F       		.uleb128 0x3f
+ 1062 015f 0C       		.uleb128 0xc
+ 1063 0160 03       		.uleb128 0x3
+ 1064 0161 0E       		.uleb128 0xe
+ 1065 0162 3A       		.uleb128 0x3a
+ 1066 0163 0B       		.uleb128 0xb
+ 1067 0164 3B       		.uleb128 0x3b
+ 1068 0165 0B       		.uleb128 0xb
+ 1069 0166 39       		.uleb128 0x39
+ 1070 0167 0B       		.uleb128 0xb
+ 1071 0168 49       		.uleb128 0x49
+ 1072 0169 13       		.uleb128 0x13
+ 1073 016a 20       		.uleb128 0x20
+ 1074 016b 0B       		.uleb128 0xb
+ 1075 016c 01       		.uleb128 0x1
+ 1076 016d 13       		.uleb128 0x13
+ 1077 016e 00       		.byte	0
+ 1078 016f 00       		.byte	0
+ 1079 0170 1A       		.uleb128 0x1a
+ 1080 0171 34       		.uleb128 0x34
+ 1081 0172 00       		.byte	0
+ 1082 0173 03       		.uleb128 0x3
+ 1083 0174 08       		.uleb128 0x8
+ 1084 0175 3A       		.uleb128 0x3a
+ 1085 0176 0B       		.uleb128 0xb
+ 1086 0177 3B       		.uleb128 0x3b
+ 1087 0178 0B       		.uleb128 0xb
+ 1088 0179 39       		.uleb128 0x39
+ 1089 017a 0B       		.uleb128 0xb
+ 1090 017b 49       		.uleb128 0x49
+ 1091 017c 13       		.uleb128 0x13
+ 1092 017d 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 24
+
+
+ 1093 017e 00       		.byte	0
+ 1094 017f 1B       		.uleb128 0x1b
+ 1095 0180 2E       		.uleb128 0x2e
+ 1096 0181 01       		.byte	0x1
+ 1097 0182 3F       		.uleb128 0x3f
+ 1098 0183 0C       		.uleb128 0xc
+ 1099 0184 03       		.uleb128 0x3
+ 1100 0185 0E       		.uleb128 0xe
+ 1101 0186 3A       		.uleb128 0x3a
+ 1102 0187 0B       		.uleb128 0xb
+ 1103 0188 3B       		.uleb128 0x3b
+ 1104 0189 0B       		.uleb128 0xb
+ 1105 018a 39       		.uleb128 0x39
+ 1106 018b 0B       		.uleb128 0xb
+ 1107 018c 49       		.uleb128 0x49
+ 1108 018d 13       		.uleb128 0x13
+ 1109 018e 11       		.uleb128 0x11
+ 1110 018f 01       		.uleb128 0x1
+ 1111 0190 12       		.uleb128 0x12
+ 1112 0191 01       		.uleb128 0x1
+ 1113 0192 40       		.uleb128 0x40
+ 1114 0193 0A       		.uleb128 0xa
+ 1115 0194 9742     		.uleb128 0x2117
+ 1116 0196 0C       		.uleb128 0xc
+ 1117 0197 01       		.uleb128 0x1
+ 1118 0198 13       		.uleb128 0x13
+ 1119 0199 00       		.byte	0
+ 1120 019a 00       		.byte	0
+ 1121 019b 1C       		.uleb128 0x1c
+ 1122 019c 2E       		.uleb128 0x2e
+ 1123 019d 01       		.byte	0x1
+ 1124 019e 31       		.uleb128 0x31
+ 1125 019f 13       		.uleb128 0x13
+ 1126 01a0 11       		.uleb128 0x11
+ 1127 01a1 01       		.uleb128 0x1
+ 1128 01a2 12       		.uleb128 0x12
+ 1129 01a3 01       		.uleb128 0x1
+ 1130 01a4 40       		.uleb128 0x40
+ 1131 01a5 0A       		.uleb128 0xa
+ 1132 01a6 9742     		.uleb128 0x2117
+ 1133 01a8 0C       		.uleb128 0xc
+ 1134 01a9 01       		.uleb128 0x1
+ 1135 01aa 13       		.uleb128 0x13
+ 1136 01ab 00       		.byte	0
+ 1137 01ac 00       		.byte	0
+ 1138 01ad 1D       		.uleb128 0x1d
+ 1139 01ae 2E       		.uleb128 0x2e
+ 1140 01af 00       		.byte	0
+ 1141 01b0 3F       		.uleb128 0x3f
+ 1142 01b1 0C       		.uleb128 0xc
+ 1143 01b2 3C       		.uleb128 0x3c
+ 1144 01b3 0C       		.uleb128 0xc
+ 1145 01b4 8740     		.uleb128 0x2007
+ 1146 01b6 0E       		.uleb128 0xe
+ 1147 01b7 03       		.uleb128 0x3
+ 1148 01b8 0E       		.uleb128 0xe
+ 1149 01b9 3A       		.uleb128 0x3a
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 25
+
+
+ 1150 01ba 0B       		.uleb128 0xb
+ 1151 01bb 3B       		.uleb128 0x3b
+ 1152 01bc 0B       		.uleb128 0xb
+ 1153 01bd 39       		.uleb128 0x39
+ 1154 01be 0B       		.uleb128 0xb
+ 1155 01bf 00       		.byte	0
+ 1156 01c0 00       		.byte	0
+ 1157 01c1 1E       		.uleb128 0x1e
+ 1158 01c2 2E       		.uleb128 0x2e
+ 1159 01c3 00       		.byte	0
+ 1160 01c4 3F       		.uleb128 0x3f
+ 1161 01c5 0C       		.uleb128 0xc
+ 1162 01c6 3C       		.uleb128 0x3c
+ 1163 01c7 0C       		.uleb128 0xc
+ 1164 01c8 8740     		.uleb128 0x2007
+ 1165 01ca 0E       		.uleb128 0xe
+ 1166 01cb 03       		.uleb128 0x3
+ 1167 01cc 0E       		.uleb128 0xe
+ 1168 01cd 3A       		.uleb128 0x3a
+ 1169 01ce 0B       		.uleb128 0xb
+ 1170 01cf 3B       		.uleb128 0x3b
+ 1171 01d0 0B       		.uleb128 0xb
+ 1172 01d1 00       		.byte	0
+ 1173 01d2 00       		.byte	0
+ 1174 01d3 00       		.byte	0
+ 1175              		.section	.debug_loc,"",%progbits
+ 1176              	.Ldebug_loc0:
+ 1177              	.LLST1:
+ 1178 0000 00000000 		.4byte	.LFB54
+ 1179 0004 02000000 		.4byte	.LCFI0
+ 1180 0008 0200     		.2byte	0x2
+ 1181 000a 7D       		.byte	0x7d
+ 1182 000b 00       		.sleb128 0
+ 1183 000c 02000000 		.4byte	.LCFI0
+ 1184 0010 58000000 		.4byte	.LCFI1
+ 1185 0014 0200     		.2byte	0x2
+ 1186 0016 7D       		.byte	0x7d
+ 1187 0017 10       		.sleb128 16
+ 1188 0018 58000000 		.4byte	.LCFI1
+ 1189 001c 5C000000 		.4byte	.LCFI2
+ 1190 0020 0200     		.2byte	0x2
+ 1191 0022 7D       		.byte	0x7d
+ 1192 0023 00       		.sleb128 0
+ 1193 0024 5C000000 		.4byte	.LCFI2
+ 1194 0028 98000000 		.4byte	.LFE54
+ 1195 002c 0200     		.2byte	0x2
+ 1196 002e 7D       		.byte	0x7d
+ 1197 002f 10       		.sleb128 16
+ 1198 0030 00000000 		.4byte	0
+ 1199 0034 00000000 		.4byte	0
+ 1200              	.LVUS2:
+ 1201 0038 00       		.uleb128 0
+ 1202 0039 00       		.uleb128 .LVU22
+ 1203 003a 00       		.uleb128 .LVU22
+ 1204 003b 00       		.uleb128 .LVU42
+ 1205 003c 00       		.uleb128 .LVU42
+ 1206 003d 00       		.uleb128 .LVU43
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 26
+
+
+ 1207 003e 00       		.uleb128 .LVU43
+ 1208 003f 00       		.uleb128 .LVU43
+ 1209 0040 00       		.uleb128 .LVU43
+ 1210 0041 00       		.uleb128 0
+ 1211              	.LLST2:
+ 1212 0042 00000000 		.4byte	.LVL2
+ 1213 0046 0D000000 		.4byte	.LVL3-1
+ 1214 004a 0100     		.2byte	0x1
+ 1215 004c 50       		.byte	0x50
+ 1216 004d 0D000000 		.4byte	.LVL3-1
+ 1217 0051 58000000 		.4byte	.LVL8
+ 1218 0055 0100     		.2byte	0x1
+ 1219 0057 54       		.byte	0x54
+ 1220 0058 58000000 		.4byte	.LVL8
+ 1221 005c 5B000000 		.4byte	.LVL9-1
+ 1222 0060 0400     		.2byte	0x4
+ 1223 0062 70       		.byte	0x70
+ 1224 0063 BB7A     		.sleb128 -709
+ 1225 0065 9F       		.byte	0x9f
+ 1226 0066 5B000000 		.4byte	.LVL9-1
+ 1227 006a 5C000000 		.4byte	.LVL9
+ 1228 006e 0400     		.2byte	0x4
+ 1229 0070 F3       		.byte	0xf3
+ 1230 0071 01       		.uleb128 0x1
+ 1231 0072 50       		.byte	0x50
+ 1232 0073 9F       		.byte	0x9f
+ 1233 0074 5C000000 		.4byte	.LVL9
+ 1234 0078 98000000 		.4byte	.LFE54
+ 1235 007c 0100     		.2byte	0x1
+ 1236 007e 54       		.byte	0x54
+ 1237 007f 00000000 		.4byte	0
+ 1238 0083 00000000 		.4byte	0
+ 1239              	.LVUS3:
+ 1240 0087 06       		.uleb128 .LVU15
+ 1241 0088 00       		.uleb128 .LVU22
+ 1242              	.LLST3:
+ 1243 0089 00000000 		.4byte	.LVL2
+ 1244 008d 0D000000 		.4byte	.LVL3-1
+ 1245 0091 0D00     		.2byte	0xd
+ 1246 0093 0C       		.byte	0xc
+ 1247 0094 28880108 		.4byte	0x8018828
+ 1248 0098 F6       		.byte	0xf6
+ 1249 0099 08       		.byte	0x8
+ 1250 009a 29       		.uleb128 0x29
+ 1251 009b F7       		.byte	0xf7
+ 1252 009c 30       		.uleb128 0x30
+ 1253 009d F7       		.byte	0xf7
+ 1254 009e 00       		.uleb128 0
+ 1255 009f 9F       		.byte	0x9f
+ 1256 00a0 00000000 		.4byte	0
+ 1257 00a4 00000000 		.4byte	0
+ 1258              	.LVUS4:
+ 1259 00a8 05       		.uleb128 .LVU14
+ 1260 00a9 06       		.uleb128 .LVU15
+ 1261              	.LLST4:
+ 1262 00aa 00000000 		.4byte	.LVL2
+ 1263 00ae 00000000 		.4byte	.LVL2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 27
+
+
+ 1264 00b2 0D00     		.2byte	0xd
+ 1265 00b4 0C       		.byte	0xc
+ 1266 00b5 28880108 		.4byte	0x8018828
+ 1267 00b9 F6       		.byte	0xf6
+ 1268 00ba 08       		.byte	0x8
+ 1269 00bb 29       		.uleb128 0x29
+ 1270 00bc F7       		.byte	0xf7
+ 1271 00bd 30       		.uleb128 0x30
+ 1272 00be F7       		.byte	0xf7
+ 1273 00bf 00       		.uleb128 0
+ 1274 00c0 9F       		.byte	0x9f
+ 1275 00c1 00000000 		.4byte	0
+ 1276 00c5 00000000 		.4byte	0
+ 1277              	.LVUS0:
+ 1278 00c9 02       		.uleb128 .LVU6
+ 1279 00ca 00       		.uleb128 0
+ 1280              	.LLST0:
+ 1281 00cb 00000000 		.4byte	.LVL1
+ 1282 00cf 0C000000 		.4byte	.LFE53
+ 1283 00d3 0D00     		.2byte	0xd
+ 1284 00d5 0C       		.byte	0xc
+ 1285 00d6 28880108 		.4byte	0x8018828
+ 1286 00da F6       		.byte	0xf6
+ 1287 00db 08       		.byte	0x8
+ 1288 00dc 29       		.uleb128 0x29
+ 1289 00dd F7       		.byte	0xf7
+ 1290 00de 30       		.uleb128 0x30
+ 1291 00df F7       		.byte	0xf7
+ 1292 00e0 00       		.uleb128 0
+ 1293 00e1 9F       		.byte	0x9f
+ 1294 00e2 00000000 		.4byte	0
+ 1295 00e6 00000000 		.4byte	0
+ 1296              		.section	.debug_aranges,"",%progbits
+ 1297 0000 2C000000 		.4byte	0x2c
+ 1298 0004 0200     		.2byte	0x2
+ 1299 0006 00000000 		.4byte	.Ldebug_info0
+ 1300 000a 04       		.byte	0x4
+ 1301 000b 00       		.byte	0
+ 1302 000c 0000     		.2byte	0
+ 1303 000e 0000     		.2byte	0
+ 1304 0010 00000000 		.4byte	.LFB52
+ 1305 0014 08000000 		.4byte	.LFE52-.LFB52
+ 1306 0018 00000000 		.4byte	.LFB53
+ 1307 001c 0C000000 		.4byte	.LFE53-.LFB53
+ 1308 0020 00000000 		.4byte	.LFB54
+ 1309 0024 98000000 		.4byte	.LFE54-.LFB54
+ 1310 0028 00000000 		.4byte	0
+ 1311 002c 00000000 		.4byte	0
+ 1312              		.section	.debug_ranges,"",%progbits
+ 1313              	.Ldebug_ranges0:
+ 1314 0000 00000000 		.4byte	.LBB4
+ 1315 0004 00000000 		.4byte	.LBE4
+ 1316 0008 02000000 		.4byte	.LBB7
+ 1317 000c 04000000 		.4byte	.LBE7
+ 1318 0010 00000000 		.4byte	0
+ 1319 0014 00000000 		.4byte	0
+ 1320 0018 00000000 		.4byte	.LFB52
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 28
+
+
+ 1321 001c 08000000 		.4byte	.LFE52
+ 1322 0020 00000000 		.4byte	.LFB53
+ 1323 0024 0C000000 		.4byte	.LFE53
+ 1324 0028 00000000 		.4byte	.LFB54
+ 1325 002c 98000000 		.4byte	.LFE54
+ 1326 0030 00000000 		.4byte	0
+ 1327 0034 00000000 		.4byte	0
+ 1328              		.section	.debug_line,"",%progbits
+ 1329              	.Ldebug_line0:
+ 1330 0000 C0020000 		.section	.debug_str,"MS",%progbits,1
+ 1330      03000002 
+ 1330      00000201 
+ 1330      FB0E0D00 
+ 1330      01010101 
+ 1331              	.LASF9:
+ 1332 0000 6C6F6E67 		.ascii	"long long int\000"
+ 1332      206C6F6E 
+ 1332      6720696E 
+ 1332      7400
+ 1333              	.LASF30:
+ 1334 000e 6D656D6D 		.ascii	"memmove\000"
+ 1334      6F766500 
+ 1335              	.LASF5:
+ 1336 0016 5F5F7569 		.ascii	"__uint8_t\000"
+ 1336      6E74385F 
+ 1336      7400
+ 1337              	.LASF15:
+ 1338 0020 73697A65 		.ascii	"size_t\000"
+ 1338      5F7400
+ 1339              	.LASF37:
+ 1340 0027 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
+ 1340      43313720 
+ 1340      31302E33 
+ 1340      2E312032 
+ 1340      30323130 
+ 1341 005a 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
+ 1341      696E7465 
+ 1341      72776F72 
+ 1341      6B202D6D 
+ 1341      6370753D 
+ 1342 008d 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
+ 1342      202D6D66 
+ 1342      6C6F6174 
+ 1342      2D616269 
+ 1342      3D736F66 
+ 1343 00c0 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
+ 1343      6174612D 
+ 1343      73656374 
+ 1343      696F6E73 
+ 1343      202D6666 
+ 1344              	.LASF39:
+ 1345 00e5 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\NFC-SPI\\Ukey-stm32l432k"
+ 1345      73657273 
+ 1345      5C797077 
+ 1345      616E5C44 
+ 1345      65736B74 
+ 1346 0113 622D6E66 		.ascii	"b-nfc-spi\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 29
+
+
+ 1346      632D7370 
+ 1346      6900
+ 1347              	.LASF33:
+ 1348 011d 6D656D63 		.ascii	"memcmp\000"
+ 1348      6D7000
+ 1349              	.LASF14:
+ 1350 0124 75696E74 		.ascii	"uint64_t\000"
+ 1350      36345F74 
+ 1350      00
+ 1351              	.LASF29:
+ 1352 012d 70616765 		.ascii	"page\000"
+ 1352      00
+ 1353              	.LASF0:
+ 1354 0132 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 1354      206C6F6E 
+ 1354      6720756E 
+ 1354      7369676E 
+ 1354      65642069 
+ 1355              	.LASF3:
+ 1356 0149 756E7369 		.ascii	"unsigned char\000"
+ 1356      676E6564 
+ 1356      20636861 
+ 1356      7200
+ 1357              	.LASF20:
+ 1358 0157 61747465 		.ascii	"attestation_cert_size\000"
+ 1358      73746174 
+ 1358      696F6E5F 
+ 1358      63657274 
+ 1358      5F73697A 
+ 1359              	.LASF8:
+ 1360 016d 6C6F6E67 		.ascii	"long unsigned int\000"
+ 1360      20756E73 
+ 1360      69676E65 
+ 1360      6420696E 
+ 1360      7400
+ 1361              	.LASF1:
+ 1362 017f 73686F72 		.ascii	"short unsigned int\000"
+ 1362      7420756E 
+ 1362      7369676E 
+ 1362      65642069 
+ 1362      6E7400
+ 1363              	.LASF18:
+ 1364 0192 61747465 		.ascii	"attestation_key\000"
+ 1364      73746174 
+ 1364      696F6E5F 
+ 1364      6B657900 
+ 1365              	.LASF32:
+ 1366 01a2 7473635F 		.ascii	"tsc_sensor_exists\000"
+ 1366      73656E73 
+ 1366      6F725F65 
+ 1366      78697374 
+ 1366      7300
+ 1367              	.LASF6:
+ 1368 01b4 5F5F7569 		.ascii	"__uint16_t\000"
+ 1368      6E743136 
+ 1368      5F7400
+ 1369              	.LASF40:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 30
+
+
+ 1370 01bf 64657669 		.ascii	"device_attestation_cert_der_get_size\000"
+ 1370      63655F61 
+ 1370      74746573 
+ 1370      74617469 
+ 1370      6F6E5F63 
+ 1371              	.LASF11:
+ 1372 01e4 756E7369 		.ascii	"unsigned int\000"
+ 1372      676E6564 
+ 1372      20696E74 
+ 1372      00
+ 1373              	.LASF28:
+ 1374 01f1 64657669 		.ascii	"device_get_attestation_key\000"
+ 1374      63655F67 
+ 1374      65745F61 
+ 1374      74746573 
+ 1374      74617469 
+ 1375              	.LASF21:
+ 1376 020c 61747465 		.ascii	"attestation_cert\000"
+ 1376      73746174 
+ 1376      696F6E5F 
+ 1376      63657274 
+ 1376      00
+ 1377              	.LASF12:
+ 1378 021d 75696E74 		.ascii	"uint8_t\000"
+ 1378      385F7400 
+ 1379              	.LASF36:
+ 1380 0225 5F5F6275 		.ascii	"__builtin_memcpy\000"
+ 1380      696C7469 
+ 1380      6E5F6D65 
+ 1380      6D637079 
+ 1380      00
+ 1381              	.LASF2:
+ 1382 0236 7369676E 		.ascii	"signed char\000"
+ 1382      65642063 
+ 1382      68617200 
+ 1383              	.LASF22:
+ 1384 0242 666C6173 		.ascii	"flash_attestation_page\000"
+ 1384      685F6174 
+ 1384      74657374 
+ 1384      6174696F 
+ 1384      6E5F7061 
+ 1385              	.LASF24:
+ 1386 0259 61747465 		.ascii	"attestation_ukey_cert_der\000"
+ 1386      73746174 
+ 1386      696F6E5F 
+ 1386      756B6579 
+ 1386      5F636572 
+ 1387              	.LASF19:
+ 1388 0273 64657669 		.ascii	"device_settings\000"
+ 1388      63655F73 
+ 1388      65747469 
+ 1388      6E677300 
+ 1389              	.LASF25:
+ 1390 0283 61747465 		.ascii	"attestation_ukey_cert_der_size\000"
+ 1390      73746174 
+ 1390      696F6E5F 
+ 1390      756B6579 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 31
+
+
+ 1390      5F636572 
+ 1391              	.LASF17:
+ 1392 02a2 63686172 		.ascii	"char\000"
+ 1392      00
+ 1393              	.LASF27:
+ 1394 02a7 64657669 		.ascii	"device_attestation_read_cert_der\000"
+ 1394      63655F61 
+ 1394      74746573 
+ 1394      74617469 
+ 1394      6F6E5F72 
+ 1395              	.LASF4:
+ 1396 02c8 73686F72 		.ascii	"short int\000"
+ 1396      7420696E 
+ 1396      7400
+ 1397              	.LASF10:
+ 1398 02d2 5F5F7569 		.ascii	"__uint64_t\000"
+ 1398      6E743634 
+ 1398      5F7400
+ 1399              	.LASF13:
+ 1400 02dd 75696E74 		.ascii	"uint16_t\000"
+ 1400      31365F74 
+ 1400      00
+ 1401              	.LASF34:
+ 1402 02e6 6D656D63 		.ascii	"memcpy\000"
+ 1402      707900
+ 1403              	.LASF38:
+ 1404 02ed 73746D33 		.ascii	"stm32l432/user/attestation.c\000"
+ 1404      326C3433 
+ 1404      322F7573 
+ 1404      65722F61 
+ 1404      74746573 
+ 1405              	.LASF7:
+ 1406 030a 6C6F6E67 		.ascii	"long int\000"
+ 1406      20696E74 
+ 1406      00
+ 1407              	.LASF16:
+ 1408 0313 6C6F6E67 		.ascii	"long double\000"
+ 1408      20646F75 
+ 1408      626C6500 
+ 1409              	.LASF31:
+ 1410 031f 64657669 		.ascii	"device_is_nfc\000"
+ 1410      63655F69 
+ 1410      735F6E66 
+ 1410      6300
+ 1411              	.LASF26:
+ 1412 032d 43626F72 		.ascii	"CborIndefiniteLength\000"
+ 1412      496E6465 
+ 1412      66696E69 
+ 1412      74654C65 
+ 1412      6E677468 
+ 1413              	.LASF23:
+ 1414 0342 5F426F6F 		.ascii	"_Bool\000"
+ 1414      6C00
+ 1415              	.LASF35:
+ 1416 0348 5F5F6275 		.ascii	"__builtin_memcmp\000"
+ 1416      696C7469 
+ 1416      6E5F6D65 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 32
+
+
+ 1416      6D636D70 
+ 1416      00
+ 1417              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s 			page 33
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 attestation.c
+C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s:18     .text.device_get_attestation_key:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s:25     .text.device_get_attestation_key:00000000 device_get_attestation_key
+C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s:42     .text.device_get_attestation_key:00000004 $d
+C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s:47     .text.device_attestation_cert_der_get_size:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s:54     .text.device_attestation_cert_der_get_size:00000000 device_attestation_cert_der_get_size
+C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s:72     .text.device_attestation_cert_der_get_size:00000008 $d
+C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s:77     .rodata.device_attestation_read_cert_der.str1.4:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s:99     .text.device_attestation_read_cert_der:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s:106    .text.device_attestation_read_cert_der:00000000 device_attestation_read_cert_der
+C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s:234    .text.device_attestation_read_cert_der:0000007c $d
+C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s:278    .rodata.attestation_ukey_cert_der_size:00000000 attestation_ukey_cert_der_size
+C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s:250    .rodata.attestation_ukey_cert_der:00000000 attestation_ukey_cert_der
+C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s:247    .rodata.attestation_ukey_cert_der:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\ccw6Mndq.s:275    .rodata.attestation_ukey_cert_der_size:00000000 $d
+
+UNDEFINED SYMBOLS
+memmove
+memcmp
+device_is_nfc
+tsc_sensor_exists
+memcpy

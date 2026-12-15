@@ -1,0 +1,2531 @@
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 2
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"system_stm32l4xx.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.SystemInit,"ax",%progbits
+  18              		.align	1
+  19              		.p2align 2,,3
+  20              		.global	SystemInit
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.type	SystemInit, %function
+  25              	SystemInit:
+  26              	.LFB175:
+  27              		.file 1 "stm32l432/lib/system_stm32l4xx.c"
+   1:stm32l432/lib/system_stm32l4xx.c **** /**
+   2:stm32l432/lib/system_stm32l4xx.c ****   ******************************************************************************
+   3:stm32l432/lib/system_stm32l4xx.c ****   * @file    system_stm32l4xx.c
+   4:stm32l432/lib/system_stm32l4xx.c ****   * @author  MCD Application Team
+   5:stm32l432/lib/system_stm32l4xx.c ****   * @brief   CMSIS Cortex-M4 Device Peripheral Access Layer System Source File
+   6:stm32l432/lib/system_stm32l4xx.c ****   *
+   7:stm32l432/lib/system_stm32l4xx.c ****   *   This file provides two functions and one global variable to be called from
+   8:stm32l432/lib/system_stm32l4xx.c ****   *   user application:
+   9:stm32l432/lib/system_stm32l4xx.c ****   *      - SystemInit(): This function is called at startup just after reset and
+  10:stm32l432/lib/system_stm32l4xx.c ****   *                      before branch to main program. This call is made inside
+  11:stm32l432/lib/system_stm32l4xx.c ****   *                      the "startup_stm32l4xx.s" file.
+  12:stm32l432/lib/system_stm32l4xx.c ****   *
+  13:stm32l432/lib/system_stm32l4xx.c ****   *      - SystemCoreClock variable: Contains the core clock (HCLK), it can be used
+  14:stm32l432/lib/system_stm32l4xx.c ****   *                                  by the user application to setup the SysTick
+  15:stm32l432/lib/system_stm32l4xx.c ****   *                                  timer or configure other parameters.
+  16:stm32l432/lib/system_stm32l4xx.c ****   *
+  17:stm32l432/lib/system_stm32l4xx.c ****   *      - SystemCoreClockUpdate(): Updates the variable SystemCoreClock and must
+  18:stm32l432/lib/system_stm32l4xx.c ****   *                                 be called whenever the core clock is changed
+  19:stm32l432/lib/system_stm32l4xx.c ****   *                                 during program execution.
+  20:stm32l432/lib/system_stm32l4xx.c ****   *
+  21:stm32l432/lib/system_stm32l4xx.c ****   *   After each device reset the MSI (4 MHz) is used as system clock source.
+  22:stm32l432/lib/system_stm32l4xx.c ****   *   Then SystemInit() function is called, in "startup_stm32l4xx.s" file, to
+  23:stm32l432/lib/system_stm32l4xx.c ****   *   configure the system clock before to branch to main program.
+  24:stm32l432/lib/system_stm32l4xx.c ****   *
+  25:stm32l432/lib/system_stm32l4xx.c ****   *   This file configures the system clock as follows:
+  26:stm32l432/lib/system_stm32l4xx.c ****   *=============================================================================
+  27:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  28:stm32l432/lib/system_stm32l4xx.c ****   *        System Clock source                    | MSI
+  29:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  30:stm32l432/lib/system_stm32l4xx.c ****   *        SYSCLK(Hz)                             | 4000000
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 2
+
+
+  31:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  32:stm32l432/lib/system_stm32l4xx.c ****   *        HCLK(Hz)                               | 4000000
+  33:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  34:stm32l432/lib/system_stm32l4xx.c ****   *        AHB Prescaler                          | 1
+  35:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  36:stm32l432/lib/system_stm32l4xx.c ****   *        APB1 Prescaler                         | 1
+  37:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  38:stm32l432/lib/system_stm32l4xx.c ****   *        APB2 Prescaler                         | 1
+  39:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  40:stm32l432/lib/system_stm32l4xx.c ****   *        PLL_M                                  | 1
+  41:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  42:stm32l432/lib/system_stm32l4xx.c ****   *        PLL_N                                  | 8
+  43:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  44:stm32l432/lib/system_stm32l4xx.c ****   *        PLL_P                                  | 7
+  45:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  46:stm32l432/lib/system_stm32l4xx.c ****   *        PLL_Q                                  | 2
+  47:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  48:stm32l432/lib/system_stm32l4xx.c ****   *        PLL_R                                  | 2
+  49:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  50:stm32l432/lib/system_stm32l4xx.c ****   *        PLLSAI1_P                              | NA
+  51:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  52:stm32l432/lib/system_stm32l4xx.c ****   *        PLLSAI1_Q                              | NA
+  53:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  54:stm32l432/lib/system_stm32l4xx.c ****   *        PLLSAI1_R                              | NA
+  55:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  56:stm32l432/lib/system_stm32l4xx.c ****   *        PLLSAI2_P                              | NA
+  57:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  58:stm32l432/lib/system_stm32l4xx.c ****   *        PLLSAI2_Q                              | NA
+  59:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  60:stm32l432/lib/system_stm32l4xx.c ****   *        PLLSAI2_R                              | NA
+  61:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  62:stm32l432/lib/system_stm32l4xx.c ****   *        Require 48MHz for USB OTG FS,          | Disabled
+  63:stm32l432/lib/system_stm32l4xx.c ****   *        SDIO and RNG clock                     |
+  64:stm32l432/lib/system_stm32l4xx.c ****   *-----------------------------------------------------------------------------
+  65:stm32l432/lib/system_stm32l4xx.c ****   *=============================================================================
+  66:stm32l432/lib/system_stm32l4xx.c ****   ******************************************************************************
+  67:stm32l432/lib/system_stm32l4xx.c ****   * @attention
+  68:stm32l432/lib/system_stm32l4xx.c ****   *
+  69:stm32l432/lib/system_stm32l4xx.c ****   * <h2><center>&copy; COPYRIGHT(c) 2017 STMicroelectronics</center></h2>
+  70:stm32l432/lib/system_stm32l4xx.c ****   *
+  71:stm32l432/lib/system_stm32l4xx.c ****   * Redistribution and use in source and binary forms, with or without modification,
+  72:stm32l432/lib/system_stm32l4xx.c ****   * are permitted provided that the following conditions are met:
+  73:stm32l432/lib/system_stm32l4xx.c ****   *   1. Redistributions of source code must retain the above copyright notice,
+  74:stm32l432/lib/system_stm32l4xx.c ****   *      this list of conditions and the following disclaimer.
+  75:stm32l432/lib/system_stm32l4xx.c ****   *   2. Redistributions in binary form must reproduce the above copyright notice,
+  76:stm32l432/lib/system_stm32l4xx.c ****   *      this list of conditions and the following disclaimer in the documentation
+  77:stm32l432/lib/system_stm32l4xx.c ****   *      and/or other materials provided with the distribution.
+  78:stm32l432/lib/system_stm32l4xx.c ****   *   3. Neither the name of STMicroelectronics nor the names of its contributors
+  79:stm32l432/lib/system_stm32l4xx.c ****   *      may be used to endorse or promote products derived from this software
+  80:stm32l432/lib/system_stm32l4xx.c ****   *      without specific prior written permission.
+  81:stm32l432/lib/system_stm32l4xx.c ****   *
+  82:stm32l432/lib/system_stm32l4xx.c ****   * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  83:stm32l432/lib/system_stm32l4xx.c ****   * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  84:stm32l432/lib/system_stm32l4xx.c ****   * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+  85:stm32l432/lib/system_stm32l4xx.c ****   * DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+  86:stm32l432/lib/system_stm32l4xx.c ****   * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+  87:stm32l432/lib/system_stm32l4xx.c ****   * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 3
+
+
+  88:stm32l432/lib/system_stm32l4xx.c ****   * SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+  89:stm32l432/lib/system_stm32l4xx.c ****   * CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+  90:stm32l432/lib/system_stm32l4xx.c ****   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  91:stm32l432/lib/system_stm32l4xx.c ****   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  92:stm32l432/lib/system_stm32l4xx.c ****   *
+  93:stm32l432/lib/system_stm32l4xx.c ****   ******************************************************************************
+  94:stm32l432/lib/system_stm32l4xx.c ****   */
+  95:stm32l432/lib/system_stm32l4xx.c **** 
+  96:stm32l432/lib/system_stm32l4xx.c **** /** @addtogroup CMSIS
+  97:stm32l432/lib/system_stm32l4xx.c ****   * @{
+  98:stm32l432/lib/system_stm32l4xx.c ****   */
+  99:stm32l432/lib/system_stm32l4xx.c **** 
+ 100:stm32l432/lib/system_stm32l4xx.c **** /** @addtogroup stm32l4xx_system
+ 101:stm32l432/lib/system_stm32l4xx.c ****   * @{
+ 102:stm32l432/lib/system_stm32l4xx.c ****   */
+ 103:stm32l432/lib/system_stm32l4xx.c **** 
+ 104:stm32l432/lib/system_stm32l4xx.c **** /** @addtogroup STM32L4xx_System_Private_Includes
+ 105:stm32l432/lib/system_stm32l4xx.c ****   * @{
+ 106:stm32l432/lib/system_stm32l4xx.c ****   */
+ 107:stm32l432/lib/system_stm32l4xx.c **** 
+ 108:stm32l432/lib/system_stm32l4xx.c **** #include "stm32l4xx.h"
+ 109:stm32l432/lib/system_stm32l4xx.c **** #include "device.h"
+ 110:stm32l432/lib/system_stm32l4xx.c **** #include "init.h"
+ 111:stm32l432/lib/system_stm32l4xx.c **** 
+ 112:stm32l432/lib/system_stm32l4xx.c **** #if !defined  (HSE_VALUE)
+ 113:stm32l432/lib/system_stm32l4xx.c ****   #define HSE_VALUE    8000000U  /*!< Value of the External oscillator in Hz */
+ 114:stm32l432/lib/system_stm32l4xx.c **** #endif /* HSE_VALUE */
+ 115:stm32l432/lib/system_stm32l4xx.c **** 
+ 116:stm32l432/lib/system_stm32l4xx.c **** #if !defined  (MSI_VALUE)
+ 117:stm32l432/lib/system_stm32l4xx.c ****   #define MSI_VALUE    4000000U  /*!< Value of the Internal oscillator in Hz*/
+ 118:stm32l432/lib/system_stm32l4xx.c **** #endif /* MSI_VALUE */
+ 119:stm32l432/lib/system_stm32l4xx.c **** 
+ 120:stm32l432/lib/system_stm32l4xx.c **** #if !defined  (HSI_VALUE)
+ 121:stm32l432/lib/system_stm32l4xx.c ****   #define HSI_VALUE    16000000U /*!< Value of the Internal oscillator in Hz*/
+ 122:stm32l432/lib/system_stm32l4xx.c **** #endif /* HSI_VALUE */
+ 123:stm32l432/lib/system_stm32l4xx.c **** 
+ 124:stm32l432/lib/system_stm32l4xx.c **** /**
+ 125:stm32l432/lib/system_stm32l4xx.c ****   * @}
+ 126:stm32l432/lib/system_stm32l4xx.c ****   */
+ 127:stm32l432/lib/system_stm32l4xx.c **** 
+ 128:stm32l432/lib/system_stm32l4xx.c **** /** @addtogroup STM32L4xx_System_Private_TypesDefinitions
+ 129:stm32l432/lib/system_stm32l4xx.c ****   * @{
+ 130:stm32l432/lib/system_stm32l4xx.c ****   */
+ 131:stm32l432/lib/system_stm32l4xx.c **** 
+ 132:stm32l432/lib/system_stm32l4xx.c **** /**
+ 133:stm32l432/lib/system_stm32l4xx.c ****   * @}
+ 134:stm32l432/lib/system_stm32l4xx.c ****   */
+ 135:stm32l432/lib/system_stm32l4xx.c **** 
+ 136:stm32l432/lib/system_stm32l4xx.c **** /** @addtogroup STM32L4xx_System_Private_Defines
+ 137:stm32l432/lib/system_stm32l4xx.c ****   * @{
+ 138:stm32l432/lib/system_stm32l4xx.c ****   */
+ 139:stm32l432/lib/system_stm32l4xx.c **** 
+ 140:stm32l432/lib/system_stm32l4xx.c **** /************************* Miscellaneous Configuration ************************/
+ 141:stm32l432/lib/system_stm32l4xx.c **** /*!< Uncomment the following line if you need to relocate your vector Table in
+ 142:stm32l432/lib/system_stm32l4xx.c ****      Internal SRAM. */
+ 143:stm32l432/lib/system_stm32l4xx.c **** /* #define VECT_TAB_SRAM */
+ 144:stm32l432/lib/system_stm32l4xx.c **** #define VECT_TAB_OFFSET  0x00 /*!< Vector Table base offset field.
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 4
+
+
+ 145:stm32l432/lib/system_stm32l4xx.c ****                                    This value must be a multiple of 0x200. */
+ 146:stm32l432/lib/system_stm32l4xx.c **** /******************************************************************************/
+ 147:stm32l432/lib/system_stm32l4xx.c **** /**
+ 148:stm32l432/lib/system_stm32l4xx.c ****   * @}
+ 149:stm32l432/lib/system_stm32l4xx.c ****   */
+ 150:stm32l432/lib/system_stm32l4xx.c **** 
+ 151:stm32l432/lib/system_stm32l4xx.c **** /** @addtogroup STM32L4xx_System_Private_Macros
+ 152:stm32l432/lib/system_stm32l4xx.c ****   * @{
+ 153:stm32l432/lib/system_stm32l4xx.c ****   */
+ 154:stm32l432/lib/system_stm32l4xx.c **** 
+ 155:stm32l432/lib/system_stm32l4xx.c **** /**
+ 156:stm32l432/lib/system_stm32l4xx.c ****   * @}
+ 157:stm32l432/lib/system_stm32l4xx.c ****   */
+ 158:stm32l432/lib/system_stm32l4xx.c **** 
+ 159:stm32l432/lib/system_stm32l4xx.c **** /** @addtogroup STM32L4xx_System_Private_Variables
+ 160:stm32l432/lib/system_stm32l4xx.c ****   * @{
+ 161:stm32l432/lib/system_stm32l4xx.c ****   */
+ 162:stm32l432/lib/system_stm32l4xx.c ****   /* The SystemCoreClock variable is updated in three ways:
+ 163:stm32l432/lib/system_stm32l4xx.c ****       1) by calling CMSIS function SystemCoreClockUpdate()
+ 164:stm32l432/lib/system_stm32l4xx.c ****       2) by calling HAL API function HAL_RCC_GetHCLKFreq()
+ 165:stm32l432/lib/system_stm32l4xx.c ****       3) each time HAL_RCC_ClockConfig() is called to configure the system clock frequency
+ 166:stm32l432/lib/system_stm32l4xx.c ****          Note: If you use this function to configure the system clock; then there
+ 167:stm32l432/lib/system_stm32l4xx.c ****                is no need to call the 2 first functions listed above, since SystemCoreClock
+ 168:stm32l432/lib/system_stm32l4xx.c ****                variable is updated automatically.
+ 169:stm32l432/lib/system_stm32l4xx.c ****   */
+ 170:stm32l432/lib/system_stm32l4xx.c ****   uint32_t SystemCoreClock = 4000000U;
+ 171:stm32l432/lib/system_stm32l4xx.c **** 
+ 172:stm32l432/lib/system_stm32l4xx.c ****   const uint8_t  AHBPrescTable[16] = {0U, 0U, 0U, 0U, 0U, 0U, 0U, 0U, 1U, 2U, 3U, 4U, 6U, 7U, 8U, 9
+ 173:stm32l432/lib/system_stm32l4xx.c ****   const uint8_t  APBPrescTable[8] =  {0U, 0U, 0U, 0U, 1U, 2U, 3U, 4U};
+ 174:stm32l432/lib/system_stm32l4xx.c ****   const uint32_t MSIRangeTable[12] = {100000U,   200000U,   400000U,   800000U,  1000000U,  2000000
+ 175:stm32l432/lib/system_stm32l4xx.c ****                                       4000000U, 8000000U, 16000000U, 24000000U, 32000000U, 48000000
+ 176:stm32l432/lib/system_stm32l4xx.c **** /**
+ 177:stm32l432/lib/system_stm32l4xx.c ****   * @}
+ 178:stm32l432/lib/system_stm32l4xx.c ****   */
+ 179:stm32l432/lib/system_stm32l4xx.c **** 
+ 180:stm32l432/lib/system_stm32l4xx.c **** /** @addtogroup STM32L4xx_System_Private_FunctionPrototypes
+ 181:stm32l432/lib/system_stm32l4xx.c ****   * @{
+ 182:stm32l432/lib/system_stm32l4xx.c ****   */
+ 183:stm32l432/lib/system_stm32l4xx.c **** 
+ 184:stm32l432/lib/system_stm32l4xx.c **** /**
+ 185:stm32l432/lib/system_stm32l4xx.c ****   * @}
+ 186:stm32l432/lib/system_stm32l4xx.c ****   */
+ 187:stm32l432/lib/system_stm32l4xx.c **** 
+ 188:stm32l432/lib/system_stm32l4xx.c **** /** @addtogroup STM32L4xx_System_Private_Functions
+ 189:stm32l432/lib/system_stm32l4xx.c ****   * @{
+ 190:stm32l432/lib/system_stm32l4xx.c ****   */
+ 191:stm32l432/lib/system_stm32l4xx.c **** 
+ 192:stm32l432/lib/system_stm32l4xx.c **** /**
+ 193:stm32l432/lib/system_stm32l4xx.c ****   * @brief  Setup the microcontroller system.
+ 194:stm32l432/lib/system_stm32l4xx.c ****   * @param  None
+ 195:stm32l432/lib/system_stm32l4xx.c ****   * @retval None
+ 196:stm32l432/lib/system_stm32l4xx.c ****   */
+ 197:stm32l432/lib/system_stm32l4xx.c **** 
+ 198:stm32l432/lib/system_stm32l4xx.c **** void SystemInit(void)
+ 199:stm32l432/lib/system_stm32l4xx.c **** {
+  28              		.loc 1 199 1 view -0
+  29              		.cfi_startproc
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 5
+
+
+  30              		@ args = 0, pretend = 0, frame = 0
+  31              		@ frame_needed = 0, uses_anonymous_args = 0
+  32              		@ link register save eliminated.
+ 200:stm32l432/lib/system_stm32l4xx.c ****   /* FPU settings ------------------------------------------------------------*/
+ 201:stm32l432/lib/system_stm32l4xx.c ****   #if (__FPU_PRESENT == 1) && (__FPU_USED == 1)
+ 202:stm32l432/lib/system_stm32l4xx.c ****     SCB->CPACR |= ((3UL << 10*2)|(3UL << 11*2));  /* set CP10 and CP11 Full Access */
+ 203:stm32l432/lib/system_stm32l4xx.c ****   #endif
+ 204:stm32l432/lib/system_stm32l4xx.c **** 
+ 205:stm32l432/lib/system_stm32l4xx.c ****   /* Reset the RCC clock configuration to the default reset state ------------*/
+ 206:stm32l432/lib/system_stm32l4xx.c ****   /* Set MSION bit */
+ 207:stm32l432/lib/system_stm32l4xx.c ****   RCC->CR |= RCC_CR_MSION;
+  33              		.loc 1 207 3 view .LVU1
+  34              		.loc 1 207 11 is_stmt 0 view .LVU2
+  35 0000 0B4B     		ldr	r3, .L3
+  36 0002 1A68     		ldr	r2, [r3]
+ 208:stm32l432/lib/system_stm32l4xx.c **** 
+ 209:stm32l432/lib/system_stm32l4xx.c ****   /* Reset CFGR register */
+ 210:stm32l432/lib/system_stm32l4xx.c ****   RCC->CFGR = 0x00000000U;
+  37              		.loc 1 210 13 view .LVU3
+  38 0004 0020     		movs	r0, #0
+ 207:stm32l432/lib/system_stm32l4xx.c **** 
+  39              		.loc 1 207 11 view .LVU4
+  40 0006 42F00102 		orr	r2, r2, #1
+  41 000a 1A60     		str	r2, [r3]
+  42              		.loc 1 210 3 is_stmt 1 view .LVU5
+  43              		.loc 1 210 13 is_stmt 0 view .LVU6
+  44 000c 9860     		str	r0, [r3, #8]
+ 211:stm32l432/lib/system_stm32l4xx.c **** 
+ 212:stm32l432/lib/system_stm32l4xx.c ****   /* Reset HSEON, CSSON , HSION, and PLLON bits */
+ 213:stm32l432/lib/system_stm32l4xx.c ****   RCC->CR &= 0xEAF6FFFFU;
+  45              		.loc 1 213 3 is_stmt 1 view .LVU7
+  46              		.loc 1 213 11 is_stmt 0 view .LVU8
+  47 000e 1A68     		ldr	r2, [r3]
+  48 0010 22F0A852 		bic	r2, r2, #352321536
+  49 0014 22F41022 		bic	r2, r2, #589824
+ 214:stm32l432/lib/system_stm32l4xx.c **** 
+ 215:stm32l432/lib/system_stm32l4xx.c ****   /* Reset PLLCFGR register */
+ 216:stm32l432/lib/system_stm32l4xx.c ****   RCC->PLLCFGR = 0x00001000U;
+  50              		.loc 1 216 16 view .LVU9
+  51 0018 4FF48051 		mov	r1, #4096
+ 213:stm32l432/lib/system_stm32l4xx.c **** 
+  52              		.loc 1 213 11 view .LVU10
+  53 001c 1A60     		str	r2, [r3]
+  54              		.loc 1 216 3 is_stmt 1 view .LVU11
+  55              		.loc 1 216 16 is_stmt 0 view .LVU12
+  56 001e D960     		str	r1, [r3, #12]
+ 217:stm32l432/lib/system_stm32l4xx.c **** 
+ 218:stm32l432/lib/system_stm32l4xx.c ****   /* Reset HSEBYP bit */
+ 219:stm32l432/lib/system_stm32l4xx.c ****   RCC->CR &= 0xFFFBFFFFU;
+  57              		.loc 1 219 3 is_stmt 1 view .LVU13
+  58              		.loc 1 219 11 is_stmt 0 view .LVU14
+  59 0020 1A68     		ldr	r2, [r3]
+  60 0022 22F48022 		bic	r2, r2, #262144
+  61 0026 1A60     		str	r2, [r3]
+ 220:stm32l432/lib/system_stm32l4xx.c **** 
+ 221:stm32l432/lib/system_stm32l4xx.c ****   /* Disable all interrupts */
+ 222:stm32l432/lib/system_stm32l4xx.c ****   RCC->CIER = 0x00000000U;
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 6
+
+
+  62              		.loc 1 222 3 is_stmt 1 view .LVU15
+  63              		.loc 1 222 13 is_stmt 0 view .LVU16
+  64 0028 9861     		str	r0, [r3, #24]
+ 223:stm32l432/lib/system_stm32l4xx.c **** 
+ 224:stm32l432/lib/system_stm32l4xx.c ****   // TODO this is causing boot issues for old bootloader
+ 225:stm32l432/lib/system_stm32l4xx.c ****   device_set_clock_rate(DEVICE_LOW_POWER_IDLE);
+  65              		.loc 1 225 3 is_stmt 1 view .LVU17
+  66 002a FFF7FEBF 		b	device_set_clock_rate
+  67              	.LVL0:
+  68              	.L4:
+  69 002e 00BF     		.align	2
+  70              	.L3:
+  71 0030 00100240 		.word	1073876992
+  72              		.cfi_endproc
+  73              	.LFE175:
+  74              		.size	SystemInit, .-SystemInit
+  75              		.section	.text.SystemCoreClockUpdate,"ax",%progbits
+  76              		.align	1
+  77              		.p2align 2,,3
+  78              		.global	SystemCoreClockUpdate
+  79              		.syntax unified
+  80              		.thumb
+  81              		.thumb_func
+  82              		.type	SystemCoreClockUpdate, %function
+  83              	SystemCoreClockUpdate:
+  84              	.LFB176:
+ 226:stm32l432/lib/system_stm32l4xx.c **** 
+ 227:stm32l432/lib/system_stm32l4xx.c **** }
+ 228:stm32l432/lib/system_stm32l4xx.c **** 
+ 229:stm32l432/lib/system_stm32l4xx.c **** /**
+ 230:stm32l432/lib/system_stm32l4xx.c ****   * @brief  Update SystemCoreClock variable according to Clock Register Values.
+ 231:stm32l432/lib/system_stm32l4xx.c ****   *         The SystemCoreClock variable contains the core clock (HCLK), it can
+ 232:stm32l432/lib/system_stm32l4xx.c ****   *         be used by the user application to setup the SysTick timer or configure
+ 233:stm32l432/lib/system_stm32l4xx.c ****   *         other parameters.
+ 234:stm32l432/lib/system_stm32l4xx.c ****   *
+ 235:stm32l432/lib/system_stm32l4xx.c ****   * @note   Each time the core clock (HCLK) changes, this function must be called
+ 236:stm32l432/lib/system_stm32l4xx.c ****   *         to update SystemCoreClock variable value. Otherwise, any configuration
+ 237:stm32l432/lib/system_stm32l4xx.c ****   *         based on this variable will be incorrect.
+ 238:stm32l432/lib/system_stm32l4xx.c ****   *
+ 239:stm32l432/lib/system_stm32l4xx.c ****   * @note   - The system frequency computed by this function is not the real
+ 240:stm32l432/lib/system_stm32l4xx.c ****   *           frequency in the chip. It is calculated based on the predefined
+ 241:stm32l432/lib/system_stm32l4xx.c ****   *           constant and the selected clock source:
+ 242:stm32l432/lib/system_stm32l4xx.c ****   *
+ 243:stm32l432/lib/system_stm32l4xx.c ****   *           - If SYSCLK source is MSI, SystemCoreClock will contain the MSI_VALUE(*)
+ 244:stm32l432/lib/system_stm32l4xx.c ****   *
+ 245:stm32l432/lib/system_stm32l4xx.c ****   *           - If SYSCLK source is HSI, SystemCoreClock will contain the HSI_VALUE(**)
+ 246:stm32l432/lib/system_stm32l4xx.c ****   *
+ 247:stm32l432/lib/system_stm32l4xx.c ****   *           - If SYSCLK source is HSE, SystemCoreClock will contain the HSE_VALUE(***)
+ 248:stm32l432/lib/system_stm32l4xx.c ****   *
+ 249:stm32l432/lib/system_stm32l4xx.c ****   *           - If SYSCLK source is PLL, SystemCoreClock will contain the HSE_VALUE(***)
+ 250:stm32l432/lib/system_stm32l4xx.c ****   *             or HSI_VALUE(*) or MSI_VALUE(*) multiplied/divided by the PLL factors.
+ 251:stm32l432/lib/system_stm32l4xx.c ****   *
+ 252:stm32l432/lib/system_stm32l4xx.c ****   *         (*) MSI_VALUE is a constant defined in stm32l4xx_hal.h file (default value
+ 253:stm32l432/lib/system_stm32l4xx.c ****   *             4 MHz) but the real value may vary depending on the variations
+ 254:stm32l432/lib/system_stm32l4xx.c ****   *             in voltage and temperature.
+ 255:stm32l432/lib/system_stm32l4xx.c ****   *
+ 256:stm32l432/lib/system_stm32l4xx.c ****   *         (**) HSI_VALUE is a constant defined in stm32l4xx_hal.h file (default value
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 7
+
+
+ 257:stm32l432/lib/system_stm32l4xx.c ****   *              16 MHz) but the real value may vary depending on the variations
+ 258:stm32l432/lib/system_stm32l4xx.c ****   *              in voltage and temperature.
+ 259:stm32l432/lib/system_stm32l4xx.c ****   *
+ 260:stm32l432/lib/system_stm32l4xx.c ****   *         (***) HSE_VALUE is a constant defined in stm32l4xx_hal.h file (default value
+ 261:stm32l432/lib/system_stm32l4xx.c ****   *              8 MHz), user has to ensure that HSE_VALUE is same as the real
+ 262:stm32l432/lib/system_stm32l4xx.c ****   *              frequency of the crystal used. Otherwise, this function may
+ 263:stm32l432/lib/system_stm32l4xx.c ****   *              have wrong result.
+ 264:stm32l432/lib/system_stm32l4xx.c ****   *
+ 265:stm32l432/lib/system_stm32l4xx.c ****   *         - The result of this function could be not correct when using fractional
+ 266:stm32l432/lib/system_stm32l4xx.c ****   *           value for HSE crystal.
+ 267:stm32l432/lib/system_stm32l4xx.c ****   *
+ 268:stm32l432/lib/system_stm32l4xx.c ****   * @param  None
+ 269:stm32l432/lib/system_stm32l4xx.c ****   * @retval None
+ 270:stm32l432/lib/system_stm32l4xx.c ****   */
+ 271:stm32l432/lib/system_stm32l4xx.c **** void SystemCoreClockUpdate(void)
+ 272:stm32l432/lib/system_stm32l4xx.c **** {
+  85              		.loc 1 272 1 view -0
+  86              		.cfi_startproc
+  87              		@ args = 0, pretend = 0, frame = 0
+  88              		@ frame_needed = 0, uses_anonymous_args = 0
+  89              		@ link register save eliminated.
+ 273:stm32l432/lib/system_stm32l4xx.c ****   uint32_t tmp = 0U, msirange = 0U, pllvco = 0U, pllr = 2U, pllsource = 0U, pllm = 2U;
+  90              		.loc 1 273 3 view .LVU19
+  91              	.LVL1:
+ 274:stm32l432/lib/system_stm32l4xx.c **** 
+ 275:stm32l432/lib/system_stm32l4xx.c ****   /* Get MSI Range frequency--------------------------------------------------*/
+ 276:stm32l432/lib/system_stm32l4xx.c ****   if((RCC->CR & RCC_CR_MSIRGSEL) == RESET)
+  92              		.loc 1 276 3 view .LVU20
+ 277:stm32l432/lib/system_stm32l4xx.c ****   { /* MSISRANGE from RCC_CSR applies */
+ 278:stm32l432/lib/system_stm32l4xx.c ****     msirange = (RCC->CSR & RCC_CSR_MSISRANGE) >> 8U;
+  93              		.loc 1 278 5 view .LVU21
+ 276:stm32l432/lib/system_stm32l4xx.c ****   { /* MSISRANGE from RCC_CSR applies */
+  94              		.loc 1 276 10 is_stmt 0 view .LVU22
+  95 0000 254B     		ldr	r3, .L17
+ 279:stm32l432/lib/system_stm32l4xx.c ****   }
+ 280:stm32l432/lib/system_stm32l4xx.c ****   else
+ 281:stm32l432/lib/system_stm32l4xx.c ****   { /* MSIRANGE from RCC_CR applies */
+ 282:stm32l432/lib/system_stm32l4xx.c ****     msirange = (RCC->CR & RCC_CR_MSIRANGE) >> 4U;
+ 283:stm32l432/lib/system_stm32l4xx.c ****   }
+ 284:stm32l432/lib/system_stm32l4xx.c ****   /*MSI frequency range in HZ*/
+ 285:stm32l432/lib/system_stm32l4xx.c ****   msirange = MSIRangeTable[msirange];
+ 286:stm32l432/lib/system_stm32l4xx.c **** 
+ 287:stm32l432/lib/system_stm32l4xx.c ****   /* Get SYSCLK source -------------------------------------------------------*/
+ 288:stm32l432/lib/system_stm32l4xx.c ****   switch (RCC->CFGR & RCC_CFGR_SWS)
+  96              		.loc 1 288 14 view .LVU23
+  97 0002 2549     		ldr	r1, .L17
+ 276:stm32l432/lib/system_stm32l4xx.c ****   { /* MSISRANGE from RCC_CSR applies */
+  98              		.loc 1 276 10 view .LVU24
+  99 0004 1A68     		ldr	r2, [r3]
+ 285:stm32l432/lib/system_stm32l4xx.c **** 
+ 100              		.loc 1 285 12 view .LVU25
+ 101 0006 2548     		ldr	r0, .L17+4
+ 276:stm32l432/lib/system_stm32l4xx.c ****   { /* MSISRANGE from RCC_CSR applies */
+ 102              		.loc 1 276 5 view .LVU26
+ 103 0008 1207     		lsls	r2, r2, #28
+ 278:stm32l432/lib/system_stm32l4xx.c ****   }
+ 104              		.loc 1 278 20 view .LVU27
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 8
+
+
+ 105 000a 54BF     		ite	pl
+ 106 000c D3F89430 		ldrpl	r3, [r3, #148]
+ 282:stm32l432/lib/system_stm32l4xx.c ****   }
+ 107              		.loc 1 282 20 view .LVU28
+ 108 0010 1B68     		ldrmi	r3, [r3]
+ 109              		.loc 1 288 14 view .LVU29
+ 110 0012 8A68     		ldr	r2, [r1, #8]
+ 278:stm32l432/lib/system_stm32l4xx.c ****   }
+ 111              		.loc 1 278 14 view .LVU30
+ 112 0014 54BF     		ite	pl
+ 113 0016 C3F30323 		ubfxpl	r3, r3, #8, #4
+ 114              	.LVL2:
+ 282:stm32l432/lib/system_stm32l4xx.c ****   }
+ 115              		.loc 1 282 5 is_stmt 1 view .LVU31
+ 282:stm32l432/lib/system_stm32l4xx.c ****   }
+ 116              		.loc 1 282 14 is_stmt 0 view .LVU32
+ 117 001a C3F30313 		ubfxmi	r3, r3, #4, #4
+ 118              	.LVL3:
+ 285:stm32l432/lib/system_stm32l4xx.c **** 
+ 119              		.loc 1 285 3 is_stmt 1 view .LVU33
+ 120              		.loc 1 288 21 is_stmt 0 view .LVU34
+ 121 001e 02F00C02 		and	r2, r2, #12
+ 122              		.loc 1 288 3 view .LVU35
+ 123 0022 082A     		cmp	r2, #8
+ 285:stm32l432/lib/system_stm32l4xx.c **** 
+ 124              		.loc 1 285 12 view .LVU36
+ 125 0024 50F82330 		ldr	r3, [r0, r3, lsl #2]
+ 126              	.LVL4:
+ 127              		.loc 1 288 3 is_stmt 1 view .LVU37
+ 128 0028 0FD0     		beq	.L14
+ 129 002a 0C2A     		cmp	r2, #12
+ 130 002c 0FD0     		beq	.L9
+ 131 002e 1C49     		ldr	r1, .L17+8
+ 132 0030 042A     		cmp	r2, #4
+ 133 0032 08BF     		it	eq
+ 134 0034 0B46     		moveq	r3, r1
+ 135              	.LVL5:
+ 136              	.L8:
+ 289:stm32l432/lib/system_stm32l4xx.c ****   {
+ 290:stm32l432/lib/system_stm32l4xx.c ****     case 0x00:  /* MSI used as system clock source */
+ 291:stm32l432/lib/system_stm32l4xx.c ****       SystemCoreClock = msirange;
+ 292:stm32l432/lib/system_stm32l4xx.c ****       break;
+ 293:stm32l432/lib/system_stm32l4xx.c **** 
+ 294:stm32l432/lib/system_stm32l4xx.c ****     case 0x04:  /* HSI used as system clock source */
+ 295:stm32l432/lib/system_stm32l4xx.c ****       SystemCoreClock = HSI_VALUE;
+ 296:stm32l432/lib/system_stm32l4xx.c ****       break;
+ 297:stm32l432/lib/system_stm32l4xx.c **** 
+ 298:stm32l432/lib/system_stm32l4xx.c ****     case 0x08:  /* HSE used as system clock source */
+ 299:stm32l432/lib/system_stm32l4xx.c ****       SystemCoreClock = HSE_VALUE;
+ 300:stm32l432/lib/system_stm32l4xx.c ****       break;
+ 301:stm32l432/lib/system_stm32l4xx.c **** 
+ 302:stm32l432/lib/system_stm32l4xx.c ****     case 0x0C:  /* PLL used as system clock  source */
+ 303:stm32l432/lib/system_stm32l4xx.c ****       /* PLL_VCO = (HSE_VALUE or HSI_VALUE or MSI_VALUE/ PLLM) * PLLN
+ 304:stm32l432/lib/system_stm32l4xx.c ****          SYSCLK = PLL_VCO / PLLR
+ 305:stm32l432/lib/system_stm32l4xx.c ****          */
+ 306:stm32l432/lib/system_stm32l4xx.c ****       pllsource = (RCC->PLLCFGR & RCC_PLLCFGR_PLLSRC);
+ 307:stm32l432/lib/system_stm32l4xx.c ****       pllm = ((RCC->PLLCFGR & RCC_PLLCFGR_PLLM) >> 4U) + 1U ;
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 9
+
+
+ 308:stm32l432/lib/system_stm32l4xx.c **** 
+ 309:stm32l432/lib/system_stm32l4xx.c ****       switch (pllsource)
+ 310:stm32l432/lib/system_stm32l4xx.c ****       {
+ 311:stm32l432/lib/system_stm32l4xx.c ****         case 0x02:  /* HSI used as PLL clock source */
+ 312:stm32l432/lib/system_stm32l4xx.c ****           pllvco = (HSI_VALUE / pllm);
+ 313:stm32l432/lib/system_stm32l4xx.c ****           break;
+ 314:stm32l432/lib/system_stm32l4xx.c **** 
+ 315:stm32l432/lib/system_stm32l4xx.c ****         case 0x03:  /* HSE used as PLL clock source */
+ 316:stm32l432/lib/system_stm32l4xx.c ****           pllvco = (HSE_VALUE / pllm);
+ 317:stm32l432/lib/system_stm32l4xx.c ****           break;
+ 318:stm32l432/lib/system_stm32l4xx.c **** 
+ 319:stm32l432/lib/system_stm32l4xx.c ****         default:    /* MSI used as PLL clock source */
+ 320:stm32l432/lib/system_stm32l4xx.c ****           pllvco = (msirange / pllm);
+ 321:stm32l432/lib/system_stm32l4xx.c ****           break;
+ 322:stm32l432/lib/system_stm32l4xx.c ****       }
+ 323:stm32l432/lib/system_stm32l4xx.c ****       pllvco = pllvco * ((RCC->PLLCFGR & RCC_PLLCFGR_PLLN) >> 8U);
+ 324:stm32l432/lib/system_stm32l4xx.c ****       pllr = (((RCC->PLLCFGR & RCC_PLLCFGR_PLLR) >> 25U) + 1U) * 2U;
+ 325:stm32l432/lib/system_stm32l4xx.c ****       SystemCoreClock = pllvco/pllr;
+ 326:stm32l432/lib/system_stm32l4xx.c ****       break;
+ 327:stm32l432/lib/system_stm32l4xx.c **** 
+ 328:stm32l432/lib/system_stm32l4xx.c ****     default:
+ 329:stm32l432/lib/system_stm32l4xx.c ****       SystemCoreClock = msirange;
+ 330:stm32l432/lib/system_stm32l4xx.c ****       break;
+ 331:stm32l432/lib/system_stm32l4xx.c ****   }
+ 332:stm32l432/lib/system_stm32l4xx.c ****   /* Compute HCLK clock frequency --------------------------------------------*/
+ 333:stm32l432/lib/system_stm32l4xx.c ****   /* Get HCLK prescaler */
+ 334:stm32l432/lib/system_stm32l4xx.c ****   tmp = AHBPrescTable[((RCC->CFGR & RCC_CFGR_HPRE) >> 4U)];
+ 137              		.loc 1 334 3 view .LVU38
+ 138              		.loc 1 334 28 is_stmt 0 view .LVU39
+ 139 0036 184A     		ldr	r2, .L17
+ 140              		.loc 1 334 22 view .LVU40
+ 141 0038 1A48     		ldr	r0, .L17+12
+ 142              		.loc 1 334 28 view .LVU41
+ 143 003a 9268     		ldr	r2, [r2, #8]
+ 144              	.LVL6:
+ 335:stm32l432/lib/system_stm32l4xx.c ****   /* HCLK clock frequency */
+ 336:stm32l432/lib/system_stm32l4xx.c ****   SystemCoreClock >>= tmp;
+ 145              		.loc 1 336 3 is_stmt 1 view .LVU42
+ 146              		.loc 1 336 19 is_stmt 0 view .LVU43
+ 147 003c 1A49     		ldr	r1, .L17+16
+ 334:stm32l432/lib/system_stm32l4xx.c ****   /* HCLK clock frequency */
+ 148              		.loc 1 334 52 view .LVU44
+ 149 003e C2F30312 		ubfx	r2, r2, #4, #4
+ 150              	.LVL7:
+ 334:stm32l432/lib/system_stm32l4xx.c ****   /* HCLK clock frequency */
+ 151              		.loc 1 334 7 view .LVU45
+ 152 0042 825C     		ldrb	r2, [r0, r2]	@ zero_extendqisi2
+ 153              		.loc 1 336 19 view .LVU46
+ 154 0044 D340     		lsrs	r3, r3, r2
+ 155 0046 0B60     		str	r3, [r1]
+ 337:stm32l432/lib/system_stm32l4xx.c **** }
+ 156              		.loc 1 337 1 view .LVU47
+ 157 0048 7047     		bx	lr
+ 158              	.LVL8:
+ 159              	.L14:
+ 288:stm32l432/lib/system_stm32l4xx.c ****   {
+ 160              		.loc 1 288 3 view .LVU48
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 10
+
+
+ 161 004a 184B     		ldr	r3, .L17+20
+ 162              	.LVL9:
+ 288:stm32l432/lib/system_stm32l4xx.c ****   {
+ 163              		.loc 1 288 3 view .LVU49
+ 164 004c F3E7     		b	.L8
+ 165              	.LVL10:
+ 166              	.L9:
+ 306:stm32l432/lib/system_stm32l4xx.c ****       pllm = ((RCC->PLLCFGR & RCC_PLLCFGR_PLLM) >> 4U) + 1U ;
+ 167              		.loc 1 306 7 is_stmt 1 view .LVU50
+ 306:stm32l432/lib/system_stm32l4xx.c ****       pllm = ((RCC->PLLCFGR & RCC_PLLCFGR_PLLM) >> 4U) + 1U ;
+ 168              		.loc 1 306 23 is_stmt 0 view .LVU51
+ 169 004e C868     		ldr	r0, [r1, #12]
+ 307:stm32l432/lib/system_stm32l4xx.c **** 
+ 170              		.loc 1 307 19 view .LVU52
+ 171 0050 CA68     		ldr	r2, [r1, #12]
+ 306:stm32l432/lib/system_stm32l4xx.c ****       pllm = ((RCC->PLLCFGR & RCC_PLLCFGR_PLLM) >> 4U) + 1U ;
+ 172              		.loc 1 306 17 view .LVU53
+ 173 0052 00F00301 		and	r1, r0, #3
+ 174              	.LVL11:
+ 307:stm32l432/lib/system_stm32l4xx.c **** 
+ 175              		.loc 1 307 7 is_stmt 1 view .LVU54
+ 307:stm32l432/lib/system_stm32l4xx.c **** 
+ 176              		.loc 1 307 49 is_stmt 0 view .LVU55
+ 177 0056 C2F30212 		ubfx	r2, r2, #4, #3
+ 178 005a 0229     		cmp	r1, #2
+ 307:stm32l432/lib/system_stm32l4xx.c **** 
+ 179              		.loc 1 307 12 view .LVU56
+ 180 005c 02F10102 		add	r2, r2, #1
+ 181              	.LVL12:
+ 309:stm32l432/lib/system_stm32l4xx.c ****       {
+ 182              		.loc 1 309 7 is_stmt 1 view .LVU57
+ 183 0060 15D0     		beq	.L10
+ 184 0062 0329     		cmp	r1, #3
+ 185 0064 10D1     		bne	.L16
+ 316:stm32l432/lib/system_stm32l4xx.c ****           break;
+ 186              		.loc 1 316 11 view .LVU58
+ 316:stm32l432/lib/system_stm32l4xx.c ****           break;
+ 187              		.loc 1 316 18 is_stmt 0 view .LVU59
+ 188 0066 114B     		ldr	r3, .L17+20
+ 189              	.LVL13:
+ 316:stm32l432/lib/system_stm32l4xx.c ****           break;
+ 190              		.loc 1 316 18 view .LVU60
+ 191 0068 B3FBF2F3 		udiv	r3, r3, r2
+ 192              	.LVL14:
+ 317:stm32l432/lib/system_stm32l4xx.c **** 
+ 193              		.loc 1 317 11 is_stmt 1 view .LVU61
+ 194              	.L13:
+ 323:stm32l432/lib/system_stm32l4xx.c ****       pllr = (((RCC->PLLCFGR & RCC_PLLCFGR_PLLR) >> 25U) + 1U) * 2U;
+ 195              		.loc 1 323 7 view .LVU62
+ 323:stm32l432/lib/system_stm32l4xx.c ****       pllr = (((RCC->PLLCFGR & RCC_PLLCFGR_PLLR) >> 25U) + 1U) * 2U;
+ 196              		.loc 1 323 30 is_stmt 0 view .LVU63
+ 197 006c 0A4A     		ldr	r2, .L17
+ 198              	.LVL15:
+ 323:stm32l432/lib/system_stm32l4xx.c ****       pllr = (((RCC->PLLCFGR & RCC_PLLCFGR_PLLR) >> 25U) + 1U) * 2U;
+ 199              		.loc 1 323 30 view .LVU64
+ 200 006e D168     		ldr	r1, [r2, #12]
+ 201              	.LVL16:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 11
+
+
+ 324:stm32l432/lib/system_stm32l4xx.c ****       SystemCoreClock = pllvco/pllr;
+ 202              		.loc 1 324 7 is_stmt 1 view .LVU65
+ 324:stm32l432/lib/system_stm32l4xx.c ****       SystemCoreClock = pllvco/pllr;
+ 203              		.loc 1 324 20 is_stmt 0 view .LVU66
+ 204 0070 D268     		ldr	r2, [r2, #12]
+ 205              	.LVL17:
+ 325:stm32l432/lib/system_stm32l4xx.c ****       break;
+ 206              		.loc 1 325 7 is_stmt 1 view .LVU67
+ 324:stm32l432/lib/system_stm32l4xx.c ****       SystemCoreClock = pllvco/pllr;
+ 207              		.loc 1 324 50 is_stmt 0 view .LVU68
+ 208 0072 C2F34162 		ubfx	r2, r2, #25, #2
+ 209              	.LVL18:
+ 323:stm32l432/lib/system_stm32l4xx.c ****       pllr = (((RCC->PLLCFGR & RCC_PLLCFGR_PLLR) >> 25U) + 1U) * 2U;
+ 210              		.loc 1 323 60 view .LVU69
+ 211 0076 C1F30621 		ubfx	r1, r1, #8, #7
+ 212              	.LVL19:
+ 324:stm32l432/lib/system_stm32l4xx.c ****       SystemCoreClock = pllvco/pllr;
+ 213              		.loc 1 324 58 view .LVU70
+ 214 007a 0132     		adds	r2, r2, #1
+ 323:stm32l432/lib/system_stm32l4xx.c ****       pllr = (((RCC->PLLCFGR & RCC_PLLCFGR_PLLR) >> 25U) + 1U) * 2U;
+ 215              		.loc 1 323 14 view .LVU71
+ 216 007c 01FB03F3 		mul	r3, r1, r3
+ 324:stm32l432/lib/system_stm32l4xx.c ****       SystemCoreClock = pllvco/pllr;
+ 217              		.loc 1 324 12 view .LVU72
+ 218 0080 5200     		lsls	r2, r2, #1
+ 325:stm32l432/lib/system_stm32l4xx.c ****       break;
+ 219              		.loc 1 325 31 view .LVU73
+ 220 0082 B3FBF2F3 		udiv	r3, r3, r2
+ 326:stm32l432/lib/system_stm32l4xx.c **** 
+ 221              		.loc 1 326 7 is_stmt 1 view .LVU74
+ 222 0086 D6E7     		b	.L8
+ 223              	.LVL20:
+ 224              	.L16:
+ 320:stm32l432/lib/system_stm32l4xx.c ****           break;
+ 225              		.loc 1 320 11 view .LVU75
+ 320:stm32l432/lib/system_stm32l4xx.c ****           break;
+ 226              		.loc 1 320 18 is_stmt 0 view .LVU76
+ 227 0088 B3FBF2F3 		udiv	r3, r3, r2
+ 228              	.LVL21:
+ 321:stm32l432/lib/system_stm32l4xx.c ****       }
+ 229              		.loc 1 321 11 is_stmt 1 view .LVU77
+ 230 008c EEE7     		b	.L13
+ 231              	.LVL22:
+ 232              	.L10:
+ 312:stm32l432/lib/system_stm32l4xx.c ****           break;
+ 233              		.loc 1 312 11 view .LVU78
+ 312:stm32l432/lib/system_stm32l4xx.c ****           break;
+ 234              		.loc 1 312 18 is_stmt 0 view .LVU79
+ 235 008e 044B     		ldr	r3, .L17+8
+ 236              	.LVL23:
+ 312:stm32l432/lib/system_stm32l4xx.c ****           break;
+ 237              		.loc 1 312 18 view .LVU80
+ 238 0090 B3FBF2F3 		udiv	r3, r3, r2
+ 239              	.LVL24:
+ 313:stm32l432/lib/system_stm32l4xx.c **** 
+ 240              		.loc 1 313 11 is_stmt 1 view .LVU81
+ 241 0094 EAE7     		b	.L13
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 12
+
+
+ 242              	.L18:
+ 243 0096 00BF     		.align	2
+ 244              	.L17:
+ 245 0098 00100240 		.word	1073876992
+ 246 009c 00000000 		.word	.LANCHOR0
+ 247 00a0 0024F400 		.word	16000000
+ 248 00a4 00000000 		.word	.LANCHOR2
+ 249 00a8 00000000 		.word	.LANCHOR1
+ 250 00ac 00127A00 		.word	8000000
+ 251              		.cfi_endproc
+ 252              	.LFE176:
+ 253              		.size	SystemCoreClockUpdate, .-SystemCoreClockUpdate
+ 254              		.global	MSIRangeTable
+ 255              		.global	APBPrescTable
+ 256              		.global	AHBPrescTable
+ 257              		.global	SystemCoreClock
+ 258              		.section	.data.SystemCoreClock,"aw"
+ 259              		.align	2
+ 260              		.set	.LANCHOR1,. + 0
+ 261              		.type	SystemCoreClock, %object
+ 262              		.size	SystemCoreClock, 4
+ 263              	SystemCoreClock:
+ 264 0000 00093D00 		.word	4000000
+ 265              		.section	.rodata.AHBPrescTable,"a"
+ 266              		.align	2
+ 267              		.set	.LANCHOR2,. + 0
+ 268              		.type	AHBPrescTable, %object
+ 269              		.size	AHBPrescTable, 16
+ 270              	AHBPrescTable:
+ 271 0000 00000000 		.ascii	"\000\000\000\000\000\000\000\000\001\002\003\004\006"
+ 271      00000000 
+ 271      01020304 
+ 271      06
+ 272 000d 070809   		.ascii	"\007\010\011"
+ 273              		.section	.rodata.APBPrescTable,"a"
+ 274              		.align	2
+ 275              		.type	APBPrescTable, %object
+ 276              		.size	APBPrescTable, 8
+ 277              	APBPrescTable:
+ 278 0000 00000000 		.ascii	"\000\000\000\000\001\002\003\004"
+ 278      01020304 
+ 279              		.section	.rodata.MSIRangeTable,"a"
+ 280              		.align	2
+ 281              		.set	.LANCHOR0,. + 0
+ 282              		.type	MSIRangeTable, %object
+ 283              		.size	MSIRangeTable, 48
+ 284              	MSIRangeTable:
+ 285 0000 A0860100 		.word	100000
+ 286 0004 400D0300 		.word	200000
+ 287 0008 801A0600 		.word	400000
+ 288 000c 00350C00 		.word	800000
+ 289 0010 40420F00 		.word	1000000
+ 290 0014 80841E00 		.word	2000000
+ 291 0018 00093D00 		.word	4000000
+ 292 001c 00127A00 		.word	8000000
+ 293 0020 0024F400 		.word	16000000
+ 294 0024 00366E01 		.word	24000000
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 13
+
+
+ 295 0028 0048E801 		.word	32000000
+ 296 002c 006CDC02 		.word	48000000
+ 297              		.text
+ 298              	.Letext0:
+ 299              		.file 2 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\machine\\
+ 300              		.file 3 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\sys\\_std
+ 301              		.file 4 "./stm32l432/lib/cmsis/system_stm32l4xx.h"
+ 302              		.file 5 "./stm32l432/lib/cmsis/stm32l432xx.h"
+ 303              		.file 6 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\lib\\gcc\\arm-none-eabi\\10.3.1\\
+ 304              		.file 7 "./stm32l432/lib/cmsis/stm32l4xx.h"
+ 305              		.file 8 "./stm32l432/user/device.h"
+ 306              		.file 9 "./tinycbor/src/cbor.h"
+ 307              		.section	.debug_info,"",%progbits
+ 308              	.Ldebug_info0:
+ 309 0000 2D050000 		.4byte	0x52d
+ 310 0004 0200     		.2byte	0x2
+ 311 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 312 000a 04       		.byte	0x4
+ 313 000b 01       		.uleb128 0x1
+ 314 000c D2000000 		.4byte	.LASF70
+ 315 0010 0C       		.byte	0xc
+ 316 0011 31020000 		.4byte	.LASF71
+ 317 0015 0F030000 		.4byte	.LASF72
+ 318 0019 00000000 		.4byte	.Ldebug_ranges0+0
+ 319 001d 00000000 		.4byte	0
+ 320 0021 00000000 		.4byte	0
+ 321 0025 00000000 		.4byte	.Ldebug_line0
+ 322 0029 02       		.uleb128 0x2
+ 323 002a 01       		.byte	0x1
+ 324 002b 06       		.byte	0x6
+ 325 002c 58020000 		.4byte	.LASF0
+ 326 0030 03       		.uleb128 0x3
+ 327 0031 E3010000 		.4byte	.LASF5
+ 328 0035 02       		.byte	0x2
+ 329 0036 2B       		.byte	0x2b
+ 330 0037 18       		.byte	0x18
+ 331 0038 3C000000 		.4byte	0x3c
+ 332 003c 02       		.uleb128 0x2
+ 333 003d 01       		.byte	0x1
+ 334 003e 08       		.byte	0x8
+ 335 003f 1B020000 		.4byte	.LASF1
+ 336 0043 02       		.uleb128 0x2
+ 337 0044 02       		.byte	0x2
+ 338 0045 05       		.byte	0x5
+ 339 0046 5C000000 		.4byte	.LASF2
+ 340 004a 02       		.uleb128 0x2
+ 341 004b 02       		.byte	0x2
+ 342 004c 07       		.byte	0x7
+ 343 004d BE020000 		.4byte	.LASF3
+ 344 0051 02       		.uleb128 0x2
+ 345 0052 04       		.byte	0x4
+ 346 0053 05       		.byte	0x5
+ 347 0054 A6010000 		.4byte	.LASF4
+ 348 0058 03       		.uleb128 0x3
+ 349 0059 36000000 		.4byte	.LASF6
+ 350 005d 02       		.byte	0x2
+ 351 005e 4F       		.byte	0x4f
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 14
+
+
+ 352 005f 19       		.byte	0x19
+ 353 0060 64000000 		.4byte	0x64
+ 354 0064 02       		.uleb128 0x2
+ 355 0065 04       		.byte	0x4
+ 356 0066 07       		.byte	0x7
+ 357 0067 9A020000 		.4byte	.LASF7
+ 358 006b 02       		.uleb128 0x2
+ 359 006c 08       		.byte	0x8
+ 360 006d 05       		.byte	0x5
+ 361 006e C4000000 		.4byte	.LASF8
+ 362 0072 02       		.uleb128 0x2
+ 363 0073 08       		.byte	0x8
+ 364 0074 07       		.byte	0x7
+ 365 0075 64020000 		.4byte	.LASF9
+ 366 0079 04       		.uleb128 0x4
+ 367 007a 04       		.byte	0x4
+ 368 007b 05       		.byte	0x5
+ 369 007c 696E7400 		.ascii	"int\000"
+ 370 0080 02       		.uleb128 0x2
+ 371 0081 04       		.byte	0x4
+ 372 0082 07       		.byte	0x7
+ 373 0083 84020000 		.4byte	.LASF10
+ 374 0087 03       		.uleb128 0x3
+ 375 0088 7F000000 		.4byte	.LASF11
+ 376 008c 03       		.byte	0x3
+ 377 008d 18       		.byte	0x18
+ 378 008e 13       		.byte	0x13
+ 379 008f 30000000 		.4byte	0x30
+ 380 0093 05       		.uleb128 0x5
+ 381 0094 87000000 		.4byte	0x87
+ 382 0098 03       		.uleb128 0x3
+ 383 0099 7B020000 		.4byte	.LASF12
+ 384 009d 03       		.byte	0x3
+ 385 009e 30       		.byte	0x30
+ 386 009f 14       		.byte	0x14
+ 387 00a0 58000000 		.4byte	0x58
+ 388 00a4 06       		.uleb128 0x6
+ 389 00a5 98000000 		.4byte	0x98
+ 390 00a9 05       		.uleb128 0x5
+ 391 00aa 98000000 		.4byte	0x98
+ 392 00ae 07       		.uleb128 0x7
+ 393 00af 4D030000 		.4byte	.LASF13
+ 394 00b3 04       		.byte	0x4
+ 395 00b4 4A       		.byte	0x4a
+ 396 00b5 11       		.byte	0x11
+ 397 00b6 98000000 		.4byte	0x98
+ 398 00ba 01       		.byte	0x1
+ 399 00bb 01       		.byte	0x1
+ 400 00bc 08       		.uleb128 0x8
+ 401 00bd 93000000 		.4byte	0x93
+ 402 00c1 CC000000 		.4byte	0xcc
+ 403 00c5 09       		.uleb128 0x9
+ 404 00c6 80000000 		.4byte	0x80
+ 405 00ca 0F       		.byte	0xf
+ 406 00cb 00       		.byte	0
+ 407 00cc 05       		.uleb128 0x5
+ 408 00cd BC000000 		.4byte	0xbc
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 15
+
+
+ 409 00d1 07       		.uleb128 0x7
+ 410 00d2 8C000000 		.4byte	.LASF14
+ 411 00d6 04       		.byte	0x4
+ 412 00d7 4C       		.byte	0x4c
+ 413 00d8 17       		.byte	0x17
+ 414 00d9 CC000000 		.4byte	0xcc
+ 415 00dd 01       		.byte	0x1
+ 416 00de 01       		.byte	0x1
+ 417 00df 08       		.uleb128 0x8
+ 418 00e0 93000000 		.4byte	0x93
+ 419 00e4 EF000000 		.4byte	0xef
+ 420 00e8 09       		.uleb128 0x9
+ 421 00e9 80000000 		.4byte	0x80
+ 422 00ed 07       		.byte	0x7
+ 423 00ee 00       		.byte	0
+ 424 00ef 05       		.uleb128 0x5
+ 425 00f0 DF000000 		.4byte	0xdf
+ 426 00f4 07       		.uleb128 0x7
+ 427 00f5 ED010000 		.4byte	.LASF15
+ 428 00f9 04       		.byte	0x4
+ 429 00fa 4D       		.byte	0x4d
+ 430 00fb 17       		.byte	0x17
+ 431 00fc EF000000 		.4byte	0xef
+ 432 0100 01       		.byte	0x1
+ 433 0101 01       		.byte	0x1
+ 434 0102 08       		.uleb128 0x8
+ 435 0103 A9000000 		.4byte	0xa9
+ 436 0107 12010000 		.4byte	0x112
+ 437 010b 09       		.uleb128 0x9
+ 438 010c 80000000 		.4byte	0x80
+ 439 0110 0B       		.byte	0xb
+ 440 0111 00       		.byte	0
+ 441 0112 05       		.uleb128 0x5
+ 442 0113 02010000 		.4byte	0x102
+ 443 0117 07       		.uleb128 0x7
+ 444 0118 E0030000 		.4byte	.LASF16
+ 445 011c 04       		.byte	0x4
+ 446 011d 4E       		.byte	0x4e
+ 447 011e 17       		.byte	0x17
+ 448 011f 12010000 		.4byte	0x112
+ 449 0123 01       		.byte	0x1
+ 450 0124 01       		.byte	0x1
+ 451 0125 0A       		.uleb128 0xa
+ 452 0126 9C       		.byte	0x9c
+ 453 0127 05       		.byte	0x5
+ 454 0128 5F02     		.2byte	0x25f
+ 455 012a 09       		.byte	0x9
+ 456 012b A6030000 		.4byte	0x3a6
+ 457 012f 0B       		.uleb128 0xb
+ 458 0130 435200   		.ascii	"CR\000"
+ 459 0133 05       		.byte	0x5
+ 460 0134 6102     		.2byte	0x261
+ 461 0136 11       		.byte	0x11
+ 462 0137 A4000000 		.4byte	0xa4
+ 463 013b 02       		.byte	0x2
+ 464 013c 23       		.byte	0x23
+ 465 013d 00       		.uleb128 0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 16
+
+
+ 466 013e 0C       		.uleb128 0xc
+ 467 013f D1020000 		.4byte	.LASF17
+ 468 0143 05       		.byte	0x5
+ 469 0144 6202     		.2byte	0x262
+ 470 0146 11       		.byte	0x11
+ 471 0147 A4000000 		.4byte	0xa4
+ 472 014b 02       		.byte	0x2
+ 473 014c 23       		.byte	0x23
+ 474 014d 04       		.uleb128 0x4
+ 475 014e 0C       		.uleb128 0xc
+ 476 014f 6F000000 		.4byte	.LASF18
+ 477 0153 05       		.byte	0x5
+ 478 0154 6302     		.2byte	0x263
+ 479 0156 11       		.byte	0x11
+ 480 0157 A4000000 		.4byte	0xa4
+ 481 015b 02       		.byte	0x2
+ 482 015c 23       		.byte	0x23
+ 483 015d 08       		.uleb128 0x8
+ 484 015e 0C       		.uleb128 0xc
+ 485 015f 00000000 		.4byte	.LASF19
+ 486 0163 05       		.byte	0x5
+ 487 0164 6402     		.2byte	0x264
+ 488 0166 11       		.byte	0x11
+ 489 0167 A4000000 		.4byte	0xa4
+ 490 016b 02       		.byte	0x2
+ 491 016c 23       		.byte	0x23
+ 492 016d 0C       		.uleb128 0xc
+ 493 016e 0C       		.uleb128 0xc
+ 494 016f 03030000 		.4byte	.LASF20
+ 495 0173 05       		.byte	0x5
+ 496 0174 6502     		.2byte	0x265
+ 497 0176 11       		.byte	0x11
+ 498 0177 A4000000 		.4byte	0xa4
+ 499 017b 02       		.byte	0x2
+ 500 017c 23       		.byte	0x23
+ 501 017d 10       		.uleb128 0x10
+ 502 017e 0C       		.uleb128 0xc
+ 503 017f 01040000 		.4byte	.LASF21
+ 504 0183 05       		.byte	0x5
+ 505 0184 6602     		.2byte	0x266
+ 506 0186 11       		.byte	0x11
+ 507 0187 98000000 		.4byte	0x98
+ 508 018b 02       		.byte	0x2
+ 509 018c 23       		.byte	0x23
+ 510 018d 14       		.uleb128 0x14
+ 511 018e 0C       		.uleb128 0xc
+ 512 018f 87000000 		.4byte	.LASF22
+ 513 0193 05       		.byte	0x5
+ 514 0194 6702     		.2byte	0x267
+ 515 0196 11       		.byte	0x11
+ 516 0197 A4000000 		.4byte	0xa4
+ 517 019b 02       		.byte	0x2
+ 518 019c 23       		.byte	0x23
+ 519 019d 18       		.uleb128 0x18
+ 520 019e 0C       		.uleb128 0xc
+ 521 019f AD030000 		.4byte	.LASF23
+ 522 01a3 05       		.byte	0x5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 17
+
+
+ 523 01a4 6802     		.2byte	0x268
+ 524 01a6 11       		.byte	0x11
+ 525 01a7 A4000000 		.4byte	0xa4
+ 526 01ab 02       		.byte	0x2
+ 527 01ac 23       		.byte	0x23
+ 528 01ad 1C       		.uleb128 0x1c
+ 529 01ae 0C       		.uleb128 0xc
+ 530 01af 41000000 		.4byte	.LASF24
+ 531 01b3 05       		.byte	0x5
+ 532 01b4 6902     		.2byte	0x269
+ 533 01b6 11       		.byte	0x11
+ 534 01b7 A4000000 		.4byte	0xa4
+ 535 01bb 02       		.byte	0x2
+ 536 01bc 23       		.byte	0x23
+ 537 01bd 20       		.uleb128 0x20
+ 538 01be 0C       		.uleb128 0xc
+ 539 01bf 5D030000 		.4byte	.LASF25
+ 540 01c3 05       		.byte	0x5
+ 541 01c4 6A02     		.2byte	0x26a
+ 542 01c6 11       		.byte	0x11
+ 543 01c7 98000000 		.4byte	0x98
+ 544 01cb 02       		.byte	0x2
+ 545 01cc 23       		.byte	0x23
+ 546 01cd 24       		.uleb128 0x24
+ 547 01ce 0C       		.uleb128 0xc
+ 548 01cf 66000000 		.4byte	.LASF26
+ 549 01d3 05       		.byte	0x5
+ 550 01d4 6B02     		.2byte	0x26b
+ 551 01d6 11       		.byte	0x11
+ 552 01d7 A4000000 		.4byte	0xa4
+ 553 01db 02       		.byte	0x2
+ 554 01dc 23       		.byte	0x23
+ 555 01dd 28       		.uleb128 0x28
+ 556 01de 0C       		.uleb128 0xc
+ 557 01df 91020000 		.4byte	.LASF27
+ 558 01e3 05       		.byte	0x5
+ 559 01e4 6C02     		.2byte	0x26c
+ 560 01e6 11       		.byte	0x11
+ 561 01e7 A4000000 		.4byte	0xa4
+ 562 01eb 02       		.byte	0x2
+ 563 01ec 23       		.byte	0x23
+ 564 01ed 2C       		.uleb128 0x2c
+ 565 01ee 0C       		.uleb128 0xc
+ 566 01ef F8030000 		.4byte	.LASF28
+ 567 01f3 05       		.byte	0x5
+ 568 01f4 6D02     		.2byte	0x26d
+ 569 01f6 11       		.byte	0x11
+ 570 01f7 A4000000 		.4byte	0xa4
+ 571 01fb 02       		.byte	0x2
+ 572 01fc 23       		.byte	0x23
+ 573 01fd 30       		.uleb128 0x30
+ 574 01fe 0C       		.uleb128 0xc
+ 575 01ff 67030000 		.4byte	.LASF29
+ 576 0203 05       		.byte	0x5
+ 577 0204 6E02     		.2byte	0x26e
+ 578 0206 11       		.byte	0x11
+ 579 0207 98000000 		.4byte	0x98
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 18
+
+
+ 580 020b 02       		.byte	0x2
+ 581 020c 23       		.byte	0x23
+ 582 020d 34       		.uleb128 0x34
+ 583 020e 0C       		.uleb128 0xc
+ 584 020f 08000000 		.4byte	.LASF30
+ 585 0213 05       		.byte	0x5
+ 586 0214 6F02     		.2byte	0x26f
+ 587 0216 11       		.byte	0x11
+ 588 0217 A4000000 		.4byte	0xa4
+ 589 021b 02       		.byte	0x2
+ 590 021c 23       		.byte	0x23
+ 591 021d 38       		.uleb128 0x38
+ 592 021e 0C       		.uleb128 0xc
+ 593 021f 12000000 		.4byte	.LASF31
+ 594 0223 05       		.byte	0x5
+ 595 0224 7002     		.2byte	0x270
+ 596 0226 11       		.byte	0x11
+ 597 0227 A4000000 		.4byte	0xa4
+ 598 022b 02       		.byte	0x2
+ 599 022c 23       		.byte	0x23
+ 600 022d 3C       		.uleb128 0x3c
+ 601 022e 0C       		.uleb128 0xc
+ 602 022f DA010000 		.4byte	.LASF32
+ 603 0233 05       		.byte	0x5
+ 604 0234 7102     		.2byte	0x271
+ 605 0236 11       		.byte	0x11
+ 606 0237 A4000000 		.4byte	0xa4
+ 607 023b 02       		.byte	0x2
+ 608 023c 23       		.byte	0x23
+ 609 023d 40       		.uleb128 0x40
+ 610 023e 0C       		.uleb128 0xc
+ 611 023f 71030000 		.4byte	.LASF33
+ 612 0243 05       		.byte	0x5
+ 613 0244 7202     		.2byte	0x272
+ 614 0246 11       		.byte	0x11
+ 615 0247 98000000 		.4byte	0x98
+ 616 024b 02       		.byte	0x2
+ 617 024c 23       		.byte	0x23
+ 618 024d 44       		.uleb128 0x44
+ 619 024e 0C       		.uleb128 0xc
+ 620 024f C8030000 		.4byte	.LASF34
+ 621 0253 05       		.byte	0x5
+ 622 0254 7302     		.2byte	0x273
+ 623 0256 11       		.byte	0x11
+ 624 0257 A4000000 		.4byte	0xa4
+ 625 025b 02       		.byte	0x2
+ 626 025c 23       		.byte	0x23
+ 627 025d 48       		.uleb128 0x48
+ 628 025e 0C       		.uleb128 0xc
+ 629 025f 1C000000 		.4byte	.LASF35
+ 630 0263 05       		.byte	0x5
+ 631 0264 7402     		.2byte	0x274
+ 632 0266 11       		.byte	0x11
+ 633 0267 A4000000 		.4byte	0xa4
+ 634 026b 02       		.byte	0x2
+ 635 026c 23       		.byte	0x23
+ 636 026d 4C       		.uleb128 0x4c
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 19
+
+
+ 637 026e 0C       		.uleb128 0xc
+ 638 026f BC000000 		.4byte	.LASF36
+ 639 0273 05       		.byte	0x5
+ 640 0274 7502     		.2byte	0x275
+ 641 0276 11       		.byte	0x11
+ 642 0277 A4000000 		.4byte	0xa4
+ 643 027b 02       		.byte	0x2
+ 644 027c 23       		.byte	0x23
+ 645 027d 50       		.uleb128 0x50
+ 646 027e 0C       		.uleb128 0xc
+ 647 027f 7B030000 		.4byte	.LASF37
+ 648 0283 05       		.byte	0x5
+ 649 0284 7602     		.2byte	0x276
+ 650 0286 11       		.byte	0x11
+ 651 0287 98000000 		.4byte	0x98
+ 652 028b 02       		.byte	0x2
+ 653 028c 23       		.byte	0x23
+ 654 028d 54       		.uleb128 0x54
+ 655 028e 0C       		.uleb128 0xc
+ 656 028f AC020000 		.4byte	.LASF38
+ 657 0293 05       		.byte	0x5
+ 658 0294 7702     		.2byte	0x277
+ 659 0296 11       		.byte	0x11
+ 660 0297 A4000000 		.4byte	0xa4
+ 661 029b 02       		.byte	0x2
+ 662 029c 23       		.byte	0x23
+ 663 029d 58       		.uleb128 0x58
+ 664 029e 0C       		.uleb128 0xc
+ 665 029f B5020000 		.4byte	.LASF39
+ 666 02a3 05       		.byte	0x5
+ 667 02a4 7802     		.2byte	0x278
+ 668 02a6 11       		.byte	0x11
+ 669 02a7 A4000000 		.4byte	0xa4
+ 670 02ab 02       		.byte	0x2
+ 671 02ac 23       		.byte	0x23
+ 672 02ad 5C       		.uleb128 0x5c
+ 673 02ae 0C       		.uleb128 0xc
+ 674 02af 29020000 		.4byte	.LASF40
+ 675 02b3 05       		.byte	0x5
+ 676 02b4 7902     		.2byte	0x279
+ 677 02b6 11       		.byte	0x11
+ 678 02b7 A4000000 		.4byte	0xa4
+ 679 02bb 02       		.byte	0x2
+ 680 02bc 23       		.byte	0x23
+ 681 02bd 60       		.uleb128 0x60
+ 682 02be 0C       		.uleb128 0xc
+ 683 02bf 85030000 		.4byte	.LASF41
+ 684 02c3 05       		.byte	0x5
+ 685 02c4 7A02     		.2byte	0x27a
+ 686 02c6 11       		.byte	0x11
+ 687 02c7 98000000 		.4byte	0x98
+ 688 02cb 02       		.byte	0x2
+ 689 02cc 23       		.byte	0x23
+ 690 02cd 64       		.uleb128 0x64
+ 691 02ce 0C       		.uleb128 0xc
+ 692 02cf EE030000 		.4byte	.LASF42
+ 693 02d3 05       		.byte	0x5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 20
+
+
+ 694 02d4 7B02     		.2byte	0x27b
+ 695 02d6 11       		.byte	0x11
+ 696 02d7 A4000000 		.4byte	0xa4
+ 697 02db 02       		.byte	0x2
+ 698 02dc 23       		.byte	0x23
+ 699 02dd 68       		.uleb128 0x68
+ 700 02de 0C       		.uleb128 0xc
+ 701 02df D0010000 		.4byte	.LASF43
+ 702 02e3 05       		.byte	0x5
+ 703 02e4 7C02     		.2byte	0x27c
+ 704 02e6 11       		.byte	0x11
+ 705 02e7 A4000000 		.4byte	0xa4
+ 706 02eb 02       		.byte	0x2
+ 707 02ec 23       		.byte	0x23
+ 708 02ed 6C       		.uleb128 0x6c
+ 709 02ee 0C       		.uleb128 0xc
+ 710 02ef D6030000 		.4byte	.LASF44
+ 711 02f3 05       		.byte	0x5
+ 712 02f4 7D02     		.2byte	0x27d
+ 713 02f6 11       		.byte	0x11
+ 714 02f7 A4000000 		.4byte	0xa4
+ 715 02fb 02       		.byte	0x2
+ 716 02fc 23       		.byte	0x23
+ 717 02fd 70       		.uleb128 0x70
+ 718 02fe 0C       		.uleb128 0xc
+ 719 02ff 8F030000 		.4byte	.LASF45
+ 720 0303 05       		.byte	0x5
+ 721 0304 7E02     		.2byte	0x27e
+ 722 0306 11       		.byte	0x11
+ 723 0307 98000000 		.4byte	0x98
+ 724 030b 02       		.byte	0x2
+ 725 030c 23       		.byte	0x23
+ 726 030d 74       		.uleb128 0x74
+ 727 030e 0C       		.uleb128 0xc
+ 728 030f 90010000 		.4byte	.LASF46
+ 729 0313 05       		.byte	0x5
+ 730 0314 7F02     		.2byte	0x27f
+ 731 0316 11       		.byte	0x11
+ 732 0317 A4000000 		.4byte	0xa4
+ 733 031b 02       		.byte	0x2
+ 734 031c 23       		.byte	0x23
+ 735 031d 78       		.uleb128 0x78
+ 736 031e 0C       		.uleb128 0xc
+ 737 031f 9B010000 		.4byte	.LASF47
+ 738 0323 05       		.byte	0x5
+ 739 0324 8002     		.2byte	0x280
+ 740 0326 11       		.byte	0x11
+ 741 0327 A4000000 		.4byte	0xa4
+ 742 032b 02       		.byte	0x2
+ 743 032c 23       		.byte	0x23
+ 744 032d 7C       		.uleb128 0x7c
+ 745 032e 0C       		.uleb128 0xc
+ 746 032f E3020000 		.4byte	.LASF48
+ 747 0333 05       		.byte	0x5
+ 748 0334 8102     		.2byte	0x281
+ 749 0336 11       		.byte	0x11
+ 750 0337 A4000000 		.4byte	0xa4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 21
+
+
+ 751 033b 03       		.byte	0x3
+ 752 033c 23       		.byte	0x23
+ 753 033d 8001     		.uleb128 0x80
+ 754 033f 0C       		.uleb128 0xc
+ 755 0340 99030000 		.4byte	.LASF49
+ 756 0344 05       		.byte	0x5
+ 757 0345 8202     		.2byte	0x282
+ 758 0347 11       		.byte	0x11
+ 759 0348 98000000 		.4byte	0x98
+ 760 034c 03       		.byte	0x3
+ 761 034d 23       		.byte	0x23
+ 762 034e 8401     		.uleb128 0x84
+ 763 0350 0C       		.uleb128 0xc
+ 764 0351 30000000 		.4byte	.LASF50
+ 765 0355 05       		.byte	0x5
+ 766 0356 8302     		.2byte	0x283
+ 767 0358 11       		.byte	0x11
+ 768 0359 A4000000 		.4byte	0xa4
+ 769 035d 03       		.byte	0x3
+ 770 035e 23       		.byte	0x23
+ 771 035f 8801     		.uleb128 0x88
+ 772 0361 0C       		.uleb128 0xc
+ 773 0362 A3030000 		.4byte	.LASF51
+ 774 0366 05       		.byte	0x5
+ 775 0367 8402     		.2byte	0x284
+ 776 0369 11       		.byte	0x11
+ 777 036a 98000000 		.4byte	0x98
+ 778 036e 03       		.byte	0x3
+ 779 036f 23       		.byte	0x23
+ 780 0370 8C01     		.uleb128 0x8c
+ 781 0372 0C       		.uleb128 0xc
+ 782 0373 2B000000 		.4byte	.LASF52
+ 783 0377 05       		.byte	0x5
+ 784 0378 8502     		.2byte	0x285
+ 785 037a 11       		.byte	0x11
+ 786 037b A4000000 		.4byte	0xa4
+ 787 037f 03       		.byte	0x3
+ 788 0380 23       		.byte	0x23
+ 789 0381 9001     		.uleb128 0x90
+ 790 0383 0B       		.uleb128 0xb
+ 791 0384 43535200 		.ascii	"CSR\000"
+ 792 0388 05       		.byte	0x5
+ 793 0389 8602     		.2byte	0x286
+ 794 038b 11       		.byte	0x11
+ 795 038c A4000000 		.4byte	0xa4
+ 796 0390 03       		.byte	0x3
+ 797 0391 23       		.byte	0x23
+ 798 0392 9401     		.uleb128 0x94
+ 799 0394 0C       		.uleb128 0xc
+ 800 0395 52020000 		.4byte	.LASF53
+ 801 0399 05       		.byte	0x5
+ 802 039a 8702     		.2byte	0x287
+ 803 039c 11       		.byte	0x11
+ 804 039d A4000000 		.4byte	0xa4
+ 805 03a1 03       		.byte	0x3
+ 806 03a2 23       		.byte	0x23
+ 807 03a3 9801     		.uleb128 0x98
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 22
+
+
+ 808 03a5 00       		.byte	0
+ 809 03a6 0D       		.uleb128 0xd
+ 810 03a7 C4010000 		.4byte	.LASF54
+ 811 03ab 05       		.byte	0x5
+ 812 03ac 8802     		.2byte	0x288
+ 813 03ae 03       		.byte	0x3
+ 814 03af 25010000 		.4byte	0x125
+ 815 03b3 0E       		.uleb128 0xe
+ 816 03b4 07       		.byte	0x7
+ 817 03b5 01       		.byte	0x1
+ 818 03b6 3C000000 		.4byte	0x3c
+ 819 03ba 07       		.byte	0x7
+ 820 03bb C5       		.byte	0xc5
+ 821 03bc 01       		.byte	0x1
+ 822 03bd CE030000 		.4byte	0x3ce
+ 823 03c1 0F       		.uleb128 0xf
+ 824 03c2 D0030000 		.4byte	.LASF55
+ 825 03c6 00       		.byte	0
+ 826 03c7 10       		.uleb128 0x10
+ 827 03c8 53455400 		.ascii	"SET\000"
+ 828 03cc 01       		.byte	0x1
+ 829 03cd 00       		.byte	0
+ 830 03ce 03       		.uleb128 0x3
+ 831 03cf 24000000 		.4byte	.LASF56
+ 832 03d3 06       		.byte	0x6
+ 833 03d4 D1       		.byte	0xd1
+ 834 03d5 17       		.byte	0x17
+ 835 03d6 80000000 		.4byte	0x80
+ 836 03da 05       		.uleb128 0x5
+ 837 03db CE030000 		.4byte	0x3ce
+ 838 03df 02       		.uleb128 0x2
+ 839 03e0 08       		.byte	0x8
+ 840 03e1 04       		.byte	0x4
+ 841 03e2 0A020000 		.4byte	.LASF57
+ 842 03e6 02       		.uleb128 0x2
+ 843 03e7 01       		.byte	0x1
+ 844 03e8 08       		.byte	0x8
+ 845 03e9 DE020000 		.4byte	.LASF58
+ 846 03ed 11       		.uleb128 0x11
+ 847 03ee AF010000 		.4byte	.LASF73
+ 848 03f2 09       		.byte	0x9
+ 849 03f3 D9       		.byte	0xd9
+ 850 03f4 15       		.byte	0x15
+ 851 03f5 DA030000 		.4byte	0x3da
+ 852 03f9 FFFFFFFF 		.4byte	0xffffffff
+ 853 03fd 02       		.uleb128 0x2
+ 854 03fe 01       		.byte	0x1
+ 855 03ff 02       		.byte	0x2
+ 856 0400 47030000 		.4byte	.LASF59
+ 857 0404 0E       		.uleb128 0xe
+ 858 0405 07       		.byte	0x7
+ 859 0406 01       		.byte	0x1
+ 860 0407 3C000000 		.4byte	0x3c
+ 861 040b 08       		.byte	0x8
+ 862 040c A1       		.byte	0xa1
+ 863 040d 0E       		.byte	0xe
+ 864 040e 25040000 		.4byte	0x425
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 23
+
+
+ 865 0412 0F       		.uleb128 0xf
+ 866 0413 B2030000 		.4byte	.LASF60
+ 867 0417 00       		.byte	0
+ 868 0418 0F       		.uleb128 0xf
+ 869 0419 A6000000 		.4byte	.LASF61
+ 870 041d 01       		.byte	0x1
+ 871 041e 0F       		.uleb128 0xf
+ 872 041f 9A000000 		.4byte	.LASF62
+ 873 0423 02       		.byte	0x2
+ 874 0424 00       		.byte	0
+ 875 0425 12       		.uleb128 0x12
+ 876 0426 AE000000 		.4byte	0xae
+ 877 042a 01       		.byte	0x1
+ 878 042b AA       		.byte	0xaa
+ 879 042c 0C       		.byte	0xc
+ 880 042d 05       		.byte	0x5
+ 881 042e 03       		.byte	0x3
+ 882 042f 00000000 		.4byte	SystemCoreClock
+ 883 0433 12       		.uleb128 0x12
+ 884 0434 D1000000 		.4byte	0xd1
+ 885 0438 01       		.byte	0x1
+ 886 0439 AC       		.byte	0xac
+ 887 043a 12       		.byte	0x12
+ 888 043b 05       		.byte	0x5
+ 889 043c 03       		.byte	0x3
+ 890 043d 00000000 		.4byte	AHBPrescTable
+ 891 0441 12       		.uleb128 0x12
+ 892 0442 F4000000 		.4byte	0xf4
+ 893 0446 01       		.byte	0x1
+ 894 0447 AD       		.byte	0xad
+ 895 0448 12       		.byte	0x12
+ 896 0449 05       		.byte	0x5
+ 897 044a 03       		.byte	0x3
+ 898 044b 00000000 		.4byte	APBPrescTable
+ 899 044f 12       		.uleb128 0x12
+ 900 0450 17010000 		.4byte	0x117
+ 901 0454 01       		.byte	0x1
+ 902 0455 AE       		.byte	0xae
+ 903 0456 12       		.byte	0x12
+ 904 0457 05       		.byte	0x5
+ 905 0458 03       		.byte	0x3
+ 906 0459 00000000 		.4byte	MSIRangeTable
+ 907 045d 13       		.uleb128 0x13
+ 908 045e 01       		.byte	0x1
+ 909 045f ED020000 		.4byte	.LASF68
+ 910 0463 01       		.byte	0x1
+ 911 0464 0F01     		.2byte	0x10f
+ 912 0466 06       		.byte	0x6
+ 913 0467 01       		.byte	0x1
+ 914 0468 00000000 		.4byte	.LFB176
+ 915 046c B0000000 		.4byte	.LFE176
+ 916 0470 02       		.byte	0x2
+ 917 0471 7D       		.byte	0x7d
+ 918 0472 00       		.sleb128 0
+ 919 0473 01       		.byte	0x1
+ 920 0474 F7040000 		.4byte	0x4f7
+ 921 0478 14       		.uleb128 0x14
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 24
+
+
+ 922 0479 746D7000 		.ascii	"tmp\000"
+ 923 047d 01       		.byte	0x1
+ 924 047e 1101     		.2byte	0x111
+ 925 0480 0C       		.byte	0xc
+ 926 0481 98000000 		.4byte	0x98
+ 927 0485 06000000 		.4byte	.LLST0
+ 928 0489 00000000 		.4byte	.LVUS0
+ 929 048d 15       		.uleb128 0x15
+ 930 048e 0A040000 		.4byte	.LASF63
+ 931 0492 01       		.byte	0x1
+ 932 0493 1101     		.2byte	0x111
+ 933 0495 16       		.byte	0x16
+ 934 0496 98000000 		.4byte	0x98
+ 935 049a 4E000000 		.4byte	.LLST1
+ 936 049e 42000000 		.4byte	.LVUS1
+ 937 04a2 15       		.uleb128 0x15
+ 938 04a3 D7020000 		.4byte	.LASF64
+ 939 04a7 01       		.byte	0x1
+ 940 04a8 1101     		.2byte	0x111
+ 941 04aa 25       		.byte	0x25
+ 942 04ab 98000000 		.4byte	0x98
+ 943 04af A9000000 		.4byte	.LLST2
+ 944 04b3 99000000 		.4byte	.LVUS2
+ 945 04b7 15       		.uleb128 0x15
+ 946 04b8 16020000 		.4byte	.LASF65
+ 947 04bc 01       		.byte	0x1
+ 948 04bd 1101     		.2byte	0x111
+ 949 04bf 32       		.byte	0x32
+ 950 04c0 98000000 		.4byte	0x98
+ 951 04c4 1F010000 		.4byte	.LLST3
+ 952 04c8 17010000 		.4byte	.LVUS3
+ 953 04cc 15       		.uleb128 0x15
+ 954 04cd FB010000 		.4byte	.LASF66
+ 955 04d1 01       		.byte	0x1
+ 956 04d2 1101     		.2byte	0x111
+ 957 04d4 3D       		.byte	0x3d
+ 958 04d5 98000000 		.4byte	0x98
+ 959 04d9 6A010000 		.4byte	.LLST4
+ 960 04dd 60010000 		.4byte	.LVUS4
+ 961 04e1 15       		.uleb128 0x15
+ 962 04e2 05020000 		.4byte	.LASF67
+ 963 04e6 01       		.byte	0x1
+ 964 04e7 1101     		.2byte	0x111
+ 965 04e9 4D       		.byte	0x4d
+ 966 04ea 98000000 		.4byte	0x98
+ 967 04ee B7010000 		.4byte	.LLST5
+ 968 04f2 AF010000 		.4byte	.LVUS5
+ 969 04f6 00       		.byte	0
+ 970 04f7 16       		.uleb128 0x16
+ 971 04f8 01       		.byte	0x1
+ 972 04f9 74000000 		.4byte	.LASF69
+ 973 04fd 01       		.byte	0x1
+ 974 04fe C6       		.byte	0xc6
+ 975 04ff 06       		.byte	0x6
+ 976 0500 01       		.byte	0x1
+ 977 0501 00000000 		.4byte	.LFB175
+ 978 0505 34000000 		.4byte	.LFE175
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 25
+
+
+ 979 0509 02       		.byte	0x2
+ 980 050a 7D       		.byte	0x7d
+ 981 050b 00       		.sleb128 0
+ 982 050c 01       		.byte	0x1
+ 983 050d 22050000 		.4byte	0x522
+ 984 0511 17       		.uleb128 0x17
+ 985 0512 2E000000 		.4byte	.LVL0
+ 986 0516 01       		.byte	0x1
+ 987 0517 22050000 		.4byte	0x522
+ 988 051b 18       		.uleb128 0x18
+ 989 051c 01       		.byte	0x1
+ 990 051d 50       		.byte	0x50
+ 991 051e 01       		.byte	0x1
+ 992 051f 30       		.byte	0x30
+ 993 0520 00       		.byte	0
+ 994 0521 00       		.byte	0
+ 995 0522 19       		.uleb128 0x19
+ 996 0523 01       		.byte	0x1
+ 997 0524 01       		.byte	0x1
+ 998 0525 46000000 		.4byte	.LASF74
+ 999 0529 46000000 		.4byte	.LASF74
+ 1000 052d 08       		.byte	0x8
+ 1001 052e B6       		.byte	0xb6
+ 1002 052f 06       		.byte	0x6
+ 1003 0530 00       		.byte	0
+ 1004              		.section	.debug_abbrev,"",%progbits
+ 1005              	.Ldebug_abbrev0:
+ 1006 0000 01       		.uleb128 0x1
+ 1007 0001 11       		.uleb128 0x11
+ 1008 0002 01       		.byte	0x1
+ 1009 0003 25       		.uleb128 0x25
+ 1010 0004 0E       		.uleb128 0xe
+ 1011 0005 13       		.uleb128 0x13
+ 1012 0006 0B       		.uleb128 0xb
+ 1013 0007 03       		.uleb128 0x3
+ 1014 0008 0E       		.uleb128 0xe
+ 1015 0009 1B       		.uleb128 0x1b
+ 1016 000a 0E       		.uleb128 0xe
+ 1017 000b 55       		.uleb128 0x55
+ 1018 000c 06       		.uleb128 0x6
+ 1019 000d 11       		.uleb128 0x11
+ 1020 000e 01       		.uleb128 0x1
+ 1021 000f 52       		.uleb128 0x52
+ 1022 0010 01       		.uleb128 0x1
+ 1023 0011 10       		.uleb128 0x10
+ 1024 0012 06       		.uleb128 0x6
+ 1025 0013 00       		.byte	0
+ 1026 0014 00       		.byte	0
+ 1027 0015 02       		.uleb128 0x2
+ 1028 0016 24       		.uleb128 0x24
+ 1029 0017 00       		.byte	0
+ 1030 0018 0B       		.uleb128 0xb
+ 1031 0019 0B       		.uleb128 0xb
+ 1032 001a 3E       		.uleb128 0x3e
+ 1033 001b 0B       		.uleb128 0xb
+ 1034 001c 03       		.uleb128 0x3
+ 1035 001d 0E       		.uleb128 0xe
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 26
+
+
+ 1036 001e 00       		.byte	0
+ 1037 001f 00       		.byte	0
+ 1038 0020 03       		.uleb128 0x3
+ 1039 0021 16       		.uleb128 0x16
+ 1040 0022 00       		.byte	0
+ 1041 0023 03       		.uleb128 0x3
+ 1042 0024 0E       		.uleb128 0xe
+ 1043 0025 3A       		.uleb128 0x3a
+ 1044 0026 0B       		.uleb128 0xb
+ 1045 0027 3B       		.uleb128 0x3b
+ 1046 0028 0B       		.uleb128 0xb
+ 1047 0029 39       		.uleb128 0x39
+ 1048 002a 0B       		.uleb128 0xb
+ 1049 002b 49       		.uleb128 0x49
+ 1050 002c 13       		.uleb128 0x13
+ 1051 002d 00       		.byte	0
+ 1052 002e 00       		.byte	0
+ 1053 002f 04       		.uleb128 0x4
+ 1054 0030 24       		.uleb128 0x24
+ 1055 0031 00       		.byte	0
+ 1056 0032 0B       		.uleb128 0xb
+ 1057 0033 0B       		.uleb128 0xb
+ 1058 0034 3E       		.uleb128 0x3e
+ 1059 0035 0B       		.uleb128 0xb
+ 1060 0036 03       		.uleb128 0x3
+ 1061 0037 08       		.uleb128 0x8
+ 1062 0038 00       		.byte	0
+ 1063 0039 00       		.byte	0
+ 1064 003a 05       		.uleb128 0x5
+ 1065 003b 26       		.uleb128 0x26
+ 1066 003c 00       		.byte	0
+ 1067 003d 49       		.uleb128 0x49
+ 1068 003e 13       		.uleb128 0x13
+ 1069 003f 00       		.byte	0
+ 1070 0040 00       		.byte	0
+ 1071 0041 06       		.uleb128 0x6
+ 1072 0042 35       		.uleb128 0x35
+ 1073 0043 00       		.byte	0
+ 1074 0044 49       		.uleb128 0x49
+ 1075 0045 13       		.uleb128 0x13
+ 1076 0046 00       		.byte	0
+ 1077 0047 00       		.byte	0
+ 1078 0048 07       		.uleb128 0x7
+ 1079 0049 34       		.uleb128 0x34
+ 1080 004a 00       		.byte	0
+ 1081 004b 03       		.uleb128 0x3
+ 1082 004c 0E       		.uleb128 0xe
+ 1083 004d 3A       		.uleb128 0x3a
+ 1084 004e 0B       		.uleb128 0xb
+ 1085 004f 3B       		.uleb128 0x3b
+ 1086 0050 0B       		.uleb128 0xb
+ 1087 0051 39       		.uleb128 0x39
+ 1088 0052 0B       		.uleb128 0xb
+ 1089 0053 49       		.uleb128 0x49
+ 1090 0054 13       		.uleb128 0x13
+ 1091 0055 3F       		.uleb128 0x3f
+ 1092 0056 0C       		.uleb128 0xc
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 27
+
+
+ 1093 0057 3C       		.uleb128 0x3c
+ 1094 0058 0C       		.uleb128 0xc
+ 1095 0059 00       		.byte	0
+ 1096 005a 00       		.byte	0
+ 1097 005b 08       		.uleb128 0x8
+ 1098 005c 01       		.uleb128 0x1
+ 1099 005d 01       		.byte	0x1
+ 1100 005e 49       		.uleb128 0x49
+ 1101 005f 13       		.uleb128 0x13
+ 1102 0060 01       		.uleb128 0x1
+ 1103 0061 13       		.uleb128 0x13
+ 1104 0062 00       		.byte	0
+ 1105 0063 00       		.byte	0
+ 1106 0064 09       		.uleb128 0x9
+ 1107 0065 21       		.uleb128 0x21
+ 1108 0066 00       		.byte	0
+ 1109 0067 49       		.uleb128 0x49
+ 1110 0068 13       		.uleb128 0x13
+ 1111 0069 2F       		.uleb128 0x2f
+ 1112 006a 0B       		.uleb128 0xb
+ 1113 006b 00       		.byte	0
+ 1114 006c 00       		.byte	0
+ 1115 006d 0A       		.uleb128 0xa
+ 1116 006e 13       		.uleb128 0x13
+ 1117 006f 01       		.byte	0x1
+ 1118 0070 0B       		.uleb128 0xb
+ 1119 0071 0B       		.uleb128 0xb
+ 1120 0072 3A       		.uleb128 0x3a
+ 1121 0073 0B       		.uleb128 0xb
+ 1122 0074 3B       		.uleb128 0x3b
+ 1123 0075 05       		.uleb128 0x5
+ 1124 0076 39       		.uleb128 0x39
+ 1125 0077 0B       		.uleb128 0xb
+ 1126 0078 01       		.uleb128 0x1
+ 1127 0079 13       		.uleb128 0x13
+ 1128 007a 00       		.byte	0
+ 1129 007b 00       		.byte	0
+ 1130 007c 0B       		.uleb128 0xb
+ 1131 007d 0D       		.uleb128 0xd
+ 1132 007e 00       		.byte	0
+ 1133 007f 03       		.uleb128 0x3
+ 1134 0080 08       		.uleb128 0x8
+ 1135 0081 3A       		.uleb128 0x3a
+ 1136 0082 0B       		.uleb128 0xb
+ 1137 0083 3B       		.uleb128 0x3b
+ 1138 0084 05       		.uleb128 0x5
+ 1139 0085 39       		.uleb128 0x39
+ 1140 0086 0B       		.uleb128 0xb
+ 1141 0087 49       		.uleb128 0x49
+ 1142 0088 13       		.uleb128 0x13
+ 1143 0089 38       		.uleb128 0x38
+ 1144 008a 0A       		.uleb128 0xa
+ 1145 008b 00       		.byte	0
+ 1146 008c 00       		.byte	0
+ 1147 008d 0C       		.uleb128 0xc
+ 1148 008e 0D       		.uleb128 0xd
+ 1149 008f 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 28
+
+
+ 1150 0090 03       		.uleb128 0x3
+ 1151 0091 0E       		.uleb128 0xe
+ 1152 0092 3A       		.uleb128 0x3a
+ 1153 0093 0B       		.uleb128 0xb
+ 1154 0094 3B       		.uleb128 0x3b
+ 1155 0095 05       		.uleb128 0x5
+ 1156 0096 39       		.uleb128 0x39
+ 1157 0097 0B       		.uleb128 0xb
+ 1158 0098 49       		.uleb128 0x49
+ 1159 0099 13       		.uleb128 0x13
+ 1160 009a 38       		.uleb128 0x38
+ 1161 009b 0A       		.uleb128 0xa
+ 1162 009c 00       		.byte	0
+ 1163 009d 00       		.byte	0
+ 1164 009e 0D       		.uleb128 0xd
+ 1165 009f 16       		.uleb128 0x16
+ 1166 00a0 00       		.byte	0
+ 1167 00a1 03       		.uleb128 0x3
+ 1168 00a2 0E       		.uleb128 0xe
+ 1169 00a3 3A       		.uleb128 0x3a
+ 1170 00a4 0B       		.uleb128 0xb
+ 1171 00a5 3B       		.uleb128 0x3b
+ 1172 00a6 05       		.uleb128 0x5
+ 1173 00a7 39       		.uleb128 0x39
+ 1174 00a8 0B       		.uleb128 0xb
+ 1175 00a9 49       		.uleb128 0x49
+ 1176 00aa 13       		.uleb128 0x13
+ 1177 00ab 00       		.byte	0
+ 1178 00ac 00       		.byte	0
+ 1179 00ad 0E       		.uleb128 0xe
+ 1180 00ae 04       		.uleb128 0x4
+ 1181 00af 01       		.byte	0x1
+ 1182 00b0 3E       		.uleb128 0x3e
+ 1183 00b1 0B       		.uleb128 0xb
+ 1184 00b2 0B       		.uleb128 0xb
+ 1185 00b3 0B       		.uleb128 0xb
+ 1186 00b4 49       		.uleb128 0x49
+ 1187 00b5 13       		.uleb128 0x13
+ 1188 00b6 3A       		.uleb128 0x3a
+ 1189 00b7 0B       		.uleb128 0xb
+ 1190 00b8 3B       		.uleb128 0x3b
+ 1191 00b9 0B       		.uleb128 0xb
+ 1192 00ba 39       		.uleb128 0x39
+ 1193 00bb 0B       		.uleb128 0xb
+ 1194 00bc 01       		.uleb128 0x1
+ 1195 00bd 13       		.uleb128 0x13
+ 1196 00be 00       		.byte	0
+ 1197 00bf 00       		.byte	0
+ 1198 00c0 0F       		.uleb128 0xf
+ 1199 00c1 28       		.uleb128 0x28
+ 1200 00c2 00       		.byte	0
+ 1201 00c3 03       		.uleb128 0x3
+ 1202 00c4 0E       		.uleb128 0xe
+ 1203 00c5 1C       		.uleb128 0x1c
+ 1204 00c6 0B       		.uleb128 0xb
+ 1205 00c7 00       		.byte	0
+ 1206 00c8 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 29
+
+
+ 1207 00c9 10       		.uleb128 0x10
+ 1208 00ca 28       		.uleb128 0x28
+ 1209 00cb 00       		.byte	0
+ 1210 00cc 03       		.uleb128 0x3
+ 1211 00cd 08       		.uleb128 0x8
+ 1212 00ce 1C       		.uleb128 0x1c
+ 1213 00cf 0B       		.uleb128 0xb
+ 1214 00d0 00       		.byte	0
+ 1215 00d1 00       		.byte	0
+ 1216 00d2 11       		.uleb128 0x11
+ 1217 00d3 34       		.uleb128 0x34
+ 1218 00d4 00       		.byte	0
+ 1219 00d5 03       		.uleb128 0x3
+ 1220 00d6 0E       		.uleb128 0xe
+ 1221 00d7 3A       		.uleb128 0x3a
+ 1222 00d8 0B       		.uleb128 0xb
+ 1223 00d9 3B       		.uleb128 0x3b
+ 1224 00da 0B       		.uleb128 0xb
+ 1225 00db 39       		.uleb128 0x39
+ 1226 00dc 0B       		.uleb128 0xb
+ 1227 00dd 49       		.uleb128 0x49
+ 1228 00de 13       		.uleb128 0x13
+ 1229 00df 1C       		.uleb128 0x1c
+ 1230 00e0 06       		.uleb128 0x6
+ 1231 00e1 00       		.byte	0
+ 1232 00e2 00       		.byte	0
+ 1233 00e3 12       		.uleb128 0x12
+ 1234 00e4 34       		.uleb128 0x34
+ 1235 00e5 00       		.byte	0
+ 1236 00e6 47       		.uleb128 0x47
+ 1237 00e7 13       		.uleb128 0x13
+ 1238 00e8 3A       		.uleb128 0x3a
+ 1239 00e9 0B       		.uleb128 0xb
+ 1240 00ea 3B       		.uleb128 0x3b
+ 1241 00eb 0B       		.uleb128 0xb
+ 1242 00ec 39       		.uleb128 0x39
+ 1243 00ed 0B       		.uleb128 0xb
+ 1244 00ee 02       		.uleb128 0x2
+ 1245 00ef 0A       		.uleb128 0xa
+ 1246 00f0 00       		.byte	0
+ 1247 00f1 00       		.byte	0
+ 1248 00f2 13       		.uleb128 0x13
+ 1249 00f3 2E       		.uleb128 0x2e
+ 1250 00f4 01       		.byte	0x1
+ 1251 00f5 3F       		.uleb128 0x3f
+ 1252 00f6 0C       		.uleb128 0xc
+ 1253 00f7 03       		.uleb128 0x3
+ 1254 00f8 0E       		.uleb128 0xe
+ 1255 00f9 3A       		.uleb128 0x3a
+ 1256 00fa 0B       		.uleb128 0xb
+ 1257 00fb 3B       		.uleb128 0x3b
+ 1258 00fc 05       		.uleb128 0x5
+ 1259 00fd 39       		.uleb128 0x39
+ 1260 00fe 0B       		.uleb128 0xb
+ 1261 00ff 27       		.uleb128 0x27
+ 1262 0100 0C       		.uleb128 0xc
+ 1263 0101 11       		.uleb128 0x11
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 30
+
+
+ 1264 0102 01       		.uleb128 0x1
+ 1265 0103 12       		.uleb128 0x12
+ 1266 0104 01       		.uleb128 0x1
+ 1267 0105 40       		.uleb128 0x40
+ 1268 0106 0A       		.uleb128 0xa
+ 1269 0107 9742     		.uleb128 0x2117
+ 1270 0109 0C       		.uleb128 0xc
+ 1271 010a 01       		.uleb128 0x1
+ 1272 010b 13       		.uleb128 0x13
+ 1273 010c 00       		.byte	0
+ 1274 010d 00       		.byte	0
+ 1275 010e 14       		.uleb128 0x14
+ 1276 010f 34       		.uleb128 0x34
+ 1277 0110 00       		.byte	0
+ 1278 0111 03       		.uleb128 0x3
+ 1279 0112 08       		.uleb128 0x8
+ 1280 0113 3A       		.uleb128 0x3a
+ 1281 0114 0B       		.uleb128 0xb
+ 1282 0115 3B       		.uleb128 0x3b
+ 1283 0116 05       		.uleb128 0x5
+ 1284 0117 39       		.uleb128 0x39
+ 1285 0118 0B       		.uleb128 0xb
+ 1286 0119 49       		.uleb128 0x49
+ 1287 011a 13       		.uleb128 0x13
+ 1288 011b 02       		.uleb128 0x2
+ 1289 011c 06       		.uleb128 0x6
+ 1290 011d B742     		.uleb128 0x2137
+ 1291 011f 06       		.uleb128 0x6
+ 1292 0120 00       		.byte	0
+ 1293 0121 00       		.byte	0
+ 1294 0122 15       		.uleb128 0x15
+ 1295 0123 34       		.uleb128 0x34
+ 1296 0124 00       		.byte	0
+ 1297 0125 03       		.uleb128 0x3
+ 1298 0126 0E       		.uleb128 0xe
+ 1299 0127 3A       		.uleb128 0x3a
+ 1300 0128 0B       		.uleb128 0xb
+ 1301 0129 3B       		.uleb128 0x3b
+ 1302 012a 05       		.uleb128 0x5
+ 1303 012b 39       		.uleb128 0x39
+ 1304 012c 0B       		.uleb128 0xb
+ 1305 012d 49       		.uleb128 0x49
+ 1306 012e 13       		.uleb128 0x13
+ 1307 012f 02       		.uleb128 0x2
+ 1308 0130 06       		.uleb128 0x6
+ 1309 0131 B742     		.uleb128 0x2137
+ 1310 0133 06       		.uleb128 0x6
+ 1311 0134 00       		.byte	0
+ 1312 0135 00       		.byte	0
+ 1313 0136 16       		.uleb128 0x16
+ 1314 0137 2E       		.uleb128 0x2e
+ 1315 0138 01       		.byte	0x1
+ 1316 0139 3F       		.uleb128 0x3f
+ 1317 013a 0C       		.uleb128 0xc
+ 1318 013b 03       		.uleb128 0x3
+ 1319 013c 0E       		.uleb128 0xe
+ 1320 013d 3A       		.uleb128 0x3a
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 31
+
+
+ 1321 013e 0B       		.uleb128 0xb
+ 1322 013f 3B       		.uleb128 0x3b
+ 1323 0140 0B       		.uleb128 0xb
+ 1324 0141 39       		.uleb128 0x39
+ 1325 0142 0B       		.uleb128 0xb
+ 1326 0143 27       		.uleb128 0x27
+ 1327 0144 0C       		.uleb128 0xc
+ 1328 0145 11       		.uleb128 0x11
+ 1329 0146 01       		.uleb128 0x1
+ 1330 0147 12       		.uleb128 0x12
+ 1331 0148 01       		.uleb128 0x1
+ 1332 0149 40       		.uleb128 0x40
+ 1333 014a 0A       		.uleb128 0xa
+ 1334 014b 9742     		.uleb128 0x2117
+ 1335 014d 0C       		.uleb128 0xc
+ 1336 014e 01       		.uleb128 0x1
+ 1337 014f 13       		.uleb128 0x13
+ 1338 0150 00       		.byte	0
+ 1339 0151 00       		.byte	0
+ 1340 0152 17       		.uleb128 0x17
+ 1341 0153 898201   		.uleb128 0x4109
+ 1342 0156 01       		.byte	0x1
+ 1343 0157 11       		.uleb128 0x11
+ 1344 0158 01       		.uleb128 0x1
+ 1345 0159 9542     		.uleb128 0x2115
+ 1346 015b 0C       		.uleb128 0xc
+ 1347 015c 31       		.uleb128 0x31
+ 1348 015d 13       		.uleb128 0x13
+ 1349 015e 00       		.byte	0
+ 1350 015f 00       		.byte	0
+ 1351 0160 18       		.uleb128 0x18
+ 1352 0161 8A8201   		.uleb128 0x410a
+ 1353 0164 00       		.byte	0
+ 1354 0165 02       		.uleb128 0x2
+ 1355 0166 0A       		.uleb128 0xa
+ 1356 0167 9142     		.uleb128 0x2111
+ 1357 0169 0A       		.uleb128 0xa
+ 1358 016a 00       		.byte	0
+ 1359 016b 00       		.byte	0
+ 1360 016c 19       		.uleb128 0x19
+ 1361 016d 2E       		.uleb128 0x2e
+ 1362 016e 00       		.byte	0
+ 1363 016f 3F       		.uleb128 0x3f
+ 1364 0170 0C       		.uleb128 0xc
+ 1365 0171 3C       		.uleb128 0x3c
+ 1366 0172 0C       		.uleb128 0xc
+ 1367 0173 8740     		.uleb128 0x2007
+ 1368 0175 0E       		.uleb128 0xe
+ 1369 0176 03       		.uleb128 0x3
+ 1370 0177 0E       		.uleb128 0xe
+ 1371 0178 3A       		.uleb128 0x3a
+ 1372 0179 0B       		.uleb128 0xb
+ 1373 017a 3B       		.uleb128 0x3b
+ 1374 017b 0B       		.uleb128 0xb
+ 1375 017c 39       		.uleb128 0x39
+ 1376 017d 0B       		.uleb128 0xb
+ 1377 017e 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 32
+
+
+ 1378 017f 00       		.byte	0
+ 1379 0180 00       		.byte	0
+ 1380              		.section	.debug_loc,"",%progbits
+ 1381              	.Ldebug_loc0:
+ 1382              	.LVUS0:
+ 1383 0000 02       		.uleb128 .LVU20
+ 1384 0001 00       		.uleb128 .LVU42
+ 1385 0002 00       		.uleb128 .LVU42
+ 1386 0003 00       		.uleb128 .LVU45
+ 1387 0004 00       		.uleb128 .LVU48
+ 1388 0005 00       		.uleb128 0
+ 1389              	.LLST0:
+ 1390 0006 00000000 		.4byte	.LVL1
+ 1391 000a 3C000000 		.4byte	.LVL6
+ 1392 000e 0200     		.2byte	0x2
+ 1393 0010 30       		.byte	0x30
+ 1394 0011 9F       		.byte	0x9f
+ 1395 0012 3C000000 		.4byte	.LVL6
+ 1396 0016 42000000 		.4byte	.LVL7
+ 1397 001a 1200     		.2byte	0x12
+ 1398 001c 72       		.byte	0x72
+ 1399 001d 00       		.sleb128 0
+ 1400 001e 34       		.byte	0x34
+ 1401 001f 25       		.byte	0x25
+ 1402 0020 3F       		.byte	0x3f
+ 1403 0021 1A       		.byte	0x1a
+ 1404 0022 03       		.byte	0x3
+ 1405 0023 00000000 		.4byte	AHBPrescTable
+ 1406 0027 22       		.byte	0x22
+ 1407 0028 94       		.byte	0x94
+ 1408 0029 01       		.byte	0x1
+ 1409 002a 08       		.byte	0x8
+ 1410 002b FF       		.byte	0xff
+ 1411 002c 1A       		.byte	0x1a
+ 1412 002d 9F       		.byte	0x9f
+ 1413 002e 4A000000 		.4byte	.LVL8
+ 1414 0032 B0000000 		.4byte	.LFE176
+ 1415 0036 0200     		.2byte	0x2
+ 1416 0038 30       		.byte	0x30
+ 1417 0039 9F       		.byte	0x9f
+ 1418 003a 00000000 		.4byte	0
+ 1419 003e 00000000 		.4byte	0
+ 1420              	.LVUS1:
+ 1421 0042 02       		.uleb128 .LVU20
+ 1422 0043 00       		.uleb128 .LVU31
+ 1423 0044 00       		.uleb128 .LVU33
+ 1424 0045 00       		.uleb128 .LVU38
+ 1425 0046 00       		.uleb128 .LVU48
+ 1426 0047 00       		.uleb128 .LVU49
+ 1427 0048 00       		.uleb128 .LVU50
+ 1428 0049 00       		.uleb128 .LVU60
+ 1429 004a 00       		.uleb128 .LVU75
+ 1430 004b 00       		.uleb128 .LVU77
+ 1431 004c 00       		.uleb128 .LVU78
+ 1432 004d 00       		.uleb128 .LVU80
+ 1433              	.LLST1:
+ 1434 004e 00000000 		.4byte	.LVL1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 33
+
+
+ 1435 0052 1A000000 		.4byte	.LVL2
+ 1436 0056 0200     		.2byte	0x2
+ 1437 0058 30       		.byte	0x30
+ 1438 0059 9F       		.byte	0x9f
+ 1439 005a 1E000000 		.4byte	.LVL3
+ 1440 005e 36000000 		.4byte	.LVL5
+ 1441 0062 0100     		.2byte	0x1
+ 1442 0064 53       		.byte	0x53
+ 1443 0065 4A000000 		.4byte	.LVL8
+ 1444 0069 4C000000 		.4byte	.LVL9
+ 1445 006d 0100     		.2byte	0x1
+ 1446 006f 53       		.byte	0x53
+ 1447 0070 4E000000 		.4byte	.LVL10
+ 1448 0074 68000000 		.4byte	.LVL13
+ 1449 0078 0100     		.2byte	0x1
+ 1450 007a 53       		.byte	0x53
+ 1451 007b 88000000 		.4byte	.LVL20
+ 1452 007f 8C000000 		.4byte	.LVL21
+ 1453 0083 0100     		.2byte	0x1
+ 1454 0085 53       		.byte	0x53
+ 1455 0086 8E000000 		.4byte	.LVL22
+ 1456 008a 90000000 		.4byte	.LVL23
+ 1457 008e 0100     		.2byte	0x1
+ 1458 0090 53       		.byte	0x53
+ 1459 0091 00000000 		.4byte	0
+ 1460 0095 00000000 		.4byte	0
+ 1461              	.LVUS2:
+ 1462 0099 02       		.uleb128 .LVU20
+ 1463 009a 00       		.uleb128 .LVU38
+ 1464 009b 00       		.uleb128 .LVU48
+ 1465 009c 00       		.uleb128 .LVU61
+ 1466 009d 00       		.uleb128 .LVU61
+ 1467 009e 00       		.uleb128 .LVU65
+ 1468 009f 00       		.uleb128 .LVU65
+ 1469 00a0 00       		.uleb128 .LVU70
+ 1470 00a1 00       		.uleb128 .LVU75
+ 1471 00a2 00       		.uleb128 .LVU77
+ 1472 00a3 00       		.uleb128 .LVU77
+ 1473 00a4 00       		.uleb128 .LVU78
+ 1474 00a5 00       		.uleb128 .LVU78
+ 1475 00a6 00       		.uleb128 .LVU81
+ 1476 00a7 00       		.uleb128 .LVU81
+ 1477 00a8 00       		.uleb128 0
+ 1478              	.LLST2:
+ 1479 00a9 00000000 		.4byte	.LVL1
+ 1480 00ad 36000000 		.4byte	.LVL5
+ 1481 00b1 0200     		.2byte	0x2
+ 1482 00b3 30       		.byte	0x30
+ 1483 00b4 9F       		.byte	0x9f
+ 1484 00b5 4A000000 		.4byte	.LVL8
+ 1485 00b9 6C000000 		.4byte	.LVL14
+ 1486 00bd 0200     		.2byte	0x2
+ 1487 00bf 30       		.byte	0x30
+ 1488 00c0 9F       		.byte	0x9f
+ 1489 00c1 6C000000 		.4byte	.LVL14
+ 1490 00c5 70000000 		.4byte	.LVL16
+ 1491 00c9 0100     		.2byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 34
+
+
+ 1492 00cb 53       		.byte	0x53
+ 1493 00cc 70000000 		.4byte	.LVL16
+ 1494 00d0 7A000000 		.4byte	.LVL19
+ 1495 00d4 0B00     		.2byte	0xb
+ 1496 00d6 71       		.byte	0x71
+ 1497 00d7 00       		.sleb128 0
+ 1498 00d8 38       		.byte	0x38
+ 1499 00d9 25       		.byte	0x25
+ 1500 00da 08       		.byte	0x8
+ 1501 00db 7F       		.byte	0x7f
+ 1502 00dc 1A       		.byte	0x1a
+ 1503 00dd 73       		.byte	0x73
+ 1504 00de 00       		.sleb128 0
+ 1505 00df 1E       		.byte	0x1e
+ 1506 00e0 9F       		.byte	0x9f
+ 1507 00e1 88000000 		.4byte	.LVL20
+ 1508 00e5 8C000000 		.4byte	.LVL21
+ 1509 00e9 0200     		.2byte	0x2
+ 1510 00eb 30       		.byte	0x30
+ 1511 00ec 9F       		.byte	0x9f
+ 1512 00ed 8C000000 		.4byte	.LVL21
+ 1513 00f1 8E000000 		.4byte	.LVL22
+ 1514 00f5 0100     		.2byte	0x1
+ 1515 00f7 53       		.byte	0x53
+ 1516 00f8 8E000000 		.4byte	.LVL22
+ 1517 00fc 94000000 		.4byte	.LVL24
+ 1518 0100 0200     		.2byte	0x2
+ 1519 0102 30       		.byte	0x30
+ 1520 0103 9F       		.byte	0x9f
+ 1521 0104 94000000 		.4byte	.LVL24
+ 1522 0108 B0000000 		.4byte	.LFE176
+ 1523 010c 0100     		.2byte	0x1
+ 1524 010e 53       		.byte	0x53
+ 1525 010f 00000000 		.4byte	0
+ 1526 0113 00000000 		.4byte	0
+ 1527              	.LVUS3:
+ 1528 0117 02       		.uleb128 .LVU20
+ 1529 0118 00       		.uleb128 .LVU38
+ 1530 0119 00       		.uleb128 .LVU48
+ 1531 011a 00       		.uleb128 .LVU67
+ 1532 011b 00       		.uleb128 .LVU67
+ 1533 011c 00       		.uleb128 .LVU69
+ 1534 011d 00       		.uleb128 .LVU75
+ 1535 011e 00       		.uleb128 0
+ 1536              	.LLST3:
+ 1537 011f 00000000 		.4byte	.LVL1
+ 1538 0123 36000000 		.4byte	.LVL5
+ 1539 0127 0200     		.2byte	0x2
+ 1540 0129 32       		.byte	0x32
+ 1541 012a 9F       		.byte	0x9f
+ 1542 012b 4A000000 		.4byte	.LVL8
+ 1543 012f 72000000 		.4byte	.LVL17
+ 1544 0133 0200     		.2byte	0x2
+ 1545 0135 32       		.byte	0x32
+ 1546 0136 9F       		.byte	0x9f
+ 1547 0137 72000000 		.4byte	.LVL17
+ 1548 013b 76000000 		.4byte	.LVL18
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 35
+
+
+ 1549 013f 0B00     		.2byte	0xb
+ 1550 0141 72       		.byte	0x72
+ 1551 0142 00       		.sleb128 0
+ 1552 0143 49       		.byte	0x49
+ 1553 0144 25       		.byte	0x25
+ 1554 0145 33       		.byte	0x33
+ 1555 0146 1A       		.byte	0x1a
+ 1556 0147 23       		.byte	0x23
+ 1557 0148 01       		.uleb128 0x1
+ 1558 0149 31       		.byte	0x31
+ 1559 014a 24       		.byte	0x24
+ 1560 014b 9F       		.byte	0x9f
+ 1561 014c 88000000 		.4byte	.LVL20
+ 1562 0150 B0000000 		.4byte	.LFE176
+ 1563 0154 0200     		.2byte	0x2
+ 1564 0156 32       		.byte	0x32
+ 1565 0157 9F       		.byte	0x9f
+ 1566 0158 00000000 		.4byte	0
+ 1567 015c 00000000 		.4byte	0
+ 1568              	.LVUS4:
+ 1569 0160 02       		.uleb128 .LVU20
+ 1570 0161 00       		.uleb128 .LVU38
+ 1571 0162 00       		.uleb128 .LVU48
+ 1572 0163 00       		.uleb128 .LVU54
+ 1573 0164 00       		.uleb128 .LVU54
+ 1574 0165 00       		.uleb128 .LVU65
+ 1575 0166 00       		.uleb128 .LVU65
+ 1576 0167 00       		.uleb128 .LVU75
+ 1577 0168 00       		.uleb128 .LVU75
+ 1578 0169 00       		.uleb128 0
+ 1579              	.LLST4:
+ 1580 016a 00000000 		.4byte	.LVL1
+ 1581 016e 36000000 		.4byte	.LVL5
+ 1582 0172 0200     		.2byte	0x2
+ 1583 0174 30       		.byte	0x30
+ 1584 0175 9F       		.byte	0x9f
+ 1585 0176 4A000000 		.4byte	.LVL8
+ 1586 017a 56000000 		.4byte	.LVL11
+ 1587 017e 0200     		.2byte	0x2
+ 1588 0180 30       		.byte	0x30
+ 1589 0181 9F       		.byte	0x9f
+ 1590 0182 56000000 		.4byte	.LVL11
+ 1591 0186 70000000 		.4byte	.LVL16
+ 1592 018a 0100     		.2byte	0x1
+ 1593 018c 51       		.byte	0x51
+ 1594 018d 70000000 		.4byte	.LVL16
+ 1595 0191 88000000 		.4byte	.LVL20
+ 1596 0195 0500     		.2byte	0x5
+ 1597 0197 70       		.byte	0x70
+ 1598 0198 00       		.sleb128 0
+ 1599 0199 33       		.byte	0x33
+ 1600 019a 1A       		.byte	0x1a
+ 1601 019b 9F       		.byte	0x9f
+ 1602 019c 88000000 		.4byte	.LVL20
+ 1603 01a0 B0000000 		.4byte	.LFE176
+ 1604 01a4 0100     		.2byte	0x1
+ 1605 01a6 51       		.byte	0x51
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 36
+
+
+ 1606 01a7 00000000 		.4byte	0
+ 1607 01ab 00000000 		.4byte	0
+ 1608              	.LVUS5:
+ 1609 01af 02       		.uleb128 .LVU20
+ 1610 01b0 00       		.uleb128 .LVU38
+ 1611 01b1 00       		.uleb128 .LVU48
+ 1612 01b2 00       		.uleb128 .LVU57
+ 1613 01b3 00       		.uleb128 .LVU57
+ 1614 01b4 00       		.uleb128 .LVU64
+ 1615 01b5 00       		.uleb128 .LVU75
+ 1616 01b6 00       		.uleb128 0
+ 1617              	.LLST5:
+ 1618 01b7 00000000 		.4byte	.LVL1
+ 1619 01bb 36000000 		.4byte	.LVL5
+ 1620 01bf 0200     		.2byte	0x2
+ 1621 01c1 32       		.byte	0x32
+ 1622 01c2 9F       		.byte	0x9f
+ 1623 01c3 4A000000 		.4byte	.LVL8
+ 1624 01c7 60000000 		.4byte	.LVL12
+ 1625 01cb 0200     		.2byte	0x2
+ 1626 01cd 32       		.byte	0x32
+ 1627 01ce 9F       		.byte	0x9f
+ 1628 01cf 60000000 		.4byte	.LVL12
+ 1629 01d3 6E000000 		.4byte	.LVL15
+ 1630 01d7 0100     		.2byte	0x1
+ 1631 01d9 52       		.byte	0x52
+ 1632 01da 88000000 		.4byte	.LVL20
+ 1633 01de B0000000 		.4byte	.LFE176
+ 1634 01e2 0100     		.2byte	0x1
+ 1635 01e4 52       		.byte	0x52
+ 1636 01e5 00000000 		.4byte	0
+ 1637 01e9 00000000 		.4byte	0
+ 1638              		.section	.debug_aranges,"",%progbits
+ 1639 0000 24000000 		.4byte	0x24
+ 1640 0004 0200     		.2byte	0x2
+ 1641 0006 00000000 		.4byte	.Ldebug_info0
+ 1642 000a 04       		.byte	0x4
+ 1643 000b 00       		.byte	0
+ 1644 000c 0000     		.2byte	0
+ 1645 000e 0000     		.2byte	0
+ 1646 0010 00000000 		.4byte	.LFB175
+ 1647 0014 34000000 		.4byte	.LFE175-.LFB175
+ 1648 0018 00000000 		.4byte	.LFB176
+ 1649 001c B0000000 		.4byte	.LFE176-.LFB176
+ 1650 0020 00000000 		.4byte	0
+ 1651 0024 00000000 		.4byte	0
+ 1652              		.section	.debug_ranges,"",%progbits
+ 1653              	.Ldebug_ranges0:
+ 1654 0000 00000000 		.4byte	.LFB175
+ 1655 0004 34000000 		.4byte	.LFE175
+ 1656 0008 00000000 		.4byte	.LFB176
+ 1657 000c B0000000 		.4byte	.LFE176
+ 1658 0010 00000000 		.4byte	0
+ 1659 0014 00000000 		.4byte	0
+ 1660              		.section	.debug_line,"",%progbits
+ 1661              	.Ldebug_line0:
+ 1662 0000 21030000 		.section	.debug_str,"MS",%progbits,1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 37
+
+
+ 1662      0300DF01 
+ 1662      00000201 
+ 1662      FB0E0D00 
+ 1662      01010101 
+ 1663              	.LASF19:
+ 1664 0000 504C4C43 		.ascii	"PLLCFGR\000"
+ 1664      46475200 
+ 1665              	.LASF30:
+ 1666 0008 41504231 		.ascii	"APB1RSTR1\000"
+ 1666      52535452 
+ 1666      3100
+ 1667              	.LASF31:
+ 1668 0012 41504231 		.ascii	"APB1RSTR2\000"
+ 1668      52535452 
+ 1668      3200
+ 1669              	.LASF35:
+ 1670 001c 41484232 		.ascii	"AHB2ENR\000"
+ 1670      454E5200 
+ 1671              	.LASF56:
+ 1672 0024 73697A65 		.ascii	"size_t\000"
+ 1672      5F7400
+ 1673              	.LASF52:
+ 1674 002b 42444352 		.ascii	"BDCR\000"
+ 1674      00
+ 1675              	.LASF50:
+ 1676 0030 43434950 		.ascii	"CCIPR\000"
+ 1676      5200
+ 1677              	.LASF6:
+ 1678 0036 5F5F7569 		.ascii	"__uint32_t\000"
+ 1678      6E743332 
+ 1678      5F7400
+ 1679              	.LASF24:
+ 1680 0041 43494352 		.ascii	"CICR\000"
+ 1680      00
+ 1681              	.LASF74:
+ 1682 0046 64657669 		.ascii	"device_set_clock_rate\000"
+ 1682      63655F73 
+ 1682      65745F63 
+ 1682      6C6F636B 
+ 1682      5F726174 
+ 1683              	.LASF2:
+ 1684 005c 73686F72 		.ascii	"short int\000"
+ 1684      7420696E 
+ 1684      7400
+ 1685              	.LASF26:
+ 1686 0066 41484231 		.ascii	"AHB1RSTR\000"
+ 1686      52535452 
+ 1686      00
+ 1687              	.LASF18:
+ 1688 006f 43464752 		.ascii	"CFGR\000"
+ 1688      00
+ 1689              	.LASF69:
+ 1690 0074 53797374 		.ascii	"SystemInit\000"
+ 1690      656D496E 
+ 1690      697400
+ 1691              	.LASF11:
+ 1692 007f 75696E74 		.ascii	"uint8_t\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 38
+
+
+ 1692      385F7400 
+ 1693              	.LASF22:
+ 1694 0087 43494552 		.ascii	"CIER\000"
+ 1694      00
+ 1695              	.LASF14:
+ 1696 008c 41484250 		.ascii	"AHBPrescTable\000"
+ 1696      72657363 
+ 1696      5461626C 
+ 1696      6500
+ 1697              	.LASF62:
+ 1698 009a 44455649 		.ascii	"DEVICE_FAST\000"
+ 1698      43455F46 
+ 1698      41535400 
+ 1699              	.LASF61:
+ 1700 00a6 44455649 		.ascii	"DEVICE_LOW_POWER_FAST\000"
+ 1700      43455F4C 
+ 1700      4F575F50 
+ 1700      4F574552 
+ 1700      5F464153 
+ 1701              	.LASF36:
+ 1702 00bc 41484233 		.ascii	"AHB3ENR\000"
+ 1702      454E5200 
+ 1703              	.LASF8:
+ 1704 00c4 6C6F6E67 		.ascii	"long long int\000"
+ 1704      206C6F6E 
+ 1704      6720696E 
+ 1704      7400
+ 1705              	.LASF70:
+ 1706 00d2 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
+ 1706      43313720 
+ 1706      31302E33 
+ 1706      2E312032 
+ 1706      30323130 
+ 1707 0105 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
+ 1707      696E7465 
+ 1707      72776F72 
+ 1707      6B202D6D 
+ 1707      6370753D 
+ 1708 0138 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
+ 1708      202D6D66 
+ 1708      6C6F6174 
+ 1708      2D616269 
+ 1708      3D736F66 
+ 1709 016b 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
+ 1709      6174612D 
+ 1709      73656374 
+ 1709      696F6E73 
+ 1709      202D6666 
+ 1710              	.LASF46:
+ 1711 0190 41504231 		.ascii	"APB1SMENR1\000"
+ 1711      534D454E 
+ 1711      523100
+ 1712              	.LASF47:
+ 1713 019b 41504231 		.ascii	"APB1SMENR2\000"
+ 1713      534D454E 
+ 1713      523200
+ 1714              	.LASF4:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 39
+
+
+ 1715 01a6 6C6F6E67 		.ascii	"long int\000"
+ 1715      20696E74 
+ 1715      00
+ 1716              	.LASF73:
+ 1717 01af 43626F72 		.ascii	"CborIndefiniteLength\000"
+ 1717      496E6465 
+ 1717      66696E69 
+ 1717      74654C65 
+ 1717      6E677468 
+ 1718              	.LASF54:
+ 1719 01c4 5243435F 		.ascii	"RCC_TypeDef\000"
+ 1719      54797065 
+ 1719      44656600 
+ 1720              	.LASF43:
+ 1721 01d0 41484232 		.ascii	"AHB2SMENR\000"
+ 1721      534D454E 
+ 1721      5200
+ 1722              	.LASF32:
+ 1723 01da 41504232 		.ascii	"APB2RSTR\000"
+ 1723      52535452 
+ 1723      00
+ 1724              	.LASF5:
+ 1725 01e3 5F5F7569 		.ascii	"__uint8_t\000"
+ 1725      6E74385F 
+ 1725      7400
+ 1726              	.LASF15:
+ 1727 01ed 41504250 		.ascii	"APBPrescTable\000"
+ 1727      72657363 
+ 1727      5461626C 
+ 1727      6500
+ 1728              	.LASF66:
+ 1729 01fb 706C6C73 		.ascii	"pllsource\000"
+ 1729      6F757263 
+ 1729      6500
+ 1730              	.LASF67:
+ 1731 0205 706C6C6D 		.ascii	"pllm\000"
+ 1731      00
+ 1732              	.LASF57:
+ 1733 020a 6C6F6E67 		.ascii	"long double\000"
+ 1733      20646F75 
+ 1733      626C6500 
+ 1734              	.LASF65:
+ 1735 0216 706C6C72 		.ascii	"pllr\000"
+ 1735      00
+ 1736              	.LASF1:
+ 1737 021b 756E7369 		.ascii	"unsigned char\000"
+ 1737      676E6564 
+ 1737      20636861 
+ 1737      7200
+ 1738              	.LASF40:
+ 1739 0229 41504232 		.ascii	"APB2ENR\000"
+ 1739      454E5200 
+ 1740              	.LASF71:
+ 1741 0231 73746D33 		.ascii	"stm32l432/lib/system_stm32l4xx.c\000"
+ 1741      326C3433 
+ 1741      322F6C69 
+ 1741      622F7379 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 40
+
+
+ 1741      7374656D 
+ 1742              	.LASF53:
+ 1743 0252 43525243 		.ascii	"CRRCR\000"
+ 1743      5200
+ 1744              	.LASF0:
+ 1745 0258 7369676E 		.ascii	"signed char\000"
+ 1745      65642063 
+ 1745      68617200 
+ 1746              	.LASF9:
+ 1747 0264 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 1747      206C6F6E 
+ 1747      6720756E 
+ 1747      7369676E 
+ 1747      65642069 
+ 1748              	.LASF12:
+ 1749 027b 75696E74 		.ascii	"uint32_t\000"
+ 1749      33325F74 
+ 1749      00
+ 1750              	.LASF10:
+ 1751 0284 756E7369 		.ascii	"unsigned int\000"
+ 1751      676E6564 
+ 1751      20696E74 
+ 1751      00
+ 1752              	.LASF27:
+ 1753 0291 41484232 		.ascii	"AHB2RSTR\000"
+ 1753      52535452 
+ 1753      00
+ 1754              	.LASF7:
+ 1755 029a 6C6F6E67 		.ascii	"long unsigned int\000"
+ 1755      20756E73 
+ 1755      69676E65 
+ 1755      6420696E 
+ 1755      7400
+ 1756              	.LASF38:
+ 1757 02ac 41504231 		.ascii	"APB1ENR1\000"
+ 1757      454E5231 
+ 1757      00
+ 1758              	.LASF39:
+ 1759 02b5 41504231 		.ascii	"APB1ENR2\000"
+ 1759      454E5232 
+ 1759      00
+ 1760              	.LASF3:
+ 1761 02be 73686F72 		.ascii	"short unsigned int\000"
+ 1761      7420756E 
+ 1761      7369676E 
+ 1761      65642069 
+ 1761      6E7400
+ 1762              	.LASF17:
+ 1763 02d1 49435343 		.ascii	"ICSCR\000"
+ 1763      5200
+ 1764              	.LASF64:
+ 1765 02d7 706C6C76 		.ascii	"pllvco\000"
+ 1765      636F00
+ 1766              	.LASF58:
+ 1767 02de 63686172 		.ascii	"char\000"
+ 1767      00
+ 1768              	.LASF48:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 41
+
+
+ 1769 02e3 41504232 		.ascii	"APB2SMENR\000"
+ 1769      534D454E 
+ 1769      5200
+ 1770              	.LASF68:
+ 1771 02ed 53797374 		.ascii	"SystemCoreClockUpdate\000"
+ 1771      656D436F 
+ 1771      7265436C 
+ 1771      6F636B55 
+ 1771      70646174 
+ 1772              	.LASF20:
+ 1773 0303 504C4C53 		.ascii	"PLLSAI1CFGR\000"
+ 1773      41493143 
+ 1773      46475200 
+ 1774              	.LASF72:
+ 1775 030f 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\NFC-SPI\\Ukey-stm32l432k"
+ 1775      73657273 
+ 1775      5C797077 
+ 1775      616E5C44 
+ 1775      65736B74 
+ 1776 033d 622D6E66 		.ascii	"b-nfc-spi\000"
+ 1776      632D7370 
+ 1776      6900
+ 1777              	.LASF59:
+ 1778 0347 5F426F6F 		.ascii	"_Bool\000"
+ 1778      6C00
+ 1779              	.LASF13:
+ 1780 034d 53797374 		.ascii	"SystemCoreClock\000"
+ 1780      656D436F 
+ 1780      7265436C 
+ 1780      6F636B00 
+ 1781              	.LASF25:
+ 1782 035d 52455345 		.ascii	"RESERVED0\000"
+ 1782      52564544 
+ 1782      3000
+ 1783              	.LASF29:
+ 1784 0367 52455345 		.ascii	"RESERVED1\000"
+ 1784      52564544 
+ 1784      3100
+ 1785              	.LASF33:
+ 1786 0371 52455345 		.ascii	"RESERVED2\000"
+ 1786      52564544 
+ 1786      3200
+ 1787              	.LASF37:
+ 1788 037b 52455345 		.ascii	"RESERVED3\000"
+ 1788      52564544 
+ 1788      3300
+ 1789              	.LASF41:
+ 1790 0385 52455345 		.ascii	"RESERVED4\000"
+ 1790      52564544 
+ 1790      3400
+ 1791              	.LASF45:
+ 1792 038f 52455345 		.ascii	"RESERVED5\000"
+ 1792      52564544 
+ 1792      3500
+ 1793              	.LASF49:
+ 1794 0399 52455345 		.ascii	"RESERVED6\000"
+ 1794      52564544 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 42
+
+
+ 1794      3600
+ 1795              	.LASF51:
+ 1796 03a3 52455345 		.ascii	"RESERVED7\000"
+ 1796      52564544 
+ 1796      3700
+ 1797              	.LASF23:
+ 1798 03ad 43494652 		.ascii	"CIFR\000"
+ 1798      00
+ 1799              	.LASF60:
+ 1800 03b2 44455649 		.ascii	"DEVICE_LOW_POWER_IDLE\000"
+ 1800      43455F4C 
+ 1800      4F575F50 
+ 1800      4F574552 
+ 1800      5F49444C 
+ 1801              	.LASF34:
+ 1802 03c8 41484231 		.ascii	"AHB1ENR\000"
+ 1802      454E5200 
+ 1803              	.LASF55:
+ 1804 03d0 52455345 		.ascii	"RESET\000"
+ 1804      5400
+ 1805              	.LASF44:
+ 1806 03d6 41484233 		.ascii	"AHB3SMENR\000"
+ 1806      534D454E 
+ 1806      5200
+ 1807              	.LASF16:
+ 1808 03e0 4D534952 		.ascii	"MSIRangeTable\000"
+ 1808      616E6765 
+ 1808      5461626C 
+ 1808      6500
+ 1809              	.LASF42:
+ 1810 03ee 41484231 		.ascii	"AHB1SMENR\000"
+ 1810      534D454E 
+ 1810      5200
+ 1811              	.LASF28:
+ 1812 03f8 41484233 		.ascii	"AHB3RSTR\000"
+ 1812      52535452 
+ 1812      00
+ 1813              	.LASF21:
+ 1814 0401 52455345 		.ascii	"RESERVED\000"
+ 1814      52564544 
+ 1814      00
+ 1815              	.LASF63:
+ 1816 040a 6D736972 		.ascii	"msirange\000"
+ 1816      616E6765 
+ 1816      00
+ 1817              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s 			page 43
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 system_stm32l4xx.c
+C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s:18     .text.SystemInit:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s:25     .text.SystemInit:00000000 SystemInit
+C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s:71     .text.SystemInit:00000030 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s:76     .text.SystemCoreClockUpdate:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s:83     .text.SystemCoreClockUpdate:00000000 SystemCoreClockUpdate
+C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s:245    .text.SystemCoreClockUpdate:00000098 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s:284    .rodata.MSIRangeTable:00000000 MSIRangeTable
+C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s:277    .rodata.APBPrescTable:00000000 APBPrescTable
+C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s:270    .rodata.AHBPrescTable:00000000 AHBPrescTable
+C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s:263    .data.SystemCoreClock:00000000 SystemCoreClock
+C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s:259    .data.SystemCoreClock:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s:266    .rodata.AHBPrescTable:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s:274    .rodata.APBPrescTable:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWZrLJY.s:280    .rodata.MSIRangeTable:00000000 $d
+
+UNDEFINED SYMBOLS
+device_set_clock_rate

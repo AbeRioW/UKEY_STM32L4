@@ -1,0 +1,1780 @@
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 2
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"fifo.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.fifo_hidmsg_add,"ax",%progbits
+  18              		.align	1
+  19              		.p2align 2,,3
+  20              		.global	fifo_hidmsg_add
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.type	fifo_hidmsg_add, %function
+  25              	fifo_hidmsg_add:
+  26              	.LVL0:
+  27              	.LFB3:
+  28              		.file 1 "stm32l432/user/fifo.c"
+   1:stm32l432/user/fifo.c **** #include <string.h>
+   2:stm32l432/user/fifo.c **** #include <stdint.h>
+   3:stm32l432/user/fifo.c **** #include <stdio.h>
+   4:stm32l432/user/fifo.c **** #include "fifo.h"
+   5:stm32l432/user/fifo.c **** #include "log.h"
+   6:stm32l432/user/fifo.c **** 
+   7:stm32l432/user/fifo.c **** FIFO_CREATE(hidmsg,100,64)
+  29              		.loc 1 7 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		.loc 1 7 1 view .LVU1
+  34 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+  35              	.LCFI0:
+  36              		.cfi_def_cfa_offset 24
+  37              		.cfi_offset 3, -24
+  38              		.cfi_offset 4, -20
+  39              		.cfi_offset 5, -16
+  40              		.cfi_offset 6, -12
+  41              		.cfi_offset 7, -8
+  42              		.cfi_offset 14, -4
+  43              		.loc 1 7 1 is_stmt 0 view .LVU2
+  44 0002 0E4E     		ldr	r6, .L7
+  45 0004 3568     		ldr	r5, [r6]
+  46 0006 632D     		cmp	r5, #99
+  47 0008 0146     		mov	r1, r0
+  48 000a 13DC     		bgt	.L5
+  49              		.loc 1 7 1 is_stmt 1 discriminator 1 view .LVU3
+  50 000c 0C4F     		ldr	r7, .L7+4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 2
+
+
+  51 000e 0D48     		ldr	r0, .L7+8
+  52              	.LVL1:
+  53              		.loc 1 7 1 is_stmt 0 discriminator 1 view .LVU4
+  54 0010 3C68     		ldr	r4, [r7]
+  55 0012 4022     		movs	r2, #64
+  56 0014 00EB8410 		add	r0, r0, r4, lsl #6
+  57 0018 FFF7FEFF 		bl	memmove
+  58              	.LVL2:
+  59              		.loc 1 7 1 is_stmt 1 discriminator 1 view .LVU5
+  60 001c 0134     		adds	r4, r4, #1
+  61              		.loc 1 7 1 discriminator 1 view .LVU6
+  62 001e 632C     		cmp	r4, #99
+  63 0020 C8BF     		it	gt
+  64 0022 0023     		movgt	r3, #0
+  65 0024 05F10105 		add	r5, r5, #1
+  66 0028 D4BF     		ite	le
+  67 002a 3C60     		strle	r4, [r7]
+  68              		.loc 1 7 1 discriminator 1 view .LVU7
+  69 002c 3B60     		strgt	r3, [r7]
+  70              		.loc 1 7 1 discriminator 1 view .LVU8
+  71 002e 3560     		str	r5, [r6]
+  72              		.loc 1 7 1 discriminator 1 view .LVU9
+  73 0030 0020     		movs	r0, #0
+  74 0032 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+  75              	.LVL3:
+  76              	.L5:
+  77              		.loc 1 7 1 is_stmt 0 view .LVU10
+  78 0034 4FF0FF30 		mov	r0, #-1
+  79              	.LVL4:
+  80              		.loc 1 7 1 view .LVU11
+  81 0038 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+  82              	.L8:
+  83 003a 00BF     		.align	2
+  84              	.L7:
+  85 003c 00000000 		.word	.LANCHOR0
+  86 0040 00000000 		.word	.LANCHOR1
+  87 0044 00000000 		.word	__hidmsg_WRITE_BUF
+  88              		.cfi_endproc
+  89              	.LFE3:
+  90              		.size	fifo_hidmsg_add, .-fifo_hidmsg_add
+  91              		.section	.text.fifo_hidmsg_take,"ax",%progbits
+  92              		.align	1
+  93              		.p2align 2,,3
+  94              		.global	fifo_hidmsg_take
+  95              		.syntax unified
+  96              		.thumb
+  97              		.thumb_func
+  98              		.type	fifo_hidmsg_take, %function
+  99              	fifo_hidmsg_take:
+ 100              	.LVL5:
+ 101              	.LFB4:
+ 102              		.loc 1 7 1 is_stmt 1 view -0
+ 103              		.cfi_startproc
+ 104              		@ args = 0, pretend = 0, frame = 0
+ 105              		@ frame_needed = 0, uses_anonymous_args = 0
+ 106              		.loc 1 7 1 view .LVU13
+ 107 0000 10B5     		push	{r4, lr}
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 3
+
+
+ 108              	.LCFI1:
+ 109              		.cfi_def_cfa_offset 8
+ 110              		.cfi_offset 4, -8
+ 111              		.cfi_offset 14, -4
+ 112              		.loc 1 7 1 is_stmt 0 view .LVU14
+ 113 0002 0C4C     		ldr	r4, .L15
+ 114 0004 0C4B     		ldr	r3, .L15+4
+ 115 0006 2168     		ldr	r1, [r4]
+ 116 0008 4022     		movs	r2, #64
+ 117 000a 03EB8111 		add	r1, r3, r1, lsl #6
+ 118 000e FFF7FEFF 		bl	memmove
+ 119              	.LVL6:
+ 120              		.loc 1 7 1 is_stmt 1 view .LVU15
+ 121 0012 0A49     		ldr	r1, .L15+8
+ 122 0014 0B68     		ldr	r3, [r1]
+ 123 0016 002B     		cmp	r3, #0
+ 124 0018 09DD     		ble	.L13
+ 125              		.loc 1 7 1 discriminator 1 view .LVU16
+ 126 001a 2268     		ldr	r2, [r4]
+ 127 001c 0132     		adds	r2, r2, #1
+ 128              		.loc 1 7 1 discriminator 1 view .LVU17
+ 129 001e 632A     		cmp	r2, #99
+ 130              		.loc 1 7 1 discriminator 1 view .LVU18
+ 131 0020 C8BF     		it	gt
+ 132 0022 0022     		movgt	r2, #0
+ 133 0024 013B     		subs	r3, r3, #1
+ 134 0026 2260     		str	r2, [r4]
+ 135              		.loc 1 7 1 discriminator 1 view .LVU19
+ 136 0028 0B60     		str	r3, [r1]
+ 137              		.loc 1 7 1 discriminator 1 view .LVU20
+ 138 002a 0020     		movs	r0, #0
+ 139 002c 10BD     		pop	{r4, pc}
+ 140              	.L13:
+ 141              		.loc 1 7 1 is_stmt 0 view .LVU21
+ 142 002e 4FF0FF30 		mov	r0, #-1
+ 143 0032 10BD     		pop	{r4, pc}
+ 144              	.L16:
+ 145              		.align	2
+ 146              	.L15:
+ 147 0034 00000000 		.word	.LANCHOR2
+ 148 0038 00000000 		.word	__hidmsg_WRITE_BUF
+ 149 003c 00000000 		.word	.LANCHOR0
+ 150              		.cfi_endproc
+ 151              	.LFE4:
+ 152              		.size	fifo_hidmsg_take, .-fifo_hidmsg_take
+ 153              		.section	.text.fifo_hidmsg_size,"ax",%progbits
+ 154              		.align	1
+ 155              		.p2align 2,,3
+ 156              		.global	fifo_hidmsg_size
+ 157              		.syntax unified
+ 158              		.thumb
+ 159              		.thumb_func
+ 160              		.type	fifo_hidmsg_size, %function
+ 161              	fifo_hidmsg_size:
+ 162              	.LFB5:
+ 163              		.loc 1 7 1 is_stmt 1 view -0
+ 164              		.cfi_startproc
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 4
+
+
+ 165              		@ args = 0, pretend = 0, frame = 0
+ 166              		@ frame_needed = 0, uses_anonymous_args = 0
+ 167              		@ link register save eliminated.
+ 168              		.loc 1 7 1 view .LVU23
+ 169 0000 014B     		ldr	r3, .L18
+ 170 0002 1868     		ldr	r0, [r3]
+ 171 0004 7047     		bx	lr
+ 172              	.L19:
+ 173 0006 00BF     		.align	2
+ 174              	.L18:
+ 175 0008 00000000 		.word	.LANCHOR0
+ 176              		.cfi_endproc
+ 177              	.LFE5:
+ 178              		.size	fifo_hidmsg_size, .-fifo_hidmsg_size
+ 179              		.section	.text.fifo_hidmsg_rhead,"ax",%progbits
+ 180              		.align	1
+ 181              		.p2align 2,,3
+ 182              		.global	fifo_hidmsg_rhead
+ 183              		.syntax unified
+ 184              		.thumb
+ 185              		.thumb_func
+ 186              		.type	fifo_hidmsg_rhead, %function
+ 187              	fifo_hidmsg_rhead:
+ 188              	.LFB6:
+ 189              		.loc 1 7 1 view -0
+ 190              		.cfi_startproc
+ 191              		@ args = 0, pretend = 0, frame = 0
+ 192              		@ frame_needed = 0, uses_anonymous_args = 0
+ 193              		@ link register save eliminated.
+ 194              		.loc 1 7 1 view .LVU25
+ 195 0000 014B     		ldr	r3, .L21
+ 196 0002 1868     		ldr	r0, [r3]
+ 197 0004 7047     		bx	lr
+ 198              	.L22:
+ 199 0006 00BF     		.align	2
+ 200              	.L21:
+ 201 0008 00000000 		.word	.LANCHOR2
+ 202              		.cfi_endproc
+ 203              	.LFE6:
+ 204              		.size	fifo_hidmsg_rhead, .-fifo_hidmsg_rhead
+ 205              		.section	.text.fifo_hidmsg_whead,"ax",%progbits
+ 206              		.align	1
+ 207              		.p2align 2,,3
+ 208              		.global	fifo_hidmsg_whead
+ 209              		.syntax unified
+ 210              		.thumb
+ 211              		.thumb_func
+ 212              		.type	fifo_hidmsg_whead, %function
+ 213              	fifo_hidmsg_whead:
+ 214              	.LFB7:
+ 215              		.loc 1 7 1 view -0
+ 216              		.cfi_startproc
+ 217              		@ args = 0, pretend = 0, frame = 0
+ 218              		@ frame_needed = 0, uses_anonymous_args = 0
+ 219              		@ link register save eliminated.
+ 220              		.loc 1 7 1 view .LVU27
+ 221 0000 014B     		ldr	r3, .L24
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 5
+
+
+ 222 0002 1868     		ldr	r0, [r3]
+ 223 0004 7047     		bx	lr
+ 224              	.L25:
+ 225 0006 00BF     		.align	2
+ 226              	.L24:
+ 227 0008 00000000 		.word	.LANCHOR1
+ 228              		.cfi_endproc
+ 229              	.LFE7:
+ 230              		.size	fifo_hidmsg_whead, .-fifo_hidmsg_whead
+ 231              		.section	.text.fifo_hid_vendor_msg_add,"ax",%progbits
+ 232              		.align	1
+ 233              		.p2align 2,,3
+ 234              		.global	fifo_hid_vendor_msg_add
+ 235              		.syntax unified
+ 236              		.thumb
+ 237              		.thumb_func
+ 238              		.type	fifo_hid_vendor_msg_add, %function
+ 239              	fifo_hid_vendor_msg_add:
+ 240              	.LVL7:
+ 241              	.LFB8:
+   8:stm32l432/user/fifo.c **** 
+   9:stm32l432/user/fifo.c **** FIFO_CREATE(hid_vendor_msg,100,64)
+ 242              		.loc 1 9 1 view -0
+ 243              		.cfi_startproc
+ 244              		@ args = 0, pretend = 0, frame = 0
+ 245              		@ frame_needed = 0, uses_anonymous_args = 0
+ 246              		.loc 1 9 1 view .LVU29
+ 247 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 248              	.LCFI2:
+ 249              		.cfi_def_cfa_offset 24
+ 250              		.cfi_offset 3, -24
+ 251              		.cfi_offset 4, -20
+ 252              		.cfi_offset 5, -16
+ 253              		.cfi_offset 6, -12
+ 254              		.cfi_offset 7, -8
+ 255              		.cfi_offset 14, -4
+ 256              		.loc 1 9 1 is_stmt 0 view .LVU30
+ 257 0002 0E4E     		ldr	r6, .L31
+ 258 0004 3568     		ldr	r5, [r6]
+ 259 0006 632D     		cmp	r5, #99
+ 260 0008 0146     		mov	r1, r0
+ 261 000a 13DC     		bgt	.L30
+ 262              		.loc 1 9 1 is_stmt 1 discriminator 1 view .LVU31
+ 263 000c 0C4F     		ldr	r7, .L31+4
+ 264 000e 0D48     		ldr	r0, .L31+8
+ 265              	.LVL8:
+ 266              		.loc 1 9 1 is_stmt 0 discriminator 1 view .LVU32
+ 267 0010 3C68     		ldr	r4, [r7]
+ 268 0012 4022     		movs	r2, #64
+ 269 0014 00EB8410 		add	r0, r0, r4, lsl #6
+ 270 0018 FFF7FEFF 		bl	memmove
+ 271              	.LVL9:
+ 272              		.loc 1 9 1 is_stmt 1 discriminator 1 view .LVU33
+ 273 001c 0134     		adds	r4, r4, #1
+ 274              		.loc 1 9 1 discriminator 1 view .LVU34
+ 275 001e 632C     		cmp	r4, #99
+ 276 0020 C8BF     		it	gt
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 6
+
+
+ 277 0022 0023     		movgt	r3, #0
+ 278 0024 05F10105 		add	r5, r5, #1
+ 279 0028 D4BF     		ite	le
+ 280 002a 3C60     		strle	r4, [r7]
+ 281              		.loc 1 9 1 discriminator 1 view .LVU35
+ 282 002c 3B60     		strgt	r3, [r7]
+ 283              		.loc 1 9 1 discriminator 1 view .LVU36
+ 284 002e 3560     		str	r5, [r6]
+ 285              		.loc 1 9 1 discriminator 1 view .LVU37
+ 286 0030 0020     		movs	r0, #0
+ 287 0032 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 288              	.LVL10:
+ 289              	.L30:
+ 290              		.loc 1 9 1 is_stmt 0 view .LVU38
+ 291 0034 4FF0FF30 		mov	r0, #-1
+ 292              	.LVL11:
+ 293              		.loc 1 9 1 view .LVU39
+ 294 0038 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 295              	.L32:
+ 296 003a 00BF     		.align	2
+ 297              	.L31:
+ 298 003c 00000000 		.word	.LANCHOR3
+ 299 0040 00000000 		.word	.LANCHOR4
+ 300 0044 00000000 		.word	__hid_vendor_msg_WRITE_BUF
+ 301              		.cfi_endproc
+ 302              	.LFE8:
+ 303              		.size	fifo_hid_vendor_msg_add, .-fifo_hid_vendor_msg_add
+ 304              		.section	.text.fifo_hid_vendor_msg_take,"ax",%progbits
+ 305              		.align	1
+ 306              		.p2align 2,,3
+ 307              		.global	fifo_hid_vendor_msg_take
+ 308              		.syntax unified
+ 309              		.thumb
+ 310              		.thumb_func
+ 311              		.type	fifo_hid_vendor_msg_take, %function
+ 312              	fifo_hid_vendor_msg_take:
+ 313              	.LVL12:
+ 314              	.LFB9:
+ 315              		.loc 1 9 1 is_stmt 1 view -0
+ 316              		.cfi_startproc
+ 317              		@ args = 0, pretend = 0, frame = 0
+ 318              		@ frame_needed = 0, uses_anonymous_args = 0
+ 319              		.loc 1 9 1 view .LVU41
+ 320 0000 10B5     		push	{r4, lr}
+ 321              	.LCFI3:
+ 322              		.cfi_def_cfa_offset 8
+ 323              		.cfi_offset 4, -8
+ 324              		.cfi_offset 14, -4
+ 325              		.loc 1 9 1 is_stmt 0 view .LVU42
+ 326 0002 0C4C     		ldr	r4, .L39
+ 327 0004 0C4B     		ldr	r3, .L39+4
+ 328 0006 2168     		ldr	r1, [r4]
+ 329 0008 4022     		movs	r2, #64
+ 330 000a 03EB8111 		add	r1, r3, r1, lsl #6
+ 331 000e FFF7FEFF 		bl	memmove
+ 332              	.LVL13:
+ 333              		.loc 1 9 1 is_stmt 1 view .LVU43
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 7
+
+
+ 334 0012 0A49     		ldr	r1, .L39+8
+ 335 0014 0B68     		ldr	r3, [r1]
+ 336 0016 002B     		cmp	r3, #0
+ 337 0018 09DD     		ble	.L37
+ 338              		.loc 1 9 1 discriminator 1 view .LVU44
+ 339 001a 2268     		ldr	r2, [r4]
+ 340 001c 0132     		adds	r2, r2, #1
+ 341              		.loc 1 9 1 discriminator 1 view .LVU45
+ 342 001e 632A     		cmp	r2, #99
+ 343              		.loc 1 9 1 discriminator 1 view .LVU46
+ 344 0020 C8BF     		it	gt
+ 345 0022 0022     		movgt	r2, #0
+ 346 0024 013B     		subs	r3, r3, #1
+ 347 0026 2260     		str	r2, [r4]
+ 348              		.loc 1 9 1 discriminator 1 view .LVU47
+ 349 0028 0B60     		str	r3, [r1]
+ 350              		.loc 1 9 1 discriminator 1 view .LVU48
+ 351 002a 0020     		movs	r0, #0
+ 352 002c 10BD     		pop	{r4, pc}
+ 353              	.L37:
+ 354              		.loc 1 9 1 is_stmt 0 view .LVU49
+ 355 002e 4FF0FF30 		mov	r0, #-1
+ 356 0032 10BD     		pop	{r4, pc}
+ 357              	.L40:
+ 358              		.align	2
+ 359              	.L39:
+ 360 0034 00000000 		.word	.LANCHOR5
+ 361 0038 00000000 		.word	__hid_vendor_msg_WRITE_BUF
+ 362 003c 00000000 		.word	.LANCHOR3
+ 363              		.cfi_endproc
+ 364              	.LFE9:
+ 365              		.size	fifo_hid_vendor_msg_take, .-fifo_hid_vendor_msg_take
+ 366              		.section	.text.fifo_hid_vendor_msg_size,"ax",%progbits
+ 367              		.align	1
+ 368              		.p2align 2,,3
+ 369              		.global	fifo_hid_vendor_msg_size
+ 370              		.syntax unified
+ 371              		.thumb
+ 372              		.thumb_func
+ 373              		.type	fifo_hid_vendor_msg_size, %function
+ 374              	fifo_hid_vendor_msg_size:
+ 375              	.LFB10:
+ 376              		.loc 1 9 1 is_stmt 1 view -0
+ 377              		.cfi_startproc
+ 378              		@ args = 0, pretend = 0, frame = 0
+ 379              		@ frame_needed = 0, uses_anonymous_args = 0
+ 380              		@ link register save eliminated.
+ 381              		.loc 1 9 1 view .LVU51
+ 382 0000 014B     		ldr	r3, .L42
+ 383 0002 1868     		ldr	r0, [r3]
+ 384 0004 7047     		bx	lr
+ 385              	.L43:
+ 386 0006 00BF     		.align	2
+ 387              	.L42:
+ 388 0008 00000000 		.word	.LANCHOR3
+ 389              		.cfi_endproc
+ 390              	.LFE10:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 8
+
+
+ 391              		.size	fifo_hid_vendor_msg_size, .-fifo_hid_vendor_msg_size
+ 392              		.section	.text.fifo_hid_vendor_msg_rhead,"ax",%progbits
+ 393              		.align	1
+ 394              		.p2align 2,,3
+ 395              		.global	fifo_hid_vendor_msg_rhead
+ 396              		.syntax unified
+ 397              		.thumb
+ 398              		.thumb_func
+ 399              		.type	fifo_hid_vendor_msg_rhead, %function
+ 400              	fifo_hid_vendor_msg_rhead:
+ 401              	.LFB11:
+ 402              		.loc 1 9 1 view -0
+ 403              		.cfi_startproc
+ 404              		@ args = 0, pretend = 0, frame = 0
+ 405              		@ frame_needed = 0, uses_anonymous_args = 0
+ 406              		@ link register save eliminated.
+ 407              		.loc 1 9 1 view .LVU53
+ 408 0000 014B     		ldr	r3, .L45
+ 409 0002 1868     		ldr	r0, [r3]
+ 410 0004 7047     		bx	lr
+ 411              	.L46:
+ 412 0006 00BF     		.align	2
+ 413              	.L45:
+ 414 0008 00000000 		.word	.LANCHOR5
+ 415              		.cfi_endproc
+ 416              	.LFE11:
+ 417              		.size	fifo_hid_vendor_msg_rhead, .-fifo_hid_vendor_msg_rhead
+ 418              		.section	.text.fifo_hid_vendor_msg_whead,"ax",%progbits
+ 419              		.align	1
+ 420              		.p2align 2,,3
+ 421              		.global	fifo_hid_vendor_msg_whead
+ 422              		.syntax unified
+ 423              		.thumb
+ 424              		.thumb_func
+ 425              		.type	fifo_hid_vendor_msg_whead, %function
+ 426              	fifo_hid_vendor_msg_whead:
+ 427              	.LFB12:
+ 428              		.loc 1 9 1 view -0
+ 429              		.cfi_startproc
+ 430              		@ args = 0, pretend = 0, frame = 0
+ 431              		@ frame_needed = 0, uses_anonymous_args = 0
+ 432              		@ link register save eliminated.
+ 433              		.loc 1 9 1 view .LVU55
+ 434 0000 014B     		ldr	r3, .L48
+ 435 0002 1868     		ldr	r0, [r3]
+ 436 0004 7047     		bx	lr
+ 437              	.L49:
+ 438 0006 00BF     		.align	2
+ 439              	.L48:
+ 440 0008 00000000 		.word	.LANCHOR4
+ 441              		.cfi_endproc
+ 442              	.LFE12:
+ 443              		.size	fifo_hid_vendor_msg_whead, .-fifo_hid_vendor_msg_whead
+ 444              		.global	__hid_vendor_msg_SIZE
+ 445              		.global	__hid_vendor_msg_READ_PTR
+ 446              		.global	__hid_vendor_msg_WRITE_PTR
+ 447              		.global	__hidmsg_SIZE
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 9
+
+
+ 448              		.global	__hidmsg_READ_PTR
+ 449              		.global	__hidmsg_WRITE_PTR
+ 450              		.section	.bss.__hid_vendor_msg_READ_PTR,"aw",%nobits
+ 451              		.align	2
+ 452              		.set	.LANCHOR5,. + 0
+ 453              		.type	__hid_vendor_msg_READ_PTR, %object
+ 454              		.size	__hid_vendor_msg_READ_PTR, 4
+ 455              	__hid_vendor_msg_READ_PTR:
+ 456 0000 00000000 		.space	4
+ 457              		.section	.bss.__hid_vendor_msg_SIZE,"aw",%nobits
+ 458              		.align	2
+ 459              		.set	.LANCHOR3,. + 0
+ 460              		.type	__hid_vendor_msg_SIZE, %object
+ 461              		.size	__hid_vendor_msg_SIZE, 4
+ 462              	__hid_vendor_msg_SIZE:
+ 463 0000 00000000 		.space	4
+ 464              		.section	.bss.__hid_vendor_msg_WRITE_BUF,"aw",%nobits
+ 465              		.align	2
+ 466              		.type	__hid_vendor_msg_WRITE_BUF, %object
+ 467              		.size	__hid_vendor_msg_WRITE_BUF, 6400
+ 468              	__hid_vendor_msg_WRITE_BUF:
+ 469 0000 00000000 		.space	6400
+ 469      00000000 
+ 469      00000000 
+ 469      00000000 
+ 469      00000000 
+ 470              		.section	.bss.__hid_vendor_msg_WRITE_PTR,"aw",%nobits
+ 471              		.align	2
+ 472              		.set	.LANCHOR4,. + 0
+ 473              		.type	__hid_vendor_msg_WRITE_PTR, %object
+ 474              		.size	__hid_vendor_msg_WRITE_PTR, 4
+ 475              	__hid_vendor_msg_WRITE_PTR:
+ 476 0000 00000000 		.space	4
+ 477              		.section	.bss.__hidmsg_READ_PTR,"aw",%nobits
+ 478              		.align	2
+ 479              		.set	.LANCHOR2,. + 0
+ 480              		.type	__hidmsg_READ_PTR, %object
+ 481              		.size	__hidmsg_READ_PTR, 4
+ 482              	__hidmsg_READ_PTR:
+ 483 0000 00000000 		.space	4
+ 484              		.section	.bss.__hidmsg_SIZE,"aw",%nobits
+ 485              		.align	2
+ 486              		.set	.LANCHOR0,. + 0
+ 487              		.type	__hidmsg_SIZE, %object
+ 488              		.size	__hidmsg_SIZE, 4
+ 489              	__hidmsg_SIZE:
+ 490 0000 00000000 		.space	4
+ 491              		.section	.bss.__hidmsg_WRITE_BUF,"aw",%nobits
+ 492              		.align	2
+ 493              		.type	__hidmsg_WRITE_BUF, %object
+ 494              		.size	__hidmsg_WRITE_BUF, 6400
+ 495              	__hidmsg_WRITE_BUF:
+ 496 0000 00000000 		.space	6400
+ 496      00000000 
+ 496      00000000 
+ 496      00000000 
+ 496      00000000 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 10
+
+
+ 497              		.section	.bss.__hidmsg_WRITE_PTR,"aw",%nobits
+ 498              		.align	2
+ 499              		.set	.LANCHOR1,. + 0
+ 500              		.type	__hidmsg_WRITE_PTR, %object
+ 501              		.size	__hidmsg_WRITE_PTR, 4
+ 502              	__hidmsg_WRITE_PTR:
+ 503 0000 00000000 		.space	4
+ 504              		.text
+ 505              	.Letext0:
+ 506              		.file 2 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\machine\\
+ 507              		.file 3 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\sys\\_std
+ 508              		.file 4 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\string.h"
+ 509              		.section	.debug_info,"",%progbits
+ 510              	.Ldebug_info0:
+ 511 0000 3B030000 		.4byte	0x33b
+ 512 0004 0200     		.2byte	0x2
+ 513 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 514 000a 04       		.byte	0x4
+ 515 000b 01       		.uleb128 0x1
+ 516 000c EC010000 		.4byte	.LASF33
+ 517 0010 0C       		.byte	0xc
+ 518 0011 17010000 		.4byte	.LASF34
+ 519 0015 8A010000 		.4byte	.LASF35
+ 520 0019 00000000 		.4byte	.Ldebug_ranges0+0
+ 521 001d 00000000 		.4byte	0
+ 522 0021 00000000 		.4byte	0
+ 523 0025 00000000 		.4byte	.Ldebug_line0
+ 524 0029 02       		.uleb128 0x2
+ 525 002a 04       		.byte	0x4
+ 526 002b 05       		.byte	0x5
+ 527 002c 696E7400 		.ascii	"int\000"
+ 528 0030 03       		.uleb128 0x3
+ 529 0031 04       		.byte	0x4
+ 530 0032 07       		.byte	0x7
+ 531 0033 AD000000 		.4byte	.LASF0
+ 532 0037 03       		.uleb128 0x3
+ 533 0038 08       		.byte	0x8
+ 534 0039 05       		.byte	0x5
+ 535 003a AA020000 		.4byte	.LASF1
+ 536 003e 03       		.uleb128 0x3
+ 537 003f 08       		.byte	0x8
+ 538 0040 04       		.byte	0x4
+ 539 0041 0A030000 		.4byte	.LASF2
+ 540 0045 03       		.uleb128 0x3
+ 541 0046 01       		.byte	0x1
+ 542 0047 06       		.byte	0x6
+ 543 0048 16030000 		.4byte	.LASF3
+ 544 004c 04       		.uleb128 0x4
+ 545 004d 3C000000 		.4byte	.LASF8
+ 546 0051 02       		.byte	0x2
+ 547 0052 2B       		.byte	0x2b
+ 548 0053 18       		.byte	0x18
+ 549 0054 58000000 		.4byte	0x58
+ 550 0058 03       		.uleb128 0x3
+ 551 0059 01       		.byte	0x1
+ 552 005a 08       		.byte	0x8
+ 553 005b F7000000 		.4byte	.LASF4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 11
+
+
+ 554 005f 03       		.uleb128 0x3
+ 555 0060 02       		.byte	0x2
+ 556 0061 05       		.byte	0x5
+ 557 0062 D8020000 		.4byte	.LASF5
+ 558 0066 03       		.uleb128 0x3
+ 559 0067 02       		.byte	0x2
+ 560 0068 07       		.byte	0x7
+ 561 0069 2D010000 		.4byte	.LASF6
+ 562 006d 03       		.uleb128 0x3
+ 563 006e 04       		.byte	0x4
+ 564 006f 05       		.byte	0x5
+ 565 0070 01030000 		.4byte	.LASF7
+ 566 0074 04       		.uleb128 0x4
+ 567 0075 67010000 		.4byte	.LASF9
+ 568 0079 02       		.byte	0x2
+ 569 007a 4F       		.byte	0x4f
+ 570 007b 19       		.byte	0x19
+ 571 007c 80000000 		.4byte	0x80
+ 572 0080 03       		.uleb128 0x3
+ 573 0081 04       		.byte	0x4
+ 574 0082 07       		.byte	0x7
+ 575 0083 05010000 		.4byte	.LASF10
+ 576 0087 03       		.uleb128 0x3
+ 577 0088 08       		.byte	0x8
+ 578 0089 07       		.byte	0x7
+ 579 008a C2010000 		.4byte	.LASF11
+ 580 008e 03       		.uleb128 0x3
+ 581 008f 01       		.byte	0x1
+ 582 0090 08       		.byte	0x8
+ 583 0091 B8020000 		.4byte	.LASF12
+ 584 0095 04       		.uleb128 0x4
+ 585 0096 A5000000 		.4byte	.LASF13
+ 586 009a 03       		.byte	0x3
+ 587 009b 18       		.byte	0x18
+ 588 009c 13       		.byte	0x13
+ 589 009d 4C000000 		.4byte	0x4c
+ 590 00a1 04       		.uleb128 0x4
+ 591 00a2 F8020000 		.4byte	.LASF14
+ 592 00a6 03       		.byte	0x3
+ 593 00a7 30       		.byte	0x30
+ 594 00a8 14       		.byte	0x14
+ 595 00a9 74000000 		.4byte	0x74
+ 596 00ad 05       		.uleb128 0x5
+ 597 00ae D9010000 		.4byte	.LASF15
+ 598 00b2 01       		.byte	0x1
+ 599 00b3 07       		.byte	0x7
+ 600 00b4 01       		.byte	0x1
+ 601 00b5 29000000 		.4byte	0x29
+ 602 00b9 01       		.byte	0x1
+ 603 00ba 05       		.byte	0x5
+ 604 00bb 03       		.byte	0x3
+ 605 00bc 00000000 		.4byte	__hidmsg_WRITE_PTR
+ 606 00c0 05       		.uleb128 0x5
+ 607 00c1 3D030000 		.4byte	.LASF16
+ 608 00c5 01       		.byte	0x1
+ 609 00c6 07       		.byte	0x7
+ 610 00c7 01       		.byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 12
+
+
+ 611 00c8 29000000 		.4byte	0x29
+ 612 00cc 01       		.byte	0x1
+ 613 00cd 05       		.byte	0x5
+ 614 00ce 03       		.byte	0x3
+ 615 00cf 00000000 		.4byte	__hidmsg_READ_PTR
+ 616 00d3 05       		.uleb128 0x5
+ 617 00d4 59010000 		.4byte	.LASF17
+ 618 00d8 01       		.byte	0x1
+ 619 00d9 07       		.byte	0x7
+ 620 00da 01       		.byte	0x1
+ 621 00db 29000000 		.4byte	0x29
+ 622 00df 01       		.byte	0x1
+ 623 00e0 05       		.byte	0x5
+ 624 00e1 03       		.byte	0x3
+ 625 00e2 00000000 		.4byte	__hidmsg_SIZE
+ 626 00e6 06       		.uleb128 0x6
+ 627 00e7 95000000 		.4byte	0x95
+ 628 00eb F7000000 		.4byte	0xf7
+ 629 00ef 07       		.uleb128 0x7
+ 630 00f0 30000000 		.4byte	0x30
+ 631 00f4 FF18     		.2byte	0x18ff
+ 632 00f6 00       		.byte	0
+ 633 00f7 08       		.uleb128 0x8
+ 634 00f8 79000000 		.4byte	.LASF21
+ 635 00fc 01       		.byte	0x1
+ 636 00fd 07       		.byte	0x7
+ 637 00fe 01       		.byte	0x1
+ 638 00ff E6000000 		.4byte	0xe6
+ 639 0103 05       		.byte	0x5
+ 640 0104 03       		.byte	0x3
+ 641 0105 00000000 		.4byte	__hidmsg_WRITE_BUF
+ 642 0109 05       		.uleb128 0x5
+ 643 010a 22030000 		.4byte	.LASF18
+ 644 010e 01       		.byte	0x1
+ 645 010f 09       		.byte	0x9
+ 646 0110 01       		.byte	0x1
+ 647 0111 29000000 		.4byte	0x29
+ 648 0115 01       		.byte	0x1
+ 649 0116 05       		.byte	0x5
+ 650 0117 03       		.byte	0x3
+ 651 0118 00000000 		.4byte	__hid_vendor_msg_WRITE_PTR
+ 652 011c 05       		.uleb128 0x5
+ 653 011d 57000000 		.4byte	.LASF19
+ 654 0121 01       		.byte	0x1
+ 655 0122 09       		.byte	0x9
+ 656 0123 01       		.byte	0x1
+ 657 0124 29000000 		.4byte	0x29
+ 658 0128 01       		.byte	0x1
+ 659 0129 05       		.byte	0x5
+ 660 012a 03       		.byte	0x3
+ 661 012b 00000000 		.4byte	__hid_vendor_msg_READ_PTR
+ 662 012f 05       		.uleb128 0x5
+ 663 0130 E2020000 		.4byte	.LASF20
+ 664 0134 01       		.byte	0x1
+ 665 0135 09       		.byte	0x9
+ 666 0136 01       		.byte	0x1
+ 667 0137 29000000 		.4byte	0x29
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 13
+
+
+ 668 013b 01       		.byte	0x1
+ 669 013c 05       		.byte	0x5
+ 670 013d 03       		.byte	0x3
+ 671 013e 00000000 		.4byte	__hid_vendor_msg_SIZE
+ 672 0142 08       		.uleb128 0x8
+ 673 0143 BD020000 		.4byte	.LASF22
+ 674 0147 01       		.byte	0x1
+ 675 0148 09       		.byte	0x9
+ 676 0149 01       		.byte	0x1
+ 677 014a E6000000 		.4byte	0xe6
+ 678 014e 05       		.byte	0x5
+ 679 014f 03       		.byte	0x3
+ 680 0150 00000000 		.4byte	__hid_vendor_msg_WRITE_BUF
+ 681 0154 09       		.uleb128 0x9
+ 682 0155 01       		.byte	0x1
+ 683 0156 BA000000 		.4byte	.LASF23
+ 684 015a 01       		.byte	0x1
+ 685 015b 09       		.byte	0x9
+ 686 015c 01       		.byte	0x1
+ 687 015d A1000000 		.4byte	0xa1
+ 688 0161 00000000 		.4byte	.LFB12
+ 689 0165 0C000000 		.4byte	.LFE12
+ 690 0169 02       		.byte	0x2
+ 691 016a 7D       		.byte	0x7d
+ 692 016b 00       		.sleb128 0
+ 693 016c 01       		.byte	0x1
+ 694 016d 09       		.uleb128 0x9
+ 695 016e 01       		.byte	0x1
+ 696 016f 00000000 		.4byte	.LASF24
+ 697 0173 01       		.byte	0x1
+ 698 0174 09       		.byte	0x9
+ 699 0175 01       		.byte	0x1
+ 700 0176 A1000000 		.4byte	0xa1
+ 701 017a 00000000 		.4byte	.LFB11
+ 702 017e 0C000000 		.4byte	.LFE11
+ 703 0182 02       		.byte	0x2
+ 704 0183 7D       		.byte	0x7d
+ 705 0184 00       		.sleb128 0
+ 706 0185 01       		.byte	0x1
+ 707 0186 09       		.uleb128 0x9
+ 708 0187 01       		.byte	0x1
+ 709 0188 40010000 		.4byte	.LASF25
+ 710 018c 01       		.byte	0x1
+ 711 018d 09       		.byte	0x9
+ 712 018e 01       		.byte	0x1
+ 713 018f A1000000 		.4byte	0xa1
+ 714 0193 00000000 		.4byte	.LFB10
+ 715 0197 0C000000 		.4byte	.LFE10
+ 716 019b 02       		.byte	0x2
+ 717 019c 7D       		.byte	0x7d
+ 718 019d 00       		.sleb128 0
+ 719 019e 01       		.byte	0x1
+ 720 019f 0A       		.uleb128 0xa
+ 721 01a0 01       		.byte	0x1
+ 722 01a1 8C000000 		.4byte	.LASF26
+ 723 01a5 01       		.byte	0x1
+ 724 01a6 09       		.byte	0x9
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 14
+
+
+ 725 01a7 01       		.byte	0x1
+ 726 01a8 01       		.byte	0x1
+ 727 01a9 29000000 		.4byte	0x29
+ 728 01ad 00000000 		.4byte	.LFB9
+ 729 01b1 40000000 		.4byte	.LFE9
+ 730 01b5 00000000 		.4byte	.LLST6
+ 731 01b9 01       		.byte	0x1
+ 732 01ba E8010000 		.4byte	0x1e8
+ 733 01be 0B       		.uleb128 0xb
+ 734 01bf 6300     		.ascii	"c\000"
+ 735 01c1 01       		.byte	0x1
+ 736 01c2 09       		.byte	0x9
+ 737 01c3 01       		.byte	0x1
+ 738 01c4 E8010000 		.4byte	0x1e8
+ 739 01c8 24000000 		.4byte	.LLST7
+ 740 01cc 20000000 		.4byte	.LVUS7
+ 741 01d0 0C       		.uleb128 0xc
+ 742 01d1 12000000 		.4byte	.LVL13
+ 743 01d5 30030000 		.4byte	0x330
+ 744 01d9 0D       		.uleb128 0xd
+ 745 01da 01       		.byte	0x1
+ 746 01db 50       		.byte	0x50
+ 747 01dc 03       		.byte	0x3
+ 748 01dd F3       		.byte	0xf3
+ 749 01de 01       		.uleb128 0x1
+ 750 01df 50       		.byte	0x50
+ 751 01e0 0D       		.uleb128 0xd
+ 752 01e1 01       		.byte	0x1
+ 753 01e2 52       		.byte	0x52
+ 754 01e3 02       		.byte	0x2
+ 755 01e4 08       		.byte	0x8
+ 756 01e5 40       		.byte	0x40
+ 757 01e6 00       		.byte	0
+ 758 01e7 00       		.byte	0
+ 759 01e8 0E       		.uleb128 0xe
+ 760 01e9 04       		.byte	0x4
+ 761 01ea 95000000 		.4byte	0x95
+ 762 01ee 0A       		.uleb128 0xa
+ 763 01ef 01       		.byte	0x1
+ 764 01f0 72010000 		.4byte	.LASF27
+ 765 01f4 01       		.byte	0x1
+ 766 01f5 09       		.byte	0x9
+ 767 01f6 01       		.byte	0x1
+ 768 01f7 01       		.byte	0x1
+ 769 01f8 29000000 		.4byte	0x29
+ 770 01fc 00000000 		.4byte	.LFB8
+ 771 0200 48000000 		.4byte	.LFE8
+ 772 0204 45000000 		.4byte	.LLST4
+ 773 0208 01       		.byte	0x1
+ 774 0209 45020000 		.4byte	0x245
+ 775 020d 0B       		.uleb128 0xb
+ 776 020e 6300     		.ascii	"c\000"
+ 777 0210 01       		.byte	0x1
+ 778 0211 09       		.byte	0x9
+ 779 0212 01       		.byte	0x1
+ 780 0213 E8010000 		.4byte	0x1e8
+ 781 0217 6F000000 		.4byte	.LLST5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 15
+
+
+ 782 021b 65000000 		.4byte	.LVUS5
+ 783 021f 0C       		.uleb128 0xc
+ 784 0220 1C000000 		.4byte	.LVL9
+ 785 0224 30030000 		.4byte	0x330
+ 786 0228 0D       		.uleb128 0xd
+ 787 0229 01       		.byte	0x1
+ 788 022a 50       		.byte	0x50
+ 789 022b 0A       		.byte	0xa
+ 790 022c 74       		.byte	0x74
+ 791 022d 00       		.sleb128 0
+ 792 022e 36       		.byte	0x36
+ 793 022f 24       		.byte	0x24
+ 794 0230 03       		.byte	0x3
+ 795 0231 00000000 		.4byte	__hid_vendor_msg_WRITE_BUF
+ 796 0235 22       		.byte	0x22
+ 797 0236 0D       		.uleb128 0xd
+ 798 0237 01       		.byte	0x1
+ 799 0238 51       		.byte	0x51
+ 800 0239 03       		.byte	0x3
+ 801 023a F3       		.byte	0xf3
+ 802 023b 01       		.uleb128 0x1
+ 803 023c 50       		.byte	0x50
+ 804 023d 0D       		.uleb128 0xd
+ 805 023e 01       		.byte	0x1
+ 806 023f 52       		.byte	0x52
+ 807 0240 02       		.byte	0x2
+ 808 0241 08       		.byte	0x8
+ 809 0242 40       		.byte	0x40
+ 810 0243 00       		.byte	0
+ 811 0244 00       		.byte	0
+ 812 0245 09       		.uleb128 0x9
+ 813 0246 01       		.byte	0x1
+ 814 0247 D4000000 		.4byte	.LASF28
+ 815 024b 01       		.byte	0x1
+ 816 024c 07       		.byte	0x7
+ 817 024d 01       		.byte	0x1
+ 818 024e A1000000 		.4byte	0xa1
+ 819 0252 00000000 		.4byte	.LFB7
+ 820 0256 0C000000 		.4byte	.LFE7
+ 821 025a 02       		.byte	0x2
+ 822 025b 7D       		.byte	0x7d
+ 823 025c 00       		.sleb128 0
+ 824 025d 01       		.byte	0x1
+ 825 025e 09       		.uleb128 0x9
+ 826 025f 01       		.byte	0x1
+ 827 0260 1A000000 		.4byte	.LASF29
+ 828 0264 01       		.byte	0x1
+ 829 0265 07       		.byte	0x7
+ 830 0266 01       		.byte	0x1
+ 831 0267 A1000000 		.4byte	0xa1
+ 832 026b 00000000 		.4byte	.LFB6
+ 833 026f 0C000000 		.4byte	.LFE6
+ 834 0273 02       		.byte	0x2
+ 835 0274 7D       		.byte	0x7d
+ 836 0275 00       		.sleb128 0
+ 837 0276 01       		.byte	0x1
+ 838 0277 09       		.uleb128 0x9
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 16
+
+
+ 839 0278 01       		.byte	0x1
+ 840 0279 46000000 		.4byte	.LASF30
+ 841 027d 01       		.byte	0x1
+ 842 027e 07       		.byte	0x7
+ 843 027f 01       		.byte	0x1
+ 844 0280 A1000000 		.4byte	0xa1
+ 845 0284 00000000 		.4byte	.LFB5
+ 846 0288 0C000000 		.4byte	.LFE5
+ 847 028c 02       		.byte	0x2
+ 848 028d 7D       		.byte	0x7d
+ 849 028e 00       		.sleb128 0
+ 850 028f 01       		.byte	0x1
+ 851 0290 0A       		.uleb128 0xa
+ 852 0291 01       		.byte	0x1
+ 853 0292 E6000000 		.4byte	.LASF31
+ 854 0296 01       		.byte	0x1
+ 855 0297 07       		.byte	0x7
+ 856 0298 01       		.byte	0x1
+ 857 0299 01       		.byte	0x1
+ 858 029a 29000000 		.4byte	0x29
+ 859 029e 00000000 		.4byte	.LFB4
+ 860 02a2 40000000 		.4byte	.LFE4
+ 861 02a6 B1000000 		.4byte	.LLST2
+ 862 02aa 01       		.byte	0x1
+ 863 02ab D9020000 		.4byte	0x2d9
+ 864 02af 0B       		.uleb128 0xb
+ 865 02b0 6300     		.ascii	"c\000"
+ 866 02b2 01       		.byte	0x1
+ 867 02b3 07       		.byte	0x7
+ 868 02b4 01       		.byte	0x1
+ 869 02b5 E8010000 		.4byte	0x1e8
+ 870 02b9 D5000000 		.4byte	.LLST3
+ 871 02bd D1000000 		.4byte	.LVUS3
+ 872 02c1 0C       		.uleb128 0xc
+ 873 02c2 12000000 		.4byte	.LVL6
+ 874 02c6 30030000 		.4byte	0x330
+ 875 02ca 0D       		.uleb128 0xd
+ 876 02cb 01       		.byte	0x1
+ 877 02cc 50       		.byte	0x50
+ 878 02cd 03       		.byte	0x3
+ 879 02ce F3       		.byte	0xf3
+ 880 02cf 01       		.uleb128 0x1
+ 881 02d0 50       		.byte	0x50
+ 882 02d1 0D       		.uleb128 0xd
+ 883 02d2 01       		.byte	0x1
+ 884 02d3 52       		.byte	0x52
+ 885 02d4 02       		.byte	0x2
+ 886 02d5 08       		.byte	0x8
+ 887 02d6 40       		.byte	0x40
+ 888 02d7 00       		.byte	0
+ 889 02d8 00       		.byte	0
+ 890 02d9 0A       		.uleb128 0xa
+ 891 02da 01       		.byte	0x1
+ 892 02db 2C000000 		.4byte	.LASF32
+ 893 02df 01       		.byte	0x1
+ 894 02e0 07       		.byte	0x7
+ 895 02e1 01       		.byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 17
+
+
+ 896 02e2 01       		.byte	0x1
+ 897 02e3 29000000 		.4byte	0x29
+ 898 02e7 00000000 		.4byte	.LFB3
+ 899 02eb 48000000 		.4byte	.LFE3
+ 900 02ef F6000000 		.4byte	.LLST0
+ 901 02f3 01       		.byte	0x1
+ 902 02f4 30030000 		.4byte	0x330
+ 903 02f8 0B       		.uleb128 0xb
+ 904 02f9 6300     		.ascii	"c\000"
+ 905 02fb 01       		.byte	0x1
+ 906 02fc 07       		.byte	0x7
+ 907 02fd 01       		.byte	0x1
+ 908 02fe E8010000 		.4byte	0x1e8
+ 909 0302 20010000 		.4byte	.LLST1
+ 910 0306 16010000 		.4byte	.LVUS1
+ 911 030a 0C       		.uleb128 0xc
+ 912 030b 1C000000 		.4byte	.LVL2
+ 913 030f 30030000 		.4byte	0x330
+ 914 0313 0D       		.uleb128 0xd
+ 915 0314 01       		.byte	0x1
+ 916 0315 50       		.byte	0x50
+ 917 0316 0A       		.byte	0xa
+ 918 0317 74       		.byte	0x74
+ 919 0318 00       		.sleb128 0
+ 920 0319 36       		.byte	0x36
+ 921 031a 24       		.byte	0x24
+ 922 031b 03       		.byte	0x3
+ 923 031c 00000000 		.4byte	__hidmsg_WRITE_BUF
+ 924 0320 22       		.byte	0x22
+ 925 0321 0D       		.uleb128 0xd
+ 926 0322 01       		.byte	0x1
+ 927 0323 51       		.byte	0x51
+ 928 0324 03       		.byte	0x3
+ 929 0325 F3       		.byte	0xf3
+ 930 0326 01       		.uleb128 0x1
+ 931 0327 50       		.byte	0x50
+ 932 0328 0D       		.uleb128 0xd
+ 933 0329 01       		.byte	0x1
+ 934 032a 52       		.byte	0x52
+ 935 032b 02       		.byte	0x2
+ 936 032c 08       		.byte	0x8
+ 937 032d 40       		.byte	0x40
+ 938 032e 00       		.byte	0
+ 939 032f 00       		.byte	0
+ 940 0330 0F       		.uleb128 0xf
+ 941 0331 01       		.byte	0x1
+ 942 0332 01       		.byte	0x1
+ 943 0333 71000000 		.4byte	.LASF36
+ 944 0337 71000000 		.4byte	.LASF36
+ 945 033b 04       		.byte	0x4
+ 946 033c 20       		.byte	0x20
+ 947 033d 09       		.byte	0x9
+ 948 033e 00       		.byte	0
+ 949              		.section	.debug_abbrev,"",%progbits
+ 950              	.Ldebug_abbrev0:
+ 951 0000 01       		.uleb128 0x1
+ 952 0001 11       		.uleb128 0x11
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 18
+
+
+ 953 0002 01       		.byte	0x1
+ 954 0003 25       		.uleb128 0x25
+ 955 0004 0E       		.uleb128 0xe
+ 956 0005 13       		.uleb128 0x13
+ 957 0006 0B       		.uleb128 0xb
+ 958 0007 03       		.uleb128 0x3
+ 959 0008 0E       		.uleb128 0xe
+ 960 0009 1B       		.uleb128 0x1b
+ 961 000a 0E       		.uleb128 0xe
+ 962 000b 55       		.uleb128 0x55
+ 963 000c 06       		.uleb128 0x6
+ 964 000d 11       		.uleb128 0x11
+ 965 000e 01       		.uleb128 0x1
+ 966 000f 52       		.uleb128 0x52
+ 967 0010 01       		.uleb128 0x1
+ 968 0011 10       		.uleb128 0x10
+ 969 0012 06       		.uleb128 0x6
+ 970 0013 00       		.byte	0
+ 971 0014 00       		.byte	0
+ 972 0015 02       		.uleb128 0x2
+ 973 0016 24       		.uleb128 0x24
+ 974 0017 00       		.byte	0
+ 975 0018 0B       		.uleb128 0xb
+ 976 0019 0B       		.uleb128 0xb
+ 977 001a 3E       		.uleb128 0x3e
+ 978 001b 0B       		.uleb128 0xb
+ 979 001c 03       		.uleb128 0x3
+ 980 001d 08       		.uleb128 0x8
+ 981 001e 00       		.byte	0
+ 982 001f 00       		.byte	0
+ 983 0020 03       		.uleb128 0x3
+ 984 0021 24       		.uleb128 0x24
+ 985 0022 00       		.byte	0
+ 986 0023 0B       		.uleb128 0xb
+ 987 0024 0B       		.uleb128 0xb
+ 988 0025 3E       		.uleb128 0x3e
+ 989 0026 0B       		.uleb128 0xb
+ 990 0027 03       		.uleb128 0x3
+ 991 0028 0E       		.uleb128 0xe
+ 992 0029 00       		.byte	0
+ 993 002a 00       		.byte	0
+ 994 002b 04       		.uleb128 0x4
+ 995 002c 16       		.uleb128 0x16
+ 996 002d 00       		.byte	0
+ 997 002e 03       		.uleb128 0x3
+ 998 002f 0E       		.uleb128 0xe
+ 999 0030 3A       		.uleb128 0x3a
+ 1000 0031 0B       		.uleb128 0xb
+ 1001 0032 3B       		.uleb128 0x3b
+ 1002 0033 0B       		.uleb128 0xb
+ 1003 0034 39       		.uleb128 0x39
+ 1004 0035 0B       		.uleb128 0xb
+ 1005 0036 49       		.uleb128 0x49
+ 1006 0037 13       		.uleb128 0x13
+ 1007 0038 00       		.byte	0
+ 1008 0039 00       		.byte	0
+ 1009 003a 05       		.uleb128 0x5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 19
+
+
+ 1010 003b 34       		.uleb128 0x34
+ 1011 003c 00       		.byte	0
+ 1012 003d 03       		.uleb128 0x3
+ 1013 003e 0E       		.uleb128 0xe
+ 1014 003f 3A       		.uleb128 0x3a
+ 1015 0040 0B       		.uleb128 0xb
+ 1016 0041 3B       		.uleb128 0x3b
+ 1017 0042 0B       		.uleb128 0xb
+ 1018 0043 39       		.uleb128 0x39
+ 1019 0044 0B       		.uleb128 0xb
+ 1020 0045 49       		.uleb128 0x49
+ 1021 0046 13       		.uleb128 0x13
+ 1022 0047 3F       		.uleb128 0x3f
+ 1023 0048 0C       		.uleb128 0xc
+ 1024 0049 02       		.uleb128 0x2
+ 1025 004a 0A       		.uleb128 0xa
+ 1026 004b 00       		.byte	0
+ 1027 004c 00       		.byte	0
+ 1028 004d 06       		.uleb128 0x6
+ 1029 004e 01       		.uleb128 0x1
+ 1030 004f 01       		.byte	0x1
+ 1031 0050 49       		.uleb128 0x49
+ 1032 0051 13       		.uleb128 0x13
+ 1033 0052 01       		.uleb128 0x1
+ 1034 0053 13       		.uleb128 0x13
+ 1035 0054 00       		.byte	0
+ 1036 0055 00       		.byte	0
+ 1037 0056 07       		.uleb128 0x7
+ 1038 0057 21       		.uleb128 0x21
+ 1039 0058 00       		.byte	0
+ 1040 0059 49       		.uleb128 0x49
+ 1041 005a 13       		.uleb128 0x13
+ 1042 005b 2F       		.uleb128 0x2f
+ 1043 005c 05       		.uleb128 0x5
+ 1044 005d 00       		.byte	0
+ 1045 005e 00       		.byte	0
+ 1046 005f 08       		.uleb128 0x8
+ 1047 0060 34       		.uleb128 0x34
+ 1048 0061 00       		.byte	0
+ 1049 0062 03       		.uleb128 0x3
+ 1050 0063 0E       		.uleb128 0xe
+ 1051 0064 3A       		.uleb128 0x3a
+ 1052 0065 0B       		.uleb128 0xb
+ 1053 0066 3B       		.uleb128 0x3b
+ 1054 0067 0B       		.uleb128 0xb
+ 1055 0068 39       		.uleb128 0x39
+ 1056 0069 0B       		.uleb128 0xb
+ 1057 006a 49       		.uleb128 0x49
+ 1058 006b 13       		.uleb128 0x13
+ 1059 006c 02       		.uleb128 0x2
+ 1060 006d 0A       		.uleb128 0xa
+ 1061 006e 00       		.byte	0
+ 1062 006f 00       		.byte	0
+ 1063 0070 09       		.uleb128 0x9
+ 1064 0071 2E       		.uleb128 0x2e
+ 1065 0072 00       		.byte	0
+ 1066 0073 3F       		.uleb128 0x3f
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 20
+
+
+ 1067 0074 0C       		.uleb128 0xc
+ 1068 0075 03       		.uleb128 0x3
+ 1069 0076 0E       		.uleb128 0xe
+ 1070 0077 3A       		.uleb128 0x3a
+ 1071 0078 0B       		.uleb128 0xb
+ 1072 0079 3B       		.uleb128 0x3b
+ 1073 007a 0B       		.uleb128 0xb
+ 1074 007b 39       		.uleb128 0x39
+ 1075 007c 0B       		.uleb128 0xb
+ 1076 007d 49       		.uleb128 0x49
+ 1077 007e 13       		.uleb128 0x13
+ 1078 007f 11       		.uleb128 0x11
+ 1079 0080 01       		.uleb128 0x1
+ 1080 0081 12       		.uleb128 0x12
+ 1081 0082 01       		.uleb128 0x1
+ 1082 0083 40       		.uleb128 0x40
+ 1083 0084 0A       		.uleb128 0xa
+ 1084 0085 9742     		.uleb128 0x2117
+ 1085 0087 0C       		.uleb128 0xc
+ 1086 0088 00       		.byte	0
+ 1087 0089 00       		.byte	0
+ 1088 008a 0A       		.uleb128 0xa
+ 1089 008b 2E       		.uleb128 0x2e
+ 1090 008c 01       		.byte	0x1
+ 1091 008d 3F       		.uleb128 0x3f
+ 1092 008e 0C       		.uleb128 0xc
+ 1093 008f 03       		.uleb128 0x3
+ 1094 0090 0E       		.uleb128 0xe
+ 1095 0091 3A       		.uleb128 0x3a
+ 1096 0092 0B       		.uleb128 0xb
+ 1097 0093 3B       		.uleb128 0x3b
+ 1098 0094 0B       		.uleb128 0xb
+ 1099 0095 39       		.uleb128 0x39
+ 1100 0096 0B       		.uleb128 0xb
+ 1101 0097 27       		.uleb128 0x27
+ 1102 0098 0C       		.uleb128 0xc
+ 1103 0099 49       		.uleb128 0x49
+ 1104 009a 13       		.uleb128 0x13
+ 1105 009b 11       		.uleb128 0x11
+ 1106 009c 01       		.uleb128 0x1
+ 1107 009d 12       		.uleb128 0x12
+ 1108 009e 01       		.uleb128 0x1
+ 1109 009f 40       		.uleb128 0x40
+ 1110 00a0 06       		.uleb128 0x6
+ 1111 00a1 9742     		.uleb128 0x2117
+ 1112 00a3 0C       		.uleb128 0xc
+ 1113 00a4 01       		.uleb128 0x1
+ 1114 00a5 13       		.uleb128 0x13
+ 1115 00a6 00       		.byte	0
+ 1116 00a7 00       		.byte	0
+ 1117 00a8 0B       		.uleb128 0xb
+ 1118 00a9 05       		.uleb128 0x5
+ 1119 00aa 00       		.byte	0
+ 1120 00ab 03       		.uleb128 0x3
+ 1121 00ac 08       		.uleb128 0x8
+ 1122 00ad 3A       		.uleb128 0x3a
+ 1123 00ae 0B       		.uleb128 0xb
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 21
+
+
+ 1124 00af 3B       		.uleb128 0x3b
+ 1125 00b0 0B       		.uleb128 0xb
+ 1126 00b1 39       		.uleb128 0x39
+ 1127 00b2 0B       		.uleb128 0xb
+ 1128 00b3 49       		.uleb128 0x49
+ 1129 00b4 13       		.uleb128 0x13
+ 1130 00b5 02       		.uleb128 0x2
+ 1131 00b6 06       		.uleb128 0x6
+ 1132 00b7 B742     		.uleb128 0x2137
+ 1133 00b9 06       		.uleb128 0x6
+ 1134 00ba 00       		.byte	0
+ 1135 00bb 00       		.byte	0
+ 1136 00bc 0C       		.uleb128 0xc
+ 1137 00bd 898201   		.uleb128 0x4109
+ 1138 00c0 01       		.byte	0x1
+ 1139 00c1 11       		.uleb128 0x11
+ 1140 00c2 01       		.uleb128 0x1
+ 1141 00c3 31       		.uleb128 0x31
+ 1142 00c4 13       		.uleb128 0x13
+ 1143 00c5 00       		.byte	0
+ 1144 00c6 00       		.byte	0
+ 1145 00c7 0D       		.uleb128 0xd
+ 1146 00c8 8A8201   		.uleb128 0x410a
+ 1147 00cb 00       		.byte	0
+ 1148 00cc 02       		.uleb128 0x2
+ 1149 00cd 0A       		.uleb128 0xa
+ 1150 00ce 9142     		.uleb128 0x2111
+ 1151 00d0 0A       		.uleb128 0xa
+ 1152 00d1 00       		.byte	0
+ 1153 00d2 00       		.byte	0
+ 1154 00d3 0E       		.uleb128 0xe
+ 1155 00d4 0F       		.uleb128 0xf
+ 1156 00d5 00       		.byte	0
+ 1157 00d6 0B       		.uleb128 0xb
+ 1158 00d7 0B       		.uleb128 0xb
+ 1159 00d8 49       		.uleb128 0x49
+ 1160 00d9 13       		.uleb128 0x13
+ 1161 00da 00       		.byte	0
+ 1162 00db 00       		.byte	0
+ 1163 00dc 0F       		.uleb128 0xf
+ 1164 00dd 2E       		.uleb128 0x2e
+ 1165 00de 00       		.byte	0
+ 1166 00df 3F       		.uleb128 0x3f
+ 1167 00e0 0C       		.uleb128 0xc
+ 1168 00e1 3C       		.uleb128 0x3c
+ 1169 00e2 0C       		.uleb128 0xc
+ 1170 00e3 8740     		.uleb128 0x2007
+ 1171 00e5 0E       		.uleb128 0xe
+ 1172 00e6 03       		.uleb128 0x3
+ 1173 00e7 0E       		.uleb128 0xe
+ 1174 00e8 3A       		.uleb128 0x3a
+ 1175 00e9 0B       		.uleb128 0xb
+ 1176 00ea 3B       		.uleb128 0x3b
+ 1177 00eb 0B       		.uleb128 0xb
+ 1178 00ec 39       		.uleb128 0x39
+ 1179 00ed 0B       		.uleb128 0xb
+ 1180 00ee 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 22
+
+
+ 1181 00ef 00       		.byte	0
+ 1182 00f0 00       		.byte	0
+ 1183              		.section	.debug_loc,"",%progbits
+ 1184              	.Ldebug_loc0:
+ 1185              	.LLST6:
+ 1186 0000 00000000 		.4byte	.LFB9
+ 1187 0004 02000000 		.4byte	.LCFI3
+ 1188 0008 0200     		.2byte	0x2
+ 1189 000a 7D       		.byte	0x7d
+ 1190 000b 00       		.sleb128 0
+ 1191 000c 02000000 		.4byte	.LCFI3
+ 1192 0010 40000000 		.4byte	.LFE9
+ 1193 0014 0200     		.2byte	0x2
+ 1194 0016 7D       		.byte	0x7d
+ 1195 0017 08       		.sleb128 8
+ 1196 0018 00000000 		.4byte	0
+ 1197 001c 00000000 		.4byte	0
+ 1198              	.LVUS7:
+ 1199 0020 00       		.uleb128 0
+ 1200 0021 00       		.uleb128 .LVU43
+ 1201 0022 00       		.uleb128 .LVU43
+ 1202 0023 00       		.uleb128 0
+ 1203              	.LLST7:
+ 1204 0024 00000000 		.4byte	.LVL12
+ 1205 0028 11000000 		.4byte	.LVL13-1
+ 1206 002c 0100     		.2byte	0x1
+ 1207 002e 50       		.byte	0x50
+ 1208 002f 11000000 		.4byte	.LVL13-1
+ 1209 0033 40000000 		.4byte	.LFE9
+ 1210 0037 0400     		.2byte	0x4
+ 1211 0039 F3       		.byte	0xf3
+ 1212 003a 01       		.uleb128 0x1
+ 1213 003b 50       		.byte	0x50
+ 1214 003c 9F       		.byte	0x9f
+ 1215 003d 00000000 		.4byte	0
+ 1216 0041 00000000 		.4byte	0
+ 1217              	.LLST4:
+ 1218 0045 00000000 		.4byte	.LFB8
+ 1219 0049 02000000 		.4byte	.LCFI2
+ 1220 004d 0200     		.2byte	0x2
+ 1221 004f 7D       		.byte	0x7d
+ 1222 0050 00       		.sleb128 0
+ 1223 0051 02000000 		.4byte	.LCFI2
+ 1224 0055 48000000 		.4byte	.LFE8
+ 1225 0059 0200     		.2byte	0x2
+ 1226 005b 7D       		.byte	0x7d
+ 1227 005c 18       		.sleb128 24
+ 1228 005d 00000000 		.4byte	0
+ 1229 0061 00000000 		.4byte	0
+ 1230              	.LVUS5:
+ 1231 0065 00       		.uleb128 0
+ 1232 0066 00       		.uleb128 .LVU32
+ 1233 0067 00       		.uleb128 .LVU32
+ 1234 0068 00       		.uleb128 .LVU33
+ 1235 0069 00       		.uleb128 .LVU33
+ 1236 006a 00       		.uleb128 .LVU38
+ 1237 006b 00       		.uleb128 .LVU38
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 23
+
+
+ 1238 006c 00       		.uleb128 .LVU39
+ 1239 006d 00       		.uleb128 .LVU39
+ 1240 006e 00       		.uleb128 0
+ 1241              	.LLST5:
+ 1242 006f 00000000 		.4byte	.LVL7
+ 1243 0073 10000000 		.4byte	.LVL8
+ 1244 0077 0100     		.2byte	0x1
+ 1245 0079 50       		.byte	0x50
+ 1246 007a 10000000 		.4byte	.LVL8
+ 1247 007e 1B000000 		.4byte	.LVL9-1
+ 1248 0082 0100     		.2byte	0x1
+ 1249 0084 51       		.byte	0x51
+ 1250 0085 1B000000 		.4byte	.LVL9-1
+ 1251 0089 34000000 		.4byte	.LVL10
+ 1252 008d 0400     		.2byte	0x4
+ 1253 008f F3       		.byte	0xf3
+ 1254 0090 01       		.uleb128 0x1
+ 1255 0091 50       		.byte	0x50
+ 1256 0092 9F       		.byte	0x9f
+ 1257 0093 34000000 		.4byte	.LVL10
+ 1258 0097 38000000 		.4byte	.LVL11
+ 1259 009b 0100     		.2byte	0x1
+ 1260 009d 50       		.byte	0x50
+ 1261 009e 38000000 		.4byte	.LVL11
+ 1262 00a2 48000000 		.4byte	.LFE8
+ 1263 00a6 0100     		.2byte	0x1
+ 1264 00a8 51       		.byte	0x51
+ 1265 00a9 00000000 		.4byte	0
+ 1266 00ad 00000000 		.4byte	0
+ 1267              	.LLST2:
+ 1268 00b1 00000000 		.4byte	.LFB4
+ 1269 00b5 02000000 		.4byte	.LCFI1
+ 1270 00b9 0200     		.2byte	0x2
+ 1271 00bb 7D       		.byte	0x7d
+ 1272 00bc 00       		.sleb128 0
+ 1273 00bd 02000000 		.4byte	.LCFI1
+ 1274 00c1 40000000 		.4byte	.LFE4
+ 1275 00c5 0200     		.2byte	0x2
+ 1276 00c7 7D       		.byte	0x7d
+ 1277 00c8 08       		.sleb128 8
+ 1278 00c9 00000000 		.4byte	0
+ 1279 00cd 00000000 		.4byte	0
+ 1280              	.LVUS3:
+ 1281 00d1 00       		.uleb128 0
+ 1282 00d2 00       		.uleb128 .LVU15
+ 1283 00d3 00       		.uleb128 .LVU15
+ 1284 00d4 00       		.uleb128 0
+ 1285              	.LLST3:
+ 1286 00d5 00000000 		.4byte	.LVL5
+ 1287 00d9 11000000 		.4byte	.LVL6-1
+ 1288 00dd 0100     		.2byte	0x1
+ 1289 00df 50       		.byte	0x50
+ 1290 00e0 11000000 		.4byte	.LVL6-1
+ 1291 00e4 40000000 		.4byte	.LFE4
+ 1292 00e8 0400     		.2byte	0x4
+ 1293 00ea F3       		.byte	0xf3
+ 1294 00eb 01       		.uleb128 0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 24
+
+
+ 1295 00ec 50       		.byte	0x50
+ 1296 00ed 9F       		.byte	0x9f
+ 1297 00ee 00000000 		.4byte	0
+ 1298 00f2 00000000 		.4byte	0
+ 1299              	.LLST0:
+ 1300 00f6 00000000 		.4byte	.LFB3
+ 1301 00fa 02000000 		.4byte	.LCFI0
+ 1302 00fe 0200     		.2byte	0x2
+ 1303 0100 7D       		.byte	0x7d
+ 1304 0101 00       		.sleb128 0
+ 1305 0102 02000000 		.4byte	.LCFI0
+ 1306 0106 48000000 		.4byte	.LFE3
+ 1307 010a 0200     		.2byte	0x2
+ 1308 010c 7D       		.byte	0x7d
+ 1309 010d 18       		.sleb128 24
+ 1310 010e 00000000 		.4byte	0
+ 1311 0112 00000000 		.4byte	0
+ 1312              	.LVUS1:
+ 1313 0116 00       		.uleb128 0
+ 1314 0117 00       		.uleb128 .LVU4
+ 1315 0118 00       		.uleb128 .LVU4
+ 1316 0119 00       		.uleb128 .LVU5
+ 1317 011a 00       		.uleb128 .LVU5
+ 1318 011b 00       		.uleb128 .LVU10
+ 1319 011c 00       		.uleb128 .LVU10
+ 1320 011d 00       		.uleb128 .LVU11
+ 1321 011e 00       		.uleb128 .LVU11
+ 1322 011f 00       		.uleb128 0
+ 1323              	.LLST1:
+ 1324 0120 00000000 		.4byte	.LVL0
+ 1325 0124 10000000 		.4byte	.LVL1
+ 1326 0128 0100     		.2byte	0x1
+ 1327 012a 50       		.byte	0x50
+ 1328 012b 10000000 		.4byte	.LVL1
+ 1329 012f 1B000000 		.4byte	.LVL2-1
+ 1330 0133 0100     		.2byte	0x1
+ 1331 0135 51       		.byte	0x51
+ 1332 0136 1B000000 		.4byte	.LVL2-1
+ 1333 013a 34000000 		.4byte	.LVL3
+ 1334 013e 0400     		.2byte	0x4
+ 1335 0140 F3       		.byte	0xf3
+ 1336 0141 01       		.uleb128 0x1
+ 1337 0142 50       		.byte	0x50
+ 1338 0143 9F       		.byte	0x9f
+ 1339 0144 34000000 		.4byte	.LVL3
+ 1340 0148 38000000 		.4byte	.LVL4
+ 1341 014c 0100     		.2byte	0x1
+ 1342 014e 50       		.byte	0x50
+ 1343 014f 38000000 		.4byte	.LVL4
+ 1344 0153 48000000 		.4byte	.LFE3
+ 1345 0157 0100     		.2byte	0x1
+ 1346 0159 51       		.byte	0x51
+ 1347 015a 00000000 		.4byte	0
+ 1348 015e 00000000 		.4byte	0
+ 1349              		.section	.debug_aranges,"",%progbits
+ 1350 0000 64000000 		.4byte	0x64
+ 1351 0004 0200     		.2byte	0x2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 25
+
+
+ 1352 0006 00000000 		.4byte	.Ldebug_info0
+ 1353 000a 04       		.byte	0x4
+ 1354 000b 00       		.byte	0
+ 1355 000c 0000     		.2byte	0
+ 1356 000e 0000     		.2byte	0
+ 1357 0010 00000000 		.4byte	.LFB3
+ 1358 0014 48000000 		.4byte	.LFE3-.LFB3
+ 1359 0018 00000000 		.4byte	.LFB4
+ 1360 001c 40000000 		.4byte	.LFE4-.LFB4
+ 1361 0020 00000000 		.4byte	.LFB5
+ 1362 0024 0C000000 		.4byte	.LFE5-.LFB5
+ 1363 0028 00000000 		.4byte	.LFB6
+ 1364 002c 0C000000 		.4byte	.LFE6-.LFB6
+ 1365 0030 00000000 		.4byte	.LFB7
+ 1366 0034 0C000000 		.4byte	.LFE7-.LFB7
+ 1367 0038 00000000 		.4byte	.LFB8
+ 1368 003c 48000000 		.4byte	.LFE8-.LFB8
+ 1369 0040 00000000 		.4byte	.LFB9
+ 1370 0044 40000000 		.4byte	.LFE9-.LFB9
+ 1371 0048 00000000 		.4byte	.LFB10
+ 1372 004c 0C000000 		.4byte	.LFE10-.LFB10
+ 1373 0050 00000000 		.4byte	.LFB11
+ 1374 0054 0C000000 		.4byte	.LFE11-.LFB11
+ 1375 0058 00000000 		.4byte	.LFB12
+ 1376 005c 0C000000 		.4byte	.LFE12-.LFB12
+ 1377 0060 00000000 		.4byte	0
+ 1378 0064 00000000 		.4byte	0
+ 1379              		.section	.debug_ranges,"",%progbits
+ 1380              	.Ldebug_ranges0:
+ 1381 0000 00000000 		.4byte	.LFB3
+ 1382 0004 48000000 		.4byte	.LFE3
+ 1383 0008 00000000 		.4byte	.LFB4
+ 1384 000c 40000000 		.4byte	.LFE4
+ 1385 0010 00000000 		.4byte	.LFB5
+ 1386 0014 0C000000 		.4byte	.LFE5
+ 1387 0018 00000000 		.4byte	.LFB6
+ 1388 001c 0C000000 		.4byte	.LFE6
+ 1389 0020 00000000 		.4byte	.LFB7
+ 1390 0024 0C000000 		.4byte	.LFE7
+ 1391 0028 00000000 		.4byte	.LFB8
+ 1392 002c 48000000 		.4byte	.LFE8
+ 1393 0030 00000000 		.4byte	.LFB9
+ 1394 0034 40000000 		.4byte	.LFE9
+ 1395 0038 00000000 		.4byte	.LFB10
+ 1396 003c 0C000000 		.4byte	.LFE10
+ 1397 0040 00000000 		.4byte	.LFB11
+ 1398 0044 0C000000 		.4byte	.LFE11
+ 1399 0048 00000000 		.4byte	.LFB12
+ 1400 004c 0C000000 		.4byte	.LFE12
+ 1401 0050 00000000 		.4byte	0
+ 1402 0054 00000000 		.4byte	0
+ 1403              		.section	.debug_line,"",%progbits
+ 1404              	.Ldebug_line0:
+ 1405 0000 7D020000 		.section	.debug_str,"MS",%progbits,1
+ 1405      03004301 
+ 1405      00000201 
+ 1405      FB0E0D00 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 26
+
+
+ 1405      01010101 
+ 1406              	.LASF24:
+ 1407 0000 6669666F 		.ascii	"fifo_hid_vendor_msg_rhead\000"
+ 1407      5F686964 
+ 1407      5F76656E 
+ 1407      646F725F 
+ 1407      6D73675F 
+ 1408              	.LASF29:
+ 1409 001a 6669666F 		.ascii	"fifo_hidmsg_rhead\000"
+ 1409      5F686964 
+ 1409      6D73675F 
+ 1409      72686561 
+ 1409      6400
+ 1410              	.LASF32:
+ 1411 002c 6669666F 		.ascii	"fifo_hidmsg_add\000"
+ 1411      5F686964 
+ 1411      6D73675F 
+ 1411      61646400 
+ 1412              	.LASF8:
+ 1413 003c 5F5F7569 		.ascii	"__uint8_t\000"
+ 1413      6E74385F 
+ 1413      7400
+ 1414              	.LASF30:
+ 1415 0046 6669666F 		.ascii	"fifo_hidmsg_size\000"
+ 1415      5F686964 
+ 1415      6D73675F 
+ 1415      73697A65 
+ 1415      00
+ 1416              	.LASF19:
+ 1417 0057 5F5F6869 		.ascii	"__hid_vendor_msg_READ_PTR\000"
+ 1417      645F7665 
+ 1417      6E646F72 
+ 1417      5F6D7367 
+ 1417      5F524541 
+ 1418              	.LASF36:
+ 1419 0071 6D656D6D 		.ascii	"memmove\000"
+ 1419      6F766500 
+ 1420              	.LASF21:
+ 1421 0079 5F5F6869 		.ascii	"__hidmsg_WRITE_BUF\000"
+ 1421      646D7367 
+ 1421      5F575249 
+ 1421      54455F42 
+ 1421      554600
+ 1422              	.LASF26:
+ 1423 008c 6669666F 		.ascii	"fifo_hid_vendor_msg_take\000"
+ 1423      5F686964 
+ 1423      5F76656E 
+ 1423      646F725F 
+ 1423      6D73675F 
+ 1424              	.LASF13:
+ 1425 00a5 75696E74 		.ascii	"uint8_t\000"
+ 1425      385F7400 
+ 1426              	.LASF0:
+ 1427 00ad 756E7369 		.ascii	"unsigned int\000"
+ 1427      676E6564 
+ 1427      20696E74 
+ 1427      00
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 27
+
+
+ 1428              	.LASF23:
+ 1429 00ba 6669666F 		.ascii	"fifo_hid_vendor_msg_whead\000"
+ 1429      5F686964 
+ 1429      5F76656E 
+ 1429      646F725F 
+ 1429      6D73675F 
+ 1430              	.LASF28:
+ 1431 00d4 6669666F 		.ascii	"fifo_hidmsg_whead\000"
+ 1431      5F686964 
+ 1431      6D73675F 
+ 1431      77686561 
+ 1431      6400
+ 1432              	.LASF31:
+ 1433 00e6 6669666F 		.ascii	"fifo_hidmsg_take\000"
+ 1433      5F686964 
+ 1433      6D73675F 
+ 1433      74616B65 
+ 1433      00
+ 1434              	.LASF4:
+ 1435 00f7 756E7369 		.ascii	"unsigned char\000"
+ 1435      676E6564 
+ 1435      20636861 
+ 1435      7200
+ 1436              	.LASF10:
+ 1437 0105 6C6F6E67 		.ascii	"long unsigned int\000"
+ 1437      20756E73 
+ 1437      69676E65 
+ 1437      6420696E 
+ 1437      7400
+ 1438              	.LASF34:
+ 1439 0117 73746D33 		.ascii	"stm32l432/user/fifo.c\000"
+ 1439      326C3433 
+ 1439      322F7573 
+ 1439      65722F66 
+ 1439      69666F2E 
+ 1440              	.LASF6:
+ 1441 012d 73686F72 		.ascii	"short unsigned int\000"
+ 1441      7420756E 
+ 1441      7369676E 
+ 1441      65642069 
+ 1441      6E7400
+ 1442              	.LASF25:
+ 1443 0140 6669666F 		.ascii	"fifo_hid_vendor_msg_size\000"
+ 1443      5F686964 
+ 1443      5F76656E 
+ 1443      646F725F 
+ 1443      6D73675F 
+ 1444              	.LASF17:
+ 1445 0159 5F5F6869 		.ascii	"__hidmsg_SIZE\000"
+ 1445      646D7367 
+ 1445      5F53495A 
+ 1445      4500
+ 1446              	.LASF9:
+ 1447 0167 5F5F7569 		.ascii	"__uint32_t\000"
+ 1447      6E743332 
+ 1447      5F7400
+ 1448              	.LASF27:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 28
+
+
+ 1449 0172 6669666F 		.ascii	"fifo_hid_vendor_msg_add\000"
+ 1449      5F686964 
+ 1449      5F76656E 
+ 1449      646F725F 
+ 1449      6D73675F 
+ 1450              	.LASF35:
+ 1451 018a 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\NFC-SPI\\Ukey-stm32l432k"
+ 1451      73657273 
+ 1451      5C797077 
+ 1451      616E5C44 
+ 1451      65736B74 
+ 1452 01b8 622D6E66 		.ascii	"b-nfc-spi\000"
+ 1452      632D7370 
+ 1452      6900
+ 1453              	.LASF11:
+ 1454 01c2 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 1454      206C6F6E 
+ 1454      6720756E 
+ 1454      7369676E 
+ 1454      65642069 
+ 1455              	.LASF15:
+ 1456 01d9 5F5F6869 		.ascii	"__hidmsg_WRITE_PTR\000"
+ 1456      646D7367 
+ 1456      5F575249 
+ 1456      54455F50 
+ 1456      545200
+ 1457              	.LASF33:
+ 1458 01ec 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
+ 1458      43313720 
+ 1458      31302E33 
+ 1458      2E312032 
+ 1458      30323130 
+ 1459 021f 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
+ 1459      696E7465 
+ 1459      72776F72 
+ 1459      6B202D6D 
+ 1459      6370753D 
+ 1460 0252 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
+ 1460      202D6D66 
+ 1460      6C6F6174 
+ 1460      2D616269 
+ 1460      3D736F66 
+ 1461 0285 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
+ 1461      6174612D 
+ 1461      73656374 
+ 1461      696F6E73 
+ 1461      202D6666 
+ 1462              	.LASF1:
+ 1463 02aa 6C6F6E67 		.ascii	"long long int\000"
+ 1463      206C6F6E 
+ 1463      6720696E 
+ 1463      7400
+ 1464              	.LASF12:
+ 1465 02b8 63686172 		.ascii	"char\000"
+ 1465      00
+ 1466              	.LASF22:
+ 1467 02bd 5F5F6869 		.ascii	"__hid_vendor_msg_WRITE_BUF\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 29
+
+
+ 1467      645F7665 
+ 1467      6E646F72 
+ 1467      5F6D7367 
+ 1467      5F575249 
+ 1468              	.LASF5:
+ 1469 02d8 73686F72 		.ascii	"short int\000"
+ 1469      7420696E 
+ 1469      7400
+ 1470              	.LASF20:
+ 1471 02e2 5F5F6869 		.ascii	"__hid_vendor_msg_SIZE\000"
+ 1471      645F7665 
+ 1471      6E646F72 
+ 1471      5F6D7367 
+ 1471      5F53495A 
+ 1472              	.LASF14:
+ 1473 02f8 75696E74 		.ascii	"uint32_t\000"
+ 1473      33325F74 
+ 1473      00
+ 1474              	.LASF7:
+ 1475 0301 6C6F6E67 		.ascii	"long int\000"
+ 1475      20696E74 
+ 1475      00
+ 1476              	.LASF2:
+ 1477 030a 6C6F6E67 		.ascii	"long double\000"
+ 1477      20646F75 
+ 1477      626C6500 
+ 1478              	.LASF3:
+ 1479 0316 7369676E 		.ascii	"signed char\000"
+ 1479      65642063 
+ 1479      68617200 
+ 1480              	.LASF18:
+ 1481 0322 5F5F6869 		.ascii	"__hid_vendor_msg_WRITE_PTR\000"
+ 1481      645F7665 
+ 1481      6E646F72 
+ 1481      5F6D7367 
+ 1481      5F575249 
+ 1482              	.LASF16:
+ 1483 033d 5F5F6869 		.ascii	"__hidmsg_READ_PTR\000"
+ 1483      646D7367 
+ 1483      5F524541 
+ 1483      445F5054 
+ 1483      5200
+ 1484              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s 			page 30
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 fifo.c
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:18     .text.fifo_hidmsg_add:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:25     .text.fifo_hidmsg_add:00000000 fifo_hidmsg_add
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:85     .text.fifo_hidmsg_add:0000003c $d
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:495    .bss.__hidmsg_WRITE_BUF:00000000 __hidmsg_WRITE_BUF
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:92     .text.fifo_hidmsg_take:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:99     .text.fifo_hidmsg_take:00000000 fifo_hidmsg_take
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:147    .text.fifo_hidmsg_take:00000034 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:154    .text.fifo_hidmsg_size:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:161    .text.fifo_hidmsg_size:00000000 fifo_hidmsg_size
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:175    .text.fifo_hidmsg_size:00000008 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:180    .text.fifo_hidmsg_rhead:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:187    .text.fifo_hidmsg_rhead:00000000 fifo_hidmsg_rhead
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:201    .text.fifo_hidmsg_rhead:00000008 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:206    .text.fifo_hidmsg_whead:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:213    .text.fifo_hidmsg_whead:00000000 fifo_hidmsg_whead
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:227    .text.fifo_hidmsg_whead:00000008 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:232    .text.fifo_hid_vendor_msg_add:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:239    .text.fifo_hid_vendor_msg_add:00000000 fifo_hid_vendor_msg_add
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:298    .text.fifo_hid_vendor_msg_add:0000003c $d
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:468    .bss.__hid_vendor_msg_WRITE_BUF:00000000 __hid_vendor_msg_WRITE_BUF
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:305    .text.fifo_hid_vendor_msg_take:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:312    .text.fifo_hid_vendor_msg_take:00000000 fifo_hid_vendor_msg_take
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:360    .text.fifo_hid_vendor_msg_take:00000034 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:367    .text.fifo_hid_vendor_msg_size:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:374    .text.fifo_hid_vendor_msg_size:00000000 fifo_hid_vendor_msg_size
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:388    .text.fifo_hid_vendor_msg_size:00000008 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:393    .text.fifo_hid_vendor_msg_rhead:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:400    .text.fifo_hid_vendor_msg_rhead:00000000 fifo_hid_vendor_msg_rhead
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:414    .text.fifo_hid_vendor_msg_rhead:00000008 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:419    .text.fifo_hid_vendor_msg_whead:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:426    .text.fifo_hid_vendor_msg_whead:00000000 fifo_hid_vendor_msg_whead
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:440    .text.fifo_hid_vendor_msg_whead:00000008 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:462    .bss.__hid_vendor_msg_SIZE:00000000 __hid_vendor_msg_SIZE
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:455    .bss.__hid_vendor_msg_READ_PTR:00000000 __hid_vendor_msg_READ_PTR
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:475    .bss.__hid_vendor_msg_WRITE_PTR:00000000 __hid_vendor_msg_WRITE_PTR
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:489    .bss.__hidmsg_SIZE:00000000 __hidmsg_SIZE
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:482    .bss.__hidmsg_READ_PTR:00000000 __hidmsg_READ_PTR
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:502    .bss.__hidmsg_WRITE_PTR:00000000 __hidmsg_WRITE_PTR
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:451    .bss.__hid_vendor_msg_READ_PTR:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:458    .bss.__hid_vendor_msg_SIZE:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:465    .bss.__hid_vendor_msg_WRITE_BUF:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:471    .bss.__hid_vendor_msg_WRITE_PTR:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:478    .bss.__hidmsg_READ_PTR:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:485    .bss.__hidmsg_SIZE:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:492    .bss.__hidmsg_WRITE_BUF:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\ccWJCJlS.s:498    .bss.__hidmsg_WRITE_PTR:00000000 $d
+
+UNDEFINED SYMBOLS
+memmove

@@ -1,0 +1,2074 @@
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 2
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"cborparser_dup_string.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.rodata._cbor_value_dup_string.str1.4,"aMS",%progbits,1
+  18              		.align	2
+  19              	.LC0:
+  20 0000 62756666 		.ascii	"buffer\000"
+  20      657200
+  21 0007 00       		.align	2
+  22              	.LC1:
+  23 0008 74696E79 		.ascii	"tinycbor/src/cborparser_dup_string.c\000"
+  23      63626F72 
+  23      2F737263 
+  23      2F63626F 
+  23      72706172 
+  24 002d 000000   		.align	2
+  25              	.LC2:
+  26 0030 6275666C 		.ascii	"buflen\000"
+  26      656E00
+  27              		.section	.text._cbor_value_dup_string,"ax",%progbits
+  28              		.align	1
+  29              		.p2align 2,,3
+  30              		.global	_cbor_value_dup_string
+  31              		.syntax unified
+  32              		.thumb
+  33              		.thumb_func
+  34              		.type	_cbor_value_dup_string, %function
+  35              	_cbor_value_dup_string:
+  36              	.LVL0:
+  37              	.LFB53:
+  38              		.file 1 "tinycbor/src/cborparser_dup_string.c"
+   1:tinycbor/src/cborparser_dup_string.c **** /****************************************************************************
+   2:tinycbor/src/cborparser_dup_string.c **** **
+   3:tinycbor/src/cborparser_dup_string.c **** ** Copyright (C) 2016 Intel Corporation
+   4:tinycbor/src/cborparser_dup_string.c **** **
+   5:tinycbor/src/cborparser_dup_string.c **** ** Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:tinycbor/src/cborparser_dup_string.c **** ** of this software and associated documentation files (the "Software"), to deal
+   7:tinycbor/src/cborparser_dup_string.c **** ** in the Software without restriction, including without limitation the rights
+   8:tinycbor/src/cborparser_dup_string.c **** ** to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:tinycbor/src/cborparser_dup_string.c **** ** copies of the Software, and to permit persons to whom the Software is
+  10:tinycbor/src/cborparser_dup_string.c **** ** furnished to do so, subject to the following conditions:
+  11:tinycbor/src/cborparser_dup_string.c **** **
+  12:tinycbor/src/cborparser_dup_string.c **** ** The above copyright notice and this permission notice shall be included in
+  13:tinycbor/src/cborparser_dup_string.c **** ** all copies or substantial portions of the Software.
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 2
+
+
+  14:tinycbor/src/cborparser_dup_string.c **** **
+  15:tinycbor/src/cborparser_dup_string.c **** ** THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:tinycbor/src/cborparser_dup_string.c **** ** IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:tinycbor/src/cborparser_dup_string.c **** ** FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:tinycbor/src/cborparser_dup_string.c **** ** AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:tinycbor/src/cborparser_dup_string.c **** ** LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:tinycbor/src/cborparser_dup_string.c **** ** OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:tinycbor/src/cborparser_dup_string.c **** ** THE SOFTWARE.
+  22:tinycbor/src/cborparser_dup_string.c **** **
+  23:tinycbor/src/cborparser_dup_string.c **** ****************************************************************************/
+  24:tinycbor/src/cborparser_dup_string.c **** 
+  25:tinycbor/src/cborparser_dup_string.c **** #ifndef _BSD_SOURCE
+  26:tinycbor/src/cborparser_dup_string.c **** #define _BSD_SOURCE 1
+  27:tinycbor/src/cborparser_dup_string.c **** #endif
+  28:tinycbor/src/cborparser_dup_string.c **** #ifndef _DEFAULT_SOURCE
+  29:tinycbor/src/cborparser_dup_string.c **** #define _DEFAULT_SOURCE 1
+  30:tinycbor/src/cborparser_dup_string.c **** #endif
+  31:tinycbor/src/cborparser_dup_string.c **** #ifndef __STDC_LIMIT_MACROS
+  32:tinycbor/src/cborparser_dup_string.c **** #  define __STDC_LIMIT_MACROS 1
+  33:tinycbor/src/cborparser_dup_string.c **** #endif
+  34:tinycbor/src/cborparser_dup_string.c **** 
+  35:tinycbor/src/cborparser_dup_string.c **** #include "cbor.h"
+  36:tinycbor/src/cborparser_dup_string.c **** #include "compilersupport_p.h"
+  37:tinycbor/src/cborparser_dup_string.c **** #include <stdlib.h>
+  38:tinycbor/src/cborparser_dup_string.c **** 
+  39:tinycbor/src/cborparser_dup_string.c **** /**
+  40:tinycbor/src/cborparser_dup_string.c ****  * \fn CborError cbor_value_dup_text_string(const CborValue *value, char **buffer, size_t *buflen, 
+  41:tinycbor/src/cborparser_dup_string.c ****  *
+  42:tinycbor/src/cborparser_dup_string.c ****  * Allocates memory for the string pointed by \a value and copies it into this
+  43:tinycbor/src/cborparser_dup_string.c ****  * buffer. The pointer to the buffer is stored in \a buffer and the number of
+  44:tinycbor/src/cborparser_dup_string.c ****  * bytes copied is stored in \a buflen (those variables must not be NULL).
+  45:tinycbor/src/cborparser_dup_string.c ****  *
+  46:tinycbor/src/cborparser_dup_string.c ****  * If the iterator \a value does not point to a text string, the behaviour is
+  47:tinycbor/src/cborparser_dup_string.c ****  * undefined, so checking with \ref cbor_value_get_type or \ref
+  48:tinycbor/src/cborparser_dup_string.c ****  * cbor_value_is_text_string is recommended.
+  49:tinycbor/src/cborparser_dup_string.c ****  *
+  50:tinycbor/src/cborparser_dup_string.c ****  * If \c malloc returns a NULL pointer, this function will return error
+  51:tinycbor/src/cborparser_dup_string.c ****  * condition \ref CborErrorOutOfMemory.
+  52:tinycbor/src/cborparser_dup_string.c ****  *
+  53:tinycbor/src/cborparser_dup_string.c ****  * On success, \c{*buffer} will contain a valid pointer that must be freed by
+  54:tinycbor/src/cborparser_dup_string.c ****  * calling \c{free()}. This is the case even for zero-length strings.
+  55:tinycbor/src/cborparser_dup_string.c ****  *
+  56:tinycbor/src/cborparser_dup_string.c ****  * The \a next pointer, if not null, will be updated to point to the next item
+  57:tinycbor/src/cborparser_dup_string.c ****  * after this string. If \a value points to the last item, then \a next will be
+  58:tinycbor/src/cborparser_dup_string.c ****  * invalid.
+  59:tinycbor/src/cborparser_dup_string.c ****  *
+  60:tinycbor/src/cborparser_dup_string.c ****  * This function may not run in constant time (it will run in O(n) time on the
+  61:tinycbor/src/cborparser_dup_string.c ****  * number of chunks). It requires constant memory (O(1)) in addition to the
+  62:tinycbor/src/cborparser_dup_string.c ****  * malloc'ed block.
+  63:tinycbor/src/cborparser_dup_string.c ****  *
+  64:tinycbor/src/cborparser_dup_string.c ****  * \note This function does not perform UTF-8 validation on the incoming text
+  65:tinycbor/src/cborparser_dup_string.c ****  * string.
+  66:tinycbor/src/cborparser_dup_string.c ****  *
+  67:tinycbor/src/cborparser_dup_string.c ****  * \sa cbor_value_get_text_string_chunk(), cbor_value_copy_text_string(), cbor_value_dup_byte_strin
+  68:tinycbor/src/cborparser_dup_string.c ****  */
+  69:tinycbor/src/cborparser_dup_string.c **** 
+  70:tinycbor/src/cborparser_dup_string.c **** /**
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 3
+
+
+  71:tinycbor/src/cborparser_dup_string.c ****  * \fn CborError cbor_value_dup_byte_string(const CborValue *value, uint8_t **buffer, size_t *bufle
+  72:tinycbor/src/cborparser_dup_string.c ****  *
+  73:tinycbor/src/cborparser_dup_string.c ****  * Allocates memory for the string pointed by \a value and copies it into this
+  74:tinycbor/src/cborparser_dup_string.c ****  * buffer. The pointer to the buffer is stored in \a buffer and the number of
+  75:tinycbor/src/cborparser_dup_string.c ****  * bytes copied is stored in \a buflen (those variables must not be NULL).
+  76:tinycbor/src/cborparser_dup_string.c ****  *
+  77:tinycbor/src/cborparser_dup_string.c ****  * If the iterator \a value does not point to a byte string, the behaviour is
+  78:tinycbor/src/cborparser_dup_string.c ****  * undefined, so checking with \ref cbor_value_get_type or \ref
+  79:tinycbor/src/cborparser_dup_string.c ****  * cbor_value_is_byte_string is recommended.
+  80:tinycbor/src/cborparser_dup_string.c ****  *
+  81:tinycbor/src/cborparser_dup_string.c ****  * If \c malloc returns a NULL pointer, this function will return error
+  82:tinycbor/src/cborparser_dup_string.c ****  * condition \ref CborErrorOutOfMemory.
+  83:tinycbor/src/cborparser_dup_string.c ****  *
+  84:tinycbor/src/cborparser_dup_string.c ****  * On success, \c{*buffer} will contain a valid pointer that must be freed by
+  85:tinycbor/src/cborparser_dup_string.c ****  * calling \c{free()}. This is the case even for zero-length strings.
+  86:tinycbor/src/cborparser_dup_string.c ****  *
+  87:tinycbor/src/cborparser_dup_string.c ****  * The \a next pointer, if not null, will be updated to point to the next item
+  88:tinycbor/src/cborparser_dup_string.c ****  * after this string. If \a value points to the last item, then \a next will be
+  89:tinycbor/src/cborparser_dup_string.c ****  * invalid.
+  90:tinycbor/src/cborparser_dup_string.c ****  *
+  91:tinycbor/src/cborparser_dup_string.c ****  * This function may not run in constant time (it will run in O(n) time on the
+  92:tinycbor/src/cborparser_dup_string.c ****  * number of chunks). It requires constant memory (O(1)) in addition to the
+  93:tinycbor/src/cborparser_dup_string.c ****  * malloc'ed block.
+  94:tinycbor/src/cborparser_dup_string.c ****  *
+  95:tinycbor/src/cborparser_dup_string.c ****  * \sa cbor_value_get_text_string_chunk(), cbor_value_copy_byte_string(), cbor_value_dup_text_strin
+  96:tinycbor/src/cborparser_dup_string.c ****  */
+  97:tinycbor/src/cborparser_dup_string.c **** CborError _cbor_value_dup_string(const CborValue *value, void **buffer, size_t *buflen, CborValue *
+  98:tinycbor/src/cborparser_dup_string.c **** {
+  39              		.loc 1 98 1 view -0
+  40              		.cfi_startproc
+  41              		@ args = 0, pretend = 0, frame = 0
+  42              		@ frame_needed = 0, uses_anonymous_args = 0
+  99:tinycbor/src/cborparser_dup_string.c ****     CborError err;
+  43              		.loc 1 99 5 view .LVU1
+ 100:tinycbor/src/cborparser_dup_string.c ****     cbor_assert(buffer);
+  44              		.loc 1 100 5 view .LVU2
+  98:tinycbor/src/cborparser_dup_string.c ****     CborError err;
+  45              		.loc 1 98 1 is_stmt 0 view .LVU3
+  46 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+  47              	.LCFI0:
+  48              		.cfi_def_cfa_offset 24
+  49              		.cfi_offset 4, -24
+  50              		.cfi_offset 5, -20
+  51              		.cfi_offset 6, -16
+  52              		.cfi_offset 7, -12
+  53              		.cfi_offset 8, -8
+  54              		.cfi_offset 14, -4
+  98:tinycbor/src/cborparser_dup_string.c ****     CborError err;
+  55              		.loc 1 98 1 view .LVU4
+  56 0004 0746     		mov	r7, r0
+  57 0006 9846     		mov	r8, r3
+  58 0008 1546     		mov	r5, r2
+  59              		.loc 1 100 5 view .LVU5
+  60 000a 0E46     		mov	r6, r1
+  61 000c 01B3     		cbz	r1, .L10
+ 101:tinycbor/src/cborparser_dup_string.c ****     cbor_assert(buflen);
+  62              		.loc 1 101 5 is_stmt 1 view .LVU6
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 4
+
+
+  63 000e 2AB3     		cbz	r2, .L11
+ 102:tinycbor/src/cborparser_dup_string.c ****     *buflen = SIZE_MAX;
+  64              		.loc 1 102 5 view .LVU7
+ 103:tinycbor/src/cborparser_dup_string.c ****     err = _cbor_value_copy_string(value, NULL, buflen, NULL);
+  65              		.loc 1 103 11 is_stmt 0 view .LVU8
+  66 0010 0023     		movs	r3, #0
+  67              	.LVL1:
+ 102:tinycbor/src/cborparser_dup_string.c ****     *buflen = SIZE_MAX;
+  68              		.loc 1 102 13 view .LVU9
+  69 0012 4FF0FF31 		mov	r1, #-1
+  70              	.LVL2:
+ 102:tinycbor/src/cborparser_dup_string.c ****     *buflen = SIZE_MAX;
+  71              		.loc 1 102 13 view .LVU10
+  72 0016 1160     		str	r1, [r2]
+  73              		.loc 1 103 5 is_stmt 1 view .LVU11
+  74              		.loc 1 103 11 is_stmt 0 view .LVU12
+  75 0018 1946     		mov	r1, r3
+  76 001a FFF7FEFF 		bl	_cbor_value_copy_string
+  77              	.LVL3:
+ 104:tinycbor/src/cborparser_dup_string.c ****     if (err)
+  78              		.loc 1 104 5 is_stmt 1 view .LVU13
+  79              		.loc 1 104 8 is_stmt 0 view .LVU14
+  80 001e 0446     		mov	r4, r0
+  81 0020 10B1     		cbz	r0, .L12
+  82              	.LVL4:
+  83              	.L1:
+ 105:tinycbor/src/cborparser_dup_string.c ****         return err;
+ 106:tinycbor/src/cborparser_dup_string.c **** 
+ 107:tinycbor/src/cborparser_dup_string.c ****     ++*buflen;
+ 108:tinycbor/src/cborparser_dup_string.c ****     *buffer = malloc(*buflen);
+ 109:tinycbor/src/cborparser_dup_string.c ****     if (!*buffer) {
+ 110:tinycbor/src/cborparser_dup_string.c ****         /* out of memory */
+ 111:tinycbor/src/cborparser_dup_string.c ****         return CborErrorOutOfMemory;
+ 112:tinycbor/src/cborparser_dup_string.c ****     }
+ 113:tinycbor/src/cborparser_dup_string.c ****     err = _cbor_value_copy_string(value, *buffer, buflen, next);
+ 114:tinycbor/src/cborparser_dup_string.c ****     if (err) {
+ 115:tinycbor/src/cborparser_dup_string.c ****         free(*buffer);
+ 116:tinycbor/src/cborparser_dup_string.c ****         return err;
+ 117:tinycbor/src/cborparser_dup_string.c ****     }
+ 118:tinycbor/src/cborparser_dup_string.c ****     return CborNoError;
+ 119:tinycbor/src/cborparser_dup_string.c **** }
+  84              		.loc 1 119 1 view .LVU15
+  85 0022 2046     		mov	r0, r4
+  86 0024 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+  87              	.LVL5:
+  88              	.L12:
+ 107:tinycbor/src/cborparser_dup_string.c ****     *buffer = malloc(*buflen);
+  89              		.loc 1 107 5 is_stmt 1 view .LVU16
+  90 0028 2868     		ldr	r0, [r5]
+  91              	.LVL6:
+ 107:tinycbor/src/cborparser_dup_string.c ****     *buffer = malloc(*buflen);
+  92              		.loc 1 107 5 is_stmt 0 view .LVU17
+  93 002a 0130     		adds	r0, r0, #1
+  94 002c 2860     		str	r0, [r5]
+ 108:tinycbor/src/cborparser_dup_string.c ****     if (!*buffer) {
+  95              		.loc 1 108 5 is_stmt 1 view .LVU18
+ 108:tinycbor/src/cborparser_dup_string.c ****     if (!*buffer) {
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 5
+
+
+  96              		.loc 1 108 15 is_stmt 0 view .LVU19
+  97 002e FFF7FEFF 		bl	malloc
+  98              	.LVL7:
+  99 0032 0146     		mov	r1, r0
+ 108:tinycbor/src/cborparser_dup_string.c ****     if (!*buffer) {
+ 100              		.loc 1 108 13 view .LVU20
+ 101 0034 3060     		str	r0, [r6]
+ 109:tinycbor/src/cborparser_dup_string.c ****         /* out of memory */
+ 102              		.loc 1 109 5 is_stmt 1 view .LVU21
+ 109:tinycbor/src/cborparser_dup_string.c ****         /* out of memory */
+ 103              		.loc 1 109 8 is_stmt 0 view .LVU22
+ 104 0036 B8B1     		cbz	r0, .L5
+ 113:tinycbor/src/cborparser_dup_string.c ****     if (err) {
+ 105              		.loc 1 113 5 is_stmt 1 view .LVU23
+ 113:tinycbor/src/cborparser_dup_string.c ****     if (err) {
+ 106              		.loc 1 113 11 is_stmt 0 view .LVU24
+ 107 0038 4346     		mov	r3, r8
+ 108 003a 2A46     		mov	r2, r5
+ 109 003c 3846     		mov	r0, r7
+ 110 003e FFF7FEFF 		bl	_cbor_value_copy_string
+ 111              	.LVL8:
+ 114:tinycbor/src/cborparser_dup_string.c ****         free(*buffer);
+ 112              		.loc 1 114 5 is_stmt 1 view .LVU25
+ 114:tinycbor/src/cborparser_dup_string.c ****         free(*buffer);
+ 113              		.loc 1 114 8 is_stmt 0 view .LVU26
+ 114 0042 0446     		mov	r4, r0
+ 115 0044 0028     		cmp	r0, #0
+ 116 0046 ECD0     		beq	.L1
+ 115:tinycbor/src/cborparser_dup_string.c ****         return err;
+ 117              		.loc 1 115 9 is_stmt 1 view .LVU27
+ 118 0048 3068     		ldr	r0, [r6]
+ 119              	.LVL9:
+ 115:tinycbor/src/cborparser_dup_string.c ****         return err;
+ 120              		.loc 1 115 9 is_stmt 0 view .LVU28
+ 121 004a FFF7FEFF 		bl	free
+ 122              	.LVL10:
+ 116:tinycbor/src/cborparser_dup_string.c ****     }
+ 123              		.loc 1 116 9 is_stmt 1 view .LVU29
+ 116:tinycbor/src/cborparser_dup_string.c ****     }
+ 124              		.loc 1 116 16 is_stmt 0 view .LVU30
+ 125 004e E8E7     		b	.L1
+ 126              	.LVL11:
+ 127              	.L10:
+ 100:tinycbor/src/cborparser_dup_string.c ****     cbor_assert(buflen);
+ 128              		.loc 1 100 5 discriminator 1 view .LVU31
+ 129 0050 074B     		ldr	r3, .L13
+ 130              	.LVL12:
+ 100:tinycbor/src/cborparser_dup_string.c ****     cbor_assert(buflen);
+ 131              		.loc 1 100 5 discriminator 1 view .LVU32
+ 132 0052 084A     		ldr	r2, .L13+4
+ 133              	.LVL13:
+ 100:tinycbor/src/cborparser_dup_string.c ****     cbor_assert(buflen);
+ 134              		.loc 1 100 5 discriminator 1 view .LVU33
+ 135 0054 0848     		ldr	r0, .L13+8
+ 136              	.LVL14:
+ 100:tinycbor/src/cborparser_dup_string.c ****     cbor_assert(buflen);
+ 137              		.loc 1 100 5 discriminator 1 view .LVU34
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 6
+
+
+ 138 0056 6421     		movs	r1, #100
+ 139              	.LVL15:
+ 100:tinycbor/src/cborparser_dup_string.c ****     cbor_assert(buflen);
+ 140              		.loc 1 100 5 discriminator 1 view .LVU35
+ 141 0058 FFF7FEFF 		bl	__assert_func
+ 142              	.LVL16:
+ 143              	.L11:
+ 101:tinycbor/src/cborparser_dup_string.c ****     *buflen = SIZE_MAX;
+ 144              		.loc 1 101 5 discriminator 1 view .LVU36
+ 145 005c 074B     		ldr	r3, .L13+12
+ 146              	.LVL17:
+ 101:tinycbor/src/cborparser_dup_string.c ****     *buflen = SIZE_MAX;
+ 147              		.loc 1 101 5 discriminator 1 view .LVU37
+ 148 005e 054A     		ldr	r2, .L13+4
+ 149              	.LVL18:
+ 101:tinycbor/src/cborparser_dup_string.c ****     *buflen = SIZE_MAX;
+ 150              		.loc 1 101 5 discriminator 1 view .LVU38
+ 151 0060 0548     		ldr	r0, .L13+8
+ 152              	.LVL19:
+ 101:tinycbor/src/cborparser_dup_string.c ****     *buflen = SIZE_MAX;
+ 153              		.loc 1 101 5 discriminator 1 view .LVU39
+ 154 0062 6521     		movs	r1, #101
+ 155              	.LVL20:
+ 101:tinycbor/src/cborparser_dup_string.c ****     *buflen = SIZE_MAX;
+ 156              		.loc 1 101 5 discriminator 1 view .LVU40
+ 157 0064 FFF7FEFF 		bl	__assert_func
+ 158              	.LVL21:
+ 159              	.L5:
+ 111:tinycbor/src/cborparser_dup_string.c ****     }
+ 160              		.loc 1 111 16 view .LVU41
+ 161 0068 4FF00044 		mov	r4, #-2147483648
+ 162              	.LVL22:
+ 111:tinycbor/src/cborparser_dup_string.c ****     }
+ 163              		.loc 1 111 16 view .LVU42
+ 164 006c D9E7     		b	.L1
+ 165              	.L14:
+ 166 006e 00BF     		.align	2
+ 167              	.L13:
+ 168 0070 00000000 		.word	.LC0
+ 169 0074 00000000 		.word	.LANCHOR0
+ 170 0078 08000000 		.word	.LC1
+ 171 007c 30000000 		.word	.LC2
+ 172              		.cfi_endproc
+ 173              	.LFE53:
+ 174              		.size	_cbor_value_dup_string, .-_cbor_value_dup_string
+ 175              		.section	.rodata.__func__.0,"a"
+ 176              		.align	2
+ 177              		.set	.LANCHOR0,. + 0
+ 178              		.type	__func__.0, %object
+ 179              		.size	__func__.0, 23
+ 180              	__func__.0:
+ 181 0000 5F63626F 		.ascii	"_cbor_value_dup_string\000"
+ 181      725F7661 
+ 181      6C75655F 
+ 181      6475705F 
+ 181      73747269 
+ 182              		.text
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 7
+
+
+ 183              	.Letext0:
+ 184              		.file 2 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\machine\\
+ 185              		.file 3 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\lib\\gcc\\arm-none-eabi\\10.3.1\\
+ 186              		.file 4 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\sys\\_std
+ 187              		.file 5 "tinycbor/src/cbor.h"
+ 188              		.file 6 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\stdlib.h"
+ 189              		.file 7 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\assert.h"
+ 190              		.section	.debug_info,"",%progbits
+ 191              	.Ldebug_info0:
+ 192 0000 74040000 		.4byte	0x474
+ 193 0004 0200     		.2byte	0x2
+ 194 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 195 000a 04       		.byte	0x4
+ 196 000b 01       		.uleb128 0x1
+ 197 000c 90010000 		.4byte	.LASF68
+ 198 0010 0C       		.byte	0xc
+ 199 0011 46050000 		.4byte	.LASF69
+ 200 0015 EF030000 		.4byte	.LASF70
+ 201 0019 00000000 		.4byte	.Ldebug_ranges0+0
+ 202 001d 00000000 		.4byte	0
+ 203 0021 00000000 		.4byte	0
+ 204 0025 00000000 		.4byte	.Ldebug_line0
+ 205 0029 02       		.uleb128 0x2
+ 206 002a 01       		.byte	0x1
+ 207 002b 06       		.byte	0x6
+ 208 002c 00030000 		.4byte	.LASF0
+ 209 0030 03       		.uleb128 0x3
+ 210 0031 BA050000 		.4byte	.LASF3
+ 211 0035 02       		.byte	0x2
+ 212 0036 2B       		.byte	0x2b
+ 213 0037 18       		.byte	0x18
+ 214 0038 3C000000 		.4byte	0x3c
+ 215 003c 02       		.uleb128 0x2
+ 216 003d 01       		.byte	0x1
+ 217 003e 08       		.byte	0x8
+ 218 003f F2020000 		.4byte	.LASF1
+ 219 0043 02       		.uleb128 0x2
+ 220 0044 02       		.byte	0x2
+ 221 0045 05       		.byte	0x5
+ 222 0046 54000000 		.4byte	.LASF2
+ 223 004a 03       		.uleb128 0x3
+ 224 004b CE000000 		.4byte	.LASF4
+ 225 004f 02       		.byte	0x2
+ 226 0050 39       		.byte	0x39
+ 227 0051 19       		.byte	0x19
+ 228 0052 56000000 		.4byte	0x56
+ 229 0056 02       		.uleb128 0x2
+ 230 0057 02       		.byte	0x2
+ 231 0058 07       		.byte	0x7
+ 232 0059 A1030000 		.4byte	.LASF5
+ 233 005d 02       		.uleb128 0x2
+ 234 005e 04       		.byte	0x4
+ 235 005f 05       		.byte	0x5
+ 236 0060 4E020000 		.4byte	.LASF6
+ 237 0064 03       		.uleb128 0x3
+ 238 0065 B2000000 		.4byte	.LASF7
+ 239 0069 02       		.byte	0x2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 8
+
+
+ 240 006a 4F       		.byte	0x4f
+ 241 006b 19       		.byte	0x19
+ 242 006c 70000000 		.4byte	0x70
+ 243 0070 02       		.uleb128 0x2
+ 244 0071 04       		.byte	0x4
+ 245 0072 07       		.byte	0x7
+ 246 0073 65040000 		.4byte	.LASF8
+ 247 0077 02       		.uleb128 0x2
+ 248 0078 08       		.byte	0x8
+ 249 0079 05       		.byte	0x5
+ 250 007a 82010000 		.4byte	.LASF9
+ 251 007e 02       		.uleb128 0x2
+ 252 007f 08       		.byte	0x8
+ 253 0080 07       		.byte	0x7
+ 254 0081 12030000 		.4byte	.LASF10
+ 255 0085 04       		.uleb128 0x4
+ 256 0086 04       		.byte	0x4
+ 257 0087 05       		.byte	0x5
+ 258 0088 696E7400 		.ascii	"int\000"
+ 259 008c 02       		.uleb128 0x2
+ 260 008d 04       		.byte	0x4
+ 261 008e 07       		.byte	0x7
+ 262 008f 32030000 		.4byte	.LASF11
+ 263 0093 03       		.uleb128 0x3
+ 264 0094 5E000000 		.4byte	.LASF12
+ 265 0098 03       		.byte	0x3
+ 266 0099 D1       		.byte	0xd1
+ 267 009a 17       		.byte	0x17
+ 268 009b 8C000000 		.4byte	0x8c
+ 269 009f 05       		.uleb128 0x5
+ 270 00a0 93000000 		.4byte	0x93
+ 271 00a4 02       		.uleb128 0x2
+ 272 00a5 08       		.byte	0x8
+ 273 00a6 04       		.byte	0x4
+ 274 00a7 E6020000 		.4byte	.LASF13
+ 275 00ab 03       		.uleb128 0x3
+ 276 00ac 1E010000 		.4byte	.LASF14
+ 277 00b0 04       		.byte	0x4
+ 278 00b1 18       		.byte	0x18
+ 279 00b2 13       		.byte	0x13
+ 280 00b3 30000000 		.4byte	0x30
+ 281 00b7 05       		.uleb128 0x5
+ 282 00b8 AB000000 		.4byte	0xab
+ 283 00bc 03       		.uleb128 0x3
+ 284 00bd 3F030000 		.4byte	.LASF15
+ 285 00c1 04       		.byte	0x4
+ 286 00c2 24       		.byte	0x24
+ 287 00c3 14       		.byte	0x14
+ 288 00c4 4A000000 		.4byte	0x4a
+ 289 00c8 03       		.uleb128 0x3
+ 290 00c9 29030000 		.4byte	.LASF16
+ 291 00cd 04       		.byte	0x4
+ 292 00ce 30       		.byte	0x30
+ 293 00cf 14       		.byte	0x14
+ 294 00d0 64000000 		.4byte	0x64
+ 295 00d4 06       		.uleb128 0x6
+ 296 00d5 04       		.byte	0x4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 9
+
+
+ 297 00d6 02       		.uleb128 0x2
+ 298 00d7 01       		.byte	0x1
+ 299 00d8 08       		.byte	0x8
+ 300 00d9 E5030000 		.4byte	.LASF17
+ 301 00dd 05       		.uleb128 0x5
+ 302 00de D6000000 		.4byte	0xd6
+ 303 00e2 07       		.uleb128 0x7
+ 304 00e3 77040000 		.4byte	.LASF52
+ 305 00e7 05       		.byte	0x5
+ 306 00e8 04       		.byte	0x4
+ 307 00e9 85000000 		.4byte	0x85
+ 308 00ed 05       		.byte	0x5
+ 309 00ee 98       		.byte	0x98
+ 310 00ef 0E       		.byte	0xe
+ 311 00f0 E3010000 		.4byte	0x1e3
+ 312 00f4 08       		.uleb128 0x8
+ 313 00f5 23050000 		.4byte	.LASF18
+ 314 00f9 00       		.byte	0
+ 315 00fa 08       		.uleb128 0x8
+ 316 00fb BD000000 		.4byte	.LASF19
+ 317 00ff 01       		.byte	0x1
+ 318 0100 08       		.uleb128 0x8
+ 319 0101 81030000 		.4byte	.LASF20
+ 320 0105 02       		.byte	0x2
+ 321 0106 08       		.uleb128 0x8
+ 322 0107 3C000000 		.4byte	.LASF21
+ 323 010b 03       		.byte	0x3
+ 324 010c 08       		.uleb128 0x8
+ 325 010d F7000000 		.4byte	.LASF22
+ 326 0111 04       		.byte	0x4
+ 327 0112 09       		.uleb128 0x9
+ 328 0113 6C000000 		.4byte	.LASF23
+ 329 0117 0001     		.2byte	0x100
+ 330 0119 09       		.uleb128 0x9
+ 331 011a B4030000 		.4byte	.LASF24
+ 332 011e 0101     		.2byte	0x101
+ 333 0120 09       		.uleb128 0x9
+ 334 0121 81020000 		.4byte	.LASF25
+ 335 0125 0201     		.2byte	0x102
+ 336 0127 09       		.uleb128 0x9
+ 337 0128 6C020000 		.4byte	.LASF26
+ 338 012c 0301     		.2byte	0x103
+ 339 012e 09       		.uleb128 0x9
+ 340 012f 81040000 		.4byte	.LASF27
+ 341 0133 0401     		.2byte	0x104
+ 342 0135 09       		.uleb128 0x9
+ 343 0136 82000000 		.4byte	.LASF28
+ 344 013a 0501     		.2byte	0x105
+ 345 013c 09       		.uleb128 0x9
+ 346 013d 07000000 		.4byte	.LASF29
+ 347 0141 0601     		.2byte	0x106
+ 348 0143 09       		.uleb128 0x9
+ 349 0144 F0040000 		.4byte	.LASF30
+ 350 0148 0002     		.2byte	0x200
+ 351 014a 09       		.uleb128 0x9
+ 352 014b 0A010000 		.4byte	.LASF31
+ 353 014f 0102     		.2byte	0x201
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 10
+
+
+ 354 0151 09       		.uleb128 0x9
+ 355 0152 61010000 		.4byte	.LASF32
+ 356 0156 0202     		.2byte	0x202
+ 357 0158 09       		.uleb128 0x9
+ 358 0159 D3040000 		.4byte	.LASF33
+ 359 015d 0302     		.2byte	0x203
+ 360 015f 09       		.uleb128 0x9
+ 361 0160 C7020000 		.4byte	.LASF34
+ 362 0164 0402     		.2byte	0x204
+ 363 0166 09       		.uleb128 0x9
+ 364 0167 9A020000 		.4byte	.LASF35
+ 365 016b 0502     		.2byte	0x205
+ 366 016d 09       		.uleb128 0x9
+ 367 016e B2040000 		.4byte	.LASF36
+ 368 0172 0602     		.2byte	0x206
+ 369 0174 09       		.uleb128 0x9
+ 370 0175 C4050000 		.4byte	.LASF37
+ 371 0179 0702     		.2byte	0x207
+ 372 017b 09       		.uleb128 0x9
+ 373 017c CB030000 		.4byte	.LASF38
+ 374 0180 0802     		.2byte	0x208
+ 375 0182 09       		.uleb128 0x9
+ 376 0183 48030000 		.4byte	.LASF39
+ 377 0187 0902     		.2byte	0x209
+ 378 0189 09       		.uleb128 0x9
+ 379 018a 61030000 		.4byte	.LASF40
+ 380 018e 0A02     		.2byte	0x20a
+ 381 0190 09       		.uleb128 0x9
+ 382 0191 22000000 		.4byte	.LASF41
+ 383 0195 0B02     		.2byte	0x20b
+ 384 0197 09       		.uleb128 0x9
+ 385 0198 4B010000 		.4byte	.LASF42
+ 386 019c 0003     		.2byte	0x300
+ 387 019e 09       		.uleb128 0x9
+ 388 019f 50040000 		.4byte	.LASF43
+ 389 01a3 0103     		.2byte	0x301
+ 390 01a5 09       		.uleb128 0x9
+ 391 01a6 9F050000 		.4byte	.LASF44
+ 392 01aa 0004     		.2byte	0x400
+ 393 01ac 09       		.uleb128 0x9
+ 394 01ad D9000000 		.4byte	.LASF45
+ 395 01b1 0104     		.2byte	0x401
+ 396 01b3 09       		.uleb128 0x9
+ 397 01b4 99000000 		.4byte	.LASF46
+ 398 01b8 0204     		.2byte	0x402
+ 399 01ba 09       		.uleb128 0x9
+ 400 01bb 2E040000 		.4byte	.LASF47
+ 401 01bf 0005     		.2byte	0x500
+ 402 01c1 09       		.uleb128 0x9
+ 403 01c2 79050000 		.4byte	.LASF48
+ 404 01c6 0105     		.2byte	0x501
+ 405 01c8 09       		.uleb128 0x9
+ 406 01c9 96040000 		.4byte	.LASF49
+ 407 01cd 0205     		.2byte	0x502
+ 408 01cf 0A       		.uleb128 0xa
+ 409 01d0 36010000 		.4byte	.LASF50
+ 410 01d4 80808080 		.sleb128 -2147483648
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 11
+
+
+ 410      78
+ 411 01d9 0B       		.uleb128 0xb
+ 412 01da 2F050000 		.4byte	.LASF51
+ 413 01de FFFFFF7F 		.4byte	0x7fffffff
+ 414 01e2 00       		.byte	0
+ 415 01e3 03       		.uleb128 0x3
+ 416 01e4 77040000 		.4byte	.LASF52
+ 417 01e8 05       		.byte	0x5
+ 418 01e9 C8       		.byte	0xc8
+ 419 01ea 03       		.byte	0x3
+ 420 01eb E2000000 		.4byte	0xe2
+ 421 01ef 0C       		.uleb128 0xc
+ 422 01f0 04       		.byte	0x4
+ 423 01f1 B7000000 		.4byte	0xb7
+ 424 01f5 0D       		.uleb128 0xd
+ 425 01f6 57020000 		.4byte	.LASF71
+ 426 01fa 05       		.byte	0x5
+ 427 01fb D9       		.byte	0xd9
+ 428 01fc 15       		.byte	0x15
+ 429 01fd 9F000000 		.4byte	0x9f
+ 430 0201 FFFFFFFF 		.4byte	0xffffffff
+ 431 0205 0E       		.uleb128 0xe
+ 432 0206 2B010000 		.4byte	.LASF54
+ 433 020a 08       		.byte	0x8
+ 434 020b 05       		.byte	0x5
+ 435 020c 1501     		.2byte	0x115
+ 436 020e 08       		.byte	0x8
+ 437 020f 34020000 		.4byte	0x234
+ 438 0213 0F       		.uleb128 0xf
+ 439 0214 656E6400 		.ascii	"end\000"
+ 440 0218 05       		.byte	0x5
+ 441 0219 1701     		.2byte	0x117
+ 442 021b 14       		.byte	0x14
+ 443 021c EF010000 		.4byte	0x1ef
+ 444 0220 02       		.byte	0x2
+ 445 0221 23       		.byte	0x23
+ 446 0222 00       		.uleb128 0
+ 447 0223 10       		.uleb128 0x10
+ 448 0224 0C030000 		.4byte	.LASF53
+ 449 0228 05       		.byte	0x5
+ 450 0229 1801     		.2byte	0x118
+ 451 022b 0E       		.byte	0xe
+ 452 022c C8000000 		.4byte	0xc8
+ 453 0230 02       		.byte	0x2
+ 454 0231 23       		.byte	0x23
+ 455 0232 04       		.uleb128 0x4
+ 456 0233 00       		.byte	0
+ 457 0234 11       		.uleb128 0x11
+ 458 0235 2B010000 		.4byte	.LASF54
+ 459 0239 05       		.byte	0x5
+ 460 023a 1A01     		.2byte	0x11a
+ 461 023c 1B       		.byte	0x1b
+ 462 023d 05020000 		.4byte	0x205
+ 463 0241 05       		.uleb128 0x5
+ 464 0242 34020000 		.4byte	0x234
+ 465 0246 0E       		.uleb128 0xe
+ 466 0247 77030000 		.4byte	.LASF55
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 12
+
+
+ 467 024b 10       		.byte	0x10
+ 468 024c 05       		.byte	0x5
+ 469 024d 1C01     		.2byte	0x11c
+ 470 024f 08       		.byte	0x8
+ 471 0250 B5020000 		.4byte	0x2b5
+ 472 0254 10       		.uleb128 0x10
+ 473 0255 03010000 		.4byte	.LASF56
+ 474 0259 05       		.byte	0x5
+ 475 025a 1E01     		.2byte	0x11e
+ 476 025c 17       		.byte	0x17
+ 477 025d B5020000 		.4byte	0x2b5
+ 478 0261 02       		.byte	0x2
+ 479 0262 23       		.byte	0x23
+ 480 0263 00       		.uleb128 0
+ 481 0264 0F       		.uleb128 0xf
+ 482 0265 70747200 		.ascii	"ptr\000"
+ 483 0269 05       		.byte	0x5
+ 484 026a 1F01     		.2byte	0x11f
+ 485 026c 14       		.byte	0x14
+ 486 026d EF010000 		.4byte	0x1ef
+ 487 0271 02       		.byte	0x2
+ 488 0272 23       		.byte	0x23
+ 489 0273 04       		.uleb128 0x4
+ 490 0274 10       		.uleb128 0x10
+ 491 0275 C9040000 		.4byte	.LASF57
+ 492 0279 05       		.byte	0x5
+ 493 027a 2001     		.2byte	0x120
+ 494 027c 0E       		.byte	0xe
+ 495 027d C8000000 		.4byte	0xc8
+ 496 0281 02       		.byte	0x2
+ 497 0282 23       		.byte	0x23
+ 498 0283 08       		.uleb128 0x8
+ 499 0284 10       		.uleb128 0x10
+ 500 0285 99050000 		.4byte	.LASF58
+ 501 0289 05       		.byte	0x5
+ 502 028a 2101     		.2byte	0x121
+ 503 028c 0E       		.byte	0xe
+ 504 028d BC000000 		.4byte	0xbc
+ 505 0291 02       		.byte	0x2
+ 506 0292 23       		.byte	0x23
+ 507 0293 0C       		.uleb128 0xc
+ 508 0294 10       		.uleb128 0x10
+ 509 0295 EA030000 		.4byte	.LASF59
+ 510 0299 05       		.byte	0x5
+ 511 029a 2201     		.2byte	0x122
+ 512 029c 0D       		.byte	0xd
+ 513 029d AB000000 		.4byte	0xab
+ 514 02a1 02       		.byte	0x2
+ 515 02a2 23       		.byte	0x23
+ 516 02a3 0E       		.uleb128 0xe
+ 517 02a4 10       		.uleb128 0x10
+ 518 02a5 0C030000 		.4byte	.LASF53
+ 519 02a9 05       		.byte	0x5
+ 520 02aa 2301     		.2byte	0x123
+ 521 02ac 0D       		.byte	0xd
+ 522 02ad AB000000 		.4byte	0xab
+ 523 02b1 02       		.byte	0x2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 13
+
+
+ 524 02b2 23       		.byte	0x23
+ 525 02b3 0F       		.uleb128 0xf
+ 526 02b4 00       		.byte	0
+ 527 02b5 0C       		.uleb128 0xc
+ 528 02b6 04       		.byte	0x4
+ 529 02b7 41020000 		.4byte	0x241
+ 530 02bb 11       		.uleb128 0x11
+ 531 02bc 77030000 		.4byte	.LASF55
+ 532 02c0 05       		.byte	0x5
+ 533 02c1 2501     		.2byte	0x125
+ 534 02c3 1A       		.byte	0x1a
+ 535 02c4 46020000 		.4byte	0x246
+ 536 02c8 05       		.uleb128 0x5
+ 537 02c9 BB020000 		.4byte	0x2bb
+ 538 02cd 12       		.uleb128 0x12
+ 539 02ce 01       		.byte	0x1
+ 540 02cf B0020000 		.4byte	.LASF72
+ 541 02d3 01       		.byte	0x1
+ 542 02d4 61       		.byte	0x61
+ 543 02d5 0B       		.byte	0xb
+ 544 02d6 01       		.byte	0x1
+ 545 02d7 E3010000 		.4byte	0x1e3
+ 546 02db 00000000 		.4byte	.LFB53
+ 547 02df 80000000 		.4byte	.LFE53
+ 548 02e3 00000000 		.4byte	.LLST0
+ 549 02e7 01       		.byte	0x1
+ 550 02e8 11040000 		.4byte	0x411
+ 551 02ec 13       		.uleb128 0x13
+ 552 02ed F1000000 		.4byte	.LASF60
+ 553 02f1 01       		.byte	0x1
+ 554 02f2 61       		.byte	0x61
+ 555 02f3 33       		.byte	0x33
+ 556 02f4 11040000 		.4byte	0x411
+ 557 02f8 2C000000 		.4byte	.LLST1
+ 558 02fc 20000000 		.4byte	.LVUS1
+ 559 0300 13       		.uleb128 0x13
+ 560 0301 27040000 		.4byte	.LASF61
+ 561 0305 01       		.byte	0x1
+ 562 0306 61       		.byte	0x61
+ 563 0307 41       		.byte	0x41
+ 564 0308 17040000 		.4byte	0x417
+ 565 030c 82000000 		.4byte	.LLST2
+ 566 0310 76000000 		.4byte	.LVUS2
+ 567 0314 13       		.uleb128 0x13
+ 568 0315 00000000 		.4byte	.LASF62
+ 569 0319 01       		.byte	0x1
+ 570 031a 61       		.byte	0x61
+ 571 031b 51       		.byte	0x51
+ 572 031c 1D040000 		.4byte	0x41d
+ 573 0320 D8000000 		.4byte	.LLST3
+ 574 0324 CC000000 		.4byte	.LVUS3
+ 575 0328 13       		.uleb128 0x13
+ 576 0329 B5050000 		.4byte	.LASF63
+ 577 032d 01       		.byte	0x1
+ 578 032e 61       		.byte	0x61
+ 579 032f 64       		.byte	0x64
+ 580 0330 23040000 		.4byte	0x423
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 14
+
+
+ 581 0334 2E010000 		.4byte	.LLST4
+ 582 0338 22010000 		.4byte	.LVUS4
+ 583 033c 14       		.uleb128 0x14
+ 584 033d 65727200 		.ascii	"err\000"
+ 585 0341 01       		.byte	0x1
+ 586 0342 63       		.byte	0x63
+ 587 0343 0F       		.byte	0xf
+ 588 0344 E3010000 		.4byte	0x1e3
+ 589 0348 84010000 		.4byte	.LLST5
+ 590 034c 78010000 		.4byte	.LVUS5
+ 591 0350 15       		.uleb128 0x15
+ 592 0351 98030000 		.4byte	.LASF73
+ 593 0355 39040000 		.4byte	0x439
+ 594 0359 01       		.byte	0x1
+ 595 035a 05       		.byte	0x5
+ 596 035b 03       		.byte	0x3
+ 597 035c 00000000 		.4byte	__func__.0
+ 598 0360 16       		.uleb128 0x16
+ 599 0361 1E000000 		.4byte	.LVL3
+ 600 0365 3E040000 		.4byte	0x43e
+ 601 0369 84030000 		.4byte	0x384
+ 602 036d 17       		.uleb128 0x17
+ 603 036e 01       		.byte	0x1
+ 604 036f 50       		.byte	0x50
+ 605 0370 02       		.byte	0x2
+ 606 0371 77       		.byte	0x77
+ 607 0372 00       		.sleb128 0
+ 608 0373 17       		.uleb128 0x17
+ 609 0374 01       		.byte	0x1
+ 610 0375 51       		.byte	0x51
+ 611 0376 01       		.byte	0x1
+ 612 0377 30       		.byte	0x30
+ 613 0378 17       		.uleb128 0x17
+ 614 0379 01       		.byte	0x1
+ 615 037a 52       		.byte	0x52
+ 616 037b 02       		.byte	0x2
+ 617 037c 75       		.byte	0x75
+ 618 037d 00       		.sleb128 0
+ 619 037e 17       		.uleb128 0x17
+ 620 037f 01       		.byte	0x1
+ 621 0380 53       		.byte	0x53
+ 622 0381 01       		.byte	0x1
+ 623 0382 30       		.byte	0x30
+ 624 0383 00       		.byte	0
+ 625 0384 18       		.uleb128 0x18
+ 626 0385 32000000 		.4byte	.LVL7
+ 627 0389 4D040000 		.4byte	0x44d
+ 628 038d 16       		.uleb128 0x16
+ 629 038e 42000000 		.4byte	.LVL8
+ 630 0392 3E040000 		.4byte	0x43e
+ 631 0396 AD030000 		.4byte	0x3ad
+ 632 039a 17       		.uleb128 0x17
+ 633 039b 01       		.byte	0x1
+ 634 039c 50       		.byte	0x50
+ 635 039d 02       		.byte	0x2
+ 636 039e 77       		.byte	0x77
+ 637 039f 00       		.sleb128 0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 15
+
+
+ 638 03a0 17       		.uleb128 0x17
+ 639 03a1 01       		.byte	0x1
+ 640 03a2 52       		.byte	0x52
+ 641 03a3 02       		.byte	0x2
+ 642 03a4 75       		.byte	0x75
+ 643 03a5 00       		.sleb128 0
+ 644 03a6 17       		.uleb128 0x17
+ 645 03a7 01       		.byte	0x1
+ 646 03a8 53       		.byte	0x53
+ 647 03a9 02       		.byte	0x2
+ 648 03aa 78       		.byte	0x78
+ 649 03ab 00       		.sleb128 0
+ 650 03ac 00       		.byte	0
+ 651 03ad 18       		.uleb128 0x18
+ 652 03ae 4E000000 		.4byte	.LVL10
+ 653 03b2 5B040000 		.4byte	0x45b
+ 654 03b6 16       		.uleb128 0x16
+ 655 03b7 5C000000 		.4byte	.LVL16
+ 656 03bb 69040000 		.4byte	0x469
+ 657 03bf E5030000 		.4byte	0x3e5
+ 658 03c3 17       		.uleb128 0x17
+ 659 03c4 01       		.byte	0x1
+ 660 03c5 50       		.byte	0x50
+ 661 03c6 05       		.byte	0x5
+ 662 03c7 03       		.byte	0x3
+ 663 03c8 08000000 		.4byte	.LC1
+ 664 03cc 17       		.uleb128 0x17
+ 665 03cd 01       		.byte	0x1
+ 666 03ce 51       		.byte	0x51
+ 667 03cf 02       		.byte	0x2
+ 668 03d0 08       		.byte	0x8
+ 669 03d1 64       		.byte	0x64
+ 670 03d2 17       		.uleb128 0x17
+ 671 03d3 01       		.byte	0x1
+ 672 03d4 52       		.byte	0x52
+ 673 03d5 05       		.byte	0x5
+ 674 03d6 03       		.byte	0x3
+ 675 03d7 00000000 		.4byte	.LANCHOR0
+ 676 03db 17       		.uleb128 0x17
+ 677 03dc 01       		.byte	0x1
+ 678 03dd 53       		.byte	0x53
+ 679 03de 05       		.byte	0x5
+ 680 03df 03       		.byte	0x3
+ 681 03e0 00000000 		.4byte	.LC0
+ 682 03e4 00       		.byte	0
+ 683 03e5 19       		.uleb128 0x19
+ 684 03e6 68000000 		.4byte	.LVL21
+ 685 03ea 69040000 		.4byte	0x469
+ 686 03ee 17       		.uleb128 0x17
+ 687 03ef 01       		.byte	0x1
+ 688 03f0 50       		.byte	0x50
+ 689 03f1 05       		.byte	0x5
+ 690 03f2 03       		.byte	0x3
+ 691 03f3 08000000 		.4byte	.LC1
+ 692 03f7 17       		.uleb128 0x17
+ 693 03f8 01       		.byte	0x1
+ 694 03f9 51       		.byte	0x51
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 16
+
+
+ 695 03fa 02       		.byte	0x2
+ 696 03fb 08       		.byte	0x8
+ 697 03fc 65       		.byte	0x65
+ 698 03fd 17       		.uleb128 0x17
+ 699 03fe 01       		.byte	0x1
+ 700 03ff 52       		.byte	0x52
+ 701 0400 05       		.byte	0x5
+ 702 0401 03       		.byte	0x3
+ 703 0402 00000000 		.4byte	.LANCHOR0
+ 704 0406 17       		.uleb128 0x17
+ 705 0407 01       		.byte	0x1
+ 706 0408 53       		.byte	0x53
+ 707 0409 05       		.byte	0x5
+ 708 040a 03       		.byte	0x3
+ 709 040b 30000000 		.4byte	.LC2
+ 710 040f 00       		.byte	0
+ 711 0410 00       		.byte	0
+ 712 0411 0C       		.uleb128 0xc
+ 713 0412 04       		.byte	0x4
+ 714 0413 C8020000 		.4byte	0x2c8
+ 715 0417 0C       		.uleb128 0xc
+ 716 0418 04       		.byte	0x4
+ 717 0419 D4000000 		.4byte	0xd4
+ 718 041d 0C       		.uleb128 0xc
+ 719 041e 04       		.byte	0x4
+ 720 041f 93000000 		.4byte	0x93
+ 721 0423 0C       		.uleb128 0xc
+ 722 0424 04       		.byte	0x4
+ 723 0425 BB020000 		.4byte	0x2bb
+ 724 0429 1A       		.uleb128 0x1a
+ 725 042a DD000000 		.4byte	0xdd
+ 726 042e 39040000 		.4byte	0x439
+ 727 0432 1B       		.uleb128 0x1b
+ 728 0433 8C000000 		.4byte	0x8c
+ 729 0437 16       		.byte	0x16
+ 730 0438 00       		.byte	0
+ 731 0439 05       		.uleb128 0x5
+ 732 043a 29040000 		.4byte	0x429
+ 733 043e 1C       		.uleb128 0x1c
+ 734 043f 01       		.byte	0x1
+ 735 0440 01       		.byte	0x1
+ 736 0441 0B050000 		.4byte	.LASF64
+ 737 0445 0B050000 		.4byte	.LASF64
+ 738 0449 05       		.byte	0x5
+ 739 044a A801     		.2byte	0x1a8
+ 740 044c 1C       		.byte	0x1c
+ 741 044d 1D       		.uleb128 0x1d
+ 742 044e 01       		.byte	0x1
+ 743 044f 01       		.byte	0x1
+ 744 0450 65000000 		.4byte	.LASF65
+ 745 0454 65000000 		.4byte	.LASF65
+ 746 0458 06       		.byte	0x6
+ 747 0459 6C       		.byte	0x6c
+ 748 045a 07       		.byte	0x7
+ 749 045b 1D       		.uleb128 0x1d
+ 750 045c 01       		.byte	0x1
+ 751 045d 01       		.byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 17
+
+
+ 752 045e 26010000 		.4byte	.LASF66
+ 753 0462 26010000 		.4byte	.LASF66
+ 754 0466 06       		.byte	0x6
+ 755 0467 5E       		.byte	0x5e
+ 756 0468 06       		.byte	0x6
+ 757 0469 1D       		.uleb128 0x1d
+ 758 046a 01       		.byte	0x1
+ 759 046b 01       		.byte	0x1
+ 760 046c 6B050000 		.4byte	.LASF67
+ 761 0470 6B050000 		.4byte	.LASF67
+ 762 0474 07       		.byte	0x7
+ 763 0475 29       		.byte	0x29
+ 764 0476 06       		.byte	0x6
+ 765 0477 00       		.byte	0
+ 766              		.section	.debug_abbrev,"",%progbits
+ 767              	.Ldebug_abbrev0:
+ 768 0000 01       		.uleb128 0x1
+ 769 0001 11       		.uleb128 0x11
+ 770 0002 01       		.byte	0x1
+ 771 0003 25       		.uleb128 0x25
+ 772 0004 0E       		.uleb128 0xe
+ 773 0005 13       		.uleb128 0x13
+ 774 0006 0B       		.uleb128 0xb
+ 775 0007 03       		.uleb128 0x3
+ 776 0008 0E       		.uleb128 0xe
+ 777 0009 1B       		.uleb128 0x1b
+ 778 000a 0E       		.uleb128 0xe
+ 779 000b 55       		.uleb128 0x55
+ 780 000c 06       		.uleb128 0x6
+ 781 000d 11       		.uleb128 0x11
+ 782 000e 01       		.uleb128 0x1
+ 783 000f 52       		.uleb128 0x52
+ 784 0010 01       		.uleb128 0x1
+ 785 0011 10       		.uleb128 0x10
+ 786 0012 06       		.uleb128 0x6
+ 787 0013 00       		.byte	0
+ 788 0014 00       		.byte	0
+ 789 0015 02       		.uleb128 0x2
+ 790 0016 24       		.uleb128 0x24
+ 791 0017 00       		.byte	0
+ 792 0018 0B       		.uleb128 0xb
+ 793 0019 0B       		.uleb128 0xb
+ 794 001a 3E       		.uleb128 0x3e
+ 795 001b 0B       		.uleb128 0xb
+ 796 001c 03       		.uleb128 0x3
+ 797 001d 0E       		.uleb128 0xe
+ 798 001e 00       		.byte	0
+ 799 001f 00       		.byte	0
+ 800 0020 03       		.uleb128 0x3
+ 801 0021 16       		.uleb128 0x16
+ 802 0022 00       		.byte	0
+ 803 0023 03       		.uleb128 0x3
+ 804 0024 0E       		.uleb128 0xe
+ 805 0025 3A       		.uleb128 0x3a
+ 806 0026 0B       		.uleb128 0xb
+ 807 0027 3B       		.uleb128 0x3b
+ 808 0028 0B       		.uleb128 0xb
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 18
+
+
+ 809 0029 39       		.uleb128 0x39
+ 810 002a 0B       		.uleb128 0xb
+ 811 002b 49       		.uleb128 0x49
+ 812 002c 13       		.uleb128 0x13
+ 813 002d 00       		.byte	0
+ 814 002e 00       		.byte	0
+ 815 002f 04       		.uleb128 0x4
+ 816 0030 24       		.uleb128 0x24
+ 817 0031 00       		.byte	0
+ 818 0032 0B       		.uleb128 0xb
+ 819 0033 0B       		.uleb128 0xb
+ 820 0034 3E       		.uleb128 0x3e
+ 821 0035 0B       		.uleb128 0xb
+ 822 0036 03       		.uleb128 0x3
+ 823 0037 08       		.uleb128 0x8
+ 824 0038 00       		.byte	0
+ 825 0039 00       		.byte	0
+ 826 003a 05       		.uleb128 0x5
+ 827 003b 26       		.uleb128 0x26
+ 828 003c 00       		.byte	0
+ 829 003d 49       		.uleb128 0x49
+ 830 003e 13       		.uleb128 0x13
+ 831 003f 00       		.byte	0
+ 832 0040 00       		.byte	0
+ 833 0041 06       		.uleb128 0x6
+ 834 0042 0F       		.uleb128 0xf
+ 835 0043 00       		.byte	0
+ 836 0044 0B       		.uleb128 0xb
+ 837 0045 0B       		.uleb128 0xb
+ 838 0046 00       		.byte	0
+ 839 0047 00       		.byte	0
+ 840 0048 07       		.uleb128 0x7
+ 841 0049 04       		.uleb128 0x4
+ 842 004a 01       		.byte	0x1
+ 843 004b 03       		.uleb128 0x3
+ 844 004c 0E       		.uleb128 0xe
+ 845 004d 3E       		.uleb128 0x3e
+ 846 004e 0B       		.uleb128 0xb
+ 847 004f 0B       		.uleb128 0xb
+ 848 0050 0B       		.uleb128 0xb
+ 849 0051 49       		.uleb128 0x49
+ 850 0052 13       		.uleb128 0x13
+ 851 0053 3A       		.uleb128 0x3a
+ 852 0054 0B       		.uleb128 0xb
+ 853 0055 3B       		.uleb128 0x3b
+ 854 0056 0B       		.uleb128 0xb
+ 855 0057 39       		.uleb128 0x39
+ 856 0058 0B       		.uleb128 0xb
+ 857 0059 01       		.uleb128 0x1
+ 858 005a 13       		.uleb128 0x13
+ 859 005b 00       		.byte	0
+ 860 005c 00       		.byte	0
+ 861 005d 08       		.uleb128 0x8
+ 862 005e 28       		.uleb128 0x28
+ 863 005f 00       		.byte	0
+ 864 0060 03       		.uleb128 0x3
+ 865 0061 0E       		.uleb128 0xe
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 19
+
+
+ 866 0062 1C       		.uleb128 0x1c
+ 867 0063 0B       		.uleb128 0xb
+ 868 0064 00       		.byte	0
+ 869 0065 00       		.byte	0
+ 870 0066 09       		.uleb128 0x9
+ 871 0067 28       		.uleb128 0x28
+ 872 0068 00       		.byte	0
+ 873 0069 03       		.uleb128 0x3
+ 874 006a 0E       		.uleb128 0xe
+ 875 006b 1C       		.uleb128 0x1c
+ 876 006c 05       		.uleb128 0x5
+ 877 006d 00       		.byte	0
+ 878 006e 00       		.byte	0
+ 879 006f 0A       		.uleb128 0xa
+ 880 0070 28       		.uleb128 0x28
+ 881 0071 00       		.byte	0
+ 882 0072 03       		.uleb128 0x3
+ 883 0073 0E       		.uleb128 0xe
+ 884 0074 1C       		.uleb128 0x1c
+ 885 0075 0D       		.uleb128 0xd
+ 886 0076 00       		.byte	0
+ 887 0077 00       		.byte	0
+ 888 0078 0B       		.uleb128 0xb
+ 889 0079 28       		.uleb128 0x28
+ 890 007a 00       		.byte	0
+ 891 007b 03       		.uleb128 0x3
+ 892 007c 0E       		.uleb128 0xe
+ 893 007d 1C       		.uleb128 0x1c
+ 894 007e 06       		.uleb128 0x6
+ 895 007f 00       		.byte	0
+ 896 0080 00       		.byte	0
+ 897 0081 0C       		.uleb128 0xc
+ 898 0082 0F       		.uleb128 0xf
+ 899 0083 00       		.byte	0
+ 900 0084 0B       		.uleb128 0xb
+ 901 0085 0B       		.uleb128 0xb
+ 902 0086 49       		.uleb128 0x49
+ 903 0087 13       		.uleb128 0x13
+ 904 0088 00       		.byte	0
+ 905 0089 00       		.byte	0
+ 906 008a 0D       		.uleb128 0xd
+ 907 008b 34       		.uleb128 0x34
+ 908 008c 00       		.byte	0
+ 909 008d 03       		.uleb128 0x3
+ 910 008e 0E       		.uleb128 0xe
+ 911 008f 3A       		.uleb128 0x3a
+ 912 0090 0B       		.uleb128 0xb
+ 913 0091 3B       		.uleb128 0x3b
+ 914 0092 0B       		.uleb128 0xb
+ 915 0093 39       		.uleb128 0x39
+ 916 0094 0B       		.uleb128 0xb
+ 917 0095 49       		.uleb128 0x49
+ 918 0096 13       		.uleb128 0x13
+ 919 0097 1C       		.uleb128 0x1c
+ 920 0098 06       		.uleb128 0x6
+ 921 0099 00       		.byte	0
+ 922 009a 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 20
+
+
+ 923 009b 0E       		.uleb128 0xe
+ 924 009c 13       		.uleb128 0x13
+ 925 009d 01       		.byte	0x1
+ 926 009e 03       		.uleb128 0x3
+ 927 009f 0E       		.uleb128 0xe
+ 928 00a0 0B       		.uleb128 0xb
+ 929 00a1 0B       		.uleb128 0xb
+ 930 00a2 3A       		.uleb128 0x3a
+ 931 00a3 0B       		.uleb128 0xb
+ 932 00a4 3B       		.uleb128 0x3b
+ 933 00a5 05       		.uleb128 0x5
+ 934 00a6 39       		.uleb128 0x39
+ 935 00a7 0B       		.uleb128 0xb
+ 936 00a8 01       		.uleb128 0x1
+ 937 00a9 13       		.uleb128 0x13
+ 938 00aa 00       		.byte	0
+ 939 00ab 00       		.byte	0
+ 940 00ac 0F       		.uleb128 0xf
+ 941 00ad 0D       		.uleb128 0xd
+ 942 00ae 00       		.byte	0
+ 943 00af 03       		.uleb128 0x3
+ 944 00b0 08       		.uleb128 0x8
+ 945 00b1 3A       		.uleb128 0x3a
+ 946 00b2 0B       		.uleb128 0xb
+ 947 00b3 3B       		.uleb128 0x3b
+ 948 00b4 05       		.uleb128 0x5
+ 949 00b5 39       		.uleb128 0x39
+ 950 00b6 0B       		.uleb128 0xb
+ 951 00b7 49       		.uleb128 0x49
+ 952 00b8 13       		.uleb128 0x13
+ 953 00b9 38       		.uleb128 0x38
+ 954 00ba 0A       		.uleb128 0xa
+ 955 00bb 00       		.byte	0
+ 956 00bc 00       		.byte	0
+ 957 00bd 10       		.uleb128 0x10
+ 958 00be 0D       		.uleb128 0xd
+ 959 00bf 00       		.byte	0
+ 960 00c0 03       		.uleb128 0x3
+ 961 00c1 0E       		.uleb128 0xe
+ 962 00c2 3A       		.uleb128 0x3a
+ 963 00c3 0B       		.uleb128 0xb
+ 964 00c4 3B       		.uleb128 0x3b
+ 965 00c5 05       		.uleb128 0x5
+ 966 00c6 39       		.uleb128 0x39
+ 967 00c7 0B       		.uleb128 0xb
+ 968 00c8 49       		.uleb128 0x49
+ 969 00c9 13       		.uleb128 0x13
+ 970 00ca 38       		.uleb128 0x38
+ 971 00cb 0A       		.uleb128 0xa
+ 972 00cc 00       		.byte	0
+ 973 00cd 00       		.byte	0
+ 974 00ce 11       		.uleb128 0x11
+ 975 00cf 16       		.uleb128 0x16
+ 976 00d0 00       		.byte	0
+ 977 00d1 03       		.uleb128 0x3
+ 978 00d2 0E       		.uleb128 0xe
+ 979 00d3 3A       		.uleb128 0x3a
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 21
+
+
+ 980 00d4 0B       		.uleb128 0xb
+ 981 00d5 3B       		.uleb128 0x3b
+ 982 00d6 05       		.uleb128 0x5
+ 983 00d7 39       		.uleb128 0x39
+ 984 00d8 0B       		.uleb128 0xb
+ 985 00d9 49       		.uleb128 0x49
+ 986 00da 13       		.uleb128 0x13
+ 987 00db 00       		.byte	0
+ 988 00dc 00       		.byte	0
+ 989 00dd 12       		.uleb128 0x12
+ 990 00de 2E       		.uleb128 0x2e
+ 991 00df 01       		.byte	0x1
+ 992 00e0 3F       		.uleb128 0x3f
+ 993 00e1 0C       		.uleb128 0xc
+ 994 00e2 03       		.uleb128 0x3
+ 995 00e3 0E       		.uleb128 0xe
+ 996 00e4 3A       		.uleb128 0x3a
+ 997 00e5 0B       		.uleb128 0xb
+ 998 00e6 3B       		.uleb128 0x3b
+ 999 00e7 0B       		.uleb128 0xb
+ 1000 00e8 39       		.uleb128 0x39
+ 1001 00e9 0B       		.uleb128 0xb
+ 1002 00ea 27       		.uleb128 0x27
+ 1003 00eb 0C       		.uleb128 0xc
+ 1004 00ec 49       		.uleb128 0x49
+ 1005 00ed 13       		.uleb128 0x13
+ 1006 00ee 11       		.uleb128 0x11
+ 1007 00ef 01       		.uleb128 0x1
+ 1008 00f0 12       		.uleb128 0x12
+ 1009 00f1 01       		.uleb128 0x1
+ 1010 00f2 40       		.uleb128 0x40
+ 1011 00f3 06       		.uleb128 0x6
+ 1012 00f4 9742     		.uleb128 0x2117
+ 1013 00f6 0C       		.uleb128 0xc
+ 1014 00f7 01       		.uleb128 0x1
+ 1015 00f8 13       		.uleb128 0x13
+ 1016 00f9 00       		.byte	0
+ 1017 00fa 00       		.byte	0
+ 1018 00fb 13       		.uleb128 0x13
+ 1019 00fc 05       		.uleb128 0x5
+ 1020 00fd 00       		.byte	0
+ 1021 00fe 03       		.uleb128 0x3
+ 1022 00ff 0E       		.uleb128 0xe
+ 1023 0100 3A       		.uleb128 0x3a
+ 1024 0101 0B       		.uleb128 0xb
+ 1025 0102 3B       		.uleb128 0x3b
+ 1026 0103 0B       		.uleb128 0xb
+ 1027 0104 39       		.uleb128 0x39
+ 1028 0105 0B       		.uleb128 0xb
+ 1029 0106 49       		.uleb128 0x49
+ 1030 0107 13       		.uleb128 0x13
+ 1031 0108 02       		.uleb128 0x2
+ 1032 0109 06       		.uleb128 0x6
+ 1033 010a B742     		.uleb128 0x2137
+ 1034 010c 06       		.uleb128 0x6
+ 1035 010d 00       		.byte	0
+ 1036 010e 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 22
+
+
+ 1037 010f 14       		.uleb128 0x14
+ 1038 0110 34       		.uleb128 0x34
+ 1039 0111 00       		.byte	0
+ 1040 0112 03       		.uleb128 0x3
+ 1041 0113 08       		.uleb128 0x8
+ 1042 0114 3A       		.uleb128 0x3a
+ 1043 0115 0B       		.uleb128 0xb
+ 1044 0116 3B       		.uleb128 0x3b
+ 1045 0117 0B       		.uleb128 0xb
+ 1046 0118 39       		.uleb128 0x39
+ 1047 0119 0B       		.uleb128 0xb
+ 1048 011a 49       		.uleb128 0x49
+ 1049 011b 13       		.uleb128 0x13
+ 1050 011c 02       		.uleb128 0x2
+ 1051 011d 06       		.uleb128 0x6
+ 1052 011e B742     		.uleb128 0x2137
+ 1053 0120 06       		.uleb128 0x6
+ 1054 0121 00       		.byte	0
+ 1055 0122 00       		.byte	0
+ 1056 0123 15       		.uleb128 0x15
+ 1057 0124 34       		.uleb128 0x34
+ 1058 0125 00       		.byte	0
+ 1059 0126 03       		.uleb128 0x3
+ 1060 0127 0E       		.uleb128 0xe
+ 1061 0128 49       		.uleb128 0x49
+ 1062 0129 13       		.uleb128 0x13
+ 1063 012a 34       		.uleb128 0x34
+ 1064 012b 0C       		.uleb128 0xc
+ 1065 012c 02       		.uleb128 0x2
+ 1066 012d 0A       		.uleb128 0xa
+ 1067 012e 00       		.byte	0
+ 1068 012f 00       		.byte	0
+ 1069 0130 16       		.uleb128 0x16
+ 1070 0131 898201   		.uleb128 0x4109
+ 1071 0134 01       		.byte	0x1
+ 1072 0135 11       		.uleb128 0x11
+ 1073 0136 01       		.uleb128 0x1
+ 1074 0137 31       		.uleb128 0x31
+ 1075 0138 13       		.uleb128 0x13
+ 1076 0139 01       		.uleb128 0x1
+ 1077 013a 13       		.uleb128 0x13
+ 1078 013b 00       		.byte	0
+ 1079 013c 00       		.byte	0
+ 1080 013d 17       		.uleb128 0x17
+ 1081 013e 8A8201   		.uleb128 0x410a
+ 1082 0141 00       		.byte	0
+ 1083 0142 02       		.uleb128 0x2
+ 1084 0143 0A       		.uleb128 0xa
+ 1085 0144 9142     		.uleb128 0x2111
+ 1086 0146 0A       		.uleb128 0xa
+ 1087 0147 00       		.byte	0
+ 1088 0148 00       		.byte	0
+ 1089 0149 18       		.uleb128 0x18
+ 1090 014a 898201   		.uleb128 0x4109
+ 1091 014d 00       		.byte	0
+ 1092 014e 11       		.uleb128 0x11
+ 1093 014f 01       		.uleb128 0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 23
+
+
+ 1094 0150 31       		.uleb128 0x31
+ 1095 0151 13       		.uleb128 0x13
+ 1096 0152 00       		.byte	0
+ 1097 0153 00       		.byte	0
+ 1098 0154 19       		.uleb128 0x19
+ 1099 0155 898201   		.uleb128 0x4109
+ 1100 0158 01       		.byte	0x1
+ 1101 0159 11       		.uleb128 0x11
+ 1102 015a 01       		.uleb128 0x1
+ 1103 015b 31       		.uleb128 0x31
+ 1104 015c 13       		.uleb128 0x13
+ 1105 015d 00       		.byte	0
+ 1106 015e 00       		.byte	0
+ 1107 015f 1A       		.uleb128 0x1a
+ 1108 0160 01       		.uleb128 0x1
+ 1109 0161 01       		.byte	0x1
+ 1110 0162 49       		.uleb128 0x49
+ 1111 0163 13       		.uleb128 0x13
+ 1112 0164 01       		.uleb128 0x1
+ 1113 0165 13       		.uleb128 0x13
+ 1114 0166 00       		.byte	0
+ 1115 0167 00       		.byte	0
+ 1116 0168 1B       		.uleb128 0x1b
+ 1117 0169 21       		.uleb128 0x21
+ 1118 016a 00       		.byte	0
+ 1119 016b 49       		.uleb128 0x49
+ 1120 016c 13       		.uleb128 0x13
+ 1121 016d 2F       		.uleb128 0x2f
+ 1122 016e 0B       		.uleb128 0xb
+ 1123 016f 00       		.byte	0
+ 1124 0170 00       		.byte	0
+ 1125 0171 1C       		.uleb128 0x1c
+ 1126 0172 2E       		.uleb128 0x2e
+ 1127 0173 00       		.byte	0
+ 1128 0174 3F       		.uleb128 0x3f
+ 1129 0175 0C       		.uleb128 0xc
+ 1130 0176 3C       		.uleb128 0x3c
+ 1131 0177 0C       		.uleb128 0xc
+ 1132 0178 8740     		.uleb128 0x2007
+ 1133 017a 0E       		.uleb128 0xe
+ 1134 017b 03       		.uleb128 0x3
+ 1135 017c 0E       		.uleb128 0xe
+ 1136 017d 3A       		.uleb128 0x3a
+ 1137 017e 0B       		.uleb128 0xb
+ 1138 017f 3B       		.uleb128 0x3b
+ 1139 0180 05       		.uleb128 0x5
+ 1140 0181 39       		.uleb128 0x39
+ 1141 0182 0B       		.uleb128 0xb
+ 1142 0183 00       		.byte	0
+ 1143 0184 00       		.byte	0
+ 1144 0185 1D       		.uleb128 0x1d
+ 1145 0186 2E       		.uleb128 0x2e
+ 1146 0187 00       		.byte	0
+ 1147 0188 3F       		.uleb128 0x3f
+ 1148 0189 0C       		.uleb128 0xc
+ 1149 018a 3C       		.uleb128 0x3c
+ 1150 018b 0C       		.uleb128 0xc
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 24
+
+
+ 1151 018c 8740     		.uleb128 0x2007
+ 1152 018e 0E       		.uleb128 0xe
+ 1153 018f 03       		.uleb128 0x3
+ 1154 0190 0E       		.uleb128 0xe
+ 1155 0191 3A       		.uleb128 0x3a
+ 1156 0192 0B       		.uleb128 0xb
+ 1157 0193 3B       		.uleb128 0x3b
+ 1158 0194 0B       		.uleb128 0xb
+ 1159 0195 39       		.uleb128 0x39
+ 1160 0196 0B       		.uleb128 0xb
+ 1161 0197 00       		.byte	0
+ 1162 0198 00       		.byte	0
+ 1163 0199 00       		.byte	0
+ 1164              		.section	.debug_loc,"",%progbits
+ 1165              	.Ldebug_loc0:
+ 1166              	.LLST0:
+ 1167 0000 00000000 		.4byte	.LFB53
+ 1168 0004 04000000 		.4byte	.LCFI0
+ 1169 0008 0200     		.2byte	0x2
+ 1170 000a 7D       		.byte	0x7d
+ 1171 000b 00       		.sleb128 0
+ 1172 000c 04000000 		.4byte	.LCFI0
+ 1173 0010 80000000 		.4byte	.LFE53
+ 1174 0014 0200     		.2byte	0x2
+ 1175 0016 7D       		.byte	0x7d
+ 1176 0017 18       		.sleb128 24
+ 1177 0018 00000000 		.4byte	0
+ 1178 001c 00000000 		.4byte	0
+ 1179              	.LVUS1:
+ 1180 0020 00       		.uleb128 0
+ 1181 0021 00       		.uleb128 .LVU13
+ 1182 0022 00       		.uleb128 .LVU13
+ 1183 0023 00       		.uleb128 .LVU31
+ 1184 0024 00       		.uleb128 .LVU31
+ 1185 0025 00       		.uleb128 .LVU34
+ 1186 0026 00       		.uleb128 .LVU34
+ 1187 0027 00       		.uleb128 .LVU36
+ 1188 0028 00       		.uleb128 .LVU36
+ 1189 0029 00       		.uleb128 .LVU39
+ 1190 002a 00       		.uleb128 .LVU39
+ 1191 002b 00       		.uleb128 0
+ 1192              	.LLST1:
+ 1193 002c 00000000 		.4byte	.LVL0
+ 1194 0030 1D000000 		.4byte	.LVL3-1
+ 1195 0034 0100     		.2byte	0x1
+ 1196 0036 50       		.byte	0x50
+ 1197 0037 1D000000 		.4byte	.LVL3-1
+ 1198 003b 50000000 		.4byte	.LVL11
+ 1199 003f 0100     		.2byte	0x1
+ 1200 0041 57       		.byte	0x57
+ 1201 0042 50000000 		.4byte	.LVL11
+ 1202 0046 56000000 		.4byte	.LVL14
+ 1203 004a 0100     		.2byte	0x1
+ 1204 004c 50       		.byte	0x50
+ 1205 004d 56000000 		.4byte	.LVL14
+ 1206 0051 5C000000 		.4byte	.LVL16
+ 1207 0055 0100     		.2byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 25
+
+
+ 1208 0057 57       		.byte	0x57
+ 1209 0058 5C000000 		.4byte	.LVL16
+ 1210 005c 62000000 		.4byte	.LVL19
+ 1211 0060 0100     		.2byte	0x1
+ 1212 0062 50       		.byte	0x50
+ 1213 0063 62000000 		.4byte	.LVL19
+ 1214 0067 80000000 		.4byte	.LFE53
+ 1215 006b 0100     		.2byte	0x1
+ 1216 006d 57       		.byte	0x57
+ 1217 006e 00000000 		.4byte	0
+ 1218 0072 00000000 		.4byte	0
+ 1219              	.LVUS2:
+ 1220 0076 00       		.uleb128 0
+ 1221 0077 00       		.uleb128 .LVU10
+ 1222 0078 00       		.uleb128 .LVU10
+ 1223 0079 00       		.uleb128 .LVU31
+ 1224 007a 00       		.uleb128 .LVU31
+ 1225 007b 00       		.uleb128 .LVU35
+ 1226 007c 00       		.uleb128 .LVU35
+ 1227 007d 00       		.uleb128 .LVU36
+ 1228 007e 00       		.uleb128 .LVU36
+ 1229 007f 00       		.uleb128 .LVU40
+ 1230 0080 00       		.uleb128 .LVU40
+ 1231 0081 00       		.uleb128 0
+ 1232              	.LLST2:
+ 1233 0082 00000000 		.4byte	.LVL0
+ 1234 0086 16000000 		.4byte	.LVL2
+ 1235 008a 0100     		.2byte	0x1
+ 1236 008c 51       		.byte	0x51
+ 1237 008d 16000000 		.4byte	.LVL2
+ 1238 0091 50000000 		.4byte	.LVL11
+ 1239 0095 0100     		.2byte	0x1
+ 1240 0097 56       		.byte	0x56
+ 1241 0098 50000000 		.4byte	.LVL11
+ 1242 009c 58000000 		.4byte	.LVL15
+ 1243 00a0 0100     		.2byte	0x1
+ 1244 00a2 51       		.byte	0x51
+ 1245 00a3 58000000 		.4byte	.LVL15
+ 1246 00a7 5C000000 		.4byte	.LVL16
+ 1247 00ab 0100     		.2byte	0x1
+ 1248 00ad 56       		.byte	0x56
+ 1249 00ae 5C000000 		.4byte	.LVL16
+ 1250 00b2 64000000 		.4byte	.LVL20
+ 1251 00b6 0100     		.2byte	0x1
+ 1252 00b8 51       		.byte	0x51
+ 1253 00b9 64000000 		.4byte	.LVL20
+ 1254 00bd 80000000 		.4byte	.LFE53
+ 1255 00c1 0100     		.2byte	0x1
+ 1256 00c3 56       		.byte	0x56
+ 1257 00c4 00000000 		.4byte	0
+ 1258 00c8 00000000 		.4byte	0
+ 1259              	.LVUS3:
+ 1260 00cc 00       		.uleb128 0
+ 1261 00cd 00       		.uleb128 .LVU13
+ 1262 00ce 00       		.uleb128 .LVU13
+ 1263 00cf 00       		.uleb128 .LVU31
+ 1264 00d0 00       		.uleb128 .LVU31
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 26
+
+
+ 1265 00d1 00       		.uleb128 .LVU33
+ 1266 00d2 00       		.uleb128 .LVU33
+ 1267 00d3 00       		.uleb128 .LVU36
+ 1268 00d4 00       		.uleb128 .LVU36
+ 1269 00d5 00       		.uleb128 .LVU38
+ 1270 00d6 00       		.uleb128 .LVU38
+ 1271 00d7 00       		.uleb128 0
+ 1272              	.LLST3:
+ 1273 00d8 00000000 		.4byte	.LVL0
+ 1274 00dc 1D000000 		.4byte	.LVL3-1
+ 1275 00e0 0100     		.2byte	0x1
+ 1276 00e2 52       		.byte	0x52
+ 1277 00e3 1D000000 		.4byte	.LVL3-1
+ 1278 00e7 50000000 		.4byte	.LVL11
+ 1279 00eb 0100     		.2byte	0x1
+ 1280 00ed 55       		.byte	0x55
+ 1281 00ee 50000000 		.4byte	.LVL11
+ 1282 00f2 54000000 		.4byte	.LVL13
+ 1283 00f6 0100     		.2byte	0x1
+ 1284 00f8 52       		.byte	0x52
+ 1285 00f9 54000000 		.4byte	.LVL13
+ 1286 00fd 5C000000 		.4byte	.LVL16
+ 1287 0101 0100     		.2byte	0x1
+ 1288 0103 55       		.byte	0x55
+ 1289 0104 5C000000 		.4byte	.LVL16
+ 1290 0108 60000000 		.4byte	.LVL18
+ 1291 010c 0100     		.2byte	0x1
+ 1292 010e 52       		.byte	0x52
+ 1293 010f 60000000 		.4byte	.LVL18
+ 1294 0113 80000000 		.4byte	.LFE53
+ 1295 0117 0100     		.2byte	0x1
+ 1296 0119 55       		.byte	0x55
+ 1297 011a 00000000 		.4byte	0
+ 1298 011e 00000000 		.4byte	0
+ 1299              	.LVUS4:
+ 1300 0122 00       		.uleb128 0
+ 1301 0123 00       		.uleb128 .LVU9
+ 1302 0124 00       		.uleb128 .LVU9
+ 1303 0125 00       		.uleb128 .LVU31
+ 1304 0126 00       		.uleb128 .LVU31
+ 1305 0127 00       		.uleb128 .LVU32
+ 1306 0128 00       		.uleb128 .LVU32
+ 1307 0129 00       		.uleb128 .LVU36
+ 1308 012a 00       		.uleb128 .LVU36
+ 1309 012b 00       		.uleb128 .LVU37
+ 1310 012c 00       		.uleb128 .LVU37
+ 1311 012d 00       		.uleb128 0
+ 1312              	.LLST4:
+ 1313 012e 00000000 		.4byte	.LVL0
+ 1314 0132 12000000 		.4byte	.LVL1
+ 1315 0136 0100     		.2byte	0x1
+ 1316 0138 53       		.byte	0x53
+ 1317 0139 12000000 		.4byte	.LVL1
+ 1318 013d 50000000 		.4byte	.LVL11
+ 1319 0141 0100     		.2byte	0x1
+ 1320 0143 58       		.byte	0x58
+ 1321 0144 50000000 		.4byte	.LVL11
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 27
+
+
+ 1322 0148 52000000 		.4byte	.LVL12
+ 1323 014c 0100     		.2byte	0x1
+ 1324 014e 53       		.byte	0x53
+ 1325 014f 52000000 		.4byte	.LVL12
+ 1326 0153 5C000000 		.4byte	.LVL16
+ 1327 0157 0100     		.2byte	0x1
+ 1328 0159 58       		.byte	0x58
+ 1329 015a 5C000000 		.4byte	.LVL16
+ 1330 015e 5E000000 		.4byte	.LVL17
+ 1331 0162 0100     		.2byte	0x1
+ 1332 0164 53       		.byte	0x53
+ 1333 0165 5E000000 		.4byte	.LVL17
+ 1334 0169 80000000 		.4byte	.LFE53
+ 1335 016d 0100     		.2byte	0x1
+ 1336 016f 58       		.byte	0x58
+ 1337 0170 00000000 		.4byte	0
+ 1338 0174 00000000 		.4byte	0
+ 1339              	.LVUS5:
+ 1340 0178 00       		.uleb128 .LVU13
+ 1341 0179 00       		.uleb128 .LVU15
+ 1342 017a 00       		.uleb128 .LVU16
+ 1343 017b 00       		.uleb128 .LVU17
+ 1344 017c 00       		.uleb128 .LVU17
+ 1345 017d 00       		.uleb128 .LVU25
+ 1346 017e 00       		.uleb128 .LVU25
+ 1347 017f 00       		.uleb128 .LVU28
+ 1348 0180 00       		.uleb128 .LVU28
+ 1349 0181 00       		.uleb128 .LVU31
+ 1350 0182 00       		.uleb128 .LVU41
+ 1351 0183 00       		.uleb128 .LVU42
+ 1352              	.LLST5:
+ 1353 0184 1E000000 		.4byte	.LVL3
+ 1354 0188 22000000 		.4byte	.LVL4
+ 1355 018c 0100     		.2byte	0x1
+ 1356 018e 50       		.byte	0x50
+ 1357 018f 28000000 		.4byte	.LVL5
+ 1358 0193 2A000000 		.4byte	.LVL6
+ 1359 0197 0100     		.2byte	0x1
+ 1360 0199 50       		.byte	0x50
+ 1361 019a 2A000000 		.4byte	.LVL6
+ 1362 019e 42000000 		.4byte	.LVL8
+ 1363 01a2 0100     		.2byte	0x1
+ 1364 01a4 54       		.byte	0x54
+ 1365 01a5 42000000 		.4byte	.LVL8
+ 1366 01a9 4A000000 		.4byte	.LVL9
+ 1367 01ad 0100     		.2byte	0x1
+ 1368 01af 50       		.byte	0x50
+ 1369 01b0 4A000000 		.4byte	.LVL9
+ 1370 01b4 50000000 		.4byte	.LVL11
+ 1371 01b8 0100     		.2byte	0x1
+ 1372 01ba 54       		.byte	0x54
+ 1373 01bb 68000000 		.4byte	.LVL21
+ 1374 01bf 6C000000 		.4byte	.LVL22
+ 1375 01c3 0100     		.2byte	0x1
+ 1376 01c5 54       		.byte	0x54
+ 1377 01c6 00000000 		.4byte	0
+ 1378 01ca 00000000 		.4byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 28
+
+
+ 1379              		.section	.debug_aranges,"",%progbits
+ 1380 0000 1C000000 		.4byte	0x1c
+ 1381 0004 0200     		.2byte	0x2
+ 1382 0006 00000000 		.4byte	.Ldebug_info0
+ 1383 000a 04       		.byte	0x4
+ 1384 000b 00       		.byte	0
+ 1385 000c 0000     		.2byte	0
+ 1386 000e 0000     		.2byte	0
+ 1387 0010 00000000 		.4byte	.LFB53
+ 1388 0014 80000000 		.4byte	.LFE53-.LFB53
+ 1389 0018 00000000 		.4byte	0
+ 1390 001c 00000000 		.4byte	0
+ 1391              		.section	.debug_ranges,"",%progbits
+ 1392              	.Ldebug_ranges0:
+ 1393 0000 00000000 		.4byte	.LFB53
+ 1394 0004 80000000 		.4byte	.LFE53
+ 1395 0008 00000000 		.4byte	0
+ 1396 000c 00000000 		.4byte	0
+ 1397              		.section	.debug_line,"",%progbits
+ 1398              	.Ldebug_line0:
+ 1399 0000 82020000 		.section	.debug_str,"MS",%progbits,1
+ 1399      0300CD01 
+ 1399      00000201 
+ 1399      FB0E0D00 
+ 1399      01010101 
+ 1400              	.LASF62:
+ 1401 0000 6275666C 		.ascii	"buflen\000"
+ 1401      656E00
+ 1402              	.LASF29:
+ 1403 0007 43626F72 		.ascii	"CborErrorIllegalSimpleType\000"
+ 1403      4572726F 
+ 1403      72496C6C 
+ 1403      6567616C 
+ 1403      53696D70 
+ 1404              	.LASF41:
+ 1405 0022 43626F72 		.ascii	"CborErrorMapKeysNotUnique\000"
+ 1405      4572726F 
+ 1405      724D6170 
+ 1405      4B657973 
+ 1405      4E6F7455 
+ 1406              	.LASF21:
+ 1407 003c 43626F72 		.ascii	"CborErrorAdvancePastEOF\000"
+ 1407      4572726F 
+ 1407      72416476 
+ 1407      616E6365 
+ 1407      50617374 
+ 1408              	.LASF2:
+ 1409 0054 73686F72 		.ascii	"short int\000"
+ 1409      7420696E 
+ 1409      7400
+ 1410              	.LASF12:
+ 1411 005e 73697A65 		.ascii	"size_t\000"
+ 1411      5F7400
+ 1412              	.LASF65:
+ 1413 0065 6D616C6C 		.ascii	"malloc\000"
+ 1413      6F6300
+ 1414              	.LASF23:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 29
+
+
+ 1415 006c 43626F72 		.ascii	"CborErrorGarbageAtEnd\000"
+ 1415      4572726F 
+ 1415      72476172 
+ 1415      62616765 
+ 1415      4174456E 
+ 1416              	.LASF28:
+ 1417 0082 43626F72 		.ascii	"CborErrorIllegalNumber\000"
+ 1417      4572726F 
+ 1417      72496C6C 
+ 1417      6567616C 
+ 1417      4E756D62 
+ 1418              	.LASF46:
+ 1419 0099 43626F72 		.ascii	"CborErrorUnsupportedType\000"
+ 1419      4572726F 
+ 1419      72556E73 
+ 1419      7570706F 
+ 1419      72746564 
+ 1420              	.LASF7:
+ 1421 00b2 5F5F7569 		.ascii	"__uint32_t\000"
+ 1421      6E743332 
+ 1421      5F7400
+ 1422              	.LASF19:
+ 1423 00bd 43626F72 		.ascii	"CborUnknownError\000"
+ 1423      556E6B6E 
+ 1423      6F776E45 
+ 1423      72726F72 
+ 1423      00
+ 1424              	.LASF4:
+ 1425 00ce 5F5F7569 		.ascii	"__uint16_t\000"
+ 1425      6E743136 
+ 1425      5F7400
+ 1426              	.LASF45:
+ 1427 00d9 43626F72 		.ascii	"CborErrorNestingTooDeep\000"
+ 1427      4572726F 
+ 1427      724E6573 
+ 1427      74696E67 
+ 1427      546F6F44 
+ 1428              	.LASF60:
+ 1429 00f1 76616C75 		.ascii	"value\000"
+ 1429      6500
+ 1430              	.LASF22:
+ 1431 00f7 43626F72 		.ascii	"CborErrorIO\000"
+ 1431      4572726F 
+ 1431      72494F00 
+ 1432              	.LASF56:
+ 1433 0103 70617273 		.ascii	"parser\000"
+ 1433      657200
+ 1434              	.LASF31:
+ 1435 010a 43626F72 		.ascii	"CborErrorUnknownTag\000"
+ 1435      4572726F 
+ 1435      72556E6B 
+ 1435      6E6F776E 
+ 1435      54616700 
+ 1436              	.LASF14:
+ 1437 011e 75696E74 		.ascii	"uint8_t\000"
+ 1437      385F7400 
+ 1438              	.LASF66:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 30
+
+
+ 1439 0126 66726565 		.ascii	"free\000"
+ 1439      00
+ 1440              	.LASF54:
+ 1441 012b 43626F72 		.ascii	"CborParser\000"
+ 1441      50617273 
+ 1441      657200
+ 1442              	.LASF50:
+ 1443 0136 43626F72 		.ascii	"CborErrorOutOfMemory\000"
+ 1443      4572726F 
+ 1443      724F7574 
+ 1443      4F664D65 
+ 1443      6D6F7279 
+ 1444              	.LASF42:
+ 1445 014b 43626F72 		.ascii	"CborErrorTooManyItems\000"
+ 1445      4572726F 
+ 1445      72546F6F 
+ 1445      4D616E79 
+ 1445      4974656D 
+ 1446              	.LASF32:
+ 1447 0161 43626F72 		.ascii	"CborErrorInappropriateTagForType\000"
+ 1447      4572726F 
+ 1447      72496E61 
+ 1447      7070726F 
+ 1447      70726961 
+ 1448              	.LASF9:
+ 1449 0182 6C6F6E67 		.ascii	"long long int\000"
+ 1449      206C6F6E 
+ 1449      6720696E 
+ 1449      7400
+ 1450              	.LASF68:
+ 1451 0190 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
+ 1451      43313720 
+ 1451      31302E33 
+ 1451      2E312032 
+ 1451      30323130 
+ 1452 01c3 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
+ 1452      696E7465 
+ 1452      72776F72 
+ 1452      6B202D6D 
+ 1452      6370753D 
+ 1453 01f6 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
+ 1453      202D6D66 
+ 1453      6C6F6174 
+ 1453      2D616269 
+ 1453      3D736F66 
+ 1454 0229 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
+ 1454      6174612D 
+ 1454      73656374 
+ 1454      696F6E73 
+ 1454      202D6666 
+ 1455              	.LASF6:
+ 1456 024e 6C6F6E67 		.ascii	"long int\000"
+ 1456      20696E74 
+ 1456      00
+ 1457              	.LASF71:
+ 1458 0257 43626F72 		.ascii	"CborIndefiniteLength\000"
+ 1458      496E6465 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 31
+
+
+ 1458      66696E69 
+ 1458      74654C65 
+ 1458      6E677468 
+ 1459              	.LASF26:
+ 1460 026c 43626F72 		.ascii	"CborErrorUnknownType\000"
+ 1460      4572726F 
+ 1460      72556E6B 
+ 1460      6E6F776E 
+ 1460      54797065 
+ 1461              	.LASF25:
+ 1462 0281 43626F72 		.ascii	"CborErrorUnexpectedBreak\000"
+ 1462      4572726F 
+ 1462      72556E65 
+ 1462      78706563 
+ 1462      74656442 
+ 1463              	.LASF35:
+ 1464 029a 43626F72 		.ascii	"CborErrorExcludedType\000"
+ 1464      4572726F 
+ 1464      72457863 
+ 1464      6C756465 
+ 1464      64547970 
+ 1465              	.LASF72:
+ 1466 02b0 5F63626F 		.ascii	"_cbor_value_dup_string\000"
+ 1466      725F7661 
+ 1466      6C75655F 
+ 1466      6475705F 
+ 1466      73747269 
+ 1467              	.LASF34:
+ 1468 02c7 43626F72 		.ascii	"CborErrorInvalidUtf8TextString\000"
+ 1468      4572726F 
+ 1468      72496E76 
+ 1468      616C6964 
+ 1468      55746638 
+ 1469              	.LASF13:
+ 1470 02e6 6C6F6E67 		.ascii	"long double\000"
+ 1470      20646F75 
+ 1470      626C6500 
+ 1471              	.LASF1:
+ 1472 02f2 756E7369 		.ascii	"unsigned char\000"
+ 1472      676E6564 
+ 1472      20636861 
+ 1472      7200
+ 1473              	.LASF0:
+ 1474 0300 7369676E 		.ascii	"signed char\000"
+ 1474      65642063 
+ 1474      68617200 
+ 1475              	.LASF53:
+ 1476 030c 666C6167 		.ascii	"flags\000"
+ 1476      7300
+ 1477              	.LASF10:
+ 1478 0312 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 1478      206C6F6E 
+ 1478      6720756E 
+ 1478      7369676E 
+ 1478      65642069 
+ 1479              	.LASF16:
+ 1480 0329 75696E74 		.ascii	"uint32_t\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 32
+
+
+ 1480      33325F74 
+ 1480      00
+ 1481              	.LASF11:
+ 1482 0332 756E7369 		.ascii	"unsigned int\000"
+ 1482      676E6564 
+ 1482      20696E74 
+ 1482      00
+ 1483              	.LASF15:
+ 1484 033f 75696E74 		.ascii	"uint16_t\000"
+ 1484      31365F74 
+ 1484      00
+ 1485              	.LASF39:
+ 1486 0348 43626F72 		.ascii	"CborErrorMapKeyNotString\000"
+ 1486      4572726F 
+ 1486      724D6170 
+ 1486      4B65794E 
+ 1486      6F745374 
+ 1487              	.LASF40:
+ 1488 0361 43626F72 		.ascii	"CborErrorMapNotSorted\000"
+ 1488      4572726F 
+ 1488      724D6170 
+ 1488      4E6F7453 
+ 1488      6F727465 
+ 1489              	.LASF55:
+ 1490 0377 43626F72 		.ascii	"CborValue\000"
+ 1490      56616C75 
+ 1490      6500
+ 1491              	.LASF20:
+ 1492 0381 43626F72 		.ascii	"CborErrorUnknownLength\000"
+ 1492      4572726F 
+ 1492      72556E6B 
+ 1492      6E6F776E 
+ 1492      4C656E67 
+ 1493              	.LASF73:
+ 1494 0398 5F5F6675 		.ascii	"__func__\000"
+ 1494      6E635F5F 
+ 1494      00
+ 1495              	.LASF5:
+ 1496 03a1 73686F72 		.ascii	"short unsigned int\000"
+ 1496      7420756E 
+ 1496      7369676E 
+ 1496      65642069 
+ 1496      6E7400
+ 1497              	.LASF24:
+ 1498 03b4 43626F72 		.ascii	"CborErrorUnexpectedEOF\000"
+ 1498      4572726F 
+ 1498      72556E65 
+ 1498      78706563 
+ 1498      74656445 
+ 1499              	.LASF38:
+ 1500 03cb 43626F72 		.ascii	"CborErrorOverlongEncoding\000"
+ 1500      4572726F 
+ 1500      724F7665 
+ 1500      726C6F6E 
+ 1500      67456E63 
+ 1501              	.LASF17:
+ 1502 03e5 63686172 		.ascii	"char\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 33
+
+
+ 1502      00
+ 1503              	.LASF59:
+ 1504 03ea 74797065 		.ascii	"type\000"
+ 1504      00
+ 1505              	.LASF70:
+ 1506 03ef 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\NFC-SPI\\Ukey-stm32l432k"
+ 1506      73657273 
+ 1506      5C797077 
+ 1506      616E5C44 
+ 1506      65736B74 
+ 1507 041d 622D6E66 		.ascii	"b-nfc-spi\000"
+ 1507      632D7370 
+ 1507      6900
+ 1508              	.LASF61:
+ 1509 0427 62756666 		.ascii	"buffer\000"
+ 1509      657200
+ 1510              	.LASF47:
+ 1511 042e 43626F72 		.ascii	"CborErrorJsonObjectKeyIsAggregate\000"
+ 1511      4572726F 
+ 1511      724A736F 
+ 1511      6E4F626A 
+ 1511      6563744B 
+ 1512              	.LASF43:
+ 1513 0450 43626F72 		.ascii	"CborErrorTooFewItems\000"
+ 1513      4572726F 
+ 1513      72546F6F 
+ 1513      46657749 
+ 1513      74656D73 
+ 1514              	.LASF8:
+ 1515 0465 6C6F6E67 		.ascii	"long unsigned int\000"
+ 1515      20756E73 
+ 1515      69676E65 
+ 1515      6420696E 
+ 1515      7400
+ 1516              	.LASF52:
+ 1517 0477 43626F72 		.ascii	"CborError\000"
+ 1517      4572726F 
+ 1517      7200
+ 1518              	.LASF27:
+ 1519 0481 43626F72 		.ascii	"CborErrorIllegalType\000"
+ 1519      4572726F 
+ 1519      72496C6C 
+ 1519      6567616C 
+ 1519      54797065 
+ 1520              	.LASF49:
+ 1521 0496 43626F72 		.ascii	"CborErrorJsonNotImplemented\000"
+ 1521      4572726F 
+ 1521      724A736F 
+ 1521      6E4E6F74 
+ 1521      496D706C 
+ 1522              	.LASF36:
+ 1523 04b2 43626F72 		.ascii	"CborErrorExcludedValue\000"
+ 1523      4572726F 
+ 1523      72457863 
+ 1523      6C756465 
+ 1523      6456616C 
+ 1524              	.LASF57:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 34
+
+
+ 1525 04c9 72656D61 		.ascii	"remaining\000"
+ 1525      696E696E 
+ 1525      6700
+ 1526              	.LASF33:
+ 1527 04d3 43626F72 		.ascii	"CborErrorDuplicateObjectKeys\000"
+ 1527      4572726F 
+ 1527      72447570 
+ 1527      6C696361 
+ 1527      74654F62 
+ 1528              	.LASF30:
+ 1529 04f0 43626F72 		.ascii	"CborErrorUnknownSimpleType\000"
+ 1529      4572726F 
+ 1529      72556E6B 
+ 1529      6E6F776E 
+ 1529      53696D70 
+ 1530              	.LASF64:
+ 1531 050b 5F63626F 		.ascii	"_cbor_value_copy_string\000"
+ 1531      725F7661 
+ 1531      6C75655F 
+ 1531      636F7079 
+ 1531      5F737472 
+ 1532              	.LASF18:
+ 1533 0523 43626F72 		.ascii	"CborNoError\000"
+ 1533      4E6F4572 
+ 1533      726F7200 
+ 1534              	.LASF51:
+ 1535 052f 43626F72 		.ascii	"CborErrorInternalError\000"
+ 1535      4572726F 
+ 1535      72496E74 
+ 1535      65726E61 
+ 1535      6C457272 
+ 1536              	.LASF69:
+ 1537 0546 74696E79 		.ascii	"tinycbor/src/cborparser_dup_string.c\000"
+ 1537      63626F72 
+ 1537      2F737263 
+ 1537      2F63626F 
+ 1537      72706172 
+ 1538              	.LASF67:
+ 1539 056b 5F5F6173 		.ascii	"__assert_func\000"
+ 1539      73657274 
+ 1539      5F66756E 
+ 1539      6300
+ 1540              	.LASF48:
+ 1541 0579 43626F72 		.ascii	"CborErrorJsonObjectKeyNotString\000"
+ 1541      4572726F 
+ 1541      724A736F 
+ 1541      6E4F626A 
+ 1541      6563744B 
+ 1542              	.LASF58:
+ 1543 0599 65787472 		.ascii	"extra\000"
+ 1543      6100
+ 1544              	.LASF44:
+ 1545 059f 43626F72 		.ascii	"CborErrorDataTooLarge\000"
+ 1545      4572726F 
+ 1545      72446174 
+ 1545      61546F6F 
+ 1545      4C617267 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 35
+
+
+ 1546              	.LASF63:
+ 1547 05b5 6E657874 		.ascii	"next\000"
+ 1547      00
+ 1548              	.LASF3:
+ 1549 05ba 5F5F7569 		.ascii	"__uint8_t\000"
+ 1549      6E74385F 
+ 1549      7400
+ 1550              	.LASF37:
+ 1551 05c4 43626F72 		.ascii	"CborErrorImproperValue\000"
+ 1551      4572726F 
+ 1551      72496D70 
+ 1551      726F7065 
+ 1551      7256616C 
+ 1552              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s 			page 36
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 cborparser_dup_string.c
+C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s:18     .rodata._cbor_value_dup_string.str1.4:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s:28     .text._cbor_value_dup_string:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s:35     .text._cbor_value_dup_string:00000000 _cbor_value_dup_string
+C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s:168    .text._cbor_value_dup_string:00000070 $d
+C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s:176    .rodata.__func__.0:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\ccc1TevV.s:180    .rodata.__func__.0:00000000 __func__.0
+
+UNDEFINED SYMBOLS
+_cbor_value_copy_string
+malloc
+free
+__assert_func

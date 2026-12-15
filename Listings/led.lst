@@ -1,0 +1,3042 @@
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 2
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"led.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.led_rgb,"ax",%progbits
+  18              		.align	1
+  19              		.p2align 2,,3
+  20              		.global	led_rgb
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.type	led_rgb, %function
+  25              	led_rgb:
+  26              	.LVL0:
+  27              	.LFB146:
+  28              		.file 1 "stm32l432/user/led.c"
+   1:stm32l432/user/led.c **** #include <stdint.h>
+   2:stm32l432/user/led.c **** #include "stm32l4xx_ll_gpio.h"
+   3:stm32l432/user/led.c **** #include "led.h"
+   4:stm32l432/user/led.c **** 
+   5:stm32l432/user/led.c **** void led_rgb(uint8_t hex)
+   6:stm32l432/user/led.c **** {
+  29              		.loc 1 6 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+   7:stm32l432/user/led.c **** 	LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_10,LL_GPIO_MODE_OUTPUT);
+  33              		.loc 1 7 2 view .LVU1
+  34              	.LBB24:
+  35              	.LBI24:
+  36              		.file 2 "./stm32l432/lib/stm32l4xx_ll_gpio.h"
+   1:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+   2:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   ******************************************************************************
+   3:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @file    stm32l4xx_ll_gpio.h
+   4:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @author  MCD Application Team
+   5:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief   Header file of GPIO LL module.
+   6:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   ******************************************************************************
+   7:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @attention
+   8:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *
+   9:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * <h2><center>&copy; COPYRIGHT(c) 2017 STMicroelectronics</center></h2>
+  10:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *
+  11:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * Redistribution and use in source and binary forms, with or without modification,
+  12:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * are permitted provided that the following conditions are met:
+  13:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *   1. Redistributions of source code must retain the above copyright notice,
+  14:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *      this list of conditions and the following disclaimer.
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 2
+
+
+  15:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *   2. Redistributions in binary form must reproduce the above copyright notice,
+  16:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *      this list of conditions and the following disclaimer in the documentation
+  17:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *      and/or other materials provided with the distribution.
+  18:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *   3. Neither the name of STMicroelectronics nor the names of its contributors
+  19:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *      may be used to endorse or promote products derived from this software
+  20:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *      without specific prior written permission.
+  21:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *
+  22:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  23:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  24:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+  25:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+  26:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+  27:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+  28:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+  29:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+  30:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  31:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  32:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *
+  33:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   ******************************************************************************
+  34:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+  35:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+  36:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /* Define to prevent recursive inclusion -------------------------------------*/
+  37:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #ifndef __STM32L4xx_LL_GPIO_H
+  38:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define __STM32L4xx_LL_GPIO_H
+  39:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+  40:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #ifdef __cplusplus
+  41:./stm32l432/lib/stm32l4xx_ll_gpio.h **** extern "C" {
+  42:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #endif
+  43:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+  44:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /* Includes ------------------------------------------------------------------*/
+  45:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #include "stm32l4xx.h"
+  46:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+  47:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /** @addtogroup STM32L4xx_LL_Driver
+  48:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @{
+  49:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+  50:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+  51:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #if defined (GPIOA) || defined (GPIOB) || defined (GPIOC) || defined (GPIOD) || defined (GPIOE) || 
+  52:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+  53:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /** @defgroup GPIO_LL GPIO
+  54:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @{
+  55:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+  56:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /** MISRA C:2012 deviation rule has been granted for following rules:
+  57:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * Rule-18.1_d - Medium: Array pointer `GPIOx' is accessed with index [..,..]
+  58:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * which may be out of array bounds [..,UNKNOWN] in following APIs:
+  59:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * LL_GPIO_GetAFPin_0_7
+  60:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * LL_GPIO_SetAFPin_0_7
+  61:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * LL_GPIO_SetAFPin_8_15
+  62:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * LL_GPIO_GetAFPin_8_15
+  63:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+  64:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+  65:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /* Private types -------------------------------------------------------------*/
+  66:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /* Private variables ---------------------------------------------------------*/
+  67:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /* Private constants ---------------------------------------------------------*/
+  68:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /* Private macros ------------------------------------------------------------*/
+  69:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #if defined(USE_FULL_LL_DRIVER)
+  70:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /** @defgroup GPIO_LL_Private_Macros GPIO Private Macros
+  71:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @{
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 3
+
+
+  72:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+  73:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+  74:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+  75:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @}
+  76:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+  77:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #endif /*USE_FULL_LL_DRIVER*/
+  78:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+  79:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /* Exported types ------------------------------------------------------------*/
+  80:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #if defined(USE_FULL_LL_DRIVER)
+  81:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /** @defgroup GPIO_LL_ES_INIT GPIO Exported Init structures
+  82:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @{
+  83:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+  84:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+  85:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+  86:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief LL GPIO Init Structure definition
+  87:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+  88:./stm32l432/lib/stm32l4xx_ll_gpio.h **** typedef struct
+  89:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+  90:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   uint32_t Pin;          /*!< Specifies the GPIO pins to be configured.
+  91:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                               This parameter can be any value of @ref GPIO_LL_EC_PIN */
+  92:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+  93:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   uint32_t Mode;         /*!< Specifies the operating mode for the selected pins.
+  94:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                               This parameter can be a value of @ref GPIO_LL_EC_MODE.
+  95:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+  96:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                               GPIO HW configuration can be modified afterwards using unitary functi
+  97:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+  98:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   uint32_t Speed;        /*!< Specifies the speed for the selected pins.
+  99:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                               This parameter can be a value of @ref GPIO_LL_EC_SPEED.
+ 100:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 101:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                               GPIO HW configuration can be modified afterwards using unitary functi
+ 102:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 103:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   uint32_t OutputType;   /*!< Specifies the operating output type for the selected pins.
+ 104:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                               This parameter can be a value of @ref GPIO_LL_EC_OUTPUT.
+ 105:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 106:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                               GPIO HW configuration can be modified afterwards using unitary functi
+ 107:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 108:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   uint32_t Pull;         /*!< Specifies the operating Pull-up/Pull down for the selected pins.
+ 109:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                               This parameter can be a value of @ref GPIO_LL_EC_PULL.
+ 110:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 111:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                               GPIO HW configuration can be modified afterwards using unitary functi
+ 112:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 113:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   uint32_t Alternate;    /*!< Specifies the Peripheral to be connected to the selected pins.
+ 114:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                               This parameter can be a value of @ref GPIO_LL_EC_AF.
+ 115:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 116:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                               GPIO HW configuration can be modified afterwards using unitary functi
+ 117:./stm32l432/lib/stm32l4xx_ll_gpio.h **** } LL_GPIO_InitTypeDef;
+ 118:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 119:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 120:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @}
+ 121:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 122:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #endif /* USE_FULL_LL_DRIVER */
+ 123:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 124:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /* Exported constants --------------------------------------------------------*/
+ 125:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /** @defgroup GPIO_LL_Exported_Constants GPIO Exported Constants
+ 126:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @{
+ 127:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 128:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 4
+
+
+ 129:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /** @defgroup GPIO_LL_EC_PIN PIN
+ 130:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @{
+ 131:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 132:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PIN_0                      GPIO_BSRR_BS0 /*!< Select pin 0 */
+ 133:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PIN_1                      GPIO_BSRR_BS1 /*!< Select pin 1 */
+ 134:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PIN_2                      GPIO_BSRR_BS2 /*!< Select pin 2 */
+ 135:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PIN_3                      GPIO_BSRR_BS3 /*!< Select pin 3 */
+ 136:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PIN_4                      GPIO_BSRR_BS4 /*!< Select pin 4 */
+ 137:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PIN_5                      GPIO_BSRR_BS5 /*!< Select pin 5 */
+ 138:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PIN_6                      GPIO_BSRR_BS6 /*!< Select pin 6 */
+ 139:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PIN_7                      GPIO_BSRR_BS7 /*!< Select pin 7 */
+ 140:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PIN_8                      GPIO_BSRR_BS8 /*!< Select pin 8 */
+ 141:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PIN_9                      GPIO_BSRR_BS9 /*!< Select pin 9 */
+ 142:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PIN_10                     GPIO_BSRR_BS10 /*!< Select pin 10 */
+ 143:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PIN_11                     GPIO_BSRR_BS11 /*!< Select pin 11 */
+ 144:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PIN_12                     GPIO_BSRR_BS12 /*!< Select pin 12 */
+ 145:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PIN_13                     GPIO_BSRR_BS13 /*!< Select pin 13 */
+ 146:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PIN_14                     GPIO_BSRR_BS14 /*!< Select pin 14 */
+ 147:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PIN_15                     GPIO_BSRR_BS15 /*!< Select pin 15 */
+ 148:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PIN_ALL                    (GPIO_BSRR_BS0 | GPIO_BSRR_BS1  | GPIO_BSRR_BS2  | \
+ 149:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                                            GPIO_BSRR_BS3  | GPIO_BSRR_BS4  | GPIO_BSRR_BS5  | \
+ 150:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                                            GPIO_BSRR_BS6  | GPIO_BSRR_BS7  | GPIO_BSRR_BS8  | \
+ 151:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                                            GPIO_BSRR_BS9  | GPIO_BSRR_BS10 | GPIO_BSRR_BS11 | \
+ 152:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                                            GPIO_BSRR_BS12 | GPIO_BSRR_BS13 | GPIO_BSRR_BS14 | \
+ 153:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                                            GPIO_BSRR_BS15) /*!< Select all pins */
+ 154:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 155:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @}
+ 156:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 157:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 158:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /** @defgroup GPIO_LL_EC_MODE Mode
+ 159:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @{
+ 160:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 161:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_MODE_INPUT                 (0x00000000U) /*!< Select input mode */
+ 162:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_MODE_OUTPUT                GPIO_MODER_MODE0_0  /*!< Select output mode */
+ 163:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_MODE_ALTERNATE             GPIO_MODER_MODE0_1  /*!< Select alternate function mode 
+ 164:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_MODE_ANALOG                GPIO_MODER_MODE0    /*!< Select analog mode */
+ 165:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 166:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @}
+ 167:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 168:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 169:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /** @defgroup GPIO_LL_EC_OUTPUT Output Type
+ 170:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @{
+ 171:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 172:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_OUTPUT_PUSHPULL            (0x00000000U) /*!< Select push-pull as output type */
+ 173:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_OUTPUT_OPENDRAIN           GPIO_OTYPER_OT0 /*!< Select open-drain as output type */
+ 174:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 175:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @}
+ 176:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 177:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 178:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /** @defgroup GPIO_LL_EC_SPEED Output Speed
+ 179:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @{
+ 180:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 181:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_SPEED_FREQ_LOW             (0x00000000U) /*!< Select I/O low output speed    */
+ 182:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_SPEED_FREQ_MEDIUM          GPIO_OSPEEDR_OSPEED0_0 /*!< Select I/O medium output spe
+ 183:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_SPEED_FREQ_HIGH            GPIO_OSPEEDR_OSPEED0_1 /*!< Select I/O fast output speed
+ 184:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_SPEED_FREQ_VERY_HIGH       GPIO_OSPEEDR_OSPEED0   /*!< Select I/O high output speed
+ 185:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 5
+
+
+ 186:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @}
+ 187:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 188:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_SPEED_LOW                  LL_GPIO_SPEED_FREQ_LOW
+ 189:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_SPEED_MEDIUM               LL_GPIO_SPEED_FREQ_MEDIUM
+ 190:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_SPEED_FAST                 LL_GPIO_SPEED_FREQ_HIGH
+ 191:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_SPEED_HIGH                 LL_GPIO_SPEED_FREQ_VERY_HIGH
+ 192:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 193:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /** @defgroup GPIO_LL_EC_PULL Pull Up Pull Down
+ 194:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @{
+ 195:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 196:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PULL_NO                    (0x00000000U) /*!< Select I/O no pull */
+ 197:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PULL_UP                    GPIO_PUPDR_PUPD0_0 /*!< Select I/O pull up */
+ 198:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_PULL_DOWN                  GPIO_PUPDR_PUPD0_1 /*!< Select I/O pull down */
+ 199:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 200:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @}
+ 201:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 202:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 203:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /** @defgroup GPIO_LL_EC_AF Alternate Function
+ 204:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @{
+ 205:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 206:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_AF_0                       (0x0000000U) /*!< Select alternate function 0 */
+ 207:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_AF_1                       (0x0000001U) /*!< Select alternate function 1 */
+ 208:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_AF_2                       (0x0000002U) /*!< Select alternate function 2 */
+ 209:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_AF_3                       (0x0000003U) /*!< Select alternate function 3 */
+ 210:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_AF_4                       (0x0000004U) /*!< Select alternate function 4 */
+ 211:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_AF_5                       (0x0000005U) /*!< Select alternate function 5 */
+ 212:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_AF_6                       (0x0000006U) /*!< Select alternate function 6 */
+ 213:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_AF_7                       (0x0000007U) /*!< Select alternate function 7 */
+ 214:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_AF_8                       (0x0000008U) /*!< Select alternate function 8 */
+ 215:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_AF_9                       (0x0000009U) /*!< Select alternate function 9 */
+ 216:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_AF_10                      (0x000000AU) /*!< Select alternate function 10 */
+ 217:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_AF_11                      (0x000000BU) /*!< Select alternate function 11 */
+ 218:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_AF_12                      (0x000000CU) /*!< Select alternate function 12 */
+ 219:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_AF_13                      (0x000000DU) /*!< Select alternate function 13 */
+ 220:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_AF_14                      (0x000000EU) /*!< Select alternate function 14 */
+ 221:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_AF_15                      (0x000000FU) /*!< Select alternate function 15 */
+ 222:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 223:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @}
+ 224:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 225:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 226:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 227:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @}
+ 228:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 229:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 230:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /* Exported macro ------------------------------------------------------------*/
+ 231:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /** @defgroup GPIO_LL_Exported_Macros GPIO Exported Macros
+ 232:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @{
+ 233:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 234:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 235:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /** @defgroup GPIO_LL_EM_WRITE_READ Common Write and read registers Macros
+ 236:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @{
+ 237:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 238:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 239:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 240:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Write a value in GPIO register
+ 241:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  __INSTANCE__ GPIO Instance
+ 242:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  __REG__ Register to be written
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 6
+
+
+ 243:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  __VALUE__ Value to be written in the register
+ 244:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval None
+ 245:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 246:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_WriteReg(__INSTANCE__, __REG__, __VALUE__) WRITE_REG(__INSTANCE__->__REG__, (__VALU
+ 247:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 248:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 249:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Read a value in GPIO register
+ 250:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  __INSTANCE__ GPIO Instance
+ 251:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  __REG__ Register to be read
+ 252:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval Register value
+ 253:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 254:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #define LL_GPIO_ReadReg(__INSTANCE__, __REG__) READ_REG(__INSTANCE__->__REG__)
+ 255:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 256:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @}
+ 257:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 258:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 259:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 260:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @}
+ 261:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 262:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 263:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /* Exported functions --------------------------------------------------------*/
+ 264:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /** @defgroup GPIO_LL_Exported_Functions GPIO Exported Functions
+ 265:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @{
+ 266:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 267:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 268:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /** @defgroup GPIO_LL_EF_Port_Configuration Port Configuration
+ 269:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @{
+ 270:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 271:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 272:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 273:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Configure gpio mode for a dedicated pin on dedicated port.
+ 274:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   I/O mode can be Input mode, General purpose output, Alternate function mode or Analog.
+ 275:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   Warning: only one pin can be passed as parameter.
+ 276:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll MODER        MODEy         LL_GPIO_SetPinMode
+ 277:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 278:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  Pin This parameter can be one of the following values:
+ 279:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ 280:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ 281:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 282:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 283:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 284:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ 285:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 286:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 287:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 288:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ 289:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 290:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ 291:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ 292:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 293:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 294:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 295:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  Mode This parameter can be one of the following values:
+ 296:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_MODE_INPUT
+ 297:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_MODE_OUTPUT
+ 298:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_MODE_ALTERNATE
+ 299:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_MODE_ANALOG
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 7
+
+
+ 300:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval None
+ 301:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 302:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE void LL_GPIO_SetPinMode(GPIO_TypeDef *GPIOx, uint32_t Pin, uint32_t Mode)
+  37              		.loc 2 302 22 view .LVU2
+  38              	.LBB25:
+ 303:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 304:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   MODIFY_REG(GPIOx->MODER, (GPIO_MODER_MODE0 << (POSITION_VAL(Pin) * 2U)), (Mode << (POSITION_VAL(P
+  39              		.loc 2 304 3 view .LVU3
+  40 0000 4FF0904C 		mov	ip, #1207959552
+  41              	.LBE25:
+  42              	.LBE24:
+   6:stm32l432/user/led.c **** 	LL_GPIO_SetPinMode(GPIOA,LL_GPIO_PIN_10,LL_GPIO_MODE_OUTPUT);
+  43              		.loc 1 6 1 is_stmt 0 view .LVU4
+  44 0004 10B5     		push	{r4, lr}
+  45              	.LCFI0:
+  46              		.cfi_def_cfa_offset 8
+  47              		.cfi_offset 4, -8
+  48              		.cfi_offset 14, -4
+  49              	.LBB31:
+  50              	.LBB30:
+  51              		.loc 2 304 3 view .LVU5
+  52 0006 DCF80030 		ldr	r3, [ip]
+  53              	.LVL1:
+  54              	.LBB26:
+  55              	.LBI26:
+  56              		.file 3 "./stm32l432/lib/cmsis/cmsis_gcc.h"
+   1:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**************************************************************************//**
+   2:./stm32l432/lib/cmsis/cmsis_gcc.h ****  * @file     cmsis_gcc.h
+   3:./stm32l432/lib/cmsis/cmsis_gcc.h ****  * @brief    CMSIS Cortex-M Core Function/Instruction Header File
+   4:./stm32l432/lib/cmsis/cmsis_gcc.h ****  * @version  V4.30
+   5:./stm32l432/lib/cmsis/cmsis_gcc.h ****  * @date     20. October 2015
+   6:./stm32l432/lib/cmsis/cmsis_gcc.h ****  ******************************************************************************/
+   7:./stm32l432/lib/cmsis/cmsis_gcc.h **** /* Copyright (c) 2009 - 2015 ARM LIMITED
+   8:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+   9:./stm32l432/lib/cmsis/cmsis_gcc.h ****    All rights reserved.
+  10:./stm32l432/lib/cmsis/cmsis_gcc.h ****    Redistribution and use in source and binary forms, with or without
+  11:./stm32l432/lib/cmsis/cmsis_gcc.h ****    modification, are permitted provided that the following conditions are met:
+  12:./stm32l432/lib/cmsis/cmsis_gcc.h ****    - Redistributions of source code must retain the above copyright
+  13:./stm32l432/lib/cmsis/cmsis_gcc.h ****      notice, this list of conditions and the following disclaimer.
+  14:./stm32l432/lib/cmsis/cmsis_gcc.h ****    - Redistributions in binary form must reproduce the above copyright
+  15:./stm32l432/lib/cmsis/cmsis_gcc.h ****      notice, this list of conditions and the following disclaimer in the
+  16:./stm32l432/lib/cmsis/cmsis_gcc.h ****      documentation and/or other materials provided with the distribution.
+  17:./stm32l432/lib/cmsis/cmsis_gcc.h ****    - Neither the name of ARM nor the names of its contributors may be used
+  18:./stm32l432/lib/cmsis/cmsis_gcc.h ****      to endorse or promote products derived from this software without
+  19:./stm32l432/lib/cmsis/cmsis_gcc.h ****      specific prior written permission.
+  20:./stm32l432/lib/cmsis/cmsis_gcc.h ****    *
+  21:./stm32l432/lib/cmsis/cmsis_gcc.h ****    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  22:./stm32l432/lib/cmsis/cmsis_gcc.h ****    AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  23:./stm32l432/lib/cmsis/cmsis_gcc.h ****    IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+  24:./stm32l432/lib/cmsis/cmsis_gcc.h ****    ARE DISCLAIMED. IN NO EVENT SHALL COPYRIGHT HOLDERS AND CONTRIBUTORS BE
+  25:./stm32l432/lib/cmsis/cmsis_gcc.h ****    LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+  26:./stm32l432/lib/cmsis/cmsis_gcc.h ****    CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+  27:./stm32l432/lib/cmsis/cmsis_gcc.h ****    SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+  28:./stm32l432/lib/cmsis/cmsis_gcc.h ****    INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+  29:./stm32l432/lib/cmsis/cmsis_gcc.h ****    CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+  30:./stm32l432/lib/cmsis/cmsis_gcc.h ****    ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+  31:./stm32l432/lib/cmsis/cmsis_gcc.h ****    POSSIBILITY OF SUCH DAMAGE.
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 8
+
+
+  32:./stm32l432/lib/cmsis/cmsis_gcc.h ****    ---------------------------------------------------------------------------*/
+  33:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+  34:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+  35:./stm32l432/lib/cmsis/cmsis_gcc.h **** #ifndef __CMSIS_GCC_H
+  36:./stm32l432/lib/cmsis/cmsis_gcc.h **** #define __CMSIS_GCC_H
+  37:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+  38:./stm32l432/lib/cmsis/cmsis_gcc.h **** /* ignore some GCC warnings */
+  39:./stm32l432/lib/cmsis/cmsis_gcc.h **** #if defined ( __GNUC__ )
+  40:./stm32l432/lib/cmsis/cmsis_gcc.h **** #pragma GCC diagnostic push
+  41:./stm32l432/lib/cmsis/cmsis_gcc.h **** #pragma GCC diagnostic ignored "-Wsign-conversion"
+  42:./stm32l432/lib/cmsis/cmsis_gcc.h **** #pragma GCC diagnostic ignored "-Wconversion"
+  43:./stm32l432/lib/cmsis/cmsis_gcc.h **** #pragma GCC diagnostic ignored "-Wunused-parameter"
+  44:./stm32l432/lib/cmsis/cmsis_gcc.h **** #endif
+  45:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+  46:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+  47:./stm32l432/lib/cmsis/cmsis_gcc.h **** /* ###########################  Core Function Access  ########################### */
+  48:./stm32l432/lib/cmsis/cmsis_gcc.h **** /** \ingroup  CMSIS_Core_FunctionInterface
+  49:./stm32l432/lib/cmsis/cmsis_gcc.h ****     \defgroup CMSIS_Core_RegAccFunctions CMSIS Core Register Access Functions
+  50:./stm32l432/lib/cmsis/cmsis_gcc.h ****   @{
+  51:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+  52:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+  53:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+  54:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Enable IRQ Interrupts
+  55:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Enables IRQ interrupts by clearing the I-bit in the CPSR.
+  56:./stm32l432/lib/cmsis/cmsis_gcc.h ****            Can only be executed in Privileged modes.
+  57:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+  58:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE void __enable_irq(void)
+  59:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+  60:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("cpsie i" : : : "memory");
+  61:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+  62:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+  63:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+  64:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+  65:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Disable IRQ Interrupts
+  66:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Disables IRQ interrupts by setting the I-bit in the CPSR.
+  67:./stm32l432/lib/cmsis/cmsis_gcc.h ****   Can only be executed in Privileged modes.
+  68:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+  69:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE void __disable_irq(void)
+  70:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+  71:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("cpsid i" : : : "memory");
+  72:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+  73:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+  74:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+  75:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+  76:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Get Control Register
+  77:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Returns the content of the Control Register.
+  78:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \return               Control Register value
+  79:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+  80:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE uint32_t __get_CONTROL(void)
+  81:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+  82:./stm32l432/lib/cmsis/cmsis_gcc.h ****   uint32_t result;
+  83:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+  84:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("MRS %0, control" : "=r" (result) );
+  85:./stm32l432/lib/cmsis/cmsis_gcc.h ****   return(result);
+  86:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+  87:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+  88:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 9
+
+
+  89:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+  90:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Set Control Register
+  91:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Writes the given value to the Control Register.
+  92:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \param [in]    control  Control Register value to set
+  93:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+  94:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE void __set_CONTROL(uint32_t control)
+  95:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+  96:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("MSR control, %0" : : "r" (control) : "memory");
+  97:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+  98:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+  99:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 100:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 101:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Get IPSR Register
+ 102:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Returns the content of the IPSR Register.
+ 103:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \return               IPSR Register value
+ 104:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 105:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE uint32_t __get_IPSR(void)
+ 106:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 107:./stm32l432/lib/cmsis/cmsis_gcc.h ****   uint32_t result;
+ 108:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 109:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("MRS %0, ipsr" : "=r" (result) );
+ 110:./stm32l432/lib/cmsis/cmsis_gcc.h ****   return(result);
+ 111:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 112:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 113:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 114:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 115:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Get APSR Register
+ 116:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Returns the content of the APSR Register.
+ 117:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \return               APSR Register value
+ 118:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 119:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE uint32_t __get_APSR(void)
+ 120:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 121:./stm32l432/lib/cmsis/cmsis_gcc.h ****   uint32_t result;
+ 122:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 123:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("MRS %0, apsr" : "=r" (result) );
+ 124:./stm32l432/lib/cmsis/cmsis_gcc.h ****   return(result);
+ 125:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 126:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 127:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 128:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 129:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Get xPSR Register
+ 130:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Returns the content of the xPSR Register.
+ 131:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 132:./stm32l432/lib/cmsis/cmsis_gcc.h ****     \return               xPSR Register value
+ 133:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 134:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE uint32_t __get_xPSR(void)
+ 135:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 136:./stm32l432/lib/cmsis/cmsis_gcc.h ****   uint32_t result;
+ 137:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 138:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("MRS %0, xpsr" : "=r" (result) );
+ 139:./stm32l432/lib/cmsis/cmsis_gcc.h ****   return(result);
+ 140:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 141:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 142:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 143:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 144:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Get Process Stack Pointer
+ 145:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Returns the current value of the Process Stack Pointer (PSP).
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 10
+
+
+ 146:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \return               PSP Register value
+ 147:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 148:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE uint32_t __get_PSP(void)
+ 149:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 150:./stm32l432/lib/cmsis/cmsis_gcc.h ****   register uint32_t result;
+ 151:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 152:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("MRS %0, psp\n"  : "=r" (result) );
+ 153:./stm32l432/lib/cmsis/cmsis_gcc.h ****   return(result);
+ 154:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 155:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 156:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 157:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 158:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Set Process Stack Pointer
+ 159:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Assigns the given value to the Process Stack Pointer (PSP).
+ 160:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \param [in]    topOfProcStack  Process Stack Pointer value to set
+ 161:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 162:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE void __set_PSP(uint32_t topOfProcStack)
+ 163:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 164:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("MSR psp, %0\n" : : "r" (topOfProcStack) : "sp");
+ 165:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 166:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 167:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 168:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 169:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Get Main Stack Pointer
+ 170:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Returns the current value of the Main Stack Pointer (MSP).
+ 171:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \return               MSP Register value
+ 172:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 173:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE uint32_t __get_MSP(void)
+ 174:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 175:./stm32l432/lib/cmsis/cmsis_gcc.h ****   register uint32_t result;
+ 176:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 177:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("MRS %0, msp\n" : "=r" (result) );
+ 178:./stm32l432/lib/cmsis/cmsis_gcc.h ****   return(result);
+ 179:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 180:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 181:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 182:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 183:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Set Main Stack Pointer
+ 184:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Assigns the given value to the Main Stack Pointer (MSP).
+ 185:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 186:./stm32l432/lib/cmsis/cmsis_gcc.h ****     \param [in]    topOfMainStack  Main Stack Pointer value to set
+ 187:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 188:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE void __set_MSP(uint32_t topOfMainStack)
+ 189:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 190:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("MSR msp, %0\n" : : "r" (topOfMainStack) : "sp");
+ 191:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 192:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 193:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 194:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 195:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Get Priority Mask
+ 196:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Returns the current state of the priority mask bit from the Priority Mask Register.
+ 197:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \return               Priority Mask value
+ 198:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 199:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE uint32_t __get_PRIMASK(void)
+ 200:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 201:./stm32l432/lib/cmsis/cmsis_gcc.h ****   uint32_t result;
+ 202:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 11
+
+
+ 203:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("MRS %0, primask" : "=r" (result) );
+ 204:./stm32l432/lib/cmsis/cmsis_gcc.h ****   return(result);
+ 205:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 206:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 207:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 208:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 209:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Set Priority Mask
+ 210:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Assigns the given value to the Priority Mask Register.
+ 211:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \param [in]    priMask  Priority Mask
+ 212:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 213:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE void __set_PRIMASK(uint32_t priMask)
+ 214:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 215:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("MSR primask, %0" : : "r" (priMask) : "memory");
+ 216:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 217:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 218:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 219:./stm32l432/lib/cmsis/cmsis_gcc.h **** #if       (__CORTEX_M >= 0x03U)
+ 220:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 221:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 222:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Enable FIQ
+ 223:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Enables FIQ interrupts by clearing the F-bit in the CPSR.
+ 224:./stm32l432/lib/cmsis/cmsis_gcc.h ****            Can only be executed in Privileged modes.
+ 225:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 226:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE void __enable_fault_irq(void)
+ 227:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 228:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("cpsie f" : : : "memory");
+ 229:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 230:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 231:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 232:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 233:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Disable FIQ
+ 234:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Disables FIQ interrupts by setting the F-bit in the CPSR.
+ 235:./stm32l432/lib/cmsis/cmsis_gcc.h ****            Can only be executed in Privileged modes.
+ 236:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 237:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE void __disable_fault_irq(void)
+ 238:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 239:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("cpsid f" : : : "memory");
+ 240:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 241:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 242:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 243:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 244:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Get Base Priority
+ 245:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Returns the current value of the Base Priority register.
+ 246:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \return               Base Priority register value
+ 247:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 248:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE uint32_t __get_BASEPRI(void)
+ 249:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 250:./stm32l432/lib/cmsis/cmsis_gcc.h ****   uint32_t result;
+ 251:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 252:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("MRS %0, basepri" : "=r" (result) );
+ 253:./stm32l432/lib/cmsis/cmsis_gcc.h ****   return(result);
+ 254:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 255:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 256:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 257:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 258:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Set Base Priority
+ 259:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Assigns the given value to the Base Priority register.
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 12
+
+
+ 260:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \param [in]    basePri  Base Priority value to set
+ 261:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 262:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE void __set_BASEPRI(uint32_t value)
+ 263:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 264:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("MSR basepri, %0" : : "r" (value) : "memory");
+ 265:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 266:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 267:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 268:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 269:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Set Base Priority with condition
+ 270:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Assigns the given value to the Base Priority register only if BASEPRI masking is disable
+ 271:./stm32l432/lib/cmsis/cmsis_gcc.h ****            or the new value increases the BASEPRI priority level.
+ 272:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \param [in]    basePri  Base Priority value to set
+ 273:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 274:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE void __set_BASEPRI_MAX(uint32_t value)
+ 275:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 276:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("MSR basepri_max, %0" : : "r" (value) : "memory");
+ 277:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 278:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 279:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 280:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 281:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Get Fault Mask
+ 282:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Returns the current value of the Fault Mask register.
+ 283:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \return               Fault Mask register value
+ 284:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 285:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE uint32_t __get_FAULTMASK(void)
+ 286:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 287:./stm32l432/lib/cmsis/cmsis_gcc.h ****   uint32_t result;
+ 288:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 289:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("MRS %0, faultmask" : "=r" (result) );
+ 290:./stm32l432/lib/cmsis/cmsis_gcc.h ****   return(result);
+ 291:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 292:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 293:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 294:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 295:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Set Fault Mask
+ 296:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Assigns the given value to the Fault Mask register.
+ 297:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \param [in]    faultMask  Fault Mask value to set
+ 298:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 299:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE void __set_FAULTMASK(uint32_t faultMask)
+ 300:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 301:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("MSR faultmask, %0" : : "r" (faultMask) : "memory");
+ 302:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 303:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 304:./stm32l432/lib/cmsis/cmsis_gcc.h **** #endif /* (__CORTEX_M >= 0x03U) */
+ 305:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 306:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 307:./stm32l432/lib/cmsis/cmsis_gcc.h **** #if       (__CORTEX_M == 0x04U) || (__CORTEX_M == 0x07U)
+ 308:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 309:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 310:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Get FPSCR
+ 311:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Returns the current value of the Floating Point Status/Control register.
+ 312:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \return               Floating Point Status/Control register value
+ 313:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 314:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE uint32_t __get_FPSCR(void)
+ 315:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 316:./stm32l432/lib/cmsis/cmsis_gcc.h **** #if (__FPU_PRESENT == 1U) && (__FPU_USED == 1U)
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 13
+
+
+ 317:./stm32l432/lib/cmsis/cmsis_gcc.h ****   uint32_t result;
+ 318:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 319:./stm32l432/lib/cmsis/cmsis_gcc.h ****   /* Empty asm statement works as a scheduling barrier */
+ 320:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("");
+ 321:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("VMRS %0, fpscr" : "=r" (result) );
+ 322:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("");
+ 323:./stm32l432/lib/cmsis/cmsis_gcc.h ****   return(result);
+ 324:./stm32l432/lib/cmsis/cmsis_gcc.h **** #else
+ 325:./stm32l432/lib/cmsis/cmsis_gcc.h ****    return(0);
+ 326:./stm32l432/lib/cmsis/cmsis_gcc.h **** #endif
+ 327:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 328:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 329:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 330:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 331:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Set FPSCR
+ 332:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Assigns the given value to the Floating Point Status/Control register.
+ 333:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \param [in]    fpscr  Floating Point Status/Control value to set
+ 334:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 335:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__( ( always_inline ) ) __STATIC_INLINE void __set_FPSCR(uint32_t fpscr)
+ 336:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 337:./stm32l432/lib/cmsis/cmsis_gcc.h **** #if (__FPU_PRESENT == 1U) && (__FPU_USED == 1U)
+ 338:./stm32l432/lib/cmsis/cmsis_gcc.h ****   /* Empty asm statement works as a scheduling barrier */
+ 339:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("");
+ 340:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("VMSR fpscr, %0" : : "r" (fpscr) : "vfpcc");
+ 341:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("");
+ 342:./stm32l432/lib/cmsis/cmsis_gcc.h **** #endif
+ 343:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 344:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 345:./stm32l432/lib/cmsis/cmsis_gcc.h **** #endif /* (__CORTEX_M == 0x04U) || (__CORTEX_M == 0x07U) */
+ 346:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 347:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 348:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 349:./stm32l432/lib/cmsis/cmsis_gcc.h **** /*@} end of CMSIS_Core_RegAccFunctions */
+ 350:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 351:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 352:./stm32l432/lib/cmsis/cmsis_gcc.h **** /* ##########################  Core Instruction Access  ######################### */
+ 353:./stm32l432/lib/cmsis/cmsis_gcc.h **** /** \defgroup CMSIS_Core_InstructionInterface CMSIS Core Instruction Interface
+ 354:./stm32l432/lib/cmsis/cmsis_gcc.h ****   Access to dedicated instructions
+ 355:./stm32l432/lib/cmsis/cmsis_gcc.h ****   @{
+ 356:./stm32l432/lib/cmsis/cmsis_gcc.h **** */
+ 357:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 358:./stm32l432/lib/cmsis/cmsis_gcc.h **** /* Define macros for porting to both thumb1 and thumb2.
+ 359:./stm32l432/lib/cmsis/cmsis_gcc.h ****  * For thumb1, use low register (r0-r7), specified by constraint "l"
+ 360:./stm32l432/lib/cmsis/cmsis_gcc.h ****  * Otherwise, use general registers, specified by constraint "r" */
+ 361:./stm32l432/lib/cmsis/cmsis_gcc.h **** #if defined (__thumb__) && !defined (__thumb2__)
+ 362:./stm32l432/lib/cmsis/cmsis_gcc.h **** #define __CMSIS_GCC_OUT_REG(r) "=l" (r)
+ 363:./stm32l432/lib/cmsis/cmsis_gcc.h **** #define __CMSIS_GCC_USE_REG(r) "l" (r)
+ 364:./stm32l432/lib/cmsis/cmsis_gcc.h **** #else
+ 365:./stm32l432/lib/cmsis/cmsis_gcc.h **** #define __CMSIS_GCC_OUT_REG(r) "=r" (r)
+ 366:./stm32l432/lib/cmsis/cmsis_gcc.h **** #define __CMSIS_GCC_USE_REG(r) "r" (r)
+ 367:./stm32l432/lib/cmsis/cmsis_gcc.h **** #endif
+ 368:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 369:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 370:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   No Operation
+ 371:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details No Operation does nothing. This instruction can be used for code alignment purposes.
+ 372:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 373:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__((always_inline)) __STATIC_INLINE void __NOP(void)
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 14
+
+
+ 374:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 375:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("nop");
+ 376:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 377:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 378:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 379:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 380:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Wait For Interrupt
+ 381:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Wait For Interrupt is a hint instruction that suspends execution until one of a number o
+ 382:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 383:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__((always_inline)) __STATIC_INLINE void __WFI(void)
+ 384:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 385:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("wfi");
+ 386:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 387:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 388:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 389:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 390:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Wait For Event
+ 391:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Wait For Event is a hint instruction that permits the processor to enter
+ 392:./stm32l432/lib/cmsis/cmsis_gcc.h ****     a low-power state until one of a number of events occurs.
+ 393:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 394:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__((always_inline)) __STATIC_INLINE void __WFE(void)
+ 395:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 396:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("wfe");
+ 397:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 398:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 399:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 400:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 401:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Send Event
+ 402:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Send Event is a hint instruction. It causes an event to be signaled to the CPU.
+ 403:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 404:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__((always_inline)) __STATIC_INLINE void __SEV(void)
+ 405:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 406:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("sev");
+ 407:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 408:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 409:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 410:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 411:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Instruction Synchronization Barrier
+ 412:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Instruction Synchronization Barrier flushes the pipeline in the processor,
+ 413:./stm32l432/lib/cmsis/cmsis_gcc.h ****            so that all instructions following the ISB are fetched from cache or memory,
+ 414:./stm32l432/lib/cmsis/cmsis_gcc.h ****            after the instruction has been completed.
+ 415:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 416:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__((always_inline)) __STATIC_INLINE void __ISB(void)
+ 417:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 418:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("isb 0xF":::"memory");
+ 419:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 420:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 421:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 422:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 423:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Data Synchronization Barrier
+ 424:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Acts as a special kind of Data Memory Barrier.
+ 425:./stm32l432/lib/cmsis/cmsis_gcc.h ****            It completes when all explicit memory accesses before this instruction complete.
+ 426:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 427:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__((always_inline)) __STATIC_INLINE void __DSB(void)
+ 428:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 429:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("dsb 0xF":::"memory");
+ 430:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 15
+
+
+ 431:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 432:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 433:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 434:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Data Memory Barrier
+ 435:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Ensures the apparent order of the explicit memory operations before
+ 436:./stm32l432/lib/cmsis/cmsis_gcc.h ****            and after the instruction, without ensuring their completion.
+ 437:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 438:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__((always_inline)) __STATIC_INLINE void __DMB(void)
+ 439:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 440:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("dmb 0xF":::"memory");
+ 441:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 442:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 443:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 444:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 445:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Reverse byte order (32 bit)
+ 446:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Reverses the byte order in integer value.
+ 447:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \param [in]    value  Value to reverse
+ 448:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \return               Reversed value
+ 449:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 450:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__((always_inline)) __STATIC_INLINE uint32_t __REV(uint32_t value)
+ 451:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 452:./stm32l432/lib/cmsis/cmsis_gcc.h **** #if (__GNUC__ > 4) || (__GNUC__ == 4 && __GNUC_MINOR__ >= 5)
+ 453:./stm32l432/lib/cmsis/cmsis_gcc.h ****   return __builtin_bswap32(value);
+ 454:./stm32l432/lib/cmsis/cmsis_gcc.h **** #else
+ 455:./stm32l432/lib/cmsis/cmsis_gcc.h ****   uint32_t result;
+ 456:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 457:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("rev %0, %1" : __CMSIS_GCC_OUT_REG (result) : __CMSIS_GCC_USE_REG (value) );
+ 458:./stm32l432/lib/cmsis/cmsis_gcc.h ****   return(result);
+ 459:./stm32l432/lib/cmsis/cmsis_gcc.h **** #endif
+ 460:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 461:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 462:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 463:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 464:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Reverse byte order (16 bit)
+ 465:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Reverses the byte order in two unsigned short values.
+ 466:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \param [in]    value  Value to reverse
+ 467:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \return               Reversed value
+ 468:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 469:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__((always_inline)) __STATIC_INLINE uint32_t __REV16(uint32_t value)
+ 470:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 471:./stm32l432/lib/cmsis/cmsis_gcc.h ****   uint32_t result;
+ 472:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 473:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("rev16 %0, %1" : __CMSIS_GCC_OUT_REG (result) : __CMSIS_GCC_USE_REG (value) );
+ 474:./stm32l432/lib/cmsis/cmsis_gcc.h ****   return(result);
+ 475:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 476:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 477:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 478:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 479:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Reverse byte order in signed short value
+ 480:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Reverses the byte order in a signed short value with sign extension to integer.
+ 481:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \param [in]    value  Value to reverse
+ 482:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \return               Reversed value
+ 483:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 484:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__((always_inline)) __STATIC_INLINE int32_t __REVSH(int32_t value)
+ 485:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 486:./stm32l432/lib/cmsis/cmsis_gcc.h **** #if (__GNUC__ > 4) || (__GNUC__ == 4 && __GNUC_MINOR__ >= 8)
+ 487:./stm32l432/lib/cmsis/cmsis_gcc.h ****   return (short)__builtin_bswap16(value);
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 16
+
+
+ 488:./stm32l432/lib/cmsis/cmsis_gcc.h **** #else
+ 489:./stm32l432/lib/cmsis/cmsis_gcc.h ****   int32_t result;
+ 490:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 491:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("revsh %0, %1" : __CMSIS_GCC_OUT_REG (result) : __CMSIS_GCC_USE_REG (value) );
+ 492:./stm32l432/lib/cmsis/cmsis_gcc.h ****   return(result);
+ 493:./stm32l432/lib/cmsis/cmsis_gcc.h **** #endif
+ 494:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 495:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 496:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 497:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 498:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Rotate Right in unsigned value (32 bit)
+ 499:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Rotate Right (immediate) provides the value of the contents of a register rotated by a v
+ 500:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \param [in]    value  Value to rotate
+ 501:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \param [in]    value  Number of Bits to rotate
+ 502:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \return               Rotated value
+ 503:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 504:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__((always_inline)) __STATIC_INLINE uint32_t __ROR(uint32_t op1, uint32_t op2)
+ 505:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 506:./stm32l432/lib/cmsis/cmsis_gcc.h ****   return (op1 >> op2) | (op1 << (32U - op2));
+ 507:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
+ 508:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 509:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 510:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 511:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Breakpoint
+ 512:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Causes the processor to enter Debug state.
+ 513:./stm32l432/lib/cmsis/cmsis_gcc.h ****            Debug tools can use this to investigate system state when the instruction at a particula
+ 514:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \param [in]    value  is ignored by the processor.
+ 515:./stm32l432/lib/cmsis/cmsis_gcc.h ****                  If required, a debugger can use it to store additional information about the break
+ 516:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 517:./stm32l432/lib/cmsis/cmsis_gcc.h **** #define __BKPT(value)                       __ASM volatile ("bkpt "#value)
+ 518:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 519:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 520:./stm32l432/lib/cmsis/cmsis_gcc.h **** /**
+ 521:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \brief   Reverse bit order of value
+ 522:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \details Reverses the bit order of the given value.
+ 523:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \param [in]    value  Value to reverse
+ 524:./stm32l432/lib/cmsis/cmsis_gcc.h ****   \return               Reversed value
+ 525:./stm32l432/lib/cmsis/cmsis_gcc.h ****  */
+ 526:./stm32l432/lib/cmsis/cmsis_gcc.h **** __attribute__((always_inline)) __STATIC_INLINE uint32_t __RBIT(uint32_t value)
+  57              		.loc 3 526 57 is_stmt 1 view .LVU6
+  58              	.LBB27:
+ 527:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+ 528:./stm32l432/lib/cmsis/cmsis_gcc.h ****   uint32_t result;
+  59              		.loc 3 528 3 view .LVU7
+ 529:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ 530:./stm32l432/lib/cmsis/cmsis_gcc.h **** #if       (__CORTEX_M >= 0x03U) || (__CORTEX_SC >= 300U)
+ 531:./stm32l432/lib/cmsis/cmsis_gcc.h ****    __ASM volatile ("rbit %0, %1" : "=r" (result) : "r" (value) );
+  60              		.loc 3 531 4 view .LVU8
+  61 000a 4FF48064 		mov	r4, #1024
+  62              		.syntax unified
+  63              	@ 531 "./stm32l432/lib/cmsis/cmsis_gcc.h" 1
+  64 000e 94FAA4F1 		rbit r1, r4
+  65              	@ 0 "" 2
+  66              	.LVL2:
+ 532:./stm32l432/lib/cmsis/cmsis_gcc.h **** #else
+ 533:./stm32l432/lib/cmsis/cmsis_gcc.h ****   int32_t s = 4 /*sizeof(v)*/ * 8 - 1; /* extra shift needed at end */
+ 534:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 17
+
+
+ 535:./stm32l432/lib/cmsis/cmsis_gcc.h ****   result = value;                      /* r will be reversed bits of v; first get LSB of v */
+ 536:./stm32l432/lib/cmsis/cmsis_gcc.h ****   for (value >>= 1U; value; value >>= 1U)
+ 537:./stm32l432/lib/cmsis/cmsis_gcc.h ****   {
+ 538:./stm32l432/lib/cmsis/cmsis_gcc.h ****     result <<= 1U;
+ 539:./stm32l432/lib/cmsis/cmsis_gcc.h ****     result |= value & 1U;
+ 540:./stm32l432/lib/cmsis/cmsis_gcc.h ****     s--;
+ 541:./stm32l432/lib/cmsis/cmsis_gcc.h ****   }
+ 542:./stm32l432/lib/cmsis/cmsis_gcc.h ****   result <<= s;                        /* shift when v's highest bits are zero */
+ 543:./stm32l432/lib/cmsis/cmsis_gcc.h **** #endif
+ 544:./stm32l432/lib/cmsis/cmsis_gcc.h ****   return(result);
+  67              		.loc 3 544 3 view .LVU9
+  68              		.loc 3 544 3 is_stmt 0 view .LVU10
+  69              		.thumb
+  70              		.syntax unified
+  71              	.LBE27:
+  72              	.LBE26:
+  73              		.loc 2 304 3 view .LVU11
+  74 0012 B1FA81F1 		clz	r1, r1
+  75              	.LVL3:
+  76              	.LBB28:
+  77              	.LBI28:
+ 526:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
+  78              		.loc 3 526 57 is_stmt 1 view .LVU12
+  79              	.LBB29:
+ 528:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
+  80              		.loc 3 528 3 view .LVU13
+ 531:./stm32l432/lib/cmsis/cmsis_gcc.h **** #else
+  81              		.loc 3 531 4 view .LVU14
+  82              		.syntax unified
+  83              	@ 531 "./stm32l432/lib/cmsis/cmsis_gcc.h" 1
+  84 0016 94FAA4F2 		rbit r2, r4
+  85              	@ 0 "" 2
+  86              	.LVL4:
+  87              		.loc 3 544 3 view .LVU15
+  88              		.loc 3 544 3 is_stmt 0 view .LVU16
+  89              		.thumb
+  90              		.syntax unified
+  91              	.LBE29:
+  92              	.LBE28:
+  93              		.loc 2 304 3 view .LVU17
+  94 001a 4FF0030E 		mov	lr, #3
+  95 001e 4900     		lsls	r1, r1, #1
+  96 0020 0EFA01F1 		lsl	r1, lr, r1
+  97 0024 B2FA82F2 		clz	r2, r2
+  98 0028 23EA0103 		bic	r3, r3, r1
+  99 002c 5200     		lsls	r2, r2, #1
+ 100 002e 0121     		movs	r1, #1
+ 101 0030 01FA02F2 		lsl	r2, r1, r2
+ 102 0034 1343     		orrs	r3, r3, r2
+ 103 0036 CCF80030 		str	r3, [ip]
+ 104              	.LVL5:
+ 105              		.loc 2 304 3 view .LVU18
+ 106              	.LBE30:
+ 107              	.LBE31:
+   8:stm32l432/user/led.c **** 	if(hex)
+ 108              		.loc 1 8 2 is_stmt 1 view .LVU19
+ 109              		.loc 1 8 4 is_stmt 0 view .LVU20
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 18
+
+
+ 110 003a 10B1     		cbz	r0, .L2
+   9:stm32l432/user/led.c **** 	{
+  10:stm32l432/user/led.c **** 		LL_GPIO_ResetOutputPin(GPIOA,LL_GPIO_PIN_10);
+ 111              		.loc 1 10 3 is_stmt 1 view .LVU21
+ 112              	.LVL6:
+ 113              	.LBB32:
+ 114              	.LBI32:
+ 305:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 306:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 307:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 308:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Return gpio mode for a dedicated pin on dedicated port.
+ 309:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   I/O mode can be Input mode, General purpose output, Alternate function mode or Analog.
+ 310:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   Warning: only one pin can be passed as parameter.
+ 311:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll MODER        MODEy         LL_GPIO_GetPinMode
+ 312:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 313:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  Pin This parameter can be one of the following values:
+ 314:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ 315:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ 316:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 317:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 318:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 319:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ 320:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 321:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 322:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 323:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ 324:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 325:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ 326:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ 327:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 328:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 329:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 330:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval Returned value can be one of the following values:
+ 331:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_MODE_INPUT
+ 332:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_MODE_OUTPUT
+ 333:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_MODE_ALTERNATE
+ 334:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_MODE_ANALOG
+ 335:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 336:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE uint32_t LL_GPIO_GetPinMode(GPIO_TypeDef *GPIOx, uint32_t Pin)
+ 337:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 338:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   return (uint32_t)(READ_BIT(GPIOx->MODER,
+ 339:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                              (GPIO_MODER_MODE0 << (POSITION_VAL(Pin) * 2U))) >> (POSITION_VAL(Pin) 
+ 340:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 341:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 342:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 343:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Configure gpio output type for several pins on dedicated port.
+ 344:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   Output type as to be set when gpio pin is in output or
+ 345:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         alternate modes. Possible type are Push-pull or Open-drain.
+ 346:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll OTYPER       OTy           LL_GPIO_SetPinOutputType
+ 347:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 348:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  PinMask This parameter can be a combination of the following values:
+ 349:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ 350:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ 351:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 352:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 353:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 354:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 19
+
+
+ 355:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 356:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 357:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 358:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ 359:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 360:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ 361:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ 362:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 363:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 364:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 365:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_ALL
+ 366:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  OutputType This parameter can be one of the following values:
+ 367:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_OUTPUT_PUSHPULL
+ 368:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_OUTPUT_OPENDRAIN
+ 369:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval None
+ 370:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 371:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE void LL_GPIO_SetPinOutputType(GPIO_TypeDef *GPIOx, uint32_t PinMask, uint32_t Outpu
+ 372:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 373:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   MODIFY_REG(GPIOx->OTYPER, PinMask, (PinMask * OutputType));
+ 374:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 375:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 376:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 377:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Return gpio output type for several pins on dedicated port.
+ 378:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   Output type as to be set when gpio pin is in output or
+ 379:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         alternate modes. Possible type are Push-pull or Open-drain.
+ 380:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   Warning: only one pin can be passed as parameter.
+ 381:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll OTYPER       OTy           LL_GPIO_GetPinOutputType
+ 382:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 383:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  Pin This parameter can be one of the following values:
+ 384:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ 385:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ 386:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 387:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 388:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 389:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ 390:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 391:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 392:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 393:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ 394:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 395:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ 396:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ 397:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 398:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 399:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 400:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_ALL
+ 401:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval Returned value can be one of the following values:
+ 402:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_OUTPUT_PUSHPULL
+ 403:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_OUTPUT_OPENDRAIN
+ 404:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 405:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE uint32_t LL_GPIO_GetPinOutputType(GPIO_TypeDef *GPIOx, uint32_t Pin)
+ 406:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 407:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   return (uint32_t)(READ_BIT(GPIOx->OTYPER, Pin) >> POSITION_VAL(Pin));
+ 408:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 409:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 410:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 411:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Configure gpio speed for a dedicated pin on dedicated port.
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 20
+
+
+ 412:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   I/O speed can be Low, Medium, Fast or High speed.
+ 413:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   Warning: only one pin can be passed as parameter.
+ 414:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   Refer to datasheet for frequency specifications and the power
+ 415:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         supply and load conditions for each speed.
+ 416:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll OSPEEDR      OSPEEDy       LL_GPIO_SetPinSpeed
+ 417:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 418:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  Pin This parameter can be one of the following values:
+ 419:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ 420:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ 421:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 422:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 423:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 424:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ 425:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 426:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 427:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 428:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ 429:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 430:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ 431:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ 432:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 433:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 434:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 435:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  Speed This parameter can be one of the following values:
+ 436:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_SPEED_FREQ_LOW
+ 437:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_SPEED_FREQ_MEDIUM
+ 438:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_SPEED_FREQ_HIGH
+ 439:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_SPEED_FREQ_VERY_HIGH
+ 440:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval None
+ 441:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 442:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE void LL_GPIO_SetPinSpeed(GPIO_TypeDef *GPIOx, uint32_t Pin, uint32_t  Speed)
+ 443:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 444:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   MODIFY_REG(GPIOx->OSPEEDR, (GPIO_OSPEEDR_OSPEED0 << (POSITION_VAL(Pin) * 2U)),
+ 445:./stm32l432/lib/stm32l4xx_ll_gpio.h ****              (Speed << (POSITION_VAL(Pin) * 2U)));
+ 446:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 447:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 448:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 449:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Return gpio speed for a dedicated pin on dedicated port.
+ 450:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   I/O speed can be Low, Medium, Fast or High speed.
+ 451:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   Warning: only one pin can be passed as parameter.
+ 452:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   Refer to datasheet for frequency specifications and the power
+ 453:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         supply and load conditions for each speed.
+ 454:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll OSPEEDR      OSPEEDy       LL_GPIO_GetPinSpeed
+ 455:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 456:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  Pin This parameter can be one of the following values:
+ 457:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ 458:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ 459:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 460:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 461:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 462:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ 463:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 464:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 465:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 466:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ 467:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 468:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 21
+
+
+ 469:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ 470:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 471:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 472:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 473:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval Returned value can be one of the following values:
+ 474:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_SPEED_FREQ_LOW
+ 475:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_SPEED_FREQ_MEDIUM
+ 476:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_SPEED_FREQ_HIGH
+ 477:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_SPEED_FREQ_VERY_HIGH
+ 478:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 479:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE uint32_t LL_GPIO_GetPinSpeed(GPIO_TypeDef *GPIOx, uint32_t Pin)
+ 480:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 481:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   return (uint32_t)(READ_BIT(GPIOx->OSPEEDR,
+ 482:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                              (GPIO_OSPEEDR_OSPEED0 << (POSITION_VAL(Pin) * 2U))) >> (POSITION_VAL(P
+ 483:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 484:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 485:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 486:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Configure gpio pull-up or pull-down for a dedicated pin on a dedicated port.
+ 487:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   Warning: only one pin can be passed as parameter.
+ 488:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll PUPDR        PUPDy         LL_GPIO_SetPinPull
+ 489:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 490:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  Pin This parameter can be one of the following values:
+ 491:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ 492:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ 493:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 494:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 495:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 496:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ 497:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 498:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 499:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 500:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ 501:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 502:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ 503:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ 504:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 505:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 506:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 507:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  Pull This parameter can be one of the following values:
+ 508:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PULL_NO
+ 509:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PULL_UP
+ 510:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PULL_DOWN
+ 511:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval None
+ 512:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 513:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE void LL_GPIO_SetPinPull(GPIO_TypeDef *GPIOx, uint32_t Pin, uint32_t Pull)
+ 514:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 515:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   MODIFY_REG(GPIOx->PUPDR, (GPIO_PUPDR_PUPD0 << (POSITION_VAL(Pin) * 2U)), (Pull << (POSITION_VAL(P
+ 516:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 517:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 518:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 519:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Return gpio pull-up or pull-down for a dedicated pin on a dedicated port
+ 520:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   Warning: only one pin can be passed as parameter.
+ 521:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll PUPDR        PUPDy         LL_GPIO_GetPinPull
+ 522:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 523:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  Pin This parameter can be one of the following values:
+ 524:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ 525:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 22
+
+
+ 526:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 527:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 528:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 529:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ 530:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 531:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 532:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 533:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ 534:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 535:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ 536:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ 537:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 538:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 539:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 540:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval Returned value can be one of the following values:
+ 541:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PULL_NO
+ 542:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PULL_UP
+ 543:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PULL_DOWN
+ 544:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 545:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE uint32_t LL_GPIO_GetPinPull(GPIO_TypeDef *GPIOx, uint32_t Pin)
+ 546:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 547:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   return (uint32_t)(READ_BIT(GPIOx->PUPDR,
+ 548:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                              (GPIO_PUPDR_PUPD0 << (POSITION_VAL(Pin) * 2U))) >> (POSITION_VAL(Pin) 
+ 549:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 550:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 551:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 552:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Configure gpio alternate function of a dedicated pin from 0 to 7 for a dedicated port.
+ 553:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   Possible values are from AF0 to AF15 depending on target.
+ 554:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   Warning: only one pin can be passed as parameter.
+ 555:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll AFRL         AFSELy        LL_GPIO_SetAFPin_0_7
+ 556:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 557:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  Pin This parameter can be one of the following values:
+ 558:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ 559:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ 560:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 561:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 562:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 563:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ 564:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 565:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 566:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  Alternate This parameter can be one of the following values:
+ 567:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_0
+ 568:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_1
+ 569:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_2
+ 570:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_3
+ 571:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_4
+ 572:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_5
+ 573:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_6
+ 574:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_7
+ 575:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_8
+ 576:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_9
+ 577:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_10
+ 578:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_11
+ 579:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_12
+ 580:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_13
+ 581:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_14
+ 582:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_15
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 23
+
+
+ 583:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval None
+ 584:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 585:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE void LL_GPIO_SetAFPin_0_7(GPIO_TypeDef *GPIOx, uint32_t Pin, uint32_t Alternate)
+ 586:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 587:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   MODIFY_REG(GPIOx->AFR[0], (GPIO_AFRL_AFSEL0 << (POSITION_VAL(Pin) * 4U)),
+ 588:./stm32l432/lib/stm32l4xx_ll_gpio.h ****              (Alternate << (POSITION_VAL(Pin) * 4U)));
+ 589:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 590:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 591:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 592:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Return gpio alternate function of a dedicated pin from 0 to 7 for a dedicated port.
+ 593:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll AFRL         AFSELy        LL_GPIO_GetAFPin_0_7
+ 594:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 595:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  Pin This parameter can be one of the following values:
+ 596:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ 597:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ 598:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 599:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 600:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 601:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ 602:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 603:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 604:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval Returned value can be one of the following values:
+ 605:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_0
+ 606:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_1
+ 607:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_2
+ 608:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_3
+ 609:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_4
+ 610:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_5
+ 611:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_6
+ 612:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_7
+ 613:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_8
+ 614:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_9
+ 615:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_10
+ 616:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_11
+ 617:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_12
+ 618:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_13
+ 619:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_14
+ 620:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_15
+ 621:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 622:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE uint32_t LL_GPIO_GetAFPin_0_7(GPIO_TypeDef *GPIOx, uint32_t Pin)
+ 623:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 624:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   return (uint32_t)(READ_BIT(GPIOx->AFR[0],
+ 625:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                              (GPIO_AFRL_AFSEL0 << (POSITION_VAL(Pin) * 4U))) >> (POSITION_VAL(Pin) 
+ 626:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 627:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 628:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 629:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Configure gpio alternate function of a dedicated pin from 8 to 15 for a dedicated port.
+ 630:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   Possible values are from AF0 to AF15 depending on target.
+ 631:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   Warning: only one pin can be passed as parameter.
+ 632:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll AFRH         AFSELy        LL_GPIO_SetAFPin_8_15
+ 633:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 634:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  Pin This parameter can be one of the following values:
+ 635:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 636:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ 637:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 638:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ 639:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 24
+
+
+ 640:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 641:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 642:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 643:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  Alternate This parameter can be one of the following values:
+ 644:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_0
+ 645:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_1
+ 646:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_2
+ 647:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_3
+ 648:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_4
+ 649:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_5
+ 650:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_6
+ 651:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_7
+ 652:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_8
+ 653:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_9
+ 654:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_10
+ 655:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_11
+ 656:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_12
+ 657:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_13
+ 658:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_14
+ 659:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_15
+ 660:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval None
+ 661:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 662:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE void LL_GPIO_SetAFPin_8_15(GPIO_TypeDef *GPIOx, uint32_t Pin, uint32_t Alternate)
+ 663:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 664:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   MODIFY_REG(GPIOx->AFR[1], (GPIO_AFRH_AFSEL8 << (POSITION_VAL(Pin >> 8U) * 4U)),
+ 665:./stm32l432/lib/stm32l4xx_ll_gpio.h ****              (Alternate << (POSITION_VAL(Pin >> 8U) * 4U)));
+ 666:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 667:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 668:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 669:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Return gpio alternate function of a dedicated pin from 8 to 15 for a dedicated port.
+ 670:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   Possible values are from AF0 to AF15 depending on target.
+ 671:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll AFRH         AFSELy        LL_GPIO_GetAFPin_8_15
+ 672:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 673:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  Pin This parameter can be one of the following values:
+ 674:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 675:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ 676:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 677:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ 678:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ 679:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 680:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 681:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 682:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval Returned value can be one of the following values:
+ 683:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_0
+ 684:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_1
+ 685:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_2
+ 686:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_3
+ 687:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_4
+ 688:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_5
+ 689:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_6
+ 690:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_7
+ 691:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_8
+ 692:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_9
+ 693:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_10
+ 694:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_11
+ 695:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_12
+ 696:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_13
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 25
+
+
+ 697:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_14
+ 698:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_AF_15
+ 699:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 700:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE uint32_t LL_GPIO_GetAFPin_8_15(GPIO_TypeDef *GPIOx, uint32_t Pin)
+ 701:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 702:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   return (uint32_t)(READ_BIT(GPIOx->AFR[1],
+ 703:./stm32l432/lib/stm32l4xx_ll_gpio.h ****                              (GPIO_AFRH_AFSEL8 << (POSITION_VAL(Pin >> 8U) * 4U))) >> (POSITION_VAL
+ 704:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 705:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 706:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #if defined(GPIO_ASCR_ASC0)
+ 707:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 708:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Connect analog switch to ADC input of several pins for a dedicated port.
+ 709:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   This bit must be set prior to the ADC conversion.
+ 710:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         Only the IO which connected to the ADC input are effective.
+ 711:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         Other IO must be kept reset value
+ 712:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll ASCR         ASCy          LL_GPIO_EnablePinAnalogControl
+ 713:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 714:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  PinMask This parameter can be a combination of the following values:
+ 715:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ 716:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ 717:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 718:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 719:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 720:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ 721:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 722:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 723:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 724:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ 725:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 726:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ 727:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ 728:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 729:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 730:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 731:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_ALL
+ 732:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval None
+ 733:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 734:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE void LL_GPIO_EnablePinAnalogControl(GPIO_TypeDef *GPIOx, uint32_t PinMask)
+ 735:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 736:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   SET_BIT(GPIOx->ASCR, PinMask);
+ 737:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 738:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 739:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 740:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Disconnect analog switch to ADC input of several pins for a dedicated port.
+ 741:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll ASCR         ASCy          LL_GPIO_DisablePinAnalogControl
+ 742:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 743:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  PinMask This parameter can be a combination of the following values:
+ 744:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ 745:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ 746:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 747:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 748:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 749:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ 750:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 751:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 752:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 753:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 26
+
+
+ 754:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 755:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ 756:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ 757:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 758:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 759:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 760:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_ALL
+ 761:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval None
+ 762:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 763:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE void LL_GPIO_DisablePinAnalogControl(GPIO_TypeDef *GPIOx, uint32_t PinMask)
+ 764:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 765:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   CLEAR_BIT(GPIOx->ASCR, PinMask);
+ 766:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 767:./stm32l432/lib/stm32l4xx_ll_gpio.h **** #endif /* GPIO_ASCR_ASC0 */
+ 768:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 769:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 770:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Lock configuration of several pins for a dedicated port.
+ 771:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   When the lock sequence has been applied on a port bit, the
+ 772:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         value of this port bit can no longer be modified until the
+ 773:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         next reset.
+ 774:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @note   Each lock bit freezes a specific configuration register
+ 775:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         (control and alternate function registers).
+ 776:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll LCKR         LCKK          LL_GPIO_LockPin
+ 777:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 778:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  PinMask This parameter can be a combination of the following values:
+ 779:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ 780:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ 781:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 782:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 783:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 784:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ 785:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 786:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 787:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 788:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ 789:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 790:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ 791:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ 792:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 793:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 794:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 795:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_ALL
+ 796:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval None
+ 797:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 798:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE void LL_GPIO_LockPin(GPIO_TypeDef *GPIOx, uint32_t PinMask)
+ 799:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 800:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   __IO uint32_t temp;
+ 801:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   WRITE_REG(GPIOx->LCKR, GPIO_LCKR_LCKK | PinMask);
+ 802:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   WRITE_REG(GPIOx->LCKR, PinMask);
+ 803:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   WRITE_REG(GPIOx->LCKR, GPIO_LCKR_LCKK | PinMask);
+ 804:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   temp = READ_REG(GPIOx->LCKR);
+ 805:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   (void) temp;
+ 806:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 807:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 808:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 809:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Return 1 if all pins passed as parameter, of a dedicated port, are locked. else Return 
+ 810:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll LCKR         LCKy          LL_GPIO_IsPinLocked
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 27
+
+
+ 811:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 812:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  PinMask This parameter can be a combination of the following values:
+ 813:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ 814:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ 815:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 816:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 817:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 818:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ 819:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 820:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 821:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 822:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ 823:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 824:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ 825:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ 826:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 827:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 828:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 829:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_ALL
+ 830:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval State of bit (1 or 0).
+ 831:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 832:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE uint32_t LL_GPIO_IsPinLocked(GPIO_TypeDef *GPIOx, uint32_t PinMask)
+ 833:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 834:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   return ((READ_BIT(GPIOx->LCKR, PinMask) == (PinMask)) ? 1UL : 0UL);
+ 835:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 836:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 837:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 838:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Return 1 if one of the pin of a dedicated port is locked. else return 0.
+ 839:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll LCKR         LCKK          LL_GPIO_IsAnyPinLocked
+ 840:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 841:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval State of bit (1 or 0).
+ 842:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 843:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE uint32_t LL_GPIO_IsAnyPinLocked(GPIO_TypeDef *GPIOx)
+ 844:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 845:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   return ((READ_BIT(GPIOx->LCKR, GPIO_LCKR_LCKK) == (GPIO_LCKR_LCKK)) ? 1UL : 0UL);
+ 846:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 847:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 848:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 849:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @}
+ 850:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 851:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 852:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /** @defgroup GPIO_LL_EF_Data_Access Data Access
+ 853:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @{
+ 854:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 855:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 856:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 857:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Return full input data register value for a dedicated port.
+ 858:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll IDR          IDy           LL_GPIO_ReadInputPort
+ 859:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 860:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval Input data register value of port
+ 861:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 862:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE uint32_t LL_GPIO_ReadInputPort(GPIO_TypeDef *GPIOx)
+ 863:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 864:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   return (uint32_t)(READ_REG(GPIOx->IDR));
+ 865:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 866:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 867:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 28
+
+
+ 868:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Return if input data level for several pins of dedicated port is high or low.
+ 869:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll IDR          IDy           LL_GPIO_IsInputPinSet
+ 870:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 871:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  PinMask This parameter can be a combination of the following values:
+ 872:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ 873:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ 874:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 875:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 876:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 877:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ 878:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 879:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 880:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 881:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ 882:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 883:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ 884:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ 885:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 886:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 887:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 888:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_ALL
+ 889:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval State of bit (1 or 0).
+ 890:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 891:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE uint32_t LL_GPIO_IsInputPinSet(GPIO_TypeDef *GPIOx, uint32_t PinMask)
+ 892:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 893:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   return ((READ_BIT(GPIOx->IDR, PinMask) == (PinMask)) ? 1UL : 0UL);
+ 894:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 895:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 896:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 897:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Write output data register for the port.
+ 898:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll ODR          ODy           LL_GPIO_WriteOutputPort
+ 899:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 900:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  PortValue Level value for each pin of the port
+ 901:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval None
+ 902:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 903:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE void LL_GPIO_WriteOutputPort(GPIO_TypeDef *GPIOx, uint32_t PortValue)
+ 904:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 905:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   WRITE_REG(GPIOx->ODR, PortValue);
+ 906:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 907:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 908:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 909:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Return full output data register value for a dedicated port.
+ 910:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll ODR          ODy           LL_GPIO_ReadOutputPort
+ 911:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 912:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval Output data register value of port
+ 913:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 914:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE uint32_t LL_GPIO_ReadOutputPort(GPIO_TypeDef *GPIOx)
+ 915:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 916:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   return (uint32_t)(READ_REG(GPIOx->ODR));
+ 917:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 918:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 919:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 920:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Return if input data level for several pins of dedicated port is high or low.
+ 921:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll ODR          ODy           LL_GPIO_IsOutputPinSet
+ 922:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 923:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  PinMask This parameter can be a combination of the following values:
+ 924:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 29
+
+
+ 925:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ 926:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 927:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 928:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 929:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ 930:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 931:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 932:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 933:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ 934:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 935:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ 936:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ 937:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 938:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 939:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 940:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_ALL
+ 941:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval State of bit (1 or 0).
+ 942:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 943:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE uint32_t LL_GPIO_IsOutputPinSet(GPIO_TypeDef *GPIOx, uint32_t PinMask)
+ 944:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 945:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   return ((READ_BIT(GPIOx->ODR, PinMask) == (PinMask)) ? 1UL : 0UL);
+ 946:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 947:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 948:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 949:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Set several pins to high level on dedicated gpio port.
+ 950:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll BSRR         BSy           LL_GPIO_SetOutputPin
+ 951:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 952:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  PinMask This parameter can be a combination of the following values:
+ 953:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ 954:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ 955:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 956:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 957:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 958:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ 959:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 960:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 961:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 962:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ 963:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 964:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ 965:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ 966:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 967:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 968:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 969:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_ALL
+ 970:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval None
+ 971:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+ 972:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE void LL_GPIO_SetOutputPin(GPIO_TypeDef *GPIOx, uint32_t PinMask)
+ 973:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 974:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   WRITE_REG(GPIOx->BSRR, PinMask);
+ 975:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 976:./stm32l432/lib/stm32l4xx_ll_gpio.h **** 
+ 977:./stm32l432/lib/stm32l4xx_ll_gpio.h **** /**
+ 978:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @brief  Set several pins to low level on dedicated gpio port.
+ 979:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @rmtoll BRR          BRy           LL_GPIO_ResetOutputPin
+ 980:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  GPIOx GPIO Port
+ 981:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @param  PinMask This parameter can be a combination of the following values:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 30
+
+
+ 982:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_0
+ 983:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_1
+ 984:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_2
+ 985:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_3
+ 986:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_4
+ 987:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_5
+ 988:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_6
+ 989:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_7
+ 990:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_8
+ 991:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_9
+ 992:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_10
+ 993:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_11
+ 994:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_12
+ 995:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_13
+ 996:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_14
+ 997:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_15
+ 998:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   *         @arg @ref LL_GPIO_PIN_ALL
+ 999:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   * @retval None
+1000:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   */
+1001:./stm32l432/lib/stm32l4xx_ll_gpio.h **** __STATIC_INLINE void LL_GPIO_ResetOutputPin(GPIO_TypeDef *GPIOx, uint32_t PinMask)
+ 115              		.loc 2 1001 22 view .LVU22
+ 116              	.LBB33:
+1002:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+1003:./stm32l432/lib/stm32l4xx_ll_gpio.h ****   WRITE_REG(GPIOx->BRR, PinMask);
+ 117              		.loc 2 1003 3 view .LVU23
+ 118 003c CCF82840 		str	r4, [ip, #40]
+ 119              	.LBE33:
+ 120              	.LBE32:
+  11:stm32l432/user/led.c **** 	}
+  12:stm32l432/user/led.c **** 	else
+  13:stm32l432/user/led.c **** 	{
+  14:stm32l432/user/led.c **** 		LL_GPIO_SetOutputPin(GPIOA,LL_GPIO_PIN_10);
+  15:stm32l432/user/led.c **** 	}
+  16:stm32l432/user/led.c **** }
+ 121              		.loc 1 16 1 is_stmt 0 view .LVU24
+ 122 0040 10BD     		pop	{r4, pc}
+ 123              	.LVL7:
+ 124              	.L2:
+  14:stm32l432/user/led.c **** 	}
+ 125              		.loc 1 14 3 is_stmt 1 view .LVU25
+ 126              	.LBB34:
+ 127              	.LBI34:
+ 972:./stm32l432/lib/stm32l4xx_ll_gpio.h **** {
+ 128              		.loc 2 972 22 view .LVU26
+ 129              	.LBB35:
+ 974:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 130              		.loc 2 974 3 view .LVU27
+ 131 0042 CCF81840 		str	r4, [ip, #24]
+ 132              	.LVL8:
+ 974:./stm32l432/lib/stm32l4xx_ll_gpio.h **** }
+ 133              		.loc 2 974 3 is_stmt 0 view .LVU28
+ 134              	.LBE35:
+ 135              	.LBE34:
+ 136              		.loc 1 16 1 view .LVU29
+ 137 0046 10BD     		pop	{r4, pc}
+ 138              		.cfi_endproc
+ 139              	.LFE146:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 31
+
+
+ 140              		.size	led_rgb, .-led_rgb
+ 141              		.text
+ 142              	.Letext0:
+ 143              		.file 4 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\machine\\
+ 144              		.file 5 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\sys\\_std
+ 145              		.file 6 "./stm32l432/lib/cmsis/stm32l432xx.h"
+ 146              		.section	.debug_info,"",%progbits
+ 147              	.Ldebug_info0:
+ 148 0000 61030000 		.4byte	0x361
+ 149 0004 0200     		.2byte	0x2
+ 150 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 151 000a 04       		.byte	0x4
+ 152 000b 01       		.uleb128 0x1
+ 153 000c 17010000 		.4byte	.LASF29
+ 154 0010 0C       		.byte	0xc
+ 155 0011 84000000 		.4byte	.LASF30
+ 156 0015 AC000000 		.4byte	.LASF31
+ 157 0019 18000000 		.4byte	.Ldebug_ranges0+0x18
+ 158 001d 00000000 		.4byte	0
+ 159 0021 00000000 		.4byte	0
+ 160 0025 00000000 		.4byte	.Ldebug_line0
+ 161 0029 02       		.uleb128 0x2
+ 162 002a 01       		.byte	0x1
+ 163 002b 06       		.byte	0x6
+ 164 002c 48020000 		.4byte	.LASF0
+ 165 0030 03       		.uleb128 0x3
+ 166 0031 13000000 		.4byte	.LASF5
+ 167 0035 04       		.byte	0x4
+ 168 0036 2B       		.byte	0x2b
+ 169 0037 18       		.byte	0x18
+ 170 0038 3C000000 		.4byte	0x3c
+ 171 003c 02       		.uleb128 0x2
+ 172 003d 01       		.byte	0x1
+ 173 003e 08       		.byte	0x8
+ 174 003f 48000000 		.4byte	.LASF1
+ 175 0043 02       		.uleb128 0x2
+ 176 0044 02       		.byte	0x2
+ 177 0045 05       		.byte	0x5
+ 178 0046 07020000 		.4byte	.LASF2
+ 179 004a 02       		.uleb128 0x2
+ 180 004b 02       		.byte	0x2
+ 181 004c 07       		.byte	0x7
+ 182 004d 68000000 		.4byte	.LASF3
+ 183 0051 02       		.uleb128 0x2
+ 184 0052 04       		.byte	0x4
+ 185 0053 05       		.byte	0x5
+ 186 0054 33020000 		.4byte	.LASF4
+ 187 0058 03       		.uleb128 0x3
+ 188 0059 99000000 		.4byte	.LASF6
+ 189 005d 04       		.byte	0x4
+ 190 005e 4F       		.byte	0x4f
+ 191 005f 19       		.byte	0x19
+ 192 0060 64000000 		.4byte	0x64
+ 193 0064 02       		.uleb128 0x2
+ 194 0065 04       		.byte	0x4
+ 195 0066 07       		.byte	0x7
+ 196 0067 56000000 		.4byte	.LASF7
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 32
+
+
+ 197 006b 02       		.uleb128 0x2
+ 198 006c 08       		.byte	0x8
+ 199 006d 05       		.byte	0x5
+ 200 006e D5010000 		.4byte	.LASF8
+ 201 0072 02       		.uleb128 0x2
+ 202 0073 08       		.byte	0x8
+ 203 0074 07       		.byte	0x7
+ 204 0075 F1000000 		.4byte	.LASF9
+ 205 0079 04       		.uleb128 0x4
+ 206 007a 04       		.byte	0x4
+ 207 007b 05       		.byte	0x5
+ 208 007c 696E7400 		.ascii	"int\000"
+ 209 0080 02       		.uleb128 0x2
+ 210 0081 04       		.byte	0x4
+ 211 0082 07       		.byte	0x7
+ 212 0083 34000000 		.4byte	.LASF10
+ 213 0087 03       		.uleb128 0x3
+ 214 0088 08010000 		.4byte	.LASF11
+ 215 008c 05       		.byte	0x5
+ 216 008d 18       		.byte	0x18
+ 217 008e 13       		.byte	0x13
+ 218 008f 30000000 		.4byte	0x30
+ 219 0093 03       		.uleb128 0x3
+ 220 0094 7B000000 		.4byte	.LASF12
+ 221 0098 05       		.byte	0x5
+ 222 0099 30       		.byte	0x30
+ 223 009a 14       		.byte	0x14
+ 224 009b 58000000 		.4byte	0x58
+ 225 009f 05       		.uleb128 0x5
+ 226 00a0 93000000 		.4byte	0x93
+ 227 00a4 06       		.uleb128 0x6
+ 228 00a5 2C       		.byte	0x2c
+ 229 00a6 06       		.byte	0x6
+ 230 00a7 D401     		.2byte	0x1d4
+ 231 00a9 09       		.byte	0x9
+ 232 00aa 4F010000 		.4byte	0x14f
+ 233 00ae 07       		.uleb128 0x7
+ 234 00af 1D000000 		.4byte	.LASF13
+ 235 00b3 06       		.byte	0x6
+ 236 00b4 D601     		.2byte	0x1d6
+ 237 00b6 11       		.byte	0x11
+ 238 00b7 9F000000 		.4byte	0x9f
+ 239 00bb 02       		.byte	0x2
+ 240 00bc 23       		.byte	0x23
+ 241 00bd 00       		.uleb128 0
+ 242 00be 07       		.uleb128 0x7
+ 243 00bf 41000000 		.4byte	.LASF14
+ 244 00c3 06       		.byte	0x6
+ 245 00c4 D701     		.2byte	0x1d7
+ 246 00c6 11       		.byte	0x11
+ 247 00c7 9F000000 		.4byte	0x9f
+ 248 00cb 02       		.byte	0x2
+ 249 00cc 23       		.byte	0x23
+ 250 00cd 04       		.uleb128 0x4
+ 251 00ce 07       		.uleb128 0x7
+ 252 00cf A4000000 		.4byte	.LASF15
+ 253 00d3 06       		.byte	0x6
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 33
+
+
+ 254 00d4 D801     		.2byte	0x1d8
+ 255 00d6 11       		.byte	0x11
+ 256 00d7 9F000000 		.4byte	0x9f
+ 257 00db 02       		.byte	0x2
+ 258 00dc 23       		.byte	0x23
+ 259 00dd 08       		.uleb128 0x8
+ 260 00de 07       		.uleb128 0x7
+ 261 00df E3010000 		.4byte	.LASF16
+ 262 00e3 06       		.byte	0x6
+ 263 00e4 D901     		.2byte	0x1d9
+ 264 00e6 11       		.byte	0x11
+ 265 00e7 9F000000 		.4byte	0x9f
+ 266 00eb 02       		.byte	0x2
+ 267 00ec 23       		.byte	0x23
+ 268 00ed 0C       		.uleb128 0xc
+ 269 00ee 08       		.uleb128 0x8
+ 270 00ef 49445200 		.ascii	"IDR\000"
+ 271 00f3 06       		.byte	0x6
+ 272 00f4 DA01     		.2byte	0x1da
+ 273 00f6 11       		.byte	0x11
+ 274 00f7 9F000000 		.4byte	0x9f
+ 275 00fb 02       		.byte	0x2
+ 276 00fc 23       		.byte	0x23
+ 277 00fd 10       		.uleb128 0x10
+ 278 00fe 08       		.uleb128 0x8
+ 279 00ff 4F445200 		.ascii	"ODR\000"
+ 280 0103 06       		.byte	0x6
+ 281 0104 DB01     		.2byte	0x1db
+ 282 0106 11       		.byte	0x11
+ 283 0107 9F000000 		.4byte	0x9f
+ 284 010b 02       		.byte	0x2
+ 285 010c 23       		.byte	0x23
+ 286 010d 14       		.uleb128 0x14
+ 287 010e 07       		.uleb128 0x7
+ 288 010f 2F000000 		.4byte	.LASF17
+ 289 0113 06       		.byte	0x6
+ 290 0114 DC01     		.2byte	0x1dc
+ 291 0116 11       		.byte	0x11
+ 292 0117 9F000000 		.4byte	0x9f
+ 293 011b 02       		.byte	0x2
+ 294 011c 23       		.byte	0x23
+ 295 011d 18       		.uleb128 0x18
+ 296 011e 07       		.uleb128 0x7
+ 297 011f 5C020000 		.4byte	.LASF18
+ 298 0123 06       		.byte	0x6
+ 299 0124 DD01     		.2byte	0x1dd
+ 300 0126 11       		.byte	0x11
+ 301 0127 9F000000 		.4byte	0x9f
+ 302 012b 02       		.byte	0x2
+ 303 012c 23       		.byte	0x23
+ 304 012d 1C       		.uleb128 0x1c
+ 305 012e 08       		.uleb128 0x8
+ 306 012f 41465200 		.ascii	"AFR\000"
+ 307 0133 06       		.byte	0x6
+ 308 0134 DE01     		.2byte	0x1de
+ 309 0136 11       		.byte	0x11
+ 310 0137 5F010000 		.4byte	0x15f
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 34
+
+
+ 311 013b 02       		.byte	0x2
+ 312 013c 23       		.byte	0x23
+ 313 013d 20       		.uleb128 0x20
+ 314 013e 08       		.uleb128 0x8
+ 315 013f 42525200 		.ascii	"BRR\000"
+ 316 0143 06       		.byte	0x6
+ 317 0144 DF01     		.2byte	0x1df
+ 318 0146 11       		.byte	0x11
+ 319 0147 9F000000 		.4byte	0x9f
+ 320 014b 02       		.byte	0x2
+ 321 014c 23       		.byte	0x23
+ 322 014d 28       		.uleb128 0x28
+ 323 014e 00       		.byte	0
+ 324 014f 09       		.uleb128 0x9
+ 325 0150 9F000000 		.4byte	0x9f
+ 326 0154 5F010000 		.4byte	0x15f
+ 327 0158 0A       		.uleb128 0xa
+ 328 0159 80000000 		.4byte	0x80
+ 329 015d 01       		.byte	0x1
+ 330 015e 00       		.byte	0
+ 331 015f 05       		.uleb128 0x5
+ 332 0160 4F010000 		.4byte	0x14f
+ 333 0164 0B       		.uleb128 0xb
+ 334 0165 E4000000 		.4byte	.LASF19
+ 335 0169 06       		.byte	0x6
+ 336 016a E101     		.2byte	0x1e1
+ 337 016c 03       		.byte	0x3
+ 338 016d A4000000 		.4byte	0xa4
+ 339 0171 02       		.uleb128 0x2
+ 340 0172 08       		.byte	0x8
+ 341 0173 04       		.byte	0x4
+ 342 0174 3C020000 		.4byte	.LASF20
+ 343 0178 0C       		.uleb128 0xc
+ 344 0179 01       		.byte	0x1
+ 345 017a 2B020000 		.4byte	.LASF32
+ 346 017e 01       		.byte	0x1
+ 347 017f 05       		.byte	0x5
+ 348 0180 06       		.byte	0x6
+ 349 0181 01       		.byte	0x1
+ 350 0182 00000000 		.4byte	.LFB146
+ 351 0186 48000000 		.4byte	.LFE146
+ 352 018a 00000000 		.4byte	.LLST0
+ 353 018e 01       		.byte	0x1
+ 354 018f A9020000 		.4byte	0x2a9
+ 355 0193 0D       		.uleb128 0xd
+ 356 0194 68657800 		.ascii	"hex\000"
+ 357 0198 01       		.byte	0x1
+ 358 0199 05       		.byte	0x5
+ 359 019a 16       		.byte	0x16
+ 360 019b 87000000 		.4byte	0x87
+ 361 019f 01       		.byte	0x1
+ 362 01a0 50       		.byte	0x50
+ 363 01a1 0E       		.uleb128 0xe
+ 364 01a2 03030000 		.4byte	0x303
+ 365 01a6 00000000 		.4byte	.LBI24
+ 366 01aa 02       		.byte	.LVU2
+ 367 01ab 00000000 		.4byte	.Ldebug_ranges0+0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 35
+
+
+ 368 01af 01       		.byte	0x1
+ 369 01b0 07       		.byte	0x7
+ 370 01b1 02       		.byte	0x2
+ 371 01b2 44020000 		.4byte	0x244
+ 372 01b6 0F       		.uleb128 0xf
+ 373 01b7 12030000 		.4byte	0x312
+ 374 01bb 22000000 		.4byte	.LLST1
+ 375 01bf 20000000 		.4byte	.LVUS1
+ 376 01c3 0F       		.uleb128 0xf
+ 377 01c4 1F030000 		.4byte	0x31f
+ 378 01c8 3A000000 		.4byte	.LLST2
+ 379 01cc 38000000 		.4byte	.LVUS2
+ 380 01d0 0F       		.uleb128 0xf
+ 381 01d1 2C030000 		.4byte	0x32c
+ 382 01d5 52000000 		.4byte	.LLST3
+ 383 01d9 50000000 		.4byte	.LVUS3
+ 384 01dd 10       		.uleb128 0x10
+ 385 01de 3A030000 		.4byte	0x33a
+ 386 01e2 0A000000 		.4byte	.LBI26
+ 387 01e6 00       		.byte	.LVU6
+ 388 01e7 0A000000 		.4byte	.LBB26
+ 389 01eb 12000000 		.4byte	.LBE26
+ 390 01ef 02       		.byte	0x2
+ 391 01f0 3001     		.2byte	0x130
+ 392 01f2 03       		.byte	0x3
+ 393 01f3 12020000 		.4byte	0x212
+ 394 01f7 0F       		.uleb128 0xf
+ 395 01f8 49030000 		.4byte	0x349
+ 396 01fc 68000000 		.4byte	.LLST4
+ 397 0200 66000000 		.4byte	.LVUS4
+ 398 0204 11       		.uleb128 0x11
+ 399 0205 56030000 		.4byte	0x356
+ 400 0209 80000000 		.4byte	.LLST5
+ 401 020d 7E000000 		.4byte	.LVUS5
+ 402 0211 00       		.byte	0
+ 403 0212 12       		.uleb128 0x12
+ 404 0213 3A030000 		.4byte	0x33a
+ 405 0217 16000000 		.4byte	.LBI28
+ 406 021b 00       		.byte	.LVU12
+ 407 021c 16000000 		.4byte	.LBB28
+ 408 0220 1A000000 		.4byte	.LBE28
+ 409 0224 02       		.byte	0x2
+ 410 0225 3001     		.2byte	0x130
+ 411 0227 03       		.byte	0x3
+ 412 0228 0F       		.uleb128 0xf
+ 413 0229 49030000 		.4byte	0x349
+ 414 022d 95000000 		.4byte	.LLST6
+ 415 0231 93000000 		.4byte	.LVUS6
+ 416 0235 11       		.uleb128 0x11
+ 417 0236 56030000 		.4byte	0x356
+ 418 023a AD000000 		.4byte	.LLST7
+ 419 023e AB000000 		.4byte	.LVUS7
+ 420 0242 00       		.byte	0
+ 421 0243 00       		.byte	0
+ 422 0244 13       		.uleb128 0x13
+ 423 0245 A9020000 		.4byte	0x2a9
+ 424 0249 3C000000 		.4byte	.LBI32
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 36
+
+
+ 425 024d 01       		.byte	.LVU22
+ 426 024e 3C000000 		.4byte	.LBB32
+ 427 0252 40000000 		.4byte	.LBE32
+ 428 0256 01       		.byte	0x1
+ 429 0257 0A       		.byte	0xa
+ 430 0258 03       		.byte	0x3
+ 431 0259 78020000 		.4byte	0x278
+ 432 025d 0F       		.uleb128 0xf
+ 433 025e C5020000 		.4byte	0x2c5
+ 434 0262 C2000000 		.4byte	.LLST8
+ 435 0266 C0000000 		.4byte	.LVUS8
+ 436 026a 0F       		.uleb128 0xf
+ 437 026b B8020000 		.4byte	0x2b8
+ 438 026f DA000000 		.4byte	.LLST9
+ 439 0273 D8000000 		.4byte	.LVUS9
+ 440 0277 00       		.byte	0
+ 441 0278 14       		.uleb128 0x14
+ 442 0279 D9020000 		.4byte	0x2d9
+ 443 027d 42000000 		.4byte	.LBI34
+ 444 0281 01       		.byte	.LVU26
+ 445 0282 42000000 		.4byte	.LBB34
+ 446 0286 46000000 		.4byte	.LBE34
+ 447 028a 01       		.byte	0x1
+ 448 028b 0E       		.byte	0xe
+ 449 028c 03       		.byte	0x3
+ 450 028d 0F       		.uleb128 0xf
+ 451 028e F5020000 		.4byte	0x2f5
+ 452 0292 F2000000 		.4byte	.LLST10
+ 453 0296 F0000000 		.4byte	.LVUS10
+ 454 029a 0F       		.uleb128 0xf
+ 455 029b E8020000 		.4byte	0x2e8
+ 456 029f 0A010000 		.4byte	.LLST11
+ 457 02a3 08010000 		.4byte	.LVUS11
+ 458 02a7 00       		.byte	0
+ 459 02a8 00       		.byte	0
+ 460 02a9 15       		.uleb128 0x15
+ 461 02aa F0010000 		.4byte	.LASF23
+ 462 02ae 02       		.byte	0x2
+ 463 02af E903     		.2byte	0x3e9
+ 464 02b1 16       		.byte	0x16
+ 465 02b2 01       		.byte	0x1
+ 466 02b3 03       		.byte	0x3
+ 467 02b4 D3020000 		.4byte	0x2d3
+ 468 02b8 16       		.uleb128 0x16
+ 469 02b9 29000000 		.4byte	.LASF21
+ 470 02bd 02       		.byte	0x2
+ 471 02be E903     		.2byte	0x3e9
+ 472 02c0 3B       		.byte	0x3b
+ 473 02c1 D3020000 		.4byte	0x2d3
+ 474 02c5 16       		.uleb128 0x16
+ 475 02c6 54020000 		.4byte	.LASF22
+ 476 02ca 02       		.byte	0x2
+ 477 02cb E903     		.2byte	0x3e9
+ 478 02cd 4B       		.byte	0x4b
+ 479 02ce 93000000 		.4byte	0x93
+ 480 02d2 00       		.byte	0
+ 481 02d3 17       		.uleb128 0x17
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 37
+
+
+ 482 02d4 04       		.byte	0x4
+ 483 02d5 64010000 		.4byte	0x164
+ 484 02d9 15       		.uleb128 0x15
+ 485 02da 11020000 		.4byte	.LASF24
+ 486 02de 02       		.byte	0x2
+ 487 02df CC03     		.2byte	0x3cc
+ 488 02e1 16       		.byte	0x16
+ 489 02e2 01       		.byte	0x1
+ 490 02e3 03       		.byte	0x3
+ 491 02e4 03030000 		.4byte	0x303
+ 492 02e8 16       		.uleb128 0x16
+ 493 02e9 29000000 		.4byte	.LASF21
+ 494 02ed 02       		.byte	0x2
+ 495 02ee CC03     		.2byte	0x3cc
+ 496 02f0 39       		.byte	0x39
+ 497 02f1 D3020000 		.4byte	0x2d3
+ 498 02f5 16       		.uleb128 0x16
+ 499 02f6 54020000 		.4byte	.LASF22
+ 500 02fa 02       		.byte	0x2
+ 501 02fb CC03     		.2byte	0x3cc
+ 502 02fd 49       		.byte	0x49
+ 503 02fe 93000000 		.4byte	0x93
+ 504 0302 00       		.byte	0
+ 505 0303 15       		.uleb128 0x15
+ 506 0304 00000000 		.4byte	.LASF25
+ 507 0308 02       		.byte	0x2
+ 508 0309 2E01     		.2byte	0x12e
+ 509 030b 16       		.byte	0x16
+ 510 030c 01       		.byte	0x1
+ 511 030d 03       		.byte	0x3
+ 512 030e 3A030000 		.4byte	0x33a
+ 513 0312 16       		.uleb128 0x16
+ 514 0313 29000000 		.4byte	.LASF21
+ 515 0317 02       		.byte	0x2
+ 516 0318 2E01     		.2byte	0x12e
+ 517 031a 37       		.byte	0x37
+ 518 031b D3020000 		.4byte	0x2d3
+ 519 031f 18       		.uleb128 0x18
+ 520 0320 50696E00 		.ascii	"Pin\000"
+ 521 0324 02       		.byte	0x2
+ 522 0325 2E01     		.2byte	0x12e
+ 523 0327 47       		.byte	0x47
+ 524 0328 93000000 		.4byte	0x93
+ 525 032c 16       		.uleb128 0x16
+ 526 032d 26020000 		.4byte	.LASF26
+ 527 0331 02       		.byte	0x2
+ 528 0332 2E01     		.2byte	0x12e
+ 529 0334 55       		.byte	0x55
+ 530 0335 93000000 		.4byte	0x93
+ 531 0339 00       		.byte	0
+ 532 033a 19       		.uleb128 0x19
+ 533 033b E9010000 		.4byte	.LASF27
+ 534 033f 03       		.byte	0x3
+ 535 0340 0E02     		.2byte	0x20e
+ 536 0342 39       		.byte	0x39
+ 537 0343 01       		.byte	0x1
+ 538 0344 93000000 		.4byte	0x93
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 38
+
+
+ 539 0348 03       		.byte	0x3
+ 540 0349 16       		.uleb128 0x16
+ 541 034a 23000000 		.4byte	.LASF28
+ 542 034e 03       		.byte	0x3
+ 543 034f 0E02     		.2byte	0x20e
+ 544 0351 49       		.byte	0x49
+ 545 0352 93000000 		.4byte	0x93
+ 546 0356 1A       		.uleb128 0x1a
+ 547 0357 10010000 		.4byte	.LASF33
+ 548 035b 03       		.byte	0x3
+ 549 035c 1002     		.2byte	0x210
+ 550 035e 0C       		.byte	0xc
+ 551 035f 93000000 		.4byte	0x93
+ 552 0363 00       		.byte	0
+ 553 0364 00       		.byte	0
+ 554              		.section	.debug_abbrev,"",%progbits
+ 555              	.Ldebug_abbrev0:
+ 556 0000 01       		.uleb128 0x1
+ 557 0001 11       		.uleb128 0x11
+ 558 0002 01       		.byte	0x1
+ 559 0003 25       		.uleb128 0x25
+ 560 0004 0E       		.uleb128 0xe
+ 561 0005 13       		.uleb128 0x13
+ 562 0006 0B       		.uleb128 0xb
+ 563 0007 03       		.uleb128 0x3
+ 564 0008 0E       		.uleb128 0xe
+ 565 0009 1B       		.uleb128 0x1b
+ 566 000a 0E       		.uleb128 0xe
+ 567 000b 55       		.uleb128 0x55
+ 568 000c 06       		.uleb128 0x6
+ 569 000d 11       		.uleb128 0x11
+ 570 000e 01       		.uleb128 0x1
+ 571 000f 52       		.uleb128 0x52
+ 572 0010 01       		.uleb128 0x1
+ 573 0011 10       		.uleb128 0x10
+ 574 0012 06       		.uleb128 0x6
+ 575 0013 00       		.byte	0
+ 576 0014 00       		.byte	0
+ 577 0015 02       		.uleb128 0x2
+ 578 0016 24       		.uleb128 0x24
+ 579 0017 00       		.byte	0
+ 580 0018 0B       		.uleb128 0xb
+ 581 0019 0B       		.uleb128 0xb
+ 582 001a 3E       		.uleb128 0x3e
+ 583 001b 0B       		.uleb128 0xb
+ 584 001c 03       		.uleb128 0x3
+ 585 001d 0E       		.uleb128 0xe
+ 586 001e 00       		.byte	0
+ 587 001f 00       		.byte	0
+ 588 0020 03       		.uleb128 0x3
+ 589 0021 16       		.uleb128 0x16
+ 590 0022 00       		.byte	0
+ 591 0023 03       		.uleb128 0x3
+ 592 0024 0E       		.uleb128 0xe
+ 593 0025 3A       		.uleb128 0x3a
+ 594 0026 0B       		.uleb128 0xb
+ 595 0027 3B       		.uleb128 0x3b
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 39
+
+
+ 596 0028 0B       		.uleb128 0xb
+ 597 0029 39       		.uleb128 0x39
+ 598 002a 0B       		.uleb128 0xb
+ 599 002b 49       		.uleb128 0x49
+ 600 002c 13       		.uleb128 0x13
+ 601 002d 00       		.byte	0
+ 602 002e 00       		.byte	0
+ 603 002f 04       		.uleb128 0x4
+ 604 0030 24       		.uleb128 0x24
+ 605 0031 00       		.byte	0
+ 606 0032 0B       		.uleb128 0xb
+ 607 0033 0B       		.uleb128 0xb
+ 608 0034 3E       		.uleb128 0x3e
+ 609 0035 0B       		.uleb128 0xb
+ 610 0036 03       		.uleb128 0x3
+ 611 0037 08       		.uleb128 0x8
+ 612 0038 00       		.byte	0
+ 613 0039 00       		.byte	0
+ 614 003a 05       		.uleb128 0x5
+ 615 003b 35       		.uleb128 0x35
+ 616 003c 00       		.byte	0
+ 617 003d 49       		.uleb128 0x49
+ 618 003e 13       		.uleb128 0x13
+ 619 003f 00       		.byte	0
+ 620 0040 00       		.byte	0
+ 621 0041 06       		.uleb128 0x6
+ 622 0042 13       		.uleb128 0x13
+ 623 0043 01       		.byte	0x1
+ 624 0044 0B       		.uleb128 0xb
+ 625 0045 0B       		.uleb128 0xb
+ 626 0046 3A       		.uleb128 0x3a
+ 627 0047 0B       		.uleb128 0xb
+ 628 0048 3B       		.uleb128 0x3b
+ 629 0049 05       		.uleb128 0x5
+ 630 004a 39       		.uleb128 0x39
+ 631 004b 0B       		.uleb128 0xb
+ 632 004c 01       		.uleb128 0x1
+ 633 004d 13       		.uleb128 0x13
+ 634 004e 00       		.byte	0
+ 635 004f 00       		.byte	0
+ 636 0050 07       		.uleb128 0x7
+ 637 0051 0D       		.uleb128 0xd
+ 638 0052 00       		.byte	0
+ 639 0053 03       		.uleb128 0x3
+ 640 0054 0E       		.uleb128 0xe
+ 641 0055 3A       		.uleb128 0x3a
+ 642 0056 0B       		.uleb128 0xb
+ 643 0057 3B       		.uleb128 0x3b
+ 644 0058 05       		.uleb128 0x5
+ 645 0059 39       		.uleb128 0x39
+ 646 005a 0B       		.uleb128 0xb
+ 647 005b 49       		.uleb128 0x49
+ 648 005c 13       		.uleb128 0x13
+ 649 005d 38       		.uleb128 0x38
+ 650 005e 0A       		.uleb128 0xa
+ 651 005f 00       		.byte	0
+ 652 0060 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 40
+
+
+ 653 0061 08       		.uleb128 0x8
+ 654 0062 0D       		.uleb128 0xd
+ 655 0063 00       		.byte	0
+ 656 0064 03       		.uleb128 0x3
+ 657 0065 08       		.uleb128 0x8
+ 658 0066 3A       		.uleb128 0x3a
+ 659 0067 0B       		.uleb128 0xb
+ 660 0068 3B       		.uleb128 0x3b
+ 661 0069 05       		.uleb128 0x5
+ 662 006a 39       		.uleb128 0x39
+ 663 006b 0B       		.uleb128 0xb
+ 664 006c 49       		.uleb128 0x49
+ 665 006d 13       		.uleb128 0x13
+ 666 006e 38       		.uleb128 0x38
+ 667 006f 0A       		.uleb128 0xa
+ 668 0070 00       		.byte	0
+ 669 0071 00       		.byte	0
+ 670 0072 09       		.uleb128 0x9
+ 671 0073 01       		.uleb128 0x1
+ 672 0074 01       		.byte	0x1
+ 673 0075 49       		.uleb128 0x49
+ 674 0076 13       		.uleb128 0x13
+ 675 0077 01       		.uleb128 0x1
+ 676 0078 13       		.uleb128 0x13
+ 677 0079 00       		.byte	0
+ 678 007a 00       		.byte	0
+ 679 007b 0A       		.uleb128 0xa
+ 680 007c 21       		.uleb128 0x21
+ 681 007d 00       		.byte	0
+ 682 007e 49       		.uleb128 0x49
+ 683 007f 13       		.uleb128 0x13
+ 684 0080 2F       		.uleb128 0x2f
+ 685 0081 0B       		.uleb128 0xb
+ 686 0082 00       		.byte	0
+ 687 0083 00       		.byte	0
+ 688 0084 0B       		.uleb128 0xb
+ 689 0085 16       		.uleb128 0x16
+ 690 0086 00       		.byte	0
+ 691 0087 03       		.uleb128 0x3
+ 692 0088 0E       		.uleb128 0xe
+ 693 0089 3A       		.uleb128 0x3a
+ 694 008a 0B       		.uleb128 0xb
+ 695 008b 3B       		.uleb128 0x3b
+ 696 008c 05       		.uleb128 0x5
+ 697 008d 39       		.uleb128 0x39
+ 698 008e 0B       		.uleb128 0xb
+ 699 008f 49       		.uleb128 0x49
+ 700 0090 13       		.uleb128 0x13
+ 701 0091 00       		.byte	0
+ 702 0092 00       		.byte	0
+ 703 0093 0C       		.uleb128 0xc
+ 704 0094 2E       		.uleb128 0x2e
+ 705 0095 01       		.byte	0x1
+ 706 0096 3F       		.uleb128 0x3f
+ 707 0097 0C       		.uleb128 0xc
+ 708 0098 03       		.uleb128 0x3
+ 709 0099 0E       		.uleb128 0xe
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 41
+
+
+ 710 009a 3A       		.uleb128 0x3a
+ 711 009b 0B       		.uleb128 0xb
+ 712 009c 3B       		.uleb128 0x3b
+ 713 009d 0B       		.uleb128 0xb
+ 714 009e 39       		.uleb128 0x39
+ 715 009f 0B       		.uleb128 0xb
+ 716 00a0 27       		.uleb128 0x27
+ 717 00a1 0C       		.uleb128 0xc
+ 718 00a2 11       		.uleb128 0x11
+ 719 00a3 01       		.uleb128 0x1
+ 720 00a4 12       		.uleb128 0x12
+ 721 00a5 01       		.uleb128 0x1
+ 722 00a6 40       		.uleb128 0x40
+ 723 00a7 06       		.uleb128 0x6
+ 724 00a8 9742     		.uleb128 0x2117
+ 725 00aa 0C       		.uleb128 0xc
+ 726 00ab 01       		.uleb128 0x1
+ 727 00ac 13       		.uleb128 0x13
+ 728 00ad 00       		.byte	0
+ 729 00ae 00       		.byte	0
+ 730 00af 0D       		.uleb128 0xd
+ 731 00b0 05       		.uleb128 0x5
+ 732 00b1 00       		.byte	0
+ 733 00b2 03       		.uleb128 0x3
+ 734 00b3 08       		.uleb128 0x8
+ 735 00b4 3A       		.uleb128 0x3a
+ 736 00b5 0B       		.uleb128 0xb
+ 737 00b6 3B       		.uleb128 0x3b
+ 738 00b7 0B       		.uleb128 0xb
+ 739 00b8 39       		.uleb128 0x39
+ 740 00b9 0B       		.uleb128 0xb
+ 741 00ba 49       		.uleb128 0x49
+ 742 00bb 13       		.uleb128 0x13
+ 743 00bc 02       		.uleb128 0x2
+ 744 00bd 0A       		.uleb128 0xa
+ 745 00be 00       		.byte	0
+ 746 00bf 00       		.byte	0
+ 747 00c0 0E       		.uleb128 0xe
+ 748 00c1 1D       		.uleb128 0x1d
+ 749 00c2 01       		.byte	0x1
+ 750 00c3 31       		.uleb128 0x31
+ 751 00c4 13       		.uleb128 0x13
+ 752 00c5 52       		.uleb128 0x52
+ 753 00c6 01       		.uleb128 0x1
+ 754 00c7 B842     		.uleb128 0x2138
+ 755 00c9 0B       		.uleb128 0xb
+ 756 00ca 55       		.uleb128 0x55
+ 757 00cb 06       		.uleb128 0x6
+ 758 00cc 58       		.uleb128 0x58
+ 759 00cd 0B       		.uleb128 0xb
+ 760 00ce 59       		.uleb128 0x59
+ 761 00cf 0B       		.uleb128 0xb
+ 762 00d0 57       		.uleb128 0x57
+ 763 00d1 0B       		.uleb128 0xb
+ 764 00d2 01       		.uleb128 0x1
+ 765 00d3 13       		.uleb128 0x13
+ 766 00d4 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 42
+
+
+ 767 00d5 00       		.byte	0
+ 768 00d6 0F       		.uleb128 0xf
+ 769 00d7 05       		.uleb128 0x5
+ 770 00d8 00       		.byte	0
+ 771 00d9 31       		.uleb128 0x31
+ 772 00da 13       		.uleb128 0x13
+ 773 00db 02       		.uleb128 0x2
+ 774 00dc 06       		.uleb128 0x6
+ 775 00dd B742     		.uleb128 0x2137
+ 776 00df 06       		.uleb128 0x6
+ 777 00e0 00       		.byte	0
+ 778 00e1 00       		.byte	0
+ 779 00e2 10       		.uleb128 0x10
+ 780 00e3 1D       		.uleb128 0x1d
+ 781 00e4 01       		.byte	0x1
+ 782 00e5 31       		.uleb128 0x31
+ 783 00e6 13       		.uleb128 0x13
+ 784 00e7 52       		.uleb128 0x52
+ 785 00e8 01       		.uleb128 0x1
+ 786 00e9 B842     		.uleb128 0x2138
+ 787 00eb 0B       		.uleb128 0xb
+ 788 00ec 11       		.uleb128 0x11
+ 789 00ed 01       		.uleb128 0x1
+ 790 00ee 12       		.uleb128 0x12
+ 791 00ef 01       		.uleb128 0x1
+ 792 00f0 58       		.uleb128 0x58
+ 793 00f1 0B       		.uleb128 0xb
+ 794 00f2 59       		.uleb128 0x59
+ 795 00f3 05       		.uleb128 0x5
+ 796 00f4 57       		.uleb128 0x57
+ 797 00f5 0B       		.uleb128 0xb
+ 798 00f6 01       		.uleb128 0x1
+ 799 00f7 13       		.uleb128 0x13
+ 800 00f8 00       		.byte	0
+ 801 00f9 00       		.byte	0
+ 802 00fa 11       		.uleb128 0x11
+ 803 00fb 34       		.uleb128 0x34
+ 804 00fc 00       		.byte	0
+ 805 00fd 31       		.uleb128 0x31
+ 806 00fe 13       		.uleb128 0x13
+ 807 00ff 02       		.uleb128 0x2
+ 808 0100 06       		.uleb128 0x6
+ 809 0101 B742     		.uleb128 0x2137
+ 810 0103 06       		.uleb128 0x6
+ 811 0104 00       		.byte	0
+ 812 0105 00       		.byte	0
+ 813 0106 12       		.uleb128 0x12
+ 814 0107 1D       		.uleb128 0x1d
+ 815 0108 01       		.byte	0x1
+ 816 0109 31       		.uleb128 0x31
+ 817 010a 13       		.uleb128 0x13
+ 818 010b 52       		.uleb128 0x52
+ 819 010c 01       		.uleb128 0x1
+ 820 010d B842     		.uleb128 0x2138
+ 821 010f 0B       		.uleb128 0xb
+ 822 0110 11       		.uleb128 0x11
+ 823 0111 01       		.uleb128 0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 43
+
+
+ 824 0112 12       		.uleb128 0x12
+ 825 0113 01       		.uleb128 0x1
+ 826 0114 58       		.uleb128 0x58
+ 827 0115 0B       		.uleb128 0xb
+ 828 0116 59       		.uleb128 0x59
+ 829 0117 05       		.uleb128 0x5
+ 830 0118 57       		.uleb128 0x57
+ 831 0119 0B       		.uleb128 0xb
+ 832 011a 00       		.byte	0
+ 833 011b 00       		.byte	0
+ 834 011c 13       		.uleb128 0x13
+ 835 011d 1D       		.uleb128 0x1d
+ 836 011e 01       		.byte	0x1
+ 837 011f 31       		.uleb128 0x31
+ 838 0120 13       		.uleb128 0x13
+ 839 0121 52       		.uleb128 0x52
+ 840 0122 01       		.uleb128 0x1
+ 841 0123 B842     		.uleb128 0x2138
+ 842 0125 0B       		.uleb128 0xb
+ 843 0126 11       		.uleb128 0x11
+ 844 0127 01       		.uleb128 0x1
+ 845 0128 12       		.uleb128 0x12
+ 846 0129 01       		.uleb128 0x1
+ 847 012a 58       		.uleb128 0x58
+ 848 012b 0B       		.uleb128 0xb
+ 849 012c 59       		.uleb128 0x59
+ 850 012d 0B       		.uleb128 0xb
+ 851 012e 57       		.uleb128 0x57
+ 852 012f 0B       		.uleb128 0xb
+ 853 0130 01       		.uleb128 0x1
+ 854 0131 13       		.uleb128 0x13
+ 855 0132 00       		.byte	0
+ 856 0133 00       		.byte	0
+ 857 0134 14       		.uleb128 0x14
+ 858 0135 1D       		.uleb128 0x1d
+ 859 0136 01       		.byte	0x1
+ 860 0137 31       		.uleb128 0x31
+ 861 0138 13       		.uleb128 0x13
+ 862 0139 52       		.uleb128 0x52
+ 863 013a 01       		.uleb128 0x1
+ 864 013b B842     		.uleb128 0x2138
+ 865 013d 0B       		.uleb128 0xb
+ 866 013e 11       		.uleb128 0x11
+ 867 013f 01       		.uleb128 0x1
+ 868 0140 12       		.uleb128 0x12
+ 869 0141 01       		.uleb128 0x1
+ 870 0142 58       		.uleb128 0x58
+ 871 0143 0B       		.uleb128 0xb
+ 872 0144 59       		.uleb128 0x59
+ 873 0145 0B       		.uleb128 0xb
+ 874 0146 57       		.uleb128 0x57
+ 875 0147 0B       		.uleb128 0xb
+ 876 0148 00       		.byte	0
+ 877 0149 00       		.byte	0
+ 878 014a 15       		.uleb128 0x15
+ 879 014b 2E       		.uleb128 0x2e
+ 880 014c 01       		.byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 44
+
+
+ 881 014d 03       		.uleb128 0x3
+ 882 014e 0E       		.uleb128 0xe
+ 883 014f 3A       		.uleb128 0x3a
+ 884 0150 0B       		.uleb128 0xb
+ 885 0151 3B       		.uleb128 0x3b
+ 886 0152 05       		.uleb128 0x5
+ 887 0153 39       		.uleb128 0x39
+ 888 0154 0B       		.uleb128 0xb
+ 889 0155 27       		.uleb128 0x27
+ 890 0156 0C       		.uleb128 0xc
+ 891 0157 20       		.uleb128 0x20
+ 892 0158 0B       		.uleb128 0xb
+ 893 0159 01       		.uleb128 0x1
+ 894 015a 13       		.uleb128 0x13
+ 895 015b 00       		.byte	0
+ 896 015c 00       		.byte	0
+ 897 015d 16       		.uleb128 0x16
+ 898 015e 05       		.uleb128 0x5
+ 899 015f 00       		.byte	0
+ 900 0160 03       		.uleb128 0x3
+ 901 0161 0E       		.uleb128 0xe
+ 902 0162 3A       		.uleb128 0x3a
+ 903 0163 0B       		.uleb128 0xb
+ 904 0164 3B       		.uleb128 0x3b
+ 905 0165 05       		.uleb128 0x5
+ 906 0166 39       		.uleb128 0x39
+ 907 0167 0B       		.uleb128 0xb
+ 908 0168 49       		.uleb128 0x49
+ 909 0169 13       		.uleb128 0x13
+ 910 016a 00       		.byte	0
+ 911 016b 00       		.byte	0
+ 912 016c 17       		.uleb128 0x17
+ 913 016d 0F       		.uleb128 0xf
+ 914 016e 00       		.byte	0
+ 915 016f 0B       		.uleb128 0xb
+ 916 0170 0B       		.uleb128 0xb
+ 917 0171 49       		.uleb128 0x49
+ 918 0172 13       		.uleb128 0x13
+ 919 0173 00       		.byte	0
+ 920 0174 00       		.byte	0
+ 921 0175 18       		.uleb128 0x18
+ 922 0176 05       		.uleb128 0x5
+ 923 0177 00       		.byte	0
+ 924 0178 03       		.uleb128 0x3
+ 925 0179 08       		.uleb128 0x8
+ 926 017a 3A       		.uleb128 0x3a
+ 927 017b 0B       		.uleb128 0xb
+ 928 017c 3B       		.uleb128 0x3b
+ 929 017d 05       		.uleb128 0x5
+ 930 017e 39       		.uleb128 0x39
+ 931 017f 0B       		.uleb128 0xb
+ 932 0180 49       		.uleb128 0x49
+ 933 0181 13       		.uleb128 0x13
+ 934 0182 00       		.byte	0
+ 935 0183 00       		.byte	0
+ 936 0184 19       		.uleb128 0x19
+ 937 0185 2E       		.uleb128 0x2e
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 45
+
+
+ 938 0186 01       		.byte	0x1
+ 939 0187 03       		.uleb128 0x3
+ 940 0188 0E       		.uleb128 0xe
+ 941 0189 3A       		.uleb128 0x3a
+ 942 018a 0B       		.uleb128 0xb
+ 943 018b 3B       		.uleb128 0x3b
+ 944 018c 05       		.uleb128 0x5
+ 945 018d 39       		.uleb128 0x39
+ 946 018e 0B       		.uleb128 0xb
+ 947 018f 27       		.uleb128 0x27
+ 948 0190 0C       		.uleb128 0xc
+ 949 0191 49       		.uleb128 0x49
+ 950 0192 13       		.uleb128 0x13
+ 951 0193 20       		.uleb128 0x20
+ 952 0194 0B       		.uleb128 0xb
+ 953 0195 00       		.byte	0
+ 954 0196 00       		.byte	0
+ 955 0197 1A       		.uleb128 0x1a
+ 956 0198 34       		.uleb128 0x34
+ 957 0199 00       		.byte	0
+ 958 019a 03       		.uleb128 0x3
+ 959 019b 0E       		.uleb128 0xe
+ 960 019c 3A       		.uleb128 0x3a
+ 961 019d 0B       		.uleb128 0xb
+ 962 019e 3B       		.uleb128 0x3b
+ 963 019f 05       		.uleb128 0x5
+ 964 01a0 39       		.uleb128 0x39
+ 965 01a1 0B       		.uleb128 0xb
+ 966 01a2 49       		.uleb128 0x49
+ 967 01a3 13       		.uleb128 0x13
+ 968 01a4 00       		.byte	0
+ 969 01a5 00       		.byte	0
+ 970 01a6 00       		.byte	0
+ 971              		.section	.debug_loc,"",%progbits
+ 972              	.Ldebug_loc0:
+ 973              	.LLST0:
+ 974 0000 00000000 		.4byte	.LFB146
+ 975 0004 06000000 		.4byte	.LCFI0
+ 976 0008 0200     		.2byte	0x2
+ 977 000a 7D       		.byte	0x7d
+ 978 000b 00       		.sleb128 0
+ 979 000c 06000000 		.4byte	.LCFI0
+ 980 0010 48000000 		.4byte	.LFE146
+ 981 0014 0200     		.2byte	0x2
+ 982 0016 7D       		.byte	0x7d
+ 983 0017 08       		.sleb128 8
+ 984 0018 00000000 		.4byte	0
+ 985 001c 00000000 		.4byte	0
+ 986              	.LVUS1:
+ 987 0020 03       		.uleb128 .LVU3
+ 988 0021 00       		.uleb128 .LVU18
+ 989              	.LLST1:
+ 990 0022 00000000 		.4byte	.LVL0
+ 991 0026 3A000000 		.4byte	.LVL5
+ 992 002a 0400     		.2byte	0x4
+ 993 002c 42       		.byte	0x42
+ 994 002d 4A       		.byte	0x4a
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 46
+
+
+ 995 002e 24       		.byte	0x24
+ 996 002f 9F       		.byte	0x9f
+ 997 0030 00000000 		.4byte	0
+ 998 0034 00000000 		.4byte	0
+ 999              	.LVUS2:
+ 1000 0038 03       		.uleb128 .LVU3
+ 1001 0039 00       		.uleb128 .LVU18
+ 1002              	.LLST2:
+ 1003 003a 00000000 		.4byte	.LVL0
+ 1004 003e 3A000000 		.4byte	.LVL5
+ 1005 0042 0400     		.2byte	0x4
+ 1006 0044 0A       		.byte	0xa
+ 1007 0045 0004     		.2byte	0x400
+ 1008 0047 9F       		.byte	0x9f
+ 1009 0048 00000000 		.4byte	0
+ 1010 004c 00000000 		.4byte	0
+ 1011              	.LVUS3:
+ 1012 0050 03       		.uleb128 .LVU3
+ 1013 0051 00       		.uleb128 .LVU18
+ 1014              	.LLST3:
+ 1015 0052 00000000 		.4byte	.LVL0
+ 1016 0056 3A000000 		.4byte	.LVL5
+ 1017 005a 0200     		.2byte	0x2
+ 1018 005c 31       		.byte	0x31
+ 1019 005d 9F       		.byte	0x9f
+ 1020 005e 00000000 		.4byte	0
+ 1021 0062 00000000 		.4byte	0
+ 1022              	.LVUS4:
+ 1023 0066 00       		.uleb128 .LVU6
+ 1024 0067 01       		.uleb128 .LVU10
+ 1025              	.LLST4:
+ 1026 0068 0A000000 		.4byte	.LVL1
+ 1027 006c 12000000 		.4byte	.LVL2
+ 1028 0070 0400     		.2byte	0x4
+ 1029 0072 0A       		.byte	0xa
+ 1030 0073 0004     		.2byte	0x400
+ 1031 0075 9F       		.byte	0x9f
+ 1032 0076 00000000 		.4byte	0
+ 1033 007a 00000000 		.4byte	0
+ 1034              	.LVUS5:
+ 1035 007e 00       		.uleb128 .LVU9
+ 1036 007f 01       		.uleb128 .LVU10
+ 1037              	.LLST5:
+ 1038 0080 12000000 		.4byte	.LVL2
+ 1039 0084 12000000 		.4byte	.LVL2
+ 1040 0088 0100     		.2byte	0x1
+ 1041 008a 51       		.byte	0x51
+ 1042 008b 00000000 		.4byte	0
+ 1043 008f 00000000 		.4byte	0
+ 1044              	.LVUS6:
+ 1045 0093 00       		.uleb128 .LVU12
+ 1046 0094 01       		.uleb128 .LVU16
+ 1047              	.LLST6:
+ 1048 0095 16000000 		.4byte	.LVL3
+ 1049 0099 1A000000 		.4byte	.LVL4
+ 1050 009d 0400     		.2byte	0x4
+ 1051 009f 0A       		.byte	0xa
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 47
+
+
+ 1052 00a0 0004     		.2byte	0x400
+ 1053 00a2 9F       		.byte	0x9f
+ 1054 00a3 00000000 		.4byte	0
+ 1055 00a7 00000000 		.4byte	0
+ 1056              	.LVUS7:
+ 1057 00ab 00       		.uleb128 .LVU15
+ 1058 00ac 01       		.uleb128 .LVU16
+ 1059              	.LLST7:
+ 1060 00ad 1A000000 		.4byte	.LVL4
+ 1061 00b1 1A000000 		.4byte	.LVL4
+ 1062 00b5 0100     		.2byte	0x1
+ 1063 00b7 52       		.byte	0x52
+ 1064 00b8 00000000 		.4byte	0
+ 1065 00bc 00000000 		.4byte	0
+ 1066              	.LVUS8:
+ 1067 00c0 01       		.uleb128 .LVU22
+ 1068 00c1 00       		.uleb128 .LVU25
+ 1069              	.LLST8:
+ 1070 00c2 3C000000 		.4byte	.LVL6
+ 1071 00c6 42000000 		.4byte	.LVL7
+ 1072 00ca 0400     		.2byte	0x4
+ 1073 00cc 0A       		.byte	0xa
+ 1074 00cd 0004     		.2byte	0x400
+ 1075 00cf 9F       		.byte	0x9f
+ 1076 00d0 00000000 		.4byte	0
+ 1077 00d4 00000000 		.4byte	0
+ 1078              	.LVUS9:
+ 1079 00d8 01       		.uleb128 .LVU22
+ 1080 00d9 00       		.uleb128 .LVU25
+ 1081              	.LLST9:
+ 1082 00da 3C000000 		.4byte	.LVL6
+ 1083 00de 42000000 		.4byte	.LVL7
+ 1084 00e2 0400     		.2byte	0x4
+ 1085 00e4 42       		.byte	0x42
+ 1086 00e5 4A       		.byte	0x4a
+ 1087 00e6 24       		.byte	0x24
+ 1088 00e7 9F       		.byte	0x9f
+ 1089 00e8 00000000 		.4byte	0
+ 1090 00ec 00000000 		.4byte	0
+ 1091              	.LVUS10:
+ 1092 00f0 01       		.uleb128 .LVU26
+ 1093 00f1 00       		.uleb128 .LVU28
+ 1094              	.LLST10:
+ 1095 00f2 42000000 		.4byte	.LVL7
+ 1096 00f6 46000000 		.4byte	.LVL8
+ 1097 00fa 0400     		.2byte	0x4
+ 1098 00fc 0A       		.byte	0xa
+ 1099 00fd 0004     		.2byte	0x400
+ 1100 00ff 9F       		.byte	0x9f
+ 1101 0100 00000000 		.4byte	0
+ 1102 0104 00000000 		.4byte	0
+ 1103              	.LVUS11:
+ 1104 0108 01       		.uleb128 .LVU26
+ 1105 0109 00       		.uleb128 .LVU28
+ 1106              	.LLST11:
+ 1107 010a 42000000 		.4byte	.LVL7
+ 1108 010e 46000000 		.4byte	.LVL8
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 48
+
+
+ 1109 0112 0400     		.2byte	0x4
+ 1110 0114 42       		.byte	0x42
+ 1111 0115 4A       		.byte	0x4a
+ 1112 0116 24       		.byte	0x24
+ 1113 0117 9F       		.byte	0x9f
+ 1114 0118 00000000 		.4byte	0
+ 1115 011c 00000000 		.4byte	0
+ 1116              		.section	.debug_aranges,"",%progbits
+ 1117 0000 1C000000 		.4byte	0x1c
+ 1118 0004 0200     		.2byte	0x2
+ 1119 0006 00000000 		.4byte	.Ldebug_info0
+ 1120 000a 04       		.byte	0x4
+ 1121 000b 00       		.byte	0
+ 1122 000c 0000     		.2byte	0
+ 1123 000e 0000     		.2byte	0
+ 1124 0010 00000000 		.4byte	.LFB146
+ 1125 0014 48000000 		.4byte	.LFE146-.LFB146
+ 1126 0018 00000000 		.4byte	0
+ 1127 001c 00000000 		.4byte	0
+ 1128              		.section	.debug_ranges,"",%progbits
+ 1129              	.Ldebug_ranges0:
+ 1130 0000 00000000 		.4byte	.LBB24
+ 1131 0004 04000000 		.4byte	.LBE24
+ 1132 0008 06000000 		.4byte	.LBB31
+ 1133 000c 3A000000 		.4byte	.LBE31
+ 1134 0010 00000000 		.4byte	0
+ 1135 0014 00000000 		.4byte	0
+ 1136 0018 00000000 		.4byte	.LFB146
+ 1137 001c 48000000 		.4byte	.LFE146
+ 1138 0020 00000000 		.4byte	0
+ 1139 0024 00000000 		.4byte	0
+ 1140              		.section	.debug_line,"",%progbits
+ 1141              	.Ldebug_line0:
+ 1142 0000 F4010000 		.section	.debug_str,"MS",%progbits,1
+ 1142      03004901 
+ 1142      00000201 
+ 1142      FB0E0D00 
+ 1142      01010101 
+ 1143              	.LASF25:
+ 1144 0000 4C4C5F47 		.ascii	"LL_GPIO_SetPinMode\000"
+ 1144      50494F5F 
+ 1144      53657450 
+ 1144      696E4D6F 
+ 1144      646500
+ 1145              	.LASF5:
+ 1146 0013 5F5F7569 		.ascii	"__uint8_t\000"
+ 1146      6E74385F 
+ 1146      7400
+ 1147              	.LASF13:
+ 1148 001d 4D4F4445 		.ascii	"MODER\000"
+ 1148      5200
+ 1149              	.LASF28:
+ 1150 0023 76616C75 		.ascii	"value\000"
+ 1150      6500
+ 1151              	.LASF21:
+ 1152 0029 4750494F 		.ascii	"GPIOx\000"
+ 1152      7800
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 49
+
+
+ 1153              	.LASF17:
+ 1154 002f 42535252 		.ascii	"BSRR\000"
+ 1154      00
+ 1155              	.LASF10:
+ 1156 0034 756E7369 		.ascii	"unsigned int\000"
+ 1156      676E6564 
+ 1156      20696E74 
+ 1156      00
+ 1157              	.LASF14:
+ 1158 0041 4F545950 		.ascii	"OTYPER\000"
+ 1158      455200
+ 1159              	.LASF1:
+ 1160 0048 756E7369 		.ascii	"unsigned char\000"
+ 1160      676E6564 
+ 1160      20636861 
+ 1160      7200
+ 1161              	.LASF7:
+ 1162 0056 6C6F6E67 		.ascii	"long unsigned int\000"
+ 1162      20756E73 
+ 1162      69676E65 
+ 1162      6420696E 
+ 1162      7400
+ 1163              	.LASF3:
+ 1164 0068 73686F72 		.ascii	"short unsigned int\000"
+ 1164      7420756E 
+ 1164      7369676E 
+ 1164      65642069 
+ 1164      6E7400
+ 1165              	.LASF12:
+ 1166 007b 75696E74 		.ascii	"uint32_t\000"
+ 1166      33325F74 
+ 1166      00
+ 1167              	.LASF30:
+ 1168 0084 73746D33 		.ascii	"stm32l432/user/led.c\000"
+ 1168      326C3433 
+ 1168      322F7573 
+ 1168      65722F6C 
+ 1168      65642E63 
+ 1169              	.LASF6:
+ 1170 0099 5F5F7569 		.ascii	"__uint32_t\000"
+ 1170      6E743332 
+ 1170      5F7400
+ 1171              	.LASF15:
+ 1172 00a4 4F535045 		.ascii	"OSPEEDR\000"
+ 1172      45445200 
+ 1173              	.LASF31:
+ 1174 00ac 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\NFC-SPI\\Ukey-stm32l432k"
+ 1174      73657273 
+ 1174      5C797077 
+ 1174      616E5C44 
+ 1174      65736B74 
+ 1175 00da 622D6E66 		.ascii	"b-nfc-spi\000"
+ 1175      632D7370 
+ 1175      6900
+ 1176              	.LASF19:
+ 1177 00e4 4750494F 		.ascii	"GPIO_TypeDef\000"
+ 1177      5F547970 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 50
+
+
+ 1177      65446566 
+ 1177      00
+ 1178              	.LASF9:
+ 1179 00f1 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 1179      206C6F6E 
+ 1179      6720756E 
+ 1179      7369676E 
+ 1179      65642069 
+ 1180              	.LASF11:
+ 1181 0108 75696E74 		.ascii	"uint8_t\000"
+ 1181      385F7400 
+ 1182              	.LASF33:
+ 1183 0110 72657375 		.ascii	"result\000"
+ 1183      6C7400
+ 1184              	.LASF29:
+ 1185 0117 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
+ 1185      43313720 
+ 1185      31302E33 
+ 1185      2E312032 
+ 1185      30323130 
+ 1186 014a 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
+ 1186      696E7465 
+ 1186      72776F72 
+ 1186      6B202D6D 
+ 1186      6370753D 
+ 1187 017d 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
+ 1187      202D6D66 
+ 1187      6C6F6174 
+ 1187      2D616269 
+ 1187      3D736F66 
+ 1188 01b0 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
+ 1188      6174612D 
+ 1188      73656374 
+ 1188      696F6E73 
+ 1188      202D6666 
+ 1189              	.LASF8:
+ 1190 01d5 6C6F6E67 		.ascii	"long long int\000"
+ 1190      206C6F6E 
+ 1190      6720696E 
+ 1190      7400
+ 1191              	.LASF16:
+ 1192 01e3 50555044 		.ascii	"PUPDR\000"
+ 1192      5200
+ 1193              	.LASF27:
+ 1194 01e9 5F5F5242 		.ascii	"__RBIT\000"
+ 1194      495400
+ 1195              	.LASF23:
+ 1196 01f0 4C4C5F47 		.ascii	"LL_GPIO_ResetOutputPin\000"
+ 1196      50494F5F 
+ 1196      52657365 
+ 1196      744F7574 
+ 1196      70757450 
+ 1197              	.LASF2:
+ 1198 0207 73686F72 		.ascii	"short int\000"
+ 1198      7420696E 
+ 1198      7400
+ 1199              	.LASF24:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 51
+
+
+ 1200 0211 4C4C5F47 		.ascii	"LL_GPIO_SetOutputPin\000"
+ 1200      50494F5F 
+ 1200      5365744F 
+ 1200      75747075 
+ 1200      7450696E 
+ 1201              	.LASF26:
+ 1202 0226 4D6F6465 		.ascii	"Mode\000"
+ 1202      00
+ 1203              	.LASF32:
+ 1204 022b 6C65645F 		.ascii	"led_rgb\000"
+ 1204      72676200 
+ 1205              	.LASF4:
+ 1206 0233 6C6F6E67 		.ascii	"long int\000"
+ 1206      20696E74 
+ 1206      00
+ 1207              	.LASF20:
+ 1208 023c 6C6F6E67 		.ascii	"long double\000"
+ 1208      20646F75 
+ 1208      626C6500 
+ 1209              	.LASF0:
+ 1210 0248 7369676E 		.ascii	"signed char\000"
+ 1210      65642063 
+ 1210      68617200 
+ 1211              	.LASF22:
+ 1212 0254 50696E4D 		.ascii	"PinMask\000"
+ 1212      61736B00 
+ 1213              	.LASF18:
+ 1214 025c 4C434B52 		.ascii	"LCKR\000"
+ 1214      00
+ 1215              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s 			page 52
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 led.c
+C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s:18     .text.led_rgb:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccIwNzDw.s:25     .text.led_rgb:00000000 led_rgb
+
+NO UNDEFINED SYMBOLS

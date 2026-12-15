@@ -1,0 +1,3052 @@
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 2
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"rng.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.rng_get_bytes,"ax",%progbits
+  18              		.align	1
+  19              		.p2align 2,,3
+  20              		.global	rng_get_bytes
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.type	rng_get_bytes, %function
+  25              	rng_get_bytes:
+  26              	.LVL0:
+  27              	.LFB140:
+  28              		.file 1 "stm32l432/user/rng.c"
+   1:stm32l432/user/rng.c **** #include <math.h>
+   2:stm32l432/user/rng.c **** #include <string.h>
+   3:stm32l432/user/rng.c **** #include <stdio.h>
+   4:stm32l432/user/rng.c **** #include <stdlib.h>
+   5:stm32l432/user/rng.c **** #include "stm32l4xx_ll_rng.h"
+   6:stm32l432/user/rng.c **** 
+   7:stm32l432/user/rng.c **** #include "rng.h"
+   8:stm32l432/user/rng.c **** #include "log.h"
+   9:stm32l432/user/rng.c **** 
+  10:stm32l432/user/rng.c **** int __errno = 0;
+  11:stm32l432/user/rng.c **** 
+  12:stm32l432/user/rng.c **** void rng_get_bytes(uint8_t * dst, size_t sz)
+  13:stm32l432/user/rng.c **** {
+  29              		.loc 1 13 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 8
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  14:stm32l432/user/rng.c ****     uint8_t r[4];
+  33              		.loc 1 14 5 view .LVU1
+  15:stm32l432/user/rng.c ****     unsigned int i,j;
+  34              		.loc 1 15 5 view .LVU2
+  16:stm32l432/user/rng.c ****     for (i = 0; i < sz; i += 4)
+  35              		.loc 1 16 5 view .LVU3
+  36              		.loc 1 16 17 view .LVU4
+  13:stm32l432/user/rng.c ****     uint8_t r[4];
+  37              		.loc 1 13 1 is_stmt 0 view .LVU5
+  38 0000 30B5     		push	{r4, r5, lr}
+  39              	.LCFI0:
+  40              		.cfi_def_cfa_offset 12
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 2
+
+
+  41              		.cfi_offset 4, -12
+  42              		.cfi_offset 5, -8
+  43              		.cfi_offset 14, -4
+  44 0002 83B0     		sub	sp, sp, #12
+  45              	.LCFI1:
+  46              		.cfi_def_cfa_offset 24
+  47              		.loc 1 16 5 view .LVU6
+  48 0004 01B3     		cbz	r1, .L1
+  49              	.LBB6:
+  50              	.LBB7:
+  51              		.file 2 "./stm32l432/lib/stm32l4xx_ll_rng.h"
+   1:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+   2:./stm32l432/lib/stm32l4xx_ll_rng.h ****   ******************************************************************************
+   3:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @file    stm32l4xx_ll_rng.h
+   4:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @author  MCD Application Team
+   5:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief   Header file of RNG LL module.
+   6:./stm32l432/lib/stm32l4xx_ll_rng.h ****   ******************************************************************************
+   7:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @attention
+   8:./stm32l432/lib/stm32l4xx_ll_rng.h ****   *
+   9:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * <h2><center>&copy; COPYRIGHT(c) 2017 STMicroelectronics</center></h2>
+  10:./stm32l432/lib/stm32l4xx_ll_rng.h ****   *
+  11:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * Redistribution and use in source and binary forms, with or without modification,
+  12:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * are permitted provided that the following conditions are met:
+  13:./stm32l432/lib/stm32l4xx_ll_rng.h ****   *   1. Redistributions of source code must retain the above copyright notice,
+  14:./stm32l432/lib/stm32l4xx_ll_rng.h ****   *      this list of conditions and the following disclaimer.
+  15:./stm32l432/lib/stm32l4xx_ll_rng.h ****   *   2. Redistributions in binary form must reproduce the above copyright notice,
+  16:./stm32l432/lib/stm32l4xx_ll_rng.h ****   *      this list of conditions and the following disclaimer in the documentation
+  17:./stm32l432/lib/stm32l4xx_ll_rng.h ****   *      and/or other materials provided with the distribution.
+  18:./stm32l432/lib/stm32l4xx_ll_rng.h ****   *   3. Neither the name of STMicroelectronics nor the names of its contributors
+  19:./stm32l432/lib/stm32l4xx_ll_rng.h ****   *      may be used to endorse or promote products derived from this software
+  20:./stm32l432/lib/stm32l4xx_ll_rng.h ****   *      without specific prior written permission.
+  21:./stm32l432/lib/stm32l4xx_ll_rng.h ****   *
+  22:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+  23:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+  24:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+  25:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+  26:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+  27:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+  28:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+  29:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+  30:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+  31:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  32:./stm32l432/lib/stm32l4xx_ll_rng.h ****   *
+  33:./stm32l432/lib/stm32l4xx_ll_rng.h ****   ******************************************************************************
+  34:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+  35:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+  36:./stm32l432/lib/stm32l4xx_ll_rng.h **** /* Define to prevent recursive inclusion -------------------------------------*/
+  37:./stm32l432/lib/stm32l4xx_ll_rng.h **** #ifndef __STM32L4xx_LL_RNG_H
+  38:./stm32l432/lib/stm32l4xx_ll_rng.h **** #define __STM32L4xx_LL_RNG_H
+  39:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+  40:./stm32l432/lib/stm32l4xx_ll_rng.h **** #ifdef __cplusplus
+  41:./stm32l432/lib/stm32l4xx_ll_rng.h **** extern "C" {
+  42:./stm32l432/lib/stm32l4xx_ll_rng.h **** #endif
+  43:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+  44:./stm32l432/lib/stm32l4xx_ll_rng.h **** /* Includes ------------------------------------------------------------------*/
+  45:./stm32l432/lib/stm32l4xx_ll_rng.h **** #include "stm32l4xx.h"
+  46:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 3
+
+
+  47:./stm32l432/lib/stm32l4xx_ll_rng.h **** /** @addtogroup STM32L4xx_LL_Driver
+  48:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @{
+  49:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+  50:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+  51:./stm32l432/lib/stm32l4xx_ll_rng.h **** #if defined(RNG)
+  52:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+  53:./stm32l432/lib/stm32l4xx_ll_rng.h **** /** @defgroup RNG_LL RNG
+  54:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @{
+  55:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+  56:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+  57:./stm32l432/lib/stm32l4xx_ll_rng.h **** /* Private types -------------------------------------------------------------*/
+  58:./stm32l432/lib/stm32l4xx_ll_rng.h **** /* Private variables ---------------------------------------------------------*/
+  59:./stm32l432/lib/stm32l4xx_ll_rng.h **** /* Private constants ---------------------------------------------------------*/
+  60:./stm32l432/lib/stm32l4xx_ll_rng.h **** /* Private macros ------------------------------------------------------------*/
+  61:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+  62:./stm32l432/lib/stm32l4xx_ll_rng.h **** /* Exported types ------------------------------------------------------------*/
+  63:./stm32l432/lib/stm32l4xx_ll_rng.h **** #if defined(USE_FULL_LL_DRIVER)
+  64:./stm32l432/lib/stm32l4xx_ll_rng.h **** /** @defgroup RNG_LL_ES_Init_Struct RNG Exported Init structures
+  65:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @{
+  66:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+  67:./stm32l432/lib/stm32l4xx_ll_rng.h ****   
+  68:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+  69:./stm32l432/lib/stm32l4xx_ll_rng.h **** #if defined(RNG_CR_CED)
+  70:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+  71:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief LL RNG Init Structure Definition
+  72:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+  73:./stm32l432/lib/stm32l4xx_ll_rng.h **** typedef struct
+  74:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+  75:./stm32l432/lib/stm32l4xx_ll_rng.h ****   uint32_t         ClockErrorDetection; /*!< Clock error detection.
+  76:./stm32l432/lib/stm32l4xx_ll_rng.h ****                                       This parameter can be one value of @ref RNG_LL_CED.
+  77:./stm32l432/lib/stm32l4xx_ll_rng.h ****                                       
+  78:./stm32l432/lib/stm32l4xx_ll_rng.h ****                                       This parameter can be modified using unitary functions @ref L
+  79:./stm32l432/lib/stm32l4xx_ll_rng.h **** }LL_RNG_InitTypeDef;
+  80:./stm32l432/lib/stm32l4xx_ll_rng.h **** #endif /* defined(RNG_CR_CED) */
+  81:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+  82:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+  83:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @}
+  84:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+  85:./stm32l432/lib/stm32l4xx_ll_rng.h **** #endif /* USE_FULL_LL_DRIVER */
+  86:./stm32l432/lib/stm32l4xx_ll_rng.h ****   
+  87:./stm32l432/lib/stm32l4xx_ll_rng.h **** /* Exported constants --------------------------------------------------------*/
+  88:./stm32l432/lib/stm32l4xx_ll_rng.h **** /** @defgroup RNG_LL_Exported_Constants RNG Exported Constants
+  89:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @{
+  90:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+  91:./stm32l432/lib/stm32l4xx_ll_rng.h ****   
+  92:./stm32l432/lib/stm32l4xx_ll_rng.h **** #if defined(RNG_CR_CED)
+  93:./stm32l432/lib/stm32l4xx_ll_rng.h **** /** @defgroup RNG_LL_CED Clock Error Detection
+  94:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @{
+  95:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+  96:./stm32l432/lib/stm32l4xx_ll_rng.h **** #define LL_RNG_CED_ENABLE         0x00000000U              /*!< Clock error detection enabled  */
+  97:./stm32l432/lib/stm32l4xx_ll_rng.h **** #define LL_RNG_CED_DISABLE        RNG_CR_CED               /*!< Clock error detection disabled */
+  98:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+  99:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @}
+ 100:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 101:./stm32l432/lib/stm32l4xx_ll_rng.h **** #endif /* defined(RNG_CR_CED) */
+ 102:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 103:./stm32l432/lib/stm32l4xx_ll_rng.h ****   
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 4
+
+
+ 104:./stm32l432/lib/stm32l4xx_ll_rng.h **** /** @defgroup RNG_LL_EC_GET_FLAG Get Flags Defines
+ 105:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief    Flags defines which can be used with LL_RNG_ReadReg function
+ 106:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @{
+ 107:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 108:./stm32l432/lib/stm32l4xx_ll_rng.h **** #define LL_RNG_SR_DRDY RNG_SR_DRDY    /*!< Register contains valid random data */
+ 109:./stm32l432/lib/stm32l4xx_ll_rng.h **** #define LL_RNG_SR_CECS RNG_SR_CECS    /*!< Clock error current status */
+ 110:./stm32l432/lib/stm32l4xx_ll_rng.h **** #define LL_RNG_SR_SECS RNG_SR_SECS    /*!< Seed error current status */
+ 111:./stm32l432/lib/stm32l4xx_ll_rng.h **** #define LL_RNG_SR_CEIS RNG_SR_CEIS    /*!< Clock error interrupt status */
+ 112:./stm32l432/lib/stm32l4xx_ll_rng.h **** #define LL_RNG_SR_SEIS RNG_SR_SEIS    /*!< Seed error interrupt status */
+ 113:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 114:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @}
+ 115:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 116:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 117:./stm32l432/lib/stm32l4xx_ll_rng.h **** /** @defgroup RNG_LL_EC_IT IT Defines
+ 118:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief    IT defines which can be used with LL_RNG_ReadReg and  LL_RNG_WriteReg macros
+ 119:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @{
+ 120:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 121:./stm32l432/lib/stm32l4xx_ll_rng.h **** #define LL_RNG_CR_IE   RNG_CR_IE      /*!< RNG Interrupt enable */
+ 122:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 123:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @}
+ 124:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 125:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 126:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 127:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @}
+ 128:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 129:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 130:./stm32l432/lib/stm32l4xx_ll_rng.h **** /* Exported macro ------------------------------------------------------------*/
+ 131:./stm32l432/lib/stm32l4xx_ll_rng.h **** /** @defgroup RNG_LL_Exported_Macros RNG Exported Macros
+ 132:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @{
+ 133:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 134:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 135:./stm32l432/lib/stm32l4xx_ll_rng.h **** /** @defgroup RNG_LL_EM_WRITE_READ Common Write and read registers Macros
+ 136:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @{
+ 137:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 138:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 139:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 140:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Write a value in RNG register
+ 141:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  __INSTANCE__ RNG Instance
+ 142:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  __REG__ Register to be written
+ 143:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  __VALUE__ Value to be written in the register
+ 144:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval None
+ 145:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 146:./stm32l432/lib/stm32l4xx_ll_rng.h **** #define LL_RNG_WriteReg(__INSTANCE__, __REG__, __VALUE__) WRITE_REG(__INSTANCE__->__REG__, (__VALUE
+ 147:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 148:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 149:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Read a value in RNG register
+ 150:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  __INSTANCE__ RNG Instance
+ 151:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  __REG__ Register to be read
+ 152:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval Register value
+ 153:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 154:./stm32l432/lib/stm32l4xx_ll_rng.h **** #define LL_RNG_ReadReg(__INSTANCE__, __REG__) READ_REG(__INSTANCE__->__REG__)
+ 155:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 156:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @}
+ 157:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 158:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 159:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 160:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @}
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 5
+
+
+ 161:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 162:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 163:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 164:./stm32l432/lib/stm32l4xx_ll_rng.h **** /* Exported functions --------------------------------------------------------*/
+ 165:./stm32l432/lib/stm32l4xx_ll_rng.h **** /** @defgroup RNG_LL_Exported_Functions RNG Exported Functions
+ 166:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @{
+ 167:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 168:./stm32l432/lib/stm32l4xx_ll_rng.h **** /** @defgroup RNG_LL_EF_Configuration RNG Configuration functions
+ 169:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @{
+ 170:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 171:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 172:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 173:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Enable Random Number Generation
+ 174:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @rmtoll CR           RNGEN         LL_RNG_Enable
+ 175:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  RNGx RNG Instance
+ 176:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval None
+ 177:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 178:./stm32l432/lib/stm32l4xx_ll_rng.h **** __STATIC_INLINE void LL_RNG_Enable(RNG_TypeDef *RNGx)
+ 179:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+ 180:./stm32l432/lib/stm32l4xx_ll_rng.h ****   SET_BIT(RNGx->CR, RNG_CR_RNGEN);
+ 181:./stm32l432/lib/stm32l4xx_ll_rng.h **** }
+ 182:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 183:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 184:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Disable Random Number Generation
+ 185:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @rmtoll CR           RNGEN         LL_RNG_Disable
+ 186:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  RNGx RNG Instance
+ 187:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval None
+ 188:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 189:./stm32l432/lib/stm32l4xx_ll_rng.h **** __STATIC_INLINE void LL_RNG_Disable(RNG_TypeDef *RNGx)
+ 190:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+ 191:./stm32l432/lib/stm32l4xx_ll_rng.h ****   CLEAR_BIT(RNGx->CR, RNG_CR_RNGEN);
+ 192:./stm32l432/lib/stm32l4xx_ll_rng.h **** }
+ 193:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 194:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 195:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Check if Random Number Generator is enabled
+ 196:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @rmtoll CR           RNGEN         LL_RNG_IsEnabled
+ 197:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  RNGx RNG Instance
+ 198:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval State of bit (1 or 0).
+ 199:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 200:./stm32l432/lib/stm32l4xx_ll_rng.h **** __STATIC_INLINE uint32_t LL_RNG_IsEnabled(RNG_TypeDef *RNGx)
+ 201:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+ 202:./stm32l432/lib/stm32l4xx_ll_rng.h ****   return (READ_BIT(RNGx->CR, RNG_CR_RNGEN) == (RNG_CR_RNGEN));
+ 203:./stm32l432/lib/stm32l4xx_ll_rng.h **** }
+ 204:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 205:./stm32l432/lib/stm32l4xx_ll_rng.h **** #if defined(RNG_CR_CED)
+ 206:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 207:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Enable RNG Clock Error Detection
+ 208:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @rmtoll CR           CED         LL_RNG_EnableClkErrorDetect
+ 209:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  RNGx RNG Instance
+ 210:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval None
+ 211:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 212:./stm32l432/lib/stm32l4xx_ll_rng.h **** __STATIC_INLINE void LL_RNG_EnableClkErrorDetect(RNG_TypeDef *RNGx)
+ 213:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+ 214:./stm32l432/lib/stm32l4xx_ll_rng.h ****   CLEAR_BIT(RNGx->CR, RNG_CR_CED);
+ 215:./stm32l432/lib/stm32l4xx_ll_rng.h **** }
+ 216:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 217:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 6
+
+
+ 218:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Disable RNG Clock Error Detection
+ 219:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @rmtoll CR           CED         LL_RNG_DisableClkErrorDetect
+ 220:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  RNGx RNG Instance
+ 221:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval None
+ 222:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 223:./stm32l432/lib/stm32l4xx_ll_rng.h **** __STATIC_INLINE void LL_RNG_DisableClkErrorDetect(RNG_TypeDef *RNGx)
+ 224:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+ 225:./stm32l432/lib/stm32l4xx_ll_rng.h ****   SET_BIT(RNGx->CR, RNG_CR_CED);
+ 226:./stm32l432/lib/stm32l4xx_ll_rng.h **** }
+ 227:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 228:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 229:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Check if RNG Clock Error Detection is enabled
+ 230:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @rmtoll CR           CED         LL_RNG_IsEnabledClkErrorDetect
+ 231:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  RNGx RNG Instance
+ 232:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval State of bit (1 or 0).
+ 233:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 234:./stm32l432/lib/stm32l4xx_ll_rng.h **** __STATIC_INLINE uint32_t LL_RNG_IsEnabledClkErrorDetect(RNG_TypeDef *RNGx)
+ 235:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+ 236:./stm32l432/lib/stm32l4xx_ll_rng.h ****   return (!(READ_BIT(RNGx->CR, RNG_CR_CED) == (RNG_CR_CED)));
+ 237:./stm32l432/lib/stm32l4xx_ll_rng.h **** }
+ 238:./stm32l432/lib/stm32l4xx_ll_rng.h **** #endif /* defined(RNG_CR_CED) */
+ 239:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 240:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 241:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 242:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @}
+ 243:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 244:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 245:./stm32l432/lib/stm32l4xx_ll_rng.h **** /** @defgroup RNG_LL_EF_FLAG_Management FLAG Management
+ 246:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @{
+ 247:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 248:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 249:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 250:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Indicate if the RNG Data ready Flag is set or not
+ 251:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @rmtoll SR           DRDY          LL_RNG_IsActiveFlag_DRDY
+ 252:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  RNGx RNG Instance
+ 253:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval State of bit (1 or 0).
+ 254:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 255:./stm32l432/lib/stm32l4xx_ll_rng.h **** __STATIC_INLINE uint32_t LL_RNG_IsActiveFlag_DRDY(RNG_TypeDef *RNGx)
+ 256:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+ 257:./stm32l432/lib/stm32l4xx_ll_rng.h ****   return (READ_BIT(RNGx->SR, RNG_SR_DRDY) == (RNG_SR_DRDY));
+  52              		.loc 2 257 11 view .LVU7
+  53 0006 134A     		ldr	r2, .L18
+  54 0008 00F1030E 		add	lr, r0, #3
+  55              	.LBE7:
+  56              	.LBE6:
+  57              		.loc 1 16 12 view .LVU8
+  58 000c 0025     		movs	r5, #0
+  59 000e C0F10104 		rsb	r4, r0, #1
+  60              	.LVL1:
+  61              	.L3:
+  17:stm32l432/user/rng.c ****     {
+  18:stm32l432/user/rng.c ****         while( !LL_RNG_IsActiveFlag_DRDY(RNG) )
+  19:stm32l432/user/rng.c ****             ;
+  62              		.loc 1 19 13 is_stmt 1 discriminator 1 view .LVU9
+  18:stm32l432/user/rng.c ****             ;
+  63              		.loc 1 18 14 discriminator 1 view .LVU10
+  64              	.LBB9:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 7
+
+
+  65              	.LBI6:
+ 255:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+  66              		.loc 2 255 26 discriminator 1 view .LVU11
+  67              	.LBB8:
+  68              		.loc 2 257 3 discriminator 1 view .LVU12
+  69              		.loc 2 257 11 is_stmt 0 discriminator 1 view .LVU13
+  70 0012 5368     		ldr	r3, [r2, #4]
+  71              	.LVL2:
+  72              		.loc 2 257 11 discriminator 1 view .LVU14
+  73              	.LBE8:
+  74              	.LBE9:
+  18:stm32l432/user/rng.c ****             ;
+  75              		.loc 1 18 14 discriminator 1 view .LVU15
+  76 0014 DB07     		lsls	r3, r3, #31
+  77 0016 FCD5     		bpl	.L3
+  20:stm32l432/user/rng.c ****         *(uint32_t*)&r = LL_RNG_ReadRandData32(RNG);
+  78              		.loc 1 20 9 is_stmt 1 view .LVU16
+  79              	.LVL3:
+  80              	.LBB10:
+  81              	.LBI10:
+ 258:./stm32l432/lib/stm32l4xx_ll_rng.h **** }
+ 259:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 260:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 261:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Indicate if the Clock Error Current Status Flag is set or not
+ 262:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @rmtoll SR           CECS          LL_RNG_IsActiveFlag_CECS
+ 263:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  RNGx RNG Instance
+ 264:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval State of bit (1 or 0).
+ 265:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 266:./stm32l432/lib/stm32l4xx_ll_rng.h **** __STATIC_INLINE uint32_t LL_RNG_IsActiveFlag_CECS(RNG_TypeDef *RNGx)
+ 267:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+ 268:./stm32l432/lib/stm32l4xx_ll_rng.h ****   return (READ_BIT(RNGx->SR, RNG_SR_CECS) == (RNG_SR_CECS));
+ 269:./stm32l432/lib/stm32l4xx_ll_rng.h **** }
+ 270:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 271:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 272:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Indicate if the Seed Error Current Status Flag is set or not
+ 273:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @rmtoll SR           SECS          LL_RNG_IsActiveFlag_SECS
+ 274:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  RNGx RNG Instance
+ 275:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval State of bit (1 or 0).
+ 276:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 277:./stm32l432/lib/stm32l4xx_ll_rng.h **** __STATIC_INLINE uint32_t LL_RNG_IsActiveFlag_SECS(RNG_TypeDef *RNGx)
+ 278:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+ 279:./stm32l432/lib/stm32l4xx_ll_rng.h ****   return (READ_BIT(RNGx->SR, RNG_SR_SECS) == (RNG_SR_SECS));
+ 280:./stm32l432/lib/stm32l4xx_ll_rng.h **** }
+ 281:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 282:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 283:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Indicate if the Clock Error Interrupt Status Flag is set or not
+ 284:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @rmtoll SR           CEIS          LL_RNG_IsActiveFlag_CEIS
+ 285:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  RNGx RNG Instance
+ 286:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval State of bit (1 or 0).
+ 287:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 288:./stm32l432/lib/stm32l4xx_ll_rng.h **** __STATIC_INLINE uint32_t LL_RNG_IsActiveFlag_CEIS(RNG_TypeDef *RNGx)
+ 289:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+ 290:./stm32l432/lib/stm32l4xx_ll_rng.h ****   return (READ_BIT(RNGx->SR, RNG_SR_CEIS) == (RNG_SR_CEIS));
+ 291:./stm32l432/lib/stm32l4xx_ll_rng.h **** }
+ 292:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 293:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 294:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Indicate if the Seed Error Interrupt Status Flag is set or not
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 8
+
+
+ 295:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @rmtoll SR           SEIS          LL_RNG_IsActiveFlag_SEIS
+ 296:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  RNGx RNG Instance
+ 297:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval State of bit (1 or 0).
+ 298:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 299:./stm32l432/lib/stm32l4xx_ll_rng.h **** __STATIC_INLINE uint32_t LL_RNG_IsActiveFlag_SEIS(RNG_TypeDef *RNGx)
+ 300:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+ 301:./stm32l432/lib/stm32l4xx_ll_rng.h ****   return (READ_BIT(RNGx->SR, RNG_SR_SEIS) == (RNG_SR_SEIS));
+ 302:./stm32l432/lib/stm32l4xx_ll_rng.h **** }
+ 303:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 304:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 305:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Clear Clock Error interrupt Status (CEIS) Flag
+ 306:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @rmtoll SR           CEIS          LL_RNG_ClearFlag_CEIS
+ 307:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  RNGx RNG Instance
+ 308:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval None
+ 309:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 310:./stm32l432/lib/stm32l4xx_ll_rng.h **** __STATIC_INLINE void LL_RNG_ClearFlag_CEIS(RNG_TypeDef *RNGx)
+ 311:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+ 312:./stm32l432/lib/stm32l4xx_ll_rng.h ****   WRITE_REG(RNGx->SR, ~RNG_SR_CEIS);
+ 313:./stm32l432/lib/stm32l4xx_ll_rng.h **** }
+ 314:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 315:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 316:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Clear Seed Error interrupt Status (SEIS) Flag
+ 317:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @rmtoll SR           SEIS          LL_RNG_ClearFlag_SEIS
+ 318:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  RNGx RNG Instance
+ 319:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval None
+ 320:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 321:./stm32l432/lib/stm32l4xx_ll_rng.h **** __STATIC_INLINE void LL_RNG_ClearFlag_SEIS(RNG_TypeDef *RNGx)
+ 322:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+ 323:./stm32l432/lib/stm32l4xx_ll_rng.h ****   WRITE_REG(RNGx->SR, ~RNG_SR_SEIS);
+ 324:./stm32l432/lib/stm32l4xx_ll_rng.h **** }
+ 325:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 326:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 327:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @}
+ 328:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 329:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 330:./stm32l432/lib/stm32l4xx_ll_rng.h **** /** @defgroup RNG_LL_EF_IT_Management IT Management
+ 331:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @{
+ 332:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 333:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 334:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 335:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Enable Random Number Generator Interrupt
+ 336:./stm32l432/lib/stm32l4xx_ll_rng.h ****   *         (applies for either Seed error, Clock Error or Data ready interrupts)
+ 337:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @rmtoll CR           IE            LL_RNG_EnableIT
+ 338:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  RNGx RNG Instance
+ 339:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval None
+ 340:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 341:./stm32l432/lib/stm32l4xx_ll_rng.h **** __STATIC_INLINE void LL_RNG_EnableIT(RNG_TypeDef *RNGx)
+ 342:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+ 343:./stm32l432/lib/stm32l4xx_ll_rng.h ****   SET_BIT(RNGx->CR, RNG_CR_IE);
+ 344:./stm32l432/lib/stm32l4xx_ll_rng.h **** }
+ 345:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 346:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 347:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Disable Random Number Generator Interrupt
+ 348:./stm32l432/lib/stm32l4xx_ll_rng.h ****   *         (applies for either Seed error, Clock Error or Data ready interrupts)
+ 349:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @rmtoll CR           IE            LL_RNG_DisableIT
+ 350:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  RNGx RNG Instance
+ 351:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval None
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 9
+
+
+ 352:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 353:./stm32l432/lib/stm32l4xx_ll_rng.h **** __STATIC_INLINE void LL_RNG_DisableIT(RNG_TypeDef *RNGx)
+ 354:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+ 355:./stm32l432/lib/stm32l4xx_ll_rng.h ****   CLEAR_BIT(RNGx->CR, RNG_CR_IE);
+ 356:./stm32l432/lib/stm32l4xx_ll_rng.h **** }
+ 357:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 358:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 359:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Check if Random Number Generator Interrupt is enabled
+ 360:./stm32l432/lib/stm32l4xx_ll_rng.h ****   *         (applies for either Seed error, Clock Error or Data ready interrupts)
+ 361:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @rmtoll CR           IE            LL_RNG_IsEnabledIT
+ 362:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  RNGx RNG Instance
+ 363:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval State of bit (1 or 0).
+ 364:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 365:./stm32l432/lib/stm32l4xx_ll_rng.h **** __STATIC_INLINE uint32_t LL_RNG_IsEnabledIT(RNG_TypeDef *RNGx)
+ 366:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+ 367:./stm32l432/lib/stm32l4xx_ll_rng.h ****   return (READ_BIT(RNGx->CR, RNG_CR_IE) == (RNG_CR_IE));
+ 368:./stm32l432/lib/stm32l4xx_ll_rng.h **** }
+ 369:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 370:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 371:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @}
+ 372:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 373:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 374:./stm32l432/lib/stm32l4xx_ll_rng.h **** /** @defgroup RNG_LL_EF_Data_Management Data Management
+ 375:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @{
+ 376:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 377:./stm32l432/lib/stm32l4xx_ll_rng.h **** 
+ 378:./stm32l432/lib/stm32l4xx_ll_rng.h **** /**
+ 379:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @brief  Return32-bit Random Number value
+ 380:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @rmtoll DR           RNDATA        LL_RNG_ReadRandData32
+ 381:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @param  RNGx RNG Instance
+ 382:./stm32l432/lib/stm32l4xx_ll_rng.h ****   * @retval Generated 32-bit random value
+ 383:./stm32l432/lib/stm32l4xx_ll_rng.h ****   */
+ 384:./stm32l432/lib/stm32l4xx_ll_rng.h **** __STATIC_INLINE uint32_t LL_RNG_ReadRandData32(RNG_TypeDef *RNGx)
+  82              		.loc 2 384 26 view .LVU17
+  83              	.LBB11:
+ 385:./stm32l432/lib/stm32l4xx_ll_rng.h **** {
+ 386:./stm32l432/lib/stm32l4xx_ll_rng.h ****   return (uint32_t)(READ_REG(RNGx->DR));
+  84              		.loc 2 386 3 view .LVU18
+  85              		.loc 2 386 10 is_stmt 0 view .LVU19
+  86 0018 9368     		ldr	r3, [r2, #8]
+  87              	.LVL4:
+  88              		.loc 2 386 10 view .LVU20
+  89              	.LBE11:
+  90              	.LBE10:
+  91              		.loc 1 20 24 view .LVU21
+  92 001a 0193     		str	r3, [sp, #4]
+  21:stm32l432/user/rng.c **** 
+  22:stm32l432/user/rng.c ****         if (RNG->SR & 0x66)
+  93              		.loc 1 22 9 is_stmt 1 view .LVU22
+  94              		.loc 1 22 16 is_stmt 0 view .LVU23
+  95 001c 5368     		ldr	r3, [r2, #4]
+  96              		.loc 1 22 12 view .LVU24
+  97 001e 13F0660F 		tst	r3, #102
+  98 0022 13D1     		bne	.L17
+  99 0024 01A8     		add	r0, sp, #4
+ 100 0026 AEF10403 		sub	r3, lr, #4
+ 101              	.L6:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 10
+
+
+  23:stm32l432/user/rng.c ****         {
+  24:stm32l432/user/rng.c ****             exit(1);
+  25:stm32l432/user/rng.c ****         }
+  26:stm32l432/user/rng.c **** 
+  27:stm32l432/user/rng.c ****         for (j = 0; j < 4; j++)
+  28:stm32l432/user/rng.c ****         {
+  29:stm32l432/user/rng.c ****             if ((i + j) >= sz)
+ 102              		.loc 1 29 13 is_stmt 1 view .LVU25
+ 103              		.loc 1 29 16 is_stmt 0 view .LVU26
+ 104 002a 04EB030C 		add	ip, r4, r3
+ 105 002e 6145     		cmp	r1, ip
+ 106 0030 0AD9     		bls	.L1
+  30:stm32l432/user/rng.c ****             {
+  31:stm32l432/user/rng.c ****                 return;
+  32:stm32l432/user/rng.c ****             }
+  33:stm32l432/user/rng.c ****             dst[i + j] = r[j];
+ 107              		.loc 1 33 13 is_stmt 1 discriminator 2 view .LVU27
+ 108              		.loc 1 33 27 is_stmt 0 discriminator 2 view .LVU28
+ 109 0032 10F801CB 		ldrb	ip, [r0], #1	@ zero_extendqisi2
+ 110              		.loc 1 33 24 discriminator 2 view .LVU29
+ 111 0036 03F801CF 		strb	ip, [r3, #1]!
+  27:stm32l432/user/rng.c ****         {
+ 112              		.loc 1 27 28 is_stmt 1 discriminator 2 view .LVU30
+  27:stm32l432/user/rng.c ****         {
+ 113              		.loc 1 27 21 discriminator 2 view .LVU31
+  27:stm32l432/user/rng.c ****         {
+ 114              		.loc 1 27 9 is_stmt 0 discriminator 2 view .LVU32
+ 115 003a 7345     		cmp	r3, lr
+ 116 003c F5D1     		bne	.L6
+  16:stm32l432/user/rng.c ****     {
+ 117              		.loc 1 16 25 is_stmt 1 discriminator 2 view .LVU33
+  16:stm32l432/user/rng.c ****     {
+ 118              		.loc 1 16 27 is_stmt 0 discriminator 2 view .LVU34
+ 119 003e 0435     		adds	r5, r5, #4
+ 120              	.LVL5:
+  16:stm32l432/user/rng.c ****     {
+ 121              		.loc 1 16 17 is_stmt 1 discriminator 2 view .LVU35
+  16:stm32l432/user/rng.c ****     {
+ 122              		.loc 1 16 5 is_stmt 0 discriminator 2 view .LVU36
+ 123 0040 A942     		cmp	r1, r5
+ 124 0042 0EF1040E 		add	lr, lr, #4
+ 125 0046 E4D8     		bhi	.L3
+ 126              	.LVL6:
+ 127              	.L1:
+  34:stm32l432/user/rng.c ****         }
+  35:stm32l432/user/rng.c ****     }
+  36:stm32l432/user/rng.c **** }
+ 128              		.loc 1 36 1 view .LVU37
+ 129 0048 03B0     		add	sp, sp, #12
+ 130              	.LCFI2:
+ 131              		.cfi_remember_state
+ 132              		.cfi_def_cfa_offset 12
+ 133              		@ sp needed
+ 134 004a 30BD     		pop	{r4, r5, pc}
+ 135              	.L17:
+ 136              	.LCFI3:
+ 137              		.cfi_restore_state
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 11
+
+
+  24:stm32l432/user/rng.c ****         }
+ 138              		.loc 1 24 13 is_stmt 1 view .LVU38
+ 139 004c 0120     		movs	r0, #1
+ 140 004e FFF7FEFF 		bl	exit
+ 141              	.LVL7:
+ 142              	.L19:
+  24:stm32l432/user/rng.c ****         }
+ 143              		.loc 1 24 13 is_stmt 0 view .LVU39
+ 144 0052 00BF     		.align	2
+ 145              	.L18:
+ 146 0054 00080650 		.word	1342572544
+ 147              		.cfi_endproc
+ 148              	.LFE140:
+ 149              		.size	rng_get_bytes, .-rng_get_bytes
+ 150              		.global	__aeabi_fcmpgt
+ 151              		.global	__aeabi_f2d
+ 152              		.global	__aeabi_d2f
+ 153              		.global	__aeabi_fmul
+ 154              		.global	__aeabi_fsub
+ 155              		.global	__aeabi_fdiv
+ 156              		.section	.text.shannon_entropy,"ax",%progbits
+ 157              		.align	1
+ 158              		.p2align 2,,3
+ 159              		.global	shannon_entropy
+ 160              		.syntax unified
+ 161              		.thumb
+ 162              		.thumb_func
+ 163              		.type	shannon_entropy, %function
+ 164              	shannon_entropy:
+ 165              	.LVL8:
+ 166              	.LFB141:
+  37:stm32l432/user/rng.c **** 
+  38:stm32l432/user/rng.c **** float shannon_entropy(float * p, size_t sz)
+  39:stm32l432/user/rng.c **** {
+ 167              		.loc 1 39 1 is_stmt 1 view -0
+ 168              		.cfi_startproc
+ 169              		@ args = 0, pretend = 0, frame = 0
+ 170              		@ frame_needed = 0, uses_anonymous_args = 0
+  40:stm32l432/user/rng.c **** 
+  41:stm32l432/user/rng.c ****     unsigned int i;
+ 171              		.loc 1 41 5 view .LVU41
+  42:stm32l432/user/rng.c ****     float entropy = 0.0f;
+ 172              		.loc 1 42 5 view .LVU42
+  43:stm32l432/user/rng.c **** 
+  44:stm32l432/user/rng.c ****     for(i=0; i < sz; i++)
+ 173              		.loc 1 44 5 view .LVU43
+ 174              		.loc 1 44 14 view .LVU44
+  39:stm32l432/user/rng.c **** 
+ 175              		.loc 1 39 1 is_stmt 0 view .LVU45
+ 176 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 177              	.LCFI4:
+ 178              		.cfi_def_cfa_offset 24
+ 179              		.cfi_offset 4, -24
+ 180              		.cfi_offset 5, -20
+ 181              		.cfi_offset 6, -16
+ 182              		.cfi_offset 7, -12
+ 183              		.cfi_offset 8, -8
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 12
+
+
+ 184              		.cfi_offset 14, -4
+ 185              		.loc 1 44 5 view .LVU46
+ 186 0004 19B3     		cbz	r1, .L25
+  42:stm32l432/user/rng.c ****     float entropy = 0.0f;
+ 187              		.loc 1 42 11 view .LVU47
+ 188 0006 0026     		movs	r6, #0
+ 189 0008 041F     		subs	r4, r0, #4
+ 190 000a 04EB8107 		add	r7, r4, r1, lsl #2
+  45:stm32l432/user/rng.c ****     {
+  46:stm32l432/user/rng.c ****         if (p[i] > 0.0)
+ 191              		.loc 1 46 12 view .LVU48
+ 192 000e B046     		mov	r8, r6
+ 193              	.LVL9:
+ 194              	.L24:
+ 195              		.loc 1 46 9 is_stmt 1 view .LVU49
+ 196              		.loc 1 46 14 is_stmt 0 view .LVU50
+ 197 0010 54F8045F 		ldr	r5, [r4, #4]!	@ float
+ 198              		.loc 1 46 12 view .LVU51
+ 199 0014 4146     		mov	r1, r8
+ 200 0016 2846     		mov	r0, r5
+ 201 0018 FFF7FEFF 		bl	__aeabi_fcmpgt
+ 202              	.LVL10:
+  47:stm32l432/user/rng.c ****         {
+  48:stm32l432/user/rng.c ****             entropy -= p[i] * (float) log( (double) p[i]);
+ 203              		.loc 1 48 13 is_stmt 1 view .LVU52
+  46:stm32l432/user/rng.c ****         {
+ 204              		.loc 1 46 12 is_stmt 0 view .LVU53
+ 205 001c 0346     		mov	r3, r0
+ 206              		.loc 1 48 39 view .LVU54
+ 207 001e 2846     		mov	r0, r5
+  46:stm32l432/user/rng.c ****         {
+ 208              		.loc 1 46 12 view .LVU55
+ 209 0020 6BB1     		cbz	r3, .L22
+ 210              		.loc 1 48 39 view .LVU56
+ 211 0022 FFF7FEFF 		bl	__aeabi_f2d
+ 212              	.LVL11:
+ 213 0026 FFF7FEFF 		bl	log
+ 214              	.LVL12:
+ 215              		.loc 1 48 31 view .LVU57
+ 216 002a FFF7FEFF 		bl	__aeabi_d2f
+ 217              	.LVL13:
+ 218              		.loc 1 48 29 view .LVU58
+ 219 002e 2946     		mov	r1, r5
+ 220 0030 FFF7FEFF 		bl	__aeabi_fmul
+ 221              	.LVL14:
+ 222 0034 0146     		mov	r1, r0
+ 223              		.loc 1 48 21 view .LVU59
+ 224 0036 3046     		mov	r0, r6
+ 225 0038 FFF7FEFF 		bl	__aeabi_fsub
+ 226              	.LVL15:
+ 227 003c 0646     		mov	r6, r0
+ 228              	.LVL16:
+ 229              	.L22:
+  44:stm32l432/user/rng.c ****     {
+ 230              		.loc 1 44 22 is_stmt 1 discriminator 2 view .LVU60
+  44:stm32l432/user/rng.c ****     {
+ 231              		.loc 1 44 14 discriminator 2 view .LVU61
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 13
+
+
+  44:stm32l432/user/rng.c ****     {
+ 232              		.loc 1 44 5 is_stmt 0 discriminator 2 view .LVU62
+ 233 003e BC42     		cmp	r4, r7
+ 234 0040 E6D1     		bne	.L24
+  49:stm32l432/user/rng.c ****         }
+  50:stm32l432/user/rng.c ****     }
+  51:stm32l432/user/rng.c **** 
+  52:stm32l432/user/rng.c ****     entropy = entropy / (float) log ((double) 2.0);
+ 235              		.loc 1 52 13 view .LVU63
+ 236 0042 0449     		ldr	r1, .L28
+ 237 0044 3046     		mov	r0, r6
+ 238 0046 FFF7FEFF 		bl	__aeabi_fdiv
+ 239              	.LVL17:
+  53:stm32l432/user/rng.c **** 
+  54:stm32l432/user/rng.c ****     return entropy;
+  55:stm32l432/user/rng.c **** }
+ 240              		.loc 1 55 1 view .LVU64
+ 241 004a BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 242              	.LVL18:
+ 243              	.L25:
+  44:stm32l432/user/rng.c ****     {
+ 244              		.loc 1 44 5 view .LVU65
+ 245 004e 0020     		movs	r0, #0
+ 246              	.LVL19:
+  52:stm32l432/user/rng.c **** 
+ 247              		.loc 1 52 5 is_stmt 1 view .LVU66
+  54:stm32l432/user/rng.c **** }
+ 248              		.loc 1 54 5 view .LVU67
+ 249              		.loc 1 55 1 is_stmt 0 view .LVU68
+ 250 0050 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 251              	.L29:
+ 252              		.align	2
+ 253              	.L28:
+ 254 0054 1872313F 		.word	1060205080
+ 255              		.cfi_endproc
+ 256              	.LFE141:
+ 257              		.size	shannon_entropy, .-shannon_entropy
+ 258              		.global	__aeabi_i2f
+ 259              		.section	.text.rng_test,"ax",%progbits
+ 260              		.align	1
+ 261              		.p2align 2,,3
+ 262              		.global	rng_test
+ 263              		.syntax unified
+ 264              		.thumb
+ 265              		.thumb_func
+ 266              		.type	rng_test, %function
+ 267              	rng_test:
+ 268              	.LVL20:
+ 269              	.LFB142:
+  56:stm32l432/user/rng.c **** 
+  57:stm32l432/user/rng.c **** // Measure shannon entropy of RNG
+  58:stm32l432/user/rng.c **** float rng_test(size_t n)
+  59:stm32l432/user/rng.c **** {
+ 270              		.loc 1 59 1 is_stmt 1 view -0
+ 271              		.cfi_startproc
+ 272              		@ args = 0, pretend = 0, frame = 2056
+ 273              		@ frame_needed = 0, uses_anonymous_args = 0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 14
+
+
+  60:stm32l432/user/rng.c ****     unsigned int i;
+ 274              		.loc 1 60 5 view .LVU70
+  61:stm32l432/user/rng.c ****     int sz = 0;
+ 275              		.loc 1 61 5 view .LVU71
+  62:stm32l432/user/rng.c ****     uint8_t buf[4];
+ 276              		.loc 1 62 5 view .LVU72
+  63:stm32l432/user/rng.c ****     int counts[256];
+ 277              		.loc 1 63 5 view .LVU73
+  64:stm32l432/user/rng.c ****     float p[256];
+ 278              		.loc 1 64 5 view .LVU74
+  65:stm32l432/user/rng.c **** 
+  66:stm32l432/user/rng.c ****     memset(counts, 0, sizeof(counts));
+ 279              		.loc 1 66 5 view .LVU75
+  59:stm32l432/user/rng.c ****     unsigned int i;
+ 280              		.loc 1 59 1 is_stmt 0 view .LVU76
+ 281 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 282              	.LCFI5:
+ 283              		.cfi_def_cfa_offset 24
+ 284              		.cfi_offset 4, -24
+ 285              		.cfi_offset 5, -20
+ 286              		.cfi_offset 6, -16
+ 287              		.cfi_offset 7, -12
+ 288              		.cfi_offset 8, -8
+ 289              		.cfi_offset 14, -4
+ 290 0004 ADF6080D 		subw	sp, sp, #2056
+ 291              	.LCFI6:
+ 292              		.cfi_def_cfa_offset 2080
+ 293              		.loc 1 66 5 view .LVU77
+ 294 0008 02AD     		add	r5, sp, #8
+  59:stm32l432/user/rng.c ****     unsigned int i;
+ 295              		.loc 1 59 1 view .LVU78
+ 296 000a 0446     		mov	r4, r0
+ 297              		.loc 1 66 5 view .LVU79
+ 298 000c 4FF48062 		mov	r2, #1024
+ 299 0010 0021     		movs	r1, #0
+ 300 0012 2846     		mov	r0, r5
+ 301              	.LVL21:
+ 302              		.loc 1 66 5 view .LVU80
+ 303 0014 FFF7FEFF 		bl	memset
+ 304              	.LVL22:
+  67:stm32l432/user/rng.c **** 
+  68:stm32l432/user/rng.c ****     for(i=0; i < n; i+=4)
+ 305              		.loc 1 68 5 is_stmt 1 view .LVU81
+ 306              		.loc 1 68 14 view .LVU82
+ 307              		.loc 1 68 5 is_stmt 0 view .LVU83
+ 308 0018 002C     		cmp	r4, #0
+ 309 001a 62D0     		beq	.L37
+ 310 001c 013C     		subs	r4, r4, #1
+ 311              	.LVL23:
+ 312              		.loc 1 68 5 view .LVU84
+ 313 001e A408     		lsrs	r4, r4, #2
+ 314              	.LVL24:
+ 315              		.loc 1 68 5 view .LVU85
+ 316 0020 0026     		movs	r6, #0
+ 317              	.LVL25:
+ 318              	.L32:
+  69:stm32l432/user/rng.c ****     {
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 15
+
+
+  70:stm32l432/user/rng.c ****         rng_get_bytes(buf, 4);
+ 319              		.loc 1 70 9 is_stmt 1 discriminator 3 view .LVU86
+ 320 0022 0421     		movs	r1, #4
+ 321 0024 0DEB0100 		add	r0, sp, r1
+ 322 0028 FFF7FEFF 		bl	rng_get_bytes
+ 323              	.LVL26:
+  71:stm32l432/user/rng.c ****         sz += 4;
+ 324              		.loc 1 71 9 discriminator 3 view .LVU87
+  72:stm32l432/user/rng.c **** 
+  73:stm32l432/user/rng.c ****         counts[buf[0]]++;
+ 325              		.loc 1 73 9 discriminator 3 view .LVU88
+ 326              		.loc 1 73 19 is_stmt 0 discriminator 3 view .LVU89
+ 327 002c 9DF80420 		ldrb	r2, [sp, #4]	@ zero_extendqisi2
+  74:stm32l432/user/rng.c ****         counts[buf[1]]++;
+ 328              		.loc 1 74 19 discriminator 3 view .LVU90
+ 329 0030 9DF80570 		ldrb	r7, [sp, #5]	@ zero_extendqisi2
+  73:stm32l432/user/rng.c ****         counts[buf[1]]++;
+ 330              		.loc 1 73 23 discriminator 3 view .LVU91
+ 331 0034 55F82230 		ldr	r3, [r5, r2, lsl #2]
+  75:stm32l432/user/rng.c ****         counts[buf[2]]++;
+ 332              		.loc 1 75 19 discriminator 3 view .LVU92
+ 333 0038 9DF80600 		ldrb	r0, [sp, #6]	@ zero_extendqisi2
+  76:stm32l432/user/rng.c ****         counts[buf[3]]++;
+ 334              		.loc 1 76 19 discriminator 3 view .LVU93
+ 335 003c 9DF80710 		ldrb	r1, [sp, #7]	@ zero_extendqisi2
+  73:stm32l432/user/rng.c ****         counts[buf[1]]++;
+ 336              		.loc 1 73 23 discriminator 3 view .LVU94
+ 337 0040 0133     		adds	r3, r3, #1
+ 338 0042 45F82230 		str	r3, [r5, r2, lsl #2]
+  74:stm32l432/user/rng.c ****         counts[buf[2]]++;
+ 339              		.loc 1 74 9 is_stmt 1 discriminator 3 view .LVU95
+  74:stm32l432/user/rng.c ****         counts[buf[2]]++;
+ 340              		.loc 1 74 23 is_stmt 0 discriminator 3 view .LVU96
+ 341 0046 55F82720 		ldr	r2, [r5, r7, lsl #2]
+ 342 004a 0132     		adds	r2, r2, #1
+ 343 004c 45F82720 		str	r2, [r5, r7, lsl #2]
+  75:stm32l432/user/rng.c ****         counts[buf[2]]++;
+ 344              		.loc 1 75 9 is_stmt 1 discriminator 3 view .LVU97
+  75:stm32l432/user/rng.c ****         counts[buf[2]]++;
+ 345              		.loc 1 75 23 is_stmt 0 discriminator 3 view .LVU98
+ 346 0050 55F82020 		ldr	r2, [r5, r0, lsl #2]
+ 347 0054 0132     		adds	r2, r2, #1
+ 348 0056 45F82020 		str	r2, [r5, r0, lsl #2]
+ 349              		.loc 1 76 9 is_stmt 1 discriminator 3 view .LVU99
+ 350              		.loc 1 76 23 is_stmt 0 discriminator 3 view .LVU100
+ 351 005a 55F82120 		ldr	r2, [r5, r1, lsl #2]
+  68:stm32l432/user/rng.c ****     {
+ 352              		.loc 1 68 5 discriminator 3 view .LVU101
+ 353 005e A642     		cmp	r6, r4
+ 354              		.loc 1 76 23 discriminator 3 view .LVU102
+ 355 0060 02F10102 		add	r2, r2, #1
+ 356 0064 45F82120 		str	r2, [r5, r1, lsl #2]
+  68:stm32l432/user/rng.c ****     {
+ 357              		.loc 1 68 21 is_stmt 1 discriminator 3 view .LVU103
+ 358              	.LVL27:
+  68:stm32l432/user/rng.c ****     {
+ 359              		.loc 1 68 14 discriminator 3 view .LVU104
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 16
+
+
+  68:stm32l432/user/rng.c ****     {
+ 360              		.loc 1 68 5 is_stmt 0 discriminator 3 view .LVU105
+ 361 0068 06F10106 		add	r6, r6, #1
+ 362 006c D9D1     		bne	.L32
+  71:stm32l432/user/rng.c **** 
+ 363              		.loc 1 71 12 view .LVU106
+ 364 006e 601C     		adds	r0, r4, #1
+  77:stm32l432/user/rng.c ****     }
+  78:stm32l432/user/rng.c **** 
+  79:stm32l432/user/rng.c ****     for (i = 0; i < 256; i++)
+  80:stm32l432/user/rng.c ****     {
+  81:stm32l432/user/rng.c ****         p[i] = ((float)counts[i])/sz;
+ 365              		.loc 1 81 34 view .LVU107
+ 366 0070 8000     		lsls	r0, r0, #2
+ 367 0072 FFF7FEFF 		bl	__aeabi_i2f
+ 368              	.LVL28:
+ 369 0076 0746     		mov	r7, r0
+ 370              		.loc 1 81 30 view .LVU108
+ 371 0078 2868     		ldr	r0, [r5]
+ 372              	.L31:
+ 373              		.loc 1 81 30 view .LVU109
+ 374 007a 0DF20448 		addw	r8, sp, #1028
+ 375 007e 0DF60406 		addw	r6, sp, #2052
+  68:stm32l432/user/rng.c ****     {
+ 376              		.loc 1 68 5 view .LVU110
+ 377 0082 4446     		mov	r4, r8
+ 378 0084 01E0     		b	.L34
+ 379              	.L42:
+ 380              		.loc 1 81 30 view .LVU111
+ 381 0086 55F8040F 		ldr	r0, [r5, #4]!
+ 382              	.L34:
+ 383              		.loc 1 81 9 is_stmt 1 discriminator 3 view .LVU112
+ 384              		.loc 1 81 17 is_stmt 0 discriminator 3 view .LVU113
+ 385 008a FFF7FEFF 		bl	__aeabi_i2f
+ 386              	.LVL29:
+ 387              		.loc 1 81 34 discriminator 3 view .LVU114
+ 388 008e 3946     		mov	r1, r7
+ 389 0090 FFF7FEFF 		bl	__aeabi_fdiv
+ 390              	.LVL30:
+ 391              		.loc 1 81 14 discriminator 3 view .LVU115
+ 392 0094 44F8040F 		str	r0, [r4, #4]!	@ float
+  79:stm32l432/user/rng.c ****     {
+ 393              		.loc 1 79 26 is_stmt 1 discriminator 3 view .LVU116
+  79:stm32l432/user/rng.c ****     {
+ 394              		.loc 1 79 17 discriminator 3 view .LVU117
+  79:stm32l432/user/rng.c ****     {
+ 395              		.loc 1 79 5 is_stmt 0 discriminator 3 view .LVU118
+ 396 0098 B442     		cmp	r4, r6
+ 397 009a F4D1     		bne	.L42
+ 398              	.LBB14:
+ 399              	.LBB15:
+  42:stm32l432/user/rng.c **** 
+ 400              		.loc 1 42 11 view .LVU119
+ 401 009c 0025     		movs	r5, #0
+  46:stm32l432/user/rng.c ****         {
+ 402              		.loc 1 46 12 view .LVU120
+ 403 009e 2F46     		mov	r7, r5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 17
+
+
+ 404              	.L33:
+ 405              	.LVL31:
+  46:stm32l432/user/rng.c ****         {
+ 406              		.loc 1 46 9 is_stmt 1 view .LVU121
+  46:stm32l432/user/rng.c ****         {
+ 407              		.loc 1 46 14 is_stmt 0 view .LVU122
+ 408 00a0 58F8044F 		ldr	r4, [r8, #4]!	@ float
+  46:stm32l432/user/rng.c ****         {
+ 409              		.loc 1 46 12 view .LVU123
+ 410 00a4 3946     		mov	r1, r7
+ 411 00a6 2046     		mov	r0, r4
+ 412 00a8 FFF7FEFF 		bl	__aeabi_fcmpgt
+ 413              	.LVL32:
+  48:stm32l432/user/rng.c ****         }
+ 414              		.loc 1 48 13 is_stmt 1 view .LVU124
+  46:stm32l432/user/rng.c ****         {
+ 415              		.loc 1 46 12 is_stmt 0 view .LVU125
+ 416 00ac 0346     		mov	r3, r0
+  48:stm32l432/user/rng.c ****         }
+ 417              		.loc 1 48 39 view .LVU126
+ 418 00ae 2046     		mov	r0, r4
+  46:stm32l432/user/rng.c ****         {
+ 419              		.loc 1 46 12 view .LVU127
+ 420 00b0 6BB1     		cbz	r3, .L35
+  48:stm32l432/user/rng.c ****         }
+ 421              		.loc 1 48 39 view .LVU128
+ 422 00b2 FFF7FEFF 		bl	__aeabi_f2d
+ 423              	.LVL33:
+ 424 00b6 FFF7FEFF 		bl	log
+ 425              	.LVL34:
+  48:stm32l432/user/rng.c ****         }
+ 426              		.loc 1 48 31 view .LVU129
+ 427 00ba FFF7FEFF 		bl	__aeabi_d2f
+ 428              	.LVL35:
+  48:stm32l432/user/rng.c ****         }
+ 429              		.loc 1 48 29 view .LVU130
+ 430 00be 2146     		mov	r1, r4
+ 431 00c0 FFF7FEFF 		bl	__aeabi_fmul
+ 432              	.LVL36:
+ 433 00c4 0146     		mov	r1, r0
+  48:stm32l432/user/rng.c ****         }
+ 434              		.loc 1 48 21 view .LVU131
+ 435 00c6 2846     		mov	r0, r5
+ 436 00c8 FFF7FEFF 		bl	__aeabi_fsub
+ 437              	.LVL37:
+ 438 00cc 0546     		mov	r5, r0
+ 439              	.LVL38:
+ 440              	.L35:
+  44:stm32l432/user/rng.c ****     {
+ 441              		.loc 1 44 22 is_stmt 1 view .LVU132
+  44:stm32l432/user/rng.c ****     {
+ 442              		.loc 1 44 14 view .LVU133
+  44:stm32l432/user/rng.c ****     {
+ 443              		.loc 1 44 5 is_stmt 0 view .LVU134
+ 444 00ce B045     		cmp	r8, r6
+ 445 00d0 E6D1     		bne	.L33
+  52:stm32l432/user/rng.c **** 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 18
+
+
+ 446              		.loc 1 52 5 is_stmt 1 view .LVU135
+ 447              	.LVL39:
+  54:stm32l432/user/rng.c **** }
+ 448              		.loc 1 54 5 view .LVU136
+  52:stm32l432/user/rng.c **** 
+ 449              		.loc 1 52 13 is_stmt 0 view .LVU137
+ 450 00d2 0549     		ldr	r1, .L43
+ 451 00d4 2846     		mov	r0, r5
+ 452 00d6 FFF7FEFF 		bl	__aeabi_fdiv
+ 453              	.LVL40:
+ 454              	.LBE15:
+ 455              	.LBE14:
+  82:stm32l432/user/rng.c ****     }
+  83:stm32l432/user/rng.c **** 
+  84:stm32l432/user/rng.c ****     return shannon_entropy(p, 256);
+  85:stm32l432/user/rng.c **** }
+ 456              		.loc 1 85 1 view .LVU138
+ 457 00da 0DF6080D 		addw	sp, sp, #2056
+ 458              	.LCFI7:
+ 459              		.cfi_remember_state
+ 460              		.cfi_def_cfa_offset 24
+ 461              		@ sp needed
+ 462 00de BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 463              	.LVL41:
+ 464              	.L37:
+ 465              	.LCFI8:
+ 466              		.cfi_restore_state
+  68:stm32l432/user/rng.c ****     {
+ 467              		.loc 1 68 5 view .LVU139
+ 468 00e2 0027     		movs	r7, #0
+ 469 00e4 2046     		mov	r0, r4
+ 470 00e6 C8E7     		b	.L31
+ 471              	.L44:
+ 472              		.align	2
+ 473              	.L43:
+ 474 00e8 1872313F 		.word	1060205080
+ 475              		.cfi_endproc
+ 476              	.LFE142:
+ 477              		.size	rng_test, .-rng_test
+ 478              		.global	__errno
+ 479              		.section	.bss.__errno,"aw",%nobits
+ 480              		.align	2
+ 481              		.type	__errno, %object
+ 482              		.size	__errno, 4
+ 483              	__errno:
+ 484 0000 00000000 		.space	4
+ 485              		.text
+ 486              	.Letext0:
+ 487              		.file 3 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\lib\\gcc\\arm-none-eabi\\10.3.1\\
+ 488              		.file 4 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\machine\\
+ 489              		.file 5 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\sys\\_std
+ 490              		.file 6 "./stm32l432/lib/cmsis/stm32l432xx.h"
+ 491              		.file 7 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\math.h"
+ 492              		.file 8 "<built-in>"
+ 493              		.file 9 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\stdlib.h"
+ 494              		.section	.debug_info,"",%progbits
+ 495              	.Ldebug_info0:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 19
+
+
+ 496 0000 F1040000 		.4byte	0x4f1
+ 497 0004 0200     		.2byte	0x2
+ 498 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 499 000a 04       		.byte	0x4
+ 500 000b 01       		.uleb128 0x1
+ 501 000c 11000000 		.4byte	.LASF33
+ 502 0010 0C       		.byte	0xc
+ 503 0011 69020000 		.4byte	.LASF34
+ 504 0015 D7010000 		.4byte	.LASF35
+ 505 0019 18000000 		.4byte	.Ldebug_ranges0+0x18
+ 506 001d 00000000 		.4byte	0
+ 507 0021 00000000 		.4byte	0
+ 508 0025 00000000 		.4byte	.Ldebug_line0
+ 509 0029 02       		.uleb128 0x2
+ 510 002a 04       		.byte	0x4
+ 511 002b 04       		.byte	0x4
+ 512 002c 2B010000 		.4byte	.LASF0
+ 513 0030 03       		.uleb128 0x3
+ 514 0031 04       		.byte	0x4
+ 515 0032 05       		.byte	0x5
+ 516 0033 696E7400 		.ascii	"int\000"
+ 517 0037 04       		.uleb128 0x4
+ 518 0038 0A000000 		.4byte	.LASF5
+ 519 003c 03       		.byte	0x3
+ 520 003d D1       		.byte	0xd1
+ 521 003e 17       		.byte	0x17
+ 522 003f 43000000 		.4byte	0x43
+ 523 0043 02       		.uleb128 0x2
+ 524 0044 04       		.byte	0x4
+ 525 0045 07       		.byte	0x7
+ 526 0046 48020000 		.4byte	.LASF1
+ 527 004a 02       		.uleb128 0x2
+ 528 004b 08       		.byte	0x8
+ 529 004c 05       		.byte	0x5
+ 530 004d 2C020000 		.4byte	.LASF2
+ 531 0051 02       		.uleb128 0x2
+ 532 0052 08       		.byte	0x8
+ 533 0053 04       		.byte	0x4
+ 534 0054 AA020000 		.4byte	.LASF3
+ 535 0058 02       		.uleb128 0x2
+ 536 0059 01       		.byte	0x1
+ 537 005a 06       		.byte	0x6
+ 538 005b B6020000 		.4byte	.LASF4
+ 539 005f 04       		.uleb128 0x4
+ 540 0060 00000000 		.4byte	.LASF6
+ 541 0064 04       		.byte	0x4
+ 542 0065 2B       		.byte	0x2b
+ 543 0066 18       		.byte	0x18
+ 544 0067 6B000000 		.4byte	0x6b
+ 545 006b 02       		.uleb128 0x2
+ 546 006c 01       		.byte	0x1
+ 547 006d 08       		.byte	0x8
+ 548 006e 55010000 		.4byte	.LASF7
+ 549 0072 02       		.uleb128 0x2
+ 550 0073 02       		.byte	0x2
+ 551 0074 05       		.byte	0x5
+ 552 0075 8E020000 		.4byte	.LASF8
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 20
+
+
+ 553 0079 02       		.uleb128 0x2
+ 554 007a 02       		.byte	0x2
+ 555 007b 07       		.byte	0x7
+ 556 007c 86010000 		.4byte	.LASF9
+ 557 0080 02       		.uleb128 0x2
+ 558 0081 04       		.byte	0x4
+ 559 0082 05       		.byte	0x5
+ 560 0083 A1020000 		.4byte	.LASF10
+ 561 0087 04       		.uleb128 0x4
+ 562 0088 A7010000 		.4byte	.LASF11
+ 563 008c 04       		.byte	0x4
+ 564 008d 4F       		.byte	0x4f
+ 565 008e 19       		.byte	0x19
+ 566 008f 93000000 		.4byte	0x93
+ 567 0093 02       		.uleb128 0x2
+ 568 0094 04       		.byte	0x4
+ 569 0095 07       		.byte	0x7
+ 570 0096 74010000 		.4byte	.LASF12
+ 571 009a 02       		.uleb128 0x2
+ 572 009b 08       		.byte	0x8
+ 573 009c 07       		.byte	0x7
+ 574 009d 31010000 		.4byte	.LASF13
+ 575 00a1 02       		.uleb128 0x2
+ 576 00a2 01       		.byte	0x1
+ 577 00a3 08       		.byte	0x8
+ 578 00a4 16020000 		.4byte	.LASF14
+ 579 00a8 02       		.uleb128 0x2
+ 580 00a9 08       		.byte	0x8
+ 581 00aa 04       		.byte	0x4
+ 582 00ab A0010000 		.4byte	.LASF15
+ 583 00af 04       		.uleb128 0x4
+ 584 00b0 1B020000 		.4byte	.LASF16
+ 585 00b4 05       		.byte	0x5
+ 586 00b5 18       		.byte	0x18
+ 587 00b6 13       		.byte	0x13
+ 588 00b7 5F000000 		.4byte	0x5f
+ 589 00bb 04       		.uleb128 0x4
+ 590 00bc 98020000 		.4byte	.LASF17
+ 591 00c0 05       		.byte	0x5
+ 592 00c1 30       		.byte	0x30
+ 593 00c2 14       		.byte	0x14
+ 594 00c3 87000000 		.4byte	0x87
+ 595 00c7 05       		.uleb128 0x5
+ 596 00c8 BB000000 		.4byte	0xbb
+ 597 00cc 06       		.uleb128 0x6
+ 598 00cd 0C       		.byte	0xc
+ 599 00ce 06       		.byte	0x6
+ 600 00cf 9503     		.2byte	0x395
+ 601 00d1 09       		.byte	0x9
+ 602 00d2 04010000 		.4byte	0x104
+ 603 00d6 07       		.uleb128 0x7
+ 604 00d7 435200   		.ascii	"CR\000"
+ 605 00da 06       		.byte	0x6
+ 606 00db 9703     		.2byte	0x397
+ 607 00dd 11       		.byte	0x11
+ 608 00de C7000000 		.4byte	0xc7
+ 609 00e2 02       		.byte	0x2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 21
+
+
+ 610 00e3 23       		.byte	0x23
+ 611 00e4 00       		.uleb128 0
+ 612 00e5 07       		.uleb128 0x7
+ 613 00e6 535200   		.ascii	"SR\000"
+ 614 00e9 06       		.byte	0x6
+ 615 00ea 9803     		.2byte	0x398
+ 616 00ec 11       		.byte	0x11
+ 617 00ed C7000000 		.4byte	0xc7
+ 618 00f1 02       		.byte	0x2
+ 619 00f2 23       		.byte	0x23
+ 620 00f3 04       		.uleb128 0x4
+ 621 00f4 07       		.uleb128 0x7
+ 622 00f5 445200   		.ascii	"DR\000"
+ 623 00f8 06       		.byte	0x6
+ 624 00f9 9903     		.2byte	0x399
+ 625 00fb 11       		.byte	0x11
+ 626 00fc C7000000 		.4byte	0xc7
+ 627 0100 02       		.byte	0x2
+ 628 0101 23       		.byte	0x23
+ 629 0102 08       		.uleb128 0x8
+ 630 0103 00       		.byte	0
+ 631 0104 08       		.uleb128 0x8
+ 632 0105 BE010000 		.4byte	.LASF18
+ 633 0109 06       		.byte	0x6
+ 634 010a 9A03     		.2byte	0x39a
+ 635 010c 03       		.byte	0x3
+ 636 010d CC000000 		.4byte	0xcc
+ 637 0111 09       		.uleb128 0x9
+ 638 0112 04       		.byte	0x4
+ 639 0113 AF000000 		.4byte	0xaf
+ 640 0117 0A       		.uleb128 0xa
+ 641 0118 7E020000 		.4byte	.LASF19
+ 642 011c 01       		.byte	0x1
+ 643 011d 0A       		.byte	0xa
+ 644 011e 05       		.byte	0x5
+ 645 011f 30000000 		.4byte	0x30
+ 646 0123 01       		.byte	0x1
+ 647 0124 05       		.byte	0x5
+ 648 0125 03       		.byte	0x3
+ 649 0126 00000000 		.4byte	__errno
+ 650 012a 0B       		.uleb128 0xb
+ 651 012b 01       		.byte	0x1
+ 652 012c 23020000 		.4byte	.LASF36
+ 653 0130 01       		.byte	0x1
+ 654 0131 3A       		.byte	0x3a
+ 655 0132 07       		.byte	0x7
+ 656 0133 01       		.byte	0x1
+ 657 0134 29000000 		.4byte	0x29
+ 658 0138 00000000 		.4byte	.LFB142
+ 659 013c EC000000 		.4byte	.LFE142
+ 660 0140 00000000 		.4byte	.LLST11
+ 661 0144 01       		.byte	0x1
+ 662 0145 74020000 		.4byte	0x274
+ 663 0149 0C       		.uleb128 0xc
+ 664 014a 6E00     		.ascii	"n\000"
+ 665 014c 01       		.byte	0x1
+ 666 014d 3A       		.byte	0x3a
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 22
+
+
+ 667 014e 17       		.byte	0x17
+ 668 014f 37000000 		.4byte	0x37
+ 669 0153 50000000 		.4byte	.LLST12
+ 670 0157 46000000 		.4byte	.LVUS12
+ 671 015b 0D       		.uleb128 0xd
+ 672 015c 6900     		.ascii	"i\000"
+ 673 015e 01       		.byte	0x1
+ 674 015f 3C       		.byte	0x3c
+ 675 0160 12       		.byte	0x12
+ 676 0161 43000000 		.4byte	0x43
+ 677 0165 9A000000 		.4byte	.LLST13
+ 678 0169 94000000 		.4byte	.LVUS13
+ 679 016d 0D       		.uleb128 0xd
+ 680 016e 737A00   		.ascii	"sz\000"
+ 681 0171 01       		.byte	0x1
+ 682 0172 3D       		.byte	0x3d
+ 683 0173 09       		.byte	0x9
+ 684 0174 30000000 		.4byte	0x30
+ 685 0178 CD000000 		.4byte	.LLST14
+ 686 017c C9000000 		.4byte	.LVUS14
+ 687 0180 0E       		.uleb128 0xe
+ 688 0181 62756600 		.ascii	"buf\000"
+ 689 0185 01       		.byte	0x1
+ 690 0186 3E       		.byte	0x3e
+ 691 0187 0D       		.byte	0xd
+ 692 0188 74020000 		.4byte	0x274
+ 693 018c 03       		.byte	0x3
+ 694 018d 91       		.byte	0x91
+ 695 018e E46F     		.sleb128 -2076
+ 696 0190 0F       		.uleb128 0xf
+ 697 0191 0F020000 		.4byte	.LASF20
+ 698 0195 01       		.byte	0x1
+ 699 0196 3F       		.byte	0x3f
+ 700 0197 09       		.byte	0x9
+ 701 0198 84020000 		.4byte	0x284
+ 702 019c 03       		.byte	0x3
+ 703 019d 91       		.byte	0x91
+ 704 019e E86F     		.sleb128 -2072
+ 705 01a0 0E       		.uleb128 0xe
+ 706 01a1 7000     		.ascii	"p\000"
+ 707 01a3 01       		.byte	0x1
+ 708 01a4 40       		.byte	0x40
+ 709 01a5 0B       		.byte	0xb
+ 710 01a6 94020000 		.4byte	0x294
+ 711 01aa 03       		.byte	0x3
+ 712 01ab 91       		.byte	0x91
+ 713 01ac E877     		.sleb128 -1048
+ 714 01ae 10       		.uleb128 0x10
+ 715 01af A4020000 		.4byte	0x2a4
+ 716 01b3 9C000000 		.4byte	.LBB14
+ 717 01b7 DA000000 		.4byte	.LBE14
+ 718 01bb 01       		.byte	0x1
+ 719 01bc 54       		.byte	0x54
+ 720 01bd 0C       		.byte	0xc
+ 721 01be 1E020000 		.4byte	0x21e
+ 722 01c2 11       		.uleb128 0x11
+ 723 01c3 C1020000 		.4byte	0x2c1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 23
+
+
+ 724 01c7 11       		.uleb128 0x11
+ 725 01c8 B7020000 		.4byte	0x2b7
+ 726 01cc 12       		.uleb128 0x12
+ 727 01cd CC020000 		.4byte	0x2cc
+ 728 01d1 13       		.uleb128 0x13
+ 729 01d2 D6020000 		.4byte	0x2d6
+ 730 01d6 F1000000 		.4byte	.LLST15
+ 731 01da ED000000 		.4byte	.LVUS15
+ 732 01de 14       		.uleb128 0x14
+ 733 01df AC000000 		.4byte	.LVL32
+ 734 01e3 7E040000 		.4byte	0x47e
+ 735 01e7 14       		.uleb128 0x14
+ 736 01e8 B6000000 		.4byte	.LVL33
+ 737 01ec 89040000 		.4byte	0x489
+ 738 01f0 14       		.uleb128 0x14
+ 739 01f1 BA000000 		.4byte	.LVL34
+ 740 01f5 94040000 		.4byte	0x494
+ 741 01f9 14       		.uleb128 0x14
+ 742 01fa BE000000 		.4byte	.LVL35
+ 743 01fe A2040000 		.4byte	0x4a2
+ 744 0202 14       		.uleb128 0x14
+ 745 0203 C4000000 		.4byte	.LVL36
+ 746 0207 AD040000 		.4byte	0x4ad
+ 747 020b 14       		.uleb128 0x14
+ 748 020c CC000000 		.4byte	.LVL37
+ 749 0210 B8040000 		.4byte	0x4b8
+ 750 0214 14       		.uleb128 0x14
+ 751 0215 DA000000 		.4byte	.LVL40
+ 752 0219 C3040000 		.4byte	0x4c3
+ 753 021d 00       		.byte	0
+ 754 021e 15       		.uleb128 0x15
+ 755 021f 18000000 		.4byte	.LVL22
+ 756 0223 CE040000 		.4byte	0x4ce
+ 757 0227 3E020000 		.4byte	0x23e
+ 758 022b 16       		.uleb128 0x16
+ 759 022c 01       		.byte	0x1
+ 760 022d 50       		.byte	0x50
+ 761 022e 02       		.byte	0x2
+ 762 022f 75       		.byte	0x75
+ 763 0230 00       		.sleb128 0
+ 764 0231 16       		.uleb128 0x16
+ 765 0232 01       		.byte	0x1
+ 766 0233 51       		.byte	0x51
+ 767 0234 01       		.byte	0x1
+ 768 0235 30       		.byte	0x30
+ 769 0236 16       		.uleb128 0x16
+ 770 0237 01       		.byte	0x1
+ 771 0238 52       		.byte	0x52
+ 772 0239 03       		.byte	0x3
+ 773 023a 0A       		.byte	0xa
+ 774 023b 0004     		.2byte	0x400
+ 775 023d 00       		.byte	0
+ 776 023e 15       		.uleb128 0x15
+ 777 023f 2C000000 		.4byte	.LVL26
+ 778 0243 E9020000 		.4byte	0x2e9
+ 779 0247 58020000 		.4byte	0x258
+ 780 024b 16       		.uleb128 0x16
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 24
+
+
+ 781 024c 01       		.byte	0x1
+ 782 024d 50       		.byte	0x50
+ 783 024e 03       		.byte	0x3
+ 784 024f 91       		.byte	0x91
+ 785 0250 E46F     		.sleb128 -2076
+ 786 0252 16       		.uleb128 0x16
+ 787 0253 01       		.byte	0x1
+ 788 0254 51       		.byte	0x51
+ 789 0255 01       		.byte	0x1
+ 790 0256 34       		.byte	0x34
+ 791 0257 00       		.byte	0
+ 792 0258 14       		.uleb128 0x14
+ 793 0259 76000000 		.4byte	.LVL28
+ 794 025d DB040000 		.4byte	0x4db
+ 795 0261 14       		.uleb128 0x14
+ 796 0262 8E000000 		.4byte	.LVL29
+ 797 0266 DB040000 		.4byte	0x4db
+ 798 026a 14       		.uleb128 0x14
+ 799 026b 94000000 		.4byte	.LVL30
+ 800 026f C3040000 		.4byte	0x4c3
+ 801 0273 00       		.byte	0
+ 802 0274 17       		.uleb128 0x17
+ 803 0275 AF000000 		.4byte	0xaf
+ 804 0279 84020000 		.4byte	0x284
+ 805 027d 18       		.uleb128 0x18
+ 806 027e 43000000 		.4byte	0x43
+ 807 0282 03       		.byte	0x3
+ 808 0283 00       		.byte	0
+ 809 0284 17       		.uleb128 0x17
+ 810 0285 30000000 		.4byte	0x30
+ 811 0289 94020000 		.4byte	0x294
+ 812 028d 18       		.uleb128 0x18
+ 813 028e 43000000 		.4byte	0x43
+ 814 0292 FF       		.byte	0xff
+ 815 0293 00       		.byte	0
+ 816 0294 17       		.uleb128 0x17
+ 817 0295 29000000 		.4byte	0x29
+ 818 0299 A4020000 		.4byte	0x2a4
+ 819 029d 18       		.uleb128 0x18
+ 820 029e 43000000 		.4byte	0x43
+ 821 02a2 FF       		.byte	0xff
+ 822 02a3 00       		.byte	0
+ 823 02a4 19       		.uleb128 0x19
+ 824 02a5 01       		.byte	0x1
+ 825 02a6 F6000000 		.4byte	.LASF37
+ 826 02aa 01       		.byte	0x1
+ 827 02ab 26       		.byte	0x26
+ 828 02ac 07       		.byte	0x7
+ 829 02ad 01       		.byte	0x1
+ 830 02ae 29000000 		.4byte	0x29
+ 831 02b2 01       		.byte	0x1
+ 832 02b3 E3020000 		.4byte	0x2e3
+ 833 02b7 1A       		.uleb128 0x1a
+ 834 02b8 7000     		.ascii	"p\000"
+ 835 02ba 01       		.byte	0x1
+ 836 02bb 26       		.byte	0x26
+ 837 02bc 1F       		.byte	0x1f
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 25
+
+
+ 838 02bd E3020000 		.4byte	0x2e3
+ 839 02c1 1A       		.uleb128 0x1a
+ 840 02c2 737A00   		.ascii	"sz\000"
+ 841 02c5 01       		.byte	0x1
+ 842 02c6 26       		.byte	0x26
+ 843 02c7 29       		.byte	0x29
+ 844 02c8 37000000 		.4byte	0x37
+ 845 02cc 1B       		.uleb128 0x1b
+ 846 02cd 6900     		.ascii	"i\000"
+ 847 02cf 01       		.byte	0x1
+ 848 02d0 29       		.byte	0x29
+ 849 02d1 12       		.byte	0x12
+ 850 02d2 43000000 		.4byte	0x43
+ 851 02d6 1C       		.uleb128 0x1c
+ 852 02d7 86020000 		.4byte	.LASF21
+ 853 02db 01       		.byte	0x1
+ 854 02dc 2A       		.byte	0x2a
+ 855 02dd 0B       		.byte	0xb
+ 856 02de 29000000 		.4byte	0x29
+ 857 02e2 00       		.byte	0
+ 858 02e3 09       		.uleb128 0x9
+ 859 02e4 04       		.byte	0x4
+ 860 02e5 29000000 		.4byte	0x29
+ 861 02e9 1D       		.uleb128 0x1d
+ 862 02ea 01       		.byte	0x1
+ 863 02eb 3A020000 		.4byte	.LASF38
+ 864 02ef 01       		.byte	0x1
+ 865 02f0 0C       		.byte	0xc
+ 866 02f1 06       		.byte	0x6
+ 867 02f2 01       		.byte	0x1
+ 868 02f3 00000000 		.4byte	.LFB140
+ 869 02f7 58000000 		.4byte	.LFE140
+ 870 02fb 1A010000 		.4byte	.LLST0
+ 871 02ff 01       		.byte	0x1
+ 872 0300 AE030000 		.4byte	0x3ae
+ 873 0304 0C       		.uleb128 0xc
+ 874 0305 64737400 		.ascii	"dst\000"
+ 875 0309 01       		.byte	0x1
+ 876 030a 0C       		.byte	0xc
+ 877 030b 1E       		.byte	0x1e
+ 878 030c 11010000 		.4byte	0x111
+ 879 0310 62010000 		.4byte	.LLST1
+ 880 0314 5E010000 		.4byte	.LVUS1
+ 881 0318 0C       		.uleb128 0xc
+ 882 0319 737A00   		.ascii	"sz\000"
+ 883 031c 01       		.byte	0x1
+ 884 031d 0C       		.byte	0xc
+ 885 031e 2A       		.byte	0x2a
+ 886 031f 37000000 		.4byte	0x37
+ 887 0323 87010000 		.4byte	.LLST2
+ 888 0327 83010000 		.4byte	.LVUS2
+ 889 032b 0E       		.uleb128 0xe
+ 890 032c 7200     		.ascii	"r\000"
+ 891 032e 01       		.byte	0x1
+ 892 032f 0E       		.byte	0xe
+ 893 0330 0D       		.byte	0xd
+ 894 0331 74020000 		.4byte	0x274
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 26
+
+
+ 895 0335 02       		.byte	0x2
+ 896 0336 91       		.byte	0x91
+ 897 0337 6C       		.sleb128 -20
+ 898 0338 0D       		.uleb128 0xd
+ 899 0339 6900     		.ascii	"i\000"
+ 900 033b 01       		.byte	0x1
+ 901 033c 0F       		.byte	0xf
+ 902 033d 12       		.byte	0x12
+ 903 033e 43000000 		.4byte	0x43
+ 904 0342 AC010000 		.4byte	.LLST3
+ 905 0346 A8010000 		.4byte	.LVUS3
+ 906 034a 1B       		.uleb128 0x1b
+ 907 034b 6A00     		.ascii	"j\000"
+ 908 034d 01       		.byte	0x1
+ 909 034e 0F       		.byte	0xf
+ 910 034f 14       		.byte	0x14
+ 911 0350 43000000 		.4byte	0x43
+ 912 0354 1E       		.uleb128 0x1e
+ 913 0355 D5030000 		.4byte	0x3d5
+ 914 0359 12000000 		.4byte	.LBI6
+ 915 035d 02       		.byte	.LVU11
+ 916 035e 00000000 		.4byte	.Ldebug_ranges0+0
+ 917 0362 01       		.byte	0x1
+ 918 0363 12       		.byte	0x12
+ 919 0364 11       		.byte	0x11
+ 920 0365 77030000 		.4byte	0x377
+ 921 0369 1F       		.uleb128 0x1f
+ 922 036a E7030000 		.4byte	0x3e7
+ 923 036e CD010000 		.4byte	.LLST4
+ 924 0372 CB010000 		.4byte	.LVUS4
+ 925 0376 00       		.byte	0
+ 926 0377 20       		.uleb128 0x20
+ 927 0378 AE030000 		.4byte	0x3ae
+ 928 037c 18000000 		.4byte	.LBI10
+ 929 0380 01       		.byte	.LVU17
+ 930 0381 18000000 		.4byte	.LBB10
+ 931 0385 1A000000 		.4byte	.LBE10
+ 932 0389 01       		.byte	0x1
+ 933 038a 14       		.byte	0x14
+ 934 038b 1A       		.byte	0x1a
+ 935 038c 9E030000 		.4byte	0x39e
+ 936 0390 1F       		.uleb128 0x1f
+ 937 0391 C1030000 		.4byte	0x3c1
+ 938 0395 E7010000 		.4byte	.LLST5
+ 939 0399 E5010000 		.4byte	.LVUS5
+ 940 039d 00       		.byte	0
+ 941 039e 21       		.uleb128 0x21
+ 942 039f 52000000 		.4byte	.LVL7
+ 943 03a3 E6040000 		.4byte	0x4e6
+ 944 03a7 16       		.uleb128 0x16
+ 945 03a8 01       		.byte	0x1
+ 946 03a9 50       		.byte	0x50
+ 947 03aa 01       		.byte	0x1
+ 948 03ab 31       		.byte	0x31
+ 949 03ac 00       		.byte	0
+ 950 03ad 00       		.byte	0
+ 951 03ae 22       		.uleb128 0x22
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 27
+
+
+ 952 03af D4000000 		.4byte	.LASF23
+ 953 03b3 02       		.byte	0x2
+ 954 03b4 8001     		.2byte	0x180
+ 955 03b6 1A       		.byte	0x1a
+ 956 03b7 01       		.byte	0x1
+ 957 03b8 BB000000 		.4byte	0xbb
+ 958 03bc 03       		.byte	0x3
+ 959 03bd CF030000 		.4byte	0x3cf
+ 960 03c1 23       		.uleb128 0x23
+ 961 03c2 CF000000 		.4byte	.LASF22
+ 962 03c6 02       		.byte	0x2
+ 963 03c7 8001     		.2byte	0x180
+ 964 03c9 3D       		.byte	0x3d
+ 965 03ca CF030000 		.4byte	0x3cf
+ 966 03ce 00       		.byte	0
+ 967 03cf 09       		.uleb128 0x9
+ 968 03d0 04       		.byte	0x4
+ 969 03d1 04010000 		.4byte	0x104
+ 970 03d5 24       		.uleb128 0x24
+ 971 03d6 06010000 		.4byte	.LASF24
+ 972 03da 02       		.byte	0x2
+ 973 03db FF       		.byte	0xff
+ 974 03dc 1A       		.byte	0x1a
+ 975 03dd 01       		.byte	0x1
+ 976 03de BB000000 		.4byte	0xbb
+ 977 03e2 03       		.byte	0x3
+ 978 03e3 F4030000 		.4byte	0x3f4
+ 979 03e7 25       		.uleb128 0x25
+ 980 03e8 CF000000 		.4byte	.LASF22
+ 981 03ec 02       		.byte	0x2
+ 982 03ed FF       		.byte	0xff
+ 983 03ee 40       		.byte	0x40
+ 984 03ef CF030000 		.4byte	0x3cf
+ 985 03f3 00       		.byte	0
+ 986 03f4 26       		.uleb128 0x26
+ 987 03f5 A4020000 		.4byte	0x2a4
+ 988 03f9 00000000 		.4byte	.LFB141
+ 989 03fd 58000000 		.4byte	.LFE141
+ 990 0401 FF010000 		.4byte	.LLST6
+ 991 0405 01       		.byte	0x1
+ 992 0406 7E040000 		.4byte	0x47e
+ 993 040a 1F       		.uleb128 0x1f
+ 994 040b B7020000 		.4byte	0x2b7
+ 995 040f 27020000 		.4byte	.LLST7
+ 996 0413 1F020000 		.4byte	.LVUS7
+ 997 0417 1F       		.uleb128 0x1f
+ 998 0418 C1020000 		.4byte	0x2c1
+ 999 041c 67020000 		.4byte	.LLST8
+ 1000 0420 61020000 		.4byte	.LVUS8
+ 1001 0424 13       		.uleb128 0x13
+ 1002 0425 CC020000 		.4byte	0x2cc
+ 1003 0429 97020000 		.4byte	.LLST9
+ 1004 042d 93020000 		.4byte	.LVUS9
+ 1005 0431 13       		.uleb128 0x13
+ 1006 0432 D6020000 		.4byte	0x2d6
+ 1007 0436 BD020000 		.4byte	.LLST10
+ 1008 043a B7020000 		.4byte	.LVUS10
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 28
+
+
+ 1009 043e 14       		.uleb128 0x14
+ 1010 043f 1C000000 		.4byte	.LVL10
+ 1011 0443 7E040000 		.4byte	0x47e
+ 1012 0447 14       		.uleb128 0x14
+ 1013 0448 26000000 		.4byte	.LVL11
+ 1014 044c 89040000 		.4byte	0x489
+ 1015 0450 14       		.uleb128 0x14
+ 1016 0451 2A000000 		.4byte	.LVL12
+ 1017 0455 94040000 		.4byte	0x494
+ 1018 0459 14       		.uleb128 0x14
+ 1019 045a 2E000000 		.4byte	.LVL13
+ 1020 045e A2040000 		.4byte	0x4a2
+ 1021 0462 14       		.uleb128 0x14
+ 1022 0463 34000000 		.4byte	.LVL14
+ 1023 0467 AD040000 		.4byte	0x4ad
+ 1024 046b 14       		.uleb128 0x14
+ 1025 046c 3C000000 		.4byte	.LVL15
+ 1026 0470 B8040000 		.4byte	0x4b8
+ 1027 0474 14       		.uleb128 0x14
+ 1028 0475 4A000000 		.4byte	.LVL17
+ 1029 0479 C3040000 		.4byte	0x4c3
+ 1030 047d 00       		.byte	0
+ 1031 047e 27       		.uleb128 0x27
+ 1032 047f 01       		.byte	0x1
+ 1033 0480 01       		.byte	0x1
+ 1034 0481 5A020000 		.4byte	.LASF25
+ 1035 0485 5A020000 		.4byte	.LASF25
+ 1036 0489 27       		.uleb128 0x27
+ 1037 048a 01       		.byte	0x1
+ 1038 048b 01       		.byte	0x1
+ 1039 048c EA000000 		.4byte	.LASF26
+ 1040 0490 EA000000 		.4byte	.LASF26
+ 1041 0494 28       		.uleb128 0x28
+ 1042 0495 01       		.byte	0x1
+ 1043 0496 01       		.byte	0x1
+ 1044 0497 6C6F6700 		.ascii	"log\000"
+ 1045 049b 6C6F6700 		.ascii	"log\000"
+ 1046 049f 07       		.byte	0x7
+ 1047 04a0 6D       		.byte	0x6d
+ 1048 04a1 0F       		.byte	0xf
+ 1049 04a2 27       		.uleb128 0x27
+ 1050 04a3 01       		.byte	0x1
+ 1051 04a4 01       		.byte	0x1
+ 1052 04a5 B2010000 		.4byte	.LASF27
+ 1053 04a9 B2010000 		.4byte	.LASF27
+ 1054 04ad 27       		.uleb128 0x27
+ 1055 04ae 01       		.byte	0x1
+ 1056 04af 01       		.byte	0x1
+ 1057 04b0 48010000 		.4byte	.LASF28
+ 1058 04b4 48010000 		.4byte	.LASF28
+ 1059 04b8 27       		.uleb128 0x27
+ 1060 04b9 01       		.byte	0x1
+ 1061 04ba 01       		.byte	0x1
+ 1062 04bb CA010000 		.4byte	.LASF29
+ 1063 04bf CA010000 		.4byte	.LASF29
+ 1064 04c3 27       		.uleb128 0x27
+ 1065 04c4 01       		.byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 29
+
+
+ 1066 04c5 01       		.byte	0x1
+ 1067 04c6 C2020000 		.4byte	.LASF30
+ 1068 04ca C2020000 		.4byte	.LASF30
+ 1069 04ce 29       		.uleb128 0x29
+ 1070 04cf 01       		.byte	0x1
+ 1071 04d0 01       		.byte	0x1
+ 1072 04d1 99010000 		.4byte	.LASF39
+ 1073 04d5 63010000 		.4byte	.LASF40
+ 1074 04d9 08       		.byte	0x8
+ 1075 04da 00       		.byte	0
+ 1076 04db 27       		.uleb128 0x27
+ 1077 04dc 01       		.byte	0x1
+ 1078 04dd 01       		.byte	0x1
+ 1079 04de 1F010000 		.4byte	.LASF31
+ 1080 04e2 1F010000 		.4byte	.LASF31
+ 1081 04e6 2A       		.uleb128 0x2a
+ 1082 04e7 01       		.byte	0x1
+ 1083 04e8 01       		.byte	0x1
+ 1084 04e9 55020000 		.4byte	.LASF32
+ 1085 04ed 55020000 		.4byte	.LASF32
+ 1086 04f1 09       		.byte	0x9
+ 1087 04f2 5D       		.byte	0x5d
+ 1088 04f3 06       		.byte	0x6
+ 1089 04f4 00       		.byte	0
+ 1090              		.section	.debug_abbrev,"",%progbits
+ 1091              	.Ldebug_abbrev0:
+ 1092 0000 01       		.uleb128 0x1
+ 1093 0001 11       		.uleb128 0x11
+ 1094 0002 01       		.byte	0x1
+ 1095 0003 25       		.uleb128 0x25
+ 1096 0004 0E       		.uleb128 0xe
+ 1097 0005 13       		.uleb128 0x13
+ 1098 0006 0B       		.uleb128 0xb
+ 1099 0007 03       		.uleb128 0x3
+ 1100 0008 0E       		.uleb128 0xe
+ 1101 0009 1B       		.uleb128 0x1b
+ 1102 000a 0E       		.uleb128 0xe
+ 1103 000b 55       		.uleb128 0x55
+ 1104 000c 06       		.uleb128 0x6
+ 1105 000d 11       		.uleb128 0x11
+ 1106 000e 01       		.uleb128 0x1
+ 1107 000f 52       		.uleb128 0x52
+ 1108 0010 01       		.uleb128 0x1
+ 1109 0011 10       		.uleb128 0x10
+ 1110 0012 06       		.uleb128 0x6
+ 1111 0013 00       		.byte	0
+ 1112 0014 00       		.byte	0
+ 1113 0015 02       		.uleb128 0x2
+ 1114 0016 24       		.uleb128 0x24
+ 1115 0017 00       		.byte	0
+ 1116 0018 0B       		.uleb128 0xb
+ 1117 0019 0B       		.uleb128 0xb
+ 1118 001a 3E       		.uleb128 0x3e
+ 1119 001b 0B       		.uleb128 0xb
+ 1120 001c 03       		.uleb128 0x3
+ 1121 001d 0E       		.uleb128 0xe
+ 1122 001e 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 30
+
+
+ 1123 001f 00       		.byte	0
+ 1124 0020 03       		.uleb128 0x3
+ 1125 0021 24       		.uleb128 0x24
+ 1126 0022 00       		.byte	0
+ 1127 0023 0B       		.uleb128 0xb
+ 1128 0024 0B       		.uleb128 0xb
+ 1129 0025 3E       		.uleb128 0x3e
+ 1130 0026 0B       		.uleb128 0xb
+ 1131 0027 03       		.uleb128 0x3
+ 1132 0028 08       		.uleb128 0x8
+ 1133 0029 00       		.byte	0
+ 1134 002a 00       		.byte	0
+ 1135 002b 04       		.uleb128 0x4
+ 1136 002c 16       		.uleb128 0x16
+ 1137 002d 00       		.byte	0
+ 1138 002e 03       		.uleb128 0x3
+ 1139 002f 0E       		.uleb128 0xe
+ 1140 0030 3A       		.uleb128 0x3a
+ 1141 0031 0B       		.uleb128 0xb
+ 1142 0032 3B       		.uleb128 0x3b
+ 1143 0033 0B       		.uleb128 0xb
+ 1144 0034 39       		.uleb128 0x39
+ 1145 0035 0B       		.uleb128 0xb
+ 1146 0036 49       		.uleb128 0x49
+ 1147 0037 13       		.uleb128 0x13
+ 1148 0038 00       		.byte	0
+ 1149 0039 00       		.byte	0
+ 1150 003a 05       		.uleb128 0x5
+ 1151 003b 35       		.uleb128 0x35
+ 1152 003c 00       		.byte	0
+ 1153 003d 49       		.uleb128 0x49
+ 1154 003e 13       		.uleb128 0x13
+ 1155 003f 00       		.byte	0
+ 1156 0040 00       		.byte	0
+ 1157 0041 06       		.uleb128 0x6
+ 1158 0042 13       		.uleb128 0x13
+ 1159 0043 01       		.byte	0x1
+ 1160 0044 0B       		.uleb128 0xb
+ 1161 0045 0B       		.uleb128 0xb
+ 1162 0046 3A       		.uleb128 0x3a
+ 1163 0047 0B       		.uleb128 0xb
+ 1164 0048 3B       		.uleb128 0x3b
+ 1165 0049 05       		.uleb128 0x5
+ 1166 004a 39       		.uleb128 0x39
+ 1167 004b 0B       		.uleb128 0xb
+ 1168 004c 01       		.uleb128 0x1
+ 1169 004d 13       		.uleb128 0x13
+ 1170 004e 00       		.byte	0
+ 1171 004f 00       		.byte	0
+ 1172 0050 07       		.uleb128 0x7
+ 1173 0051 0D       		.uleb128 0xd
+ 1174 0052 00       		.byte	0
+ 1175 0053 03       		.uleb128 0x3
+ 1176 0054 08       		.uleb128 0x8
+ 1177 0055 3A       		.uleb128 0x3a
+ 1178 0056 0B       		.uleb128 0xb
+ 1179 0057 3B       		.uleb128 0x3b
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 31
+
+
+ 1180 0058 05       		.uleb128 0x5
+ 1181 0059 39       		.uleb128 0x39
+ 1182 005a 0B       		.uleb128 0xb
+ 1183 005b 49       		.uleb128 0x49
+ 1184 005c 13       		.uleb128 0x13
+ 1185 005d 38       		.uleb128 0x38
+ 1186 005e 0A       		.uleb128 0xa
+ 1187 005f 00       		.byte	0
+ 1188 0060 00       		.byte	0
+ 1189 0061 08       		.uleb128 0x8
+ 1190 0062 16       		.uleb128 0x16
+ 1191 0063 00       		.byte	0
+ 1192 0064 03       		.uleb128 0x3
+ 1193 0065 0E       		.uleb128 0xe
+ 1194 0066 3A       		.uleb128 0x3a
+ 1195 0067 0B       		.uleb128 0xb
+ 1196 0068 3B       		.uleb128 0x3b
+ 1197 0069 05       		.uleb128 0x5
+ 1198 006a 39       		.uleb128 0x39
+ 1199 006b 0B       		.uleb128 0xb
+ 1200 006c 49       		.uleb128 0x49
+ 1201 006d 13       		.uleb128 0x13
+ 1202 006e 00       		.byte	0
+ 1203 006f 00       		.byte	0
+ 1204 0070 09       		.uleb128 0x9
+ 1205 0071 0F       		.uleb128 0xf
+ 1206 0072 00       		.byte	0
+ 1207 0073 0B       		.uleb128 0xb
+ 1208 0074 0B       		.uleb128 0xb
+ 1209 0075 49       		.uleb128 0x49
+ 1210 0076 13       		.uleb128 0x13
+ 1211 0077 00       		.byte	0
+ 1212 0078 00       		.byte	0
+ 1213 0079 0A       		.uleb128 0xa
+ 1214 007a 34       		.uleb128 0x34
+ 1215 007b 00       		.byte	0
+ 1216 007c 03       		.uleb128 0x3
+ 1217 007d 0E       		.uleb128 0xe
+ 1218 007e 3A       		.uleb128 0x3a
+ 1219 007f 0B       		.uleb128 0xb
+ 1220 0080 3B       		.uleb128 0x3b
+ 1221 0081 0B       		.uleb128 0xb
+ 1222 0082 39       		.uleb128 0x39
+ 1223 0083 0B       		.uleb128 0xb
+ 1224 0084 49       		.uleb128 0x49
+ 1225 0085 13       		.uleb128 0x13
+ 1226 0086 3F       		.uleb128 0x3f
+ 1227 0087 0C       		.uleb128 0xc
+ 1228 0088 02       		.uleb128 0x2
+ 1229 0089 0A       		.uleb128 0xa
+ 1230 008a 00       		.byte	0
+ 1231 008b 00       		.byte	0
+ 1232 008c 0B       		.uleb128 0xb
+ 1233 008d 2E       		.uleb128 0x2e
+ 1234 008e 01       		.byte	0x1
+ 1235 008f 3F       		.uleb128 0x3f
+ 1236 0090 0C       		.uleb128 0xc
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 32
+
+
+ 1237 0091 03       		.uleb128 0x3
+ 1238 0092 0E       		.uleb128 0xe
+ 1239 0093 3A       		.uleb128 0x3a
+ 1240 0094 0B       		.uleb128 0xb
+ 1241 0095 3B       		.uleb128 0x3b
+ 1242 0096 0B       		.uleb128 0xb
+ 1243 0097 39       		.uleb128 0x39
+ 1244 0098 0B       		.uleb128 0xb
+ 1245 0099 27       		.uleb128 0x27
+ 1246 009a 0C       		.uleb128 0xc
+ 1247 009b 49       		.uleb128 0x49
+ 1248 009c 13       		.uleb128 0x13
+ 1249 009d 11       		.uleb128 0x11
+ 1250 009e 01       		.uleb128 0x1
+ 1251 009f 12       		.uleb128 0x12
+ 1252 00a0 01       		.uleb128 0x1
+ 1253 00a1 40       		.uleb128 0x40
+ 1254 00a2 06       		.uleb128 0x6
+ 1255 00a3 9742     		.uleb128 0x2117
+ 1256 00a5 0C       		.uleb128 0xc
+ 1257 00a6 01       		.uleb128 0x1
+ 1258 00a7 13       		.uleb128 0x13
+ 1259 00a8 00       		.byte	0
+ 1260 00a9 00       		.byte	0
+ 1261 00aa 0C       		.uleb128 0xc
+ 1262 00ab 05       		.uleb128 0x5
+ 1263 00ac 00       		.byte	0
+ 1264 00ad 03       		.uleb128 0x3
+ 1265 00ae 08       		.uleb128 0x8
+ 1266 00af 3A       		.uleb128 0x3a
+ 1267 00b0 0B       		.uleb128 0xb
+ 1268 00b1 3B       		.uleb128 0x3b
+ 1269 00b2 0B       		.uleb128 0xb
+ 1270 00b3 39       		.uleb128 0x39
+ 1271 00b4 0B       		.uleb128 0xb
+ 1272 00b5 49       		.uleb128 0x49
+ 1273 00b6 13       		.uleb128 0x13
+ 1274 00b7 02       		.uleb128 0x2
+ 1275 00b8 06       		.uleb128 0x6
+ 1276 00b9 B742     		.uleb128 0x2137
+ 1277 00bb 06       		.uleb128 0x6
+ 1278 00bc 00       		.byte	0
+ 1279 00bd 00       		.byte	0
+ 1280 00be 0D       		.uleb128 0xd
+ 1281 00bf 34       		.uleb128 0x34
+ 1282 00c0 00       		.byte	0
+ 1283 00c1 03       		.uleb128 0x3
+ 1284 00c2 08       		.uleb128 0x8
+ 1285 00c3 3A       		.uleb128 0x3a
+ 1286 00c4 0B       		.uleb128 0xb
+ 1287 00c5 3B       		.uleb128 0x3b
+ 1288 00c6 0B       		.uleb128 0xb
+ 1289 00c7 39       		.uleb128 0x39
+ 1290 00c8 0B       		.uleb128 0xb
+ 1291 00c9 49       		.uleb128 0x49
+ 1292 00ca 13       		.uleb128 0x13
+ 1293 00cb 02       		.uleb128 0x2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 33
+
+
+ 1294 00cc 06       		.uleb128 0x6
+ 1295 00cd B742     		.uleb128 0x2137
+ 1296 00cf 06       		.uleb128 0x6
+ 1297 00d0 00       		.byte	0
+ 1298 00d1 00       		.byte	0
+ 1299 00d2 0E       		.uleb128 0xe
+ 1300 00d3 34       		.uleb128 0x34
+ 1301 00d4 00       		.byte	0
+ 1302 00d5 03       		.uleb128 0x3
+ 1303 00d6 08       		.uleb128 0x8
+ 1304 00d7 3A       		.uleb128 0x3a
+ 1305 00d8 0B       		.uleb128 0xb
+ 1306 00d9 3B       		.uleb128 0x3b
+ 1307 00da 0B       		.uleb128 0xb
+ 1308 00db 39       		.uleb128 0x39
+ 1309 00dc 0B       		.uleb128 0xb
+ 1310 00dd 49       		.uleb128 0x49
+ 1311 00de 13       		.uleb128 0x13
+ 1312 00df 02       		.uleb128 0x2
+ 1313 00e0 0A       		.uleb128 0xa
+ 1314 00e1 00       		.byte	0
+ 1315 00e2 00       		.byte	0
+ 1316 00e3 0F       		.uleb128 0xf
+ 1317 00e4 34       		.uleb128 0x34
+ 1318 00e5 00       		.byte	0
+ 1319 00e6 03       		.uleb128 0x3
+ 1320 00e7 0E       		.uleb128 0xe
+ 1321 00e8 3A       		.uleb128 0x3a
+ 1322 00e9 0B       		.uleb128 0xb
+ 1323 00ea 3B       		.uleb128 0x3b
+ 1324 00eb 0B       		.uleb128 0xb
+ 1325 00ec 39       		.uleb128 0x39
+ 1326 00ed 0B       		.uleb128 0xb
+ 1327 00ee 49       		.uleb128 0x49
+ 1328 00ef 13       		.uleb128 0x13
+ 1329 00f0 02       		.uleb128 0x2
+ 1330 00f1 0A       		.uleb128 0xa
+ 1331 00f2 00       		.byte	0
+ 1332 00f3 00       		.byte	0
+ 1333 00f4 10       		.uleb128 0x10
+ 1334 00f5 1D       		.uleb128 0x1d
+ 1335 00f6 01       		.byte	0x1
+ 1336 00f7 31       		.uleb128 0x31
+ 1337 00f8 13       		.uleb128 0x13
+ 1338 00f9 11       		.uleb128 0x11
+ 1339 00fa 01       		.uleb128 0x1
+ 1340 00fb 12       		.uleb128 0x12
+ 1341 00fc 01       		.uleb128 0x1
+ 1342 00fd 58       		.uleb128 0x58
+ 1343 00fe 0B       		.uleb128 0xb
+ 1344 00ff 59       		.uleb128 0x59
+ 1345 0100 0B       		.uleb128 0xb
+ 1346 0101 57       		.uleb128 0x57
+ 1347 0102 0B       		.uleb128 0xb
+ 1348 0103 01       		.uleb128 0x1
+ 1349 0104 13       		.uleb128 0x13
+ 1350 0105 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 34
+
+
+ 1351 0106 00       		.byte	0
+ 1352 0107 11       		.uleb128 0x11
+ 1353 0108 05       		.uleb128 0x5
+ 1354 0109 00       		.byte	0
+ 1355 010a 31       		.uleb128 0x31
+ 1356 010b 13       		.uleb128 0x13
+ 1357 010c 00       		.byte	0
+ 1358 010d 00       		.byte	0
+ 1359 010e 12       		.uleb128 0x12
+ 1360 010f 34       		.uleb128 0x34
+ 1361 0110 00       		.byte	0
+ 1362 0111 31       		.uleb128 0x31
+ 1363 0112 13       		.uleb128 0x13
+ 1364 0113 00       		.byte	0
+ 1365 0114 00       		.byte	0
+ 1366 0115 13       		.uleb128 0x13
+ 1367 0116 34       		.uleb128 0x34
+ 1368 0117 00       		.byte	0
+ 1369 0118 31       		.uleb128 0x31
+ 1370 0119 13       		.uleb128 0x13
+ 1371 011a 02       		.uleb128 0x2
+ 1372 011b 06       		.uleb128 0x6
+ 1373 011c B742     		.uleb128 0x2137
+ 1374 011e 06       		.uleb128 0x6
+ 1375 011f 00       		.byte	0
+ 1376 0120 00       		.byte	0
+ 1377 0121 14       		.uleb128 0x14
+ 1378 0122 898201   		.uleb128 0x4109
+ 1379 0125 00       		.byte	0
+ 1380 0126 11       		.uleb128 0x11
+ 1381 0127 01       		.uleb128 0x1
+ 1382 0128 31       		.uleb128 0x31
+ 1383 0129 13       		.uleb128 0x13
+ 1384 012a 00       		.byte	0
+ 1385 012b 00       		.byte	0
+ 1386 012c 15       		.uleb128 0x15
+ 1387 012d 898201   		.uleb128 0x4109
+ 1388 0130 01       		.byte	0x1
+ 1389 0131 11       		.uleb128 0x11
+ 1390 0132 01       		.uleb128 0x1
+ 1391 0133 31       		.uleb128 0x31
+ 1392 0134 13       		.uleb128 0x13
+ 1393 0135 01       		.uleb128 0x1
+ 1394 0136 13       		.uleb128 0x13
+ 1395 0137 00       		.byte	0
+ 1396 0138 00       		.byte	0
+ 1397 0139 16       		.uleb128 0x16
+ 1398 013a 8A8201   		.uleb128 0x410a
+ 1399 013d 00       		.byte	0
+ 1400 013e 02       		.uleb128 0x2
+ 1401 013f 0A       		.uleb128 0xa
+ 1402 0140 9142     		.uleb128 0x2111
+ 1403 0142 0A       		.uleb128 0xa
+ 1404 0143 00       		.byte	0
+ 1405 0144 00       		.byte	0
+ 1406 0145 17       		.uleb128 0x17
+ 1407 0146 01       		.uleb128 0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 35
+
+
+ 1408 0147 01       		.byte	0x1
+ 1409 0148 49       		.uleb128 0x49
+ 1410 0149 13       		.uleb128 0x13
+ 1411 014a 01       		.uleb128 0x1
+ 1412 014b 13       		.uleb128 0x13
+ 1413 014c 00       		.byte	0
+ 1414 014d 00       		.byte	0
+ 1415 014e 18       		.uleb128 0x18
+ 1416 014f 21       		.uleb128 0x21
+ 1417 0150 00       		.byte	0
+ 1418 0151 49       		.uleb128 0x49
+ 1419 0152 13       		.uleb128 0x13
+ 1420 0153 2F       		.uleb128 0x2f
+ 1421 0154 0B       		.uleb128 0xb
+ 1422 0155 00       		.byte	0
+ 1423 0156 00       		.byte	0
+ 1424 0157 19       		.uleb128 0x19
+ 1425 0158 2E       		.uleb128 0x2e
+ 1426 0159 01       		.byte	0x1
+ 1427 015a 3F       		.uleb128 0x3f
+ 1428 015b 0C       		.uleb128 0xc
+ 1429 015c 03       		.uleb128 0x3
+ 1430 015d 0E       		.uleb128 0xe
+ 1431 015e 3A       		.uleb128 0x3a
+ 1432 015f 0B       		.uleb128 0xb
+ 1433 0160 3B       		.uleb128 0x3b
+ 1434 0161 0B       		.uleb128 0xb
+ 1435 0162 39       		.uleb128 0x39
+ 1436 0163 0B       		.uleb128 0xb
+ 1437 0164 27       		.uleb128 0x27
+ 1438 0165 0C       		.uleb128 0xc
+ 1439 0166 49       		.uleb128 0x49
+ 1440 0167 13       		.uleb128 0x13
+ 1441 0168 20       		.uleb128 0x20
+ 1442 0169 0B       		.uleb128 0xb
+ 1443 016a 01       		.uleb128 0x1
+ 1444 016b 13       		.uleb128 0x13
+ 1445 016c 00       		.byte	0
+ 1446 016d 00       		.byte	0
+ 1447 016e 1A       		.uleb128 0x1a
+ 1448 016f 05       		.uleb128 0x5
+ 1449 0170 00       		.byte	0
+ 1450 0171 03       		.uleb128 0x3
+ 1451 0172 08       		.uleb128 0x8
+ 1452 0173 3A       		.uleb128 0x3a
+ 1453 0174 0B       		.uleb128 0xb
+ 1454 0175 3B       		.uleb128 0x3b
+ 1455 0176 0B       		.uleb128 0xb
+ 1456 0177 39       		.uleb128 0x39
+ 1457 0178 0B       		.uleb128 0xb
+ 1458 0179 49       		.uleb128 0x49
+ 1459 017a 13       		.uleb128 0x13
+ 1460 017b 00       		.byte	0
+ 1461 017c 00       		.byte	0
+ 1462 017d 1B       		.uleb128 0x1b
+ 1463 017e 34       		.uleb128 0x34
+ 1464 017f 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 36
+
+
+ 1465 0180 03       		.uleb128 0x3
+ 1466 0181 08       		.uleb128 0x8
+ 1467 0182 3A       		.uleb128 0x3a
+ 1468 0183 0B       		.uleb128 0xb
+ 1469 0184 3B       		.uleb128 0x3b
+ 1470 0185 0B       		.uleb128 0xb
+ 1471 0186 39       		.uleb128 0x39
+ 1472 0187 0B       		.uleb128 0xb
+ 1473 0188 49       		.uleb128 0x49
+ 1474 0189 13       		.uleb128 0x13
+ 1475 018a 00       		.byte	0
+ 1476 018b 00       		.byte	0
+ 1477 018c 1C       		.uleb128 0x1c
+ 1478 018d 34       		.uleb128 0x34
+ 1479 018e 00       		.byte	0
+ 1480 018f 03       		.uleb128 0x3
+ 1481 0190 0E       		.uleb128 0xe
+ 1482 0191 3A       		.uleb128 0x3a
+ 1483 0192 0B       		.uleb128 0xb
+ 1484 0193 3B       		.uleb128 0x3b
+ 1485 0194 0B       		.uleb128 0xb
+ 1486 0195 39       		.uleb128 0x39
+ 1487 0196 0B       		.uleb128 0xb
+ 1488 0197 49       		.uleb128 0x49
+ 1489 0198 13       		.uleb128 0x13
+ 1490 0199 00       		.byte	0
+ 1491 019a 00       		.byte	0
+ 1492 019b 1D       		.uleb128 0x1d
+ 1493 019c 2E       		.uleb128 0x2e
+ 1494 019d 01       		.byte	0x1
+ 1495 019e 3F       		.uleb128 0x3f
+ 1496 019f 0C       		.uleb128 0xc
+ 1497 01a0 03       		.uleb128 0x3
+ 1498 01a1 0E       		.uleb128 0xe
+ 1499 01a2 3A       		.uleb128 0x3a
+ 1500 01a3 0B       		.uleb128 0xb
+ 1501 01a4 3B       		.uleb128 0x3b
+ 1502 01a5 0B       		.uleb128 0xb
+ 1503 01a6 39       		.uleb128 0x39
+ 1504 01a7 0B       		.uleb128 0xb
+ 1505 01a8 27       		.uleb128 0x27
+ 1506 01a9 0C       		.uleb128 0xc
+ 1507 01aa 11       		.uleb128 0x11
+ 1508 01ab 01       		.uleb128 0x1
+ 1509 01ac 12       		.uleb128 0x12
+ 1510 01ad 01       		.uleb128 0x1
+ 1511 01ae 40       		.uleb128 0x40
+ 1512 01af 06       		.uleb128 0x6
+ 1513 01b0 9742     		.uleb128 0x2117
+ 1514 01b2 0C       		.uleb128 0xc
+ 1515 01b3 01       		.uleb128 0x1
+ 1516 01b4 13       		.uleb128 0x13
+ 1517 01b5 00       		.byte	0
+ 1518 01b6 00       		.byte	0
+ 1519 01b7 1E       		.uleb128 0x1e
+ 1520 01b8 1D       		.uleb128 0x1d
+ 1521 01b9 01       		.byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 37
+
+
+ 1522 01ba 31       		.uleb128 0x31
+ 1523 01bb 13       		.uleb128 0x13
+ 1524 01bc 52       		.uleb128 0x52
+ 1525 01bd 01       		.uleb128 0x1
+ 1526 01be B842     		.uleb128 0x2138
+ 1527 01c0 0B       		.uleb128 0xb
+ 1528 01c1 55       		.uleb128 0x55
+ 1529 01c2 06       		.uleb128 0x6
+ 1530 01c3 58       		.uleb128 0x58
+ 1531 01c4 0B       		.uleb128 0xb
+ 1532 01c5 59       		.uleb128 0x59
+ 1533 01c6 0B       		.uleb128 0xb
+ 1534 01c7 57       		.uleb128 0x57
+ 1535 01c8 0B       		.uleb128 0xb
+ 1536 01c9 01       		.uleb128 0x1
+ 1537 01ca 13       		.uleb128 0x13
+ 1538 01cb 00       		.byte	0
+ 1539 01cc 00       		.byte	0
+ 1540 01cd 1F       		.uleb128 0x1f
+ 1541 01ce 05       		.uleb128 0x5
+ 1542 01cf 00       		.byte	0
+ 1543 01d0 31       		.uleb128 0x31
+ 1544 01d1 13       		.uleb128 0x13
+ 1545 01d2 02       		.uleb128 0x2
+ 1546 01d3 06       		.uleb128 0x6
+ 1547 01d4 B742     		.uleb128 0x2137
+ 1548 01d6 06       		.uleb128 0x6
+ 1549 01d7 00       		.byte	0
+ 1550 01d8 00       		.byte	0
+ 1551 01d9 20       		.uleb128 0x20
+ 1552 01da 1D       		.uleb128 0x1d
+ 1553 01db 01       		.byte	0x1
+ 1554 01dc 31       		.uleb128 0x31
+ 1555 01dd 13       		.uleb128 0x13
+ 1556 01de 52       		.uleb128 0x52
+ 1557 01df 01       		.uleb128 0x1
+ 1558 01e0 B842     		.uleb128 0x2138
+ 1559 01e2 0B       		.uleb128 0xb
+ 1560 01e3 11       		.uleb128 0x11
+ 1561 01e4 01       		.uleb128 0x1
+ 1562 01e5 12       		.uleb128 0x12
+ 1563 01e6 01       		.uleb128 0x1
+ 1564 01e7 58       		.uleb128 0x58
+ 1565 01e8 0B       		.uleb128 0xb
+ 1566 01e9 59       		.uleb128 0x59
+ 1567 01ea 0B       		.uleb128 0xb
+ 1568 01eb 57       		.uleb128 0x57
+ 1569 01ec 0B       		.uleb128 0xb
+ 1570 01ed 01       		.uleb128 0x1
+ 1571 01ee 13       		.uleb128 0x13
+ 1572 01ef 00       		.byte	0
+ 1573 01f0 00       		.byte	0
+ 1574 01f1 21       		.uleb128 0x21
+ 1575 01f2 898201   		.uleb128 0x4109
+ 1576 01f5 01       		.byte	0x1
+ 1577 01f6 11       		.uleb128 0x11
+ 1578 01f7 01       		.uleb128 0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 38
+
+
+ 1579 01f8 31       		.uleb128 0x31
+ 1580 01f9 13       		.uleb128 0x13
+ 1581 01fa 00       		.byte	0
+ 1582 01fb 00       		.byte	0
+ 1583 01fc 22       		.uleb128 0x22
+ 1584 01fd 2E       		.uleb128 0x2e
+ 1585 01fe 01       		.byte	0x1
+ 1586 01ff 03       		.uleb128 0x3
+ 1587 0200 0E       		.uleb128 0xe
+ 1588 0201 3A       		.uleb128 0x3a
+ 1589 0202 0B       		.uleb128 0xb
+ 1590 0203 3B       		.uleb128 0x3b
+ 1591 0204 05       		.uleb128 0x5
+ 1592 0205 39       		.uleb128 0x39
+ 1593 0206 0B       		.uleb128 0xb
+ 1594 0207 27       		.uleb128 0x27
+ 1595 0208 0C       		.uleb128 0xc
+ 1596 0209 49       		.uleb128 0x49
+ 1597 020a 13       		.uleb128 0x13
+ 1598 020b 20       		.uleb128 0x20
+ 1599 020c 0B       		.uleb128 0xb
+ 1600 020d 01       		.uleb128 0x1
+ 1601 020e 13       		.uleb128 0x13
+ 1602 020f 00       		.byte	0
+ 1603 0210 00       		.byte	0
+ 1604 0211 23       		.uleb128 0x23
+ 1605 0212 05       		.uleb128 0x5
+ 1606 0213 00       		.byte	0
+ 1607 0214 03       		.uleb128 0x3
+ 1608 0215 0E       		.uleb128 0xe
+ 1609 0216 3A       		.uleb128 0x3a
+ 1610 0217 0B       		.uleb128 0xb
+ 1611 0218 3B       		.uleb128 0x3b
+ 1612 0219 05       		.uleb128 0x5
+ 1613 021a 39       		.uleb128 0x39
+ 1614 021b 0B       		.uleb128 0xb
+ 1615 021c 49       		.uleb128 0x49
+ 1616 021d 13       		.uleb128 0x13
+ 1617 021e 00       		.byte	0
+ 1618 021f 00       		.byte	0
+ 1619 0220 24       		.uleb128 0x24
+ 1620 0221 2E       		.uleb128 0x2e
+ 1621 0222 01       		.byte	0x1
+ 1622 0223 03       		.uleb128 0x3
+ 1623 0224 0E       		.uleb128 0xe
+ 1624 0225 3A       		.uleb128 0x3a
+ 1625 0226 0B       		.uleb128 0xb
+ 1626 0227 3B       		.uleb128 0x3b
+ 1627 0228 0B       		.uleb128 0xb
+ 1628 0229 39       		.uleb128 0x39
+ 1629 022a 0B       		.uleb128 0xb
+ 1630 022b 27       		.uleb128 0x27
+ 1631 022c 0C       		.uleb128 0xc
+ 1632 022d 49       		.uleb128 0x49
+ 1633 022e 13       		.uleb128 0x13
+ 1634 022f 20       		.uleb128 0x20
+ 1635 0230 0B       		.uleb128 0xb
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 39
+
+
+ 1636 0231 01       		.uleb128 0x1
+ 1637 0232 13       		.uleb128 0x13
+ 1638 0233 00       		.byte	0
+ 1639 0234 00       		.byte	0
+ 1640 0235 25       		.uleb128 0x25
+ 1641 0236 05       		.uleb128 0x5
+ 1642 0237 00       		.byte	0
+ 1643 0238 03       		.uleb128 0x3
+ 1644 0239 0E       		.uleb128 0xe
+ 1645 023a 3A       		.uleb128 0x3a
+ 1646 023b 0B       		.uleb128 0xb
+ 1647 023c 3B       		.uleb128 0x3b
+ 1648 023d 0B       		.uleb128 0xb
+ 1649 023e 39       		.uleb128 0x39
+ 1650 023f 0B       		.uleb128 0xb
+ 1651 0240 49       		.uleb128 0x49
+ 1652 0241 13       		.uleb128 0x13
+ 1653 0242 00       		.byte	0
+ 1654 0243 00       		.byte	0
+ 1655 0244 26       		.uleb128 0x26
+ 1656 0245 2E       		.uleb128 0x2e
+ 1657 0246 01       		.byte	0x1
+ 1658 0247 31       		.uleb128 0x31
+ 1659 0248 13       		.uleb128 0x13
+ 1660 0249 11       		.uleb128 0x11
+ 1661 024a 01       		.uleb128 0x1
+ 1662 024b 12       		.uleb128 0x12
+ 1663 024c 01       		.uleb128 0x1
+ 1664 024d 40       		.uleb128 0x40
+ 1665 024e 06       		.uleb128 0x6
+ 1666 024f 9742     		.uleb128 0x2117
+ 1667 0251 0C       		.uleb128 0xc
+ 1668 0252 01       		.uleb128 0x1
+ 1669 0253 13       		.uleb128 0x13
+ 1670 0254 00       		.byte	0
+ 1671 0255 00       		.byte	0
+ 1672 0256 27       		.uleb128 0x27
+ 1673 0257 2E       		.uleb128 0x2e
+ 1674 0258 00       		.byte	0
+ 1675 0259 3F       		.uleb128 0x3f
+ 1676 025a 0C       		.uleb128 0xc
+ 1677 025b 3C       		.uleb128 0x3c
+ 1678 025c 0C       		.uleb128 0xc
+ 1679 025d 8740     		.uleb128 0x2007
+ 1680 025f 0E       		.uleb128 0xe
+ 1681 0260 03       		.uleb128 0x3
+ 1682 0261 0E       		.uleb128 0xe
+ 1683 0262 00       		.byte	0
+ 1684 0263 00       		.byte	0
+ 1685 0264 28       		.uleb128 0x28
+ 1686 0265 2E       		.uleb128 0x2e
+ 1687 0266 00       		.byte	0
+ 1688 0267 3F       		.uleb128 0x3f
+ 1689 0268 0C       		.uleb128 0xc
+ 1690 0269 3C       		.uleb128 0x3c
+ 1691 026a 0C       		.uleb128 0xc
+ 1692 026b 8740     		.uleb128 0x2007
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 40
+
+
+ 1693 026d 08       		.uleb128 0x8
+ 1694 026e 03       		.uleb128 0x3
+ 1695 026f 08       		.uleb128 0x8
+ 1696 0270 3A       		.uleb128 0x3a
+ 1697 0271 0B       		.uleb128 0xb
+ 1698 0272 3B       		.uleb128 0x3b
+ 1699 0273 0B       		.uleb128 0xb
+ 1700 0274 39       		.uleb128 0x39
+ 1701 0275 0B       		.uleb128 0xb
+ 1702 0276 00       		.byte	0
+ 1703 0277 00       		.byte	0
+ 1704 0278 29       		.uleb128 0x29
+ 1705 0279 2E       		.uleb128 0x2e
+ 1706 027a 00       		.byte	0
+ 1707 027b 3F       		.uleb128 0x3f
+ 1708 027c 0C       		.uleb128 0xc
+ 1709 027d 3C       		.uleb128 0x3c
+ 1710 027e 0C       		.uleb128 0xc
+ 1711 027f 8740     		.uleb128 0x2007
+ 1712 0281 0E       		.uleb128 0xe
+ 1713 0282 03       		.uleb128 0x3
+ 1714 0283 0E       		.uleb128 0xe
+ 1715 0284 3A       		.uleb128 0x3a
+ 1716 0285 0B       		.uleb128 0xb
+ 1717 0286 3B       		.uleb128 0x3b
+ 1718 0287 0B       		.uleb128 0xb
+ 1719 0288 00       		.byte	0
+ 1720 0289 00       		.byte	0
+ 1721 028a 2A       		.uleb128 0x2a
+ 1722 028b 2E       		.uleb128 0x2e
+ 1723 028c 00       		.byte	0
+ 1724 028d 3F       		.uleb128 0x3f
+ 1725 028e 0C       		.uleb128 0xc
+ 1726 028f 3C       		.uleb128 0x3c
+ 1727 0290 0C       		.uleb128 0xc
+ 1728 0291 8740     		.uleb128 0x2007
+ 1729 0293 0E       		.uleb128 0xe
+ 1730 0294 03       		.uleb128 0x3
+ 1731 0295 0E       		.uleb128 0xe
+ 1732 0296 3A       		.uleb128 0x3a
+ 1733 0297 0B       		.uleb128 0xb
+ 1734 0298 3B       		.uleb128 0x3b
+ 1735 0299 0B       		.uleb128 0xb
+ 1736 029a 39       		.uleb128 0x39
+ 1737 029b 0B       		.uleb128 0xb
+ 1738 029c 00       		.byte	0
+ 1739 029d 00       		.byte	0
+ 1740 029e 00       		.byte	0
+ 1741              		.section	.debug_loc,"",%progbits
+ 1742              	.Ldebug_loc0:
+ 1743              	.LLST11:
+ 1744 0000 00000000 		.4byte	.LFB142
+ 1745 0004 04000000 		.4byte	.LCFI5
+ 1746 0008 0200     		.2byte	0x2
+ 1747 000a 7D       		.byte	0x7d
+ 1748 000b 00       		.sleb128 0
+ 1749 000c 04000000 		.4byte	.LCFI5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 41
+
+
+ 1750 0010 08000000 		.4byte	.LCFI6
+ 1751 0014 0200     		.2byte	0x2
+ 1752 0016 7D       		.byte	0x7d
+ 1753 0017 18       		.sleb128 24
+ 1754 0018 08000000 		.4byte	.LCFI6
+ 1755 001c DE000000 		.4byte	.LCFI7
+ 1756 0020 0300     		.2byte	0x3
+ 1757 0022 7D       		.byte	0x7d
+ 1758 0023 A010     		.sleb128 2080
+ 1759 0025 DE000000 		.4byte	.LCFI7
+ 1760 0029 E2000000 		.4byte	.LCFI8
+ 1761 002d 0200     		.2byte	0x2
+ 1762 002f 7D       		.byte	0x7d
+ 1763 0030 18       		.sleb128 24
+ 1764 0031 E2000000 		.4byte	.LCFI8
+ 1765 0035 EC000000 		.4byte	.LFE142
+ 1766 0039 0300     		.2byte	0x3
+ 1767 003b 7D       		.byte	0x7d
+ 1768 003c A010     		.sleb128 2080
+ 1769 003e 00000000 		.4byte	0
+ 1770 0042 00000000 		.4byte	0
+ 1771              	.LVUS12:
+ 1772 0046 00       		.uleb128 0
+ 1773 0047 00       		.uleb128 .LVU80
+ 1774 0048 00       		.uleb128 .LVU80
+ 1775 0049 00       		.uleb128 .LVU84
+ 1776 004a 00       		.uleb128 .LVU84
+ 1777 004b 00       		.uleb128 .LVU85
+ 1778 004c 00       		.uleb128 .LVU85
+ 1779 004d 00       		.uleb128 .LVU139
+ 1780 004e 00       		.uleb128 .LVU139
+ 1781 004f 00       		.uleb128 0
+ 1782              	.LLST12:
+ 1783 0050 00000000 		.4byte	.LVL20
+ 1784 0054 14000000 		.4byte	.LVL21
+ 1785 0058 0100     		.2byte	0x1
+ 1786 005a 50       		.byte	0x50
+ 1787 005b 14000000 		.4byte	.LVL21
+ 1788 005f 1E000000 		.4byte	.LVL23
+ 1789 0063 0100     		.2byte	0x1
+ 1790 0065 54       		.byte	0x54
+ 1791 0066 1E000000 		.4byte	.LVL23
+ 1792 006a 20000000 		.4byte	.LVL24
+ 1793 006e 0300     		.2byte	0x3
+ 1794 0070 74       		.byte	0x74
+ 1795 0071 01       		.sleb128 1
+ 1796 0072 9F       		.byte	0x9f
+ 1797 0073 20000000 		.4byte	.LVL24
+ 1798 0077 E2000000 		.4byte	.LVL41
+ 1799 007b 0400     		.2byte	0x4
+ 1800 007d F3       		.byte	0xf3
+ 1801 007e 01       		.uleb128 0x1
+ 1802 007f 50       		.byte	0x50
+ 1803 0080 9F       		.byte	0x9f
+ 1804 0081 E2000000 		.4byte	.LVL41
+ 1805 0085 EC000000 		.4byte	.LFE142
+ 1806 0089 0100     		.2byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 42
+
+
+ 1807 008b 54       		.byte	0x54
+ 1808 008c 00000000 		.4byte	0
+ 1809 0090 00000000 		.4byte	0
+ 1810              	.LVUS13:
+ 1811 0094 01       		.uleb128 .LVU82
+ 1812 0095 00       		.uleb128 .LVU86
+ 1813 0096 00       		.uleb128 .LVU86
+ 1814 0097 01       		.uleb128 .LVU104
+ 1815 0098 00       		.uleb128 .LVU139
+ 1816 0099 00       		.uleb128 0
+ 1817              	.LLST13:
+ 1818 009a 18000000 		.4byte	.LVL22
+ 1819 009e 22000000 		.4byte	.LVL25
+ 1820 00a2 0200     		.2byte	0x2
+ 1821 00a4 30       		.byte	0x30
+ 1822 00a5 9F       		.byte	0x9f
+ 1823 00a6 22000000 		.4byte	.LVL25
+ 1824 00aa 68000000 		.4byte	.LVL27
+ 1825 00ae 0500     		.2byte	0x5
+ 1826 00b0 76       		.byte	0x76
+ 1827 00b1 00       		.sleb128 0
+ 1828 00b2 32       		.byte	0x32
+ 1829 00b3 24       		.byte	0x24
+ 1830 00b4 9F       		.byte	0x9f
+ 1831 00b5 E2000000 		.4byte	.LVL41
+ 1832 00b9 EC000000 		.4byte	.LFE142
+ 1833 00bd 0200     		.2byte	0x2
+ 1834 00bf 30       		.byte	0x30
+ 1835 00c0 9F       		.byte	0x9f
+ 1836 00c1 00000000 		.4byte	0
+ 1837 00c5 00000000 		.4byte	0
+ 1838              	.LVUS14:
+ 1839 00c9 03       		.uleb128 .LVU72
+ 1840 00ca 00       		.uleb128 .LVU86
+ 1841 00cb 00       		.uleb128 .LVU139
+ 1842 00cc 00       		.uleb128 0
+ 1843              	.LLST14:
+ 1844 00cd 00000000 		.4byte	.LVL20
+ 1845 00d1 22000000 		.4byte	.LVL25
+ 1846 00d5 0200     		.2byte	0x2
+ 1847 00d7 30       		.byte	0x30
+ 1848 00d8 9F       		.byte	0x9f
+ 1849 00d9 E2000000 		.4byte	.LVL41
+ 1850 00dd EC000000 		.4byte	.LFE142
+ 1851 00e1 0200     		.2byte	0x2
+ 1852 00e3 30       		.byte	0x30
+ 1853 00e4 9F       		.byte	0x9f
+ 1854 00e5 00000000 		.4byte	0
+ 1855 00e9 00000000 		.4byte	0
+ 1856              	.LVUS15:
+ 1857 00ed 00       		.uleb128 .LVU121
+ 1858 00ee 01       		.uleb128 .LVU136
+ 1859 00ef 01       		.uleb128 .LVU136
+ 1860 00f0 02       		.uleb128 .LVU137
+ 1861              	.LLST15:
+ 1862 00f1 A0000000 		.4byte	.LVL31
+ 1863 00f5 D2000000 		.4byte	.LVL39
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 43
+
+
+ 1864 00f9 0100     		.2byte	0x1
+ 1865 00fb 55       		.byte	0x55
+ 1866 00fc D2000000 		.4byte	.LVL39
+ 1867 0100 D2000000 		.4byte	.LVL39
+ 1868 0104 0C00     		.2byte	0xc
+ 1869 0106 F5       		.byte	0xf5
+ 1870 0107 05       		.uleb128 0x5
+ 1871 0108 29       		.uleb128 0x29
+ 1872 0109 F4       		.byte	0xf4
+ 1873 010a 29       		.uleb128 0x29
+ 1874 010b 04       		.byte	0x4
+ 1875 010c 1872313F 		.4byte	0x3f317218
+ 1876 0110 1B       		.byte	0x1b
+ 1877 0111 9F       		.byte	0x9f
+ 1878 0112 00000000 		.4byte	0
+ 1879 0116 00000000 		.4byte	0
+ 1880              	.LLST0:
+ 1881 011a 00000000 		.4byte	.LFB140
+ 1882 011e 02000000 		.4byte	.LCFI0
+ 1883 0122 0200     		.2byte	0x2
+ 1884 0124 7D       		.byte	0x7d
+ 1885 0125 00       		.sleb128 0
+ 1886 0126 02000000 		.4byte	.LCFI0
+ 1887 012a 04000000 		.4byte	.LCFI1
+ 1888 012e 0200     		.2byte	0x2
+ 1889 0130 7D       		.byte	0x7d
+ 1890 0131 0C       		.sleb128 12
+ 1891 0132 04000000 		.4byte	.LCFI1
+ 1892 0136 4A000000 		.4byte	.LCFI2
+ 1893 013a 0200     		.2byte	0x2
+ 1894 013c 7D       		.byte	0x7d
+ 1895 013d 18       		.sleb128 24
+ 1896 013e 4A000000 		.4byte	.LCFI2
+ 1897 0142 4C000000 		.4byte	.LCFI3
+ 1898 0146 0200     		.2byte	0x2
+ 1899 0148 7D       		.byte	0x7d
+ 1900 0149 0C       		.sleb128 12
+ 1901 014a 4C000000 		.4byte	.LCFI3
+ 1902 014e 58000000 		.4byte	.LFE140
+ 1903 0152 0200     		.2byte	0x2
+ 1904 0154 7D       		.byte	0x7d
+ 1905 0155 18       		.sleb128 24
+ 1906 0156 00000000 		.4byte	0
+ 1907 015a 00000000 		.4byte	0
+ 1908              	.LVUS1:
+ 1909 015e 00       		.uleb128 0
+ 1910 015f 00       		.uleb128 .LVU9
+ 1911 0160 00       		.uleb128 .LVU9
+ 1912 0161 00       		.uleb128 0
+ 1913              	.LLST1:
+ 1914 0162 00000000 		.4byte	.LVL0
+ 1915 0166 12000000 		.4byte	.LVL1
+ 1916 016a 0100     		.2byte	0x1
+ 1917 016c 50       		.byte	0x50
+ 1918 016d 12000000 		.4byte	.LVL1
+ 1919 0171 58000000 		.4byte	.LFE140
+ 1920 0175 0400     		.2byte	0x4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 44
+
+
+ 1921 0177 F3       		.byte	0xf3
+ 1922 0178 01       		.uleb128 0x1
+ 1923 0179 50       		.byte	0x50
+ 1924 017a 9F       		.byte	0x9f
+ 1925 017b 00000000 		.4byte	0
+ 1926 017f 00000000 		.4byte	0
+ 1927              	.LVUS2:
+ 1928 0183 00       		.uleb128 0
+ 1929 0184 00       		.uleb128 .LVU39
+ 1930 0185 00       		.uleb128 .LVU39
+ 1931 0186 00       		.uleb128 0
+ 1932              	.LLST2:
+ 1933 0187 00000000 		.4byte	.LVL0
+ 1934 018b 51000000 		.4byte	.LVL7-1
+ 1935 018f 0100     		.2byte	0x1
+ 1936 0191 51       		.byte	0x51
+ 1937 0192 51000000 		.4byte	.LVL7-1
+ 1938 0196 58000000 		.4byte	.LFE140
+ 1939 019a 0400     		.2byte	0x4
+ 1940 019c F3       		.byte	0xf3
+ 1941 019d 01       		.uleb128 0x1
+ 1942 019e 51       		.byte	0x51
+ 1943 019f 9F       		.byte	0x9f
+ 1944 01a0 00000000 		.4byte	0
+ 1945 01a4 00000000 		.4byte	0
+ 1946              	.LVUS3:
+ 1947 01a8 04       		.uleb128 .LVU4
+ 1948 01a9 00       		.uleb128 .LVU9
+ 1949 01aa 00       		.uleb128 .LVU35
+ 1950 01ab 00       		.uleb128 .LVU37
+ 1951              	.LLST3:
+ 1952 01ac 00000000 		.4byte	.LVL0
+ 1953 01b0 12000000 		.4byte	.LVL1
+ 1954 01b4 0200     		.2byte	0x2
+ 1955 01b6 30       		.byte	0x30
+ 1956 01b7 9F       		.byte	0x9f
+ 1957 01b8 40000000 		.4byte	.LVL5
+ 1958 01bc 48000000 		.4byte	.LVL6
+ 1959 01c0 0100     		.2byte	0x1
+ 1960 01c2 55       		.byte	0x55
+ 1961 01c3 00000000 		.4byte	0
+ 1962 01c7 00000000 		.4byte	0
+ 1963              	.LVUS4:
+ 1964 01cb 02       		.uleb128 .LVU11
+ 1965 01cc 00       		.uleb128 .LVU14
+ 1966              	.LLST4:
+ 1967 01cd 12000000 		.4byte	.LVL1
+ 1968 01d1 14000000 		.4byte	.LVL2
+ 1969 01d5 0600     		.2byte	0x6
+ 1970 01d7 0C       		.byte	0xc
+ 1971 01d8 00080650 		.4byte	0x50060800
+ 1972 01dc 9F       		.byte	0x9f
+ 1973 01dd 00000000 		.4byte	0
+ 1974 01e1 00000000 		.4byte	0
+ 1975              	.LVUS5:
+ 1976 01e5 01       		.uleb128 .LVU17
+ 1977 01e6 00       		.uleb128 .LVU20
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 45
+
+
+ 1978              	.LLST5:
+ 1979 01e7 18000000 		.4byte	.LVL3
+ 1980 01eb 1A000000 		.4byte	.LVL4
+ 1981 01ef 0600     		.2byte	0x6
+ 1982 01f1 0C       		.byte	0xc
+ 1983 01f2 00080650 		.4byte	0x50060800
+ 1984 01f6 9F       		.byte	0x9f
+ 1985 01f7 00000000 		.4byte	0
+ 1986 01fb 00000000 		.4byte	0
+ 1987              	.LLST6:
+ 1988 01ff 00000000 		.4byte	.LFB141
+ 1989 0203 04000000 		.4byte	.LCFI4
+ 1990 0207 0200     		.2byte	0x2
+ 1991 0209 7D       		.byte	0x7d
+ 1992 020a 00       		.sleb128 0
+ 1993 020b 04000000 		.4byte	.LCFI4
+ 1994 020f 58000000 		.4byte	.LFE141
+ 1995 0213 0200     		.2byte	0x2
+ 1996 0215 7D       		.byte	0x7d
+ 1997 0216 18       		.sleb128 24
+ 1998 0217 00000000 		.4byte	0
+ 1999 021b 00000000 		.4byte	0
+ 2000              	.LVUS7:
+ 2001 021f 00       		.uleb128 0
+ 2002 0220 00       		.uleb128 .LVU49
+ 2003 0221 00       		.uleb128 .LVU49
+ 2004 0222 00       		.uleb128 .LVU65
+ 2005 0223 00       		.uleb128 .LVU65
+ 2006 0224 00       		.uleb128 .LVU66
+ 2007 0225 00       		.uleb128 .LVU66
+ 2008 0226 00       		.uleb128 0
+ 2009              	.LLST7:
+ 2010 0227 00000000 		.4byte	.LVL8
+ 2011 022b 10000000 		.4byte	.LVL9
+ 2012 022f 0100     		.2byte	0x1
+ 2013 0231 50       		.byte	0x50
+ 2014 0232 10000000 		.4byte	.LVL9
+ 2015 0236 4E000000 		.4byte	.LVL18
+ 2016 023a 0400     		.2byte	0x4
+ 2017 023c F3       		.byte	0xf3
+ 2018 023d 01       		.uleb128 0x1
+ 2019 023e 50       		.byte	0x50
+ 2020 023f 9F       		.byte	0x9f
+ 2021 0240 4E000000 		.4byte	.LVL18
+ 2022 0244 50000000 		.4byte	.LVL19
+ 2023 0248 0100     		.2byte	0x1
+ 2024 024a 50       		.byte	0x50
+ 2025 024b 50000000 		.4byte	.LVL19
+ 2026 024f 58000000 		.4byte	.LFE141
+ 2027 0253 0400     		.2byte	0x4
+ 2028 0255 F3       		.byte	0xf3
+ 2029 0256 01       		.uleb128 0x1
+ 2030 0257 50       		.byte	0x50
+ 2031 0258 9F       		.byte	0x9f
+ 2032 0259 00000000 		.4byte	0
+ 2033 025d 00000000 		.4byte	0
+ 2034              	.LVUS8:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 46
+
+
+ 2035 0261 00       		.uleb128 0
+ 2036 0262 00       		.uleb128 .LVU49
+ 2037 0263 00       		.uleb128 .LVU49
+ 2038 0264 00       		.uleb128 .LVU65
+ 2039 0265 00       		.uleb128 .LVU65
+ 2040 0266 00       		.uleb128 0
+ 2041              	.LLST8:
+ 2042 0267 00000000 		.4byte	.LVL8
+ 2043 026b 10000000 		.4byte	.LVL9
+ 2044 026f 0100     		.2byte	0x1
+ 2045 0271 51       		.byte	0x51
+ 2046 0272 10000000 		.4byte	.LVL9
+ 2047 0276 4E000000 		.4byte	.LVL18
+ 2048 027a 0400     		.2byte	0x4
+ 2049 027c F3       		.byte	0xf3
+ 2050 027d 01       		.uleb128 0x1
+ 2051 027e 51       		.byte	0x51
+ 2052 027f 9F       		.byte	0x9f
+ 2053 0280 4E000000 		.4byte	.LVL18
+ 2054 0284 58000000 		.4byte	.LFE141
+ 2055 0288 0100     		.2byte	0x1
+ 2056 028a 51       		.byte	0x51
+ 2057 028b 00000000 		.4byte	0
+ 2058 028f 00000000 		.4byte	0
+ 2059              	.LVUS9:
+ 2060 0293 04       		.uleb128 .LVU44
+ 2061 0294 00       		.uleb128 .LVU49
+ 2062 0295 00       		.uleb128 .LVU65
+ 2063 0296 00       		.uleb128 0
+ 2064              	.LLST9:
+ 2065 0297 00000000 		.4byte	.LVL8
+ 2066 029b 10000000 		.4byte	.LVL9
+ 2067 029f 0200     		.2byte	0x2
+ 2068 02a1 30       		.byte	0x30
+ 2069 02a2 9F       		.byte	0x9f
+ 2070 02a3 4E000000 		.4byte	.LVL18
+ 2071 02a7 58000000 		.4byte	.LFE141
+ 2072 02ab 0200     		.2byte	0x2
+ 2073 02ad 30       		.byte	0x30
+ 2074 02ae 9F       		.byte	0x9f
+ 2075 02af 00000000 		.4byte	0
+ 2076 02b3 00000000 		.4byte	0
+ 2077              	.LVUS10:
+ 2078 02b7 03       		.uleb128 .LVU43
+ 2079 02b8 00       		.uleb128 .LVU49
+ 2080 02b9 00       		.uleb128 .LVU49
+ 2081 02ba 00       		.uleb128 .LVU65
+ 2082 02bb 00       		.uleb128 .LVU65
+ 2083 02bc 01       		.uleb128 .LVU67
+ 2084              	.LLST10:
+ 2085 02bd 00000000 		.4byte	.LVL8
+ 2086 02c1 10000000 		.4byte	.LVL9
+ 2087 02c5 0600     		.2byte	0x6
+ 2088 02c7 9E       		.byte	0x9e
+ 2089 02c8 04       		.uleb128 0x4
+ 2090 02c9 00000000 		.4byte	0
+ 2091 02cd 10000000 		.4byte	.LVL9
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 47
+
+
+ 2092 02d1 4E000000 		.4byte	.LVL18
+ 2093 02d5 0100     		.2byte	0x1
+ 2094 02d7 56       		.byte	0x56
+ 2095 02d8 4E000000 		.4byte	.LVL18
+ 2096 02dc 50000000 		.4byte	.LVL19
+ 2097 02e0 0600     		.2byte	0x6
+ 2098 02e2 9E       		.byte	0x9e
+ 2099 02e3 04       		.uleb128 0x4
+ 2100 02e4 00000000 		.4byte	0
+ 2101 02e8 00000000 		.4byte	0
+ 2102 02ec 00000000 		.4byte	0
+ 2103              		.section	.debug_aranges,"",%progbits
+ 2104 0000 2C000000 		.4byte	0x2c
+ 2105 0004 0200     		.2byte	0x2
+ 2106 0006 00000000 		.4byte	.Ldebug_info0
+ 2107 000a 04       		.byte	0x4
+ 2108 000b 00       		.byte	0
+ 2109 000c 0000     		.2byte	0
+ 2110 000e 0000     		.2byte	0
+ 2111 0010 00000000 		.4byte	.LFB140
+ 2112 0014 58000000 		.4byte	.LFE140-.LFB140
+ 2113 0018 00000000 		.4byte	.LFB141
+ 2114 001c 58000000 		.4byte	.LFE141-.LFB141
+ 2115 0020 00000000 		.4byte	.LFB142
+ 2116 0024 EC000000 		.4byte	.LFE142-.LFB142
+ 2117 0028 00000000 		.4byte	0
+ 2118 002c 00000000 		.4byte	0
+ 2119              		.section	.debug_ranges,"",%progbits
+ 2120              	.Ldebug_ranges0:
+ 2121 0000 06000000 		.4byte	.LBB6
+ 2122 0004 0C000000 		.4byte	.LBE6
+ 2123 0008 12000000 		.4byte	.LBB9
+ 2124 000c 14000000 		.4byte	.LBE9
+ 2125 0010 00000000 		.4byte	0
+ 2126 0014 00000000 		.4byte	0
+ 2127 0018 00000000 		.4byte	.LFB140
+ 2128 001c 58000000 		.4byte	.LFE140
+ 2129 0020 00000000 		.4byte	.LFB141
+ 2130 0024 58000000 		.4byte	.LFE141
+ 2131 0028 00000000 		.4byte	.LFB142
+ 2132 002c EC000000 		.4byte	.LFE142
+ 2133 0030 00000000 		.4byte	0
+ 2134 0034 00000000 		.4byte	0
+ 2135              		.section	.debug_line,"",%progbits
+ 2136              	.Ldebug_line0:
+ 2137 0000 DB040000 		.section	.debug_str,"MS",%progbits,1
+ 2137      03000C02 
+ 2137      00000201 
+ 2137      FB0E0D00 
+ 2137      01010101 
+ 2138              	.LASF6:
+ 2139 0000 5F5F7569 		.ascii	"__uint8_t\000"
+ 2139      6E74385F 
+ 2139      7400
+ 2140              	.LASF5:
+ 2141 000a 73697A65 		.ascii	"size_t\000"
+ 2141      5F7400
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 48
+
+
+ 2142              	.LASF33:
+ 2143 0011 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
+ 2143      43313720 
+ 2143      31302E33 
+ 2143      2E312032 
+ 2143      30323130 
+ 2144 0044 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
+ 2144      696E7465 
+ 2144      72776F72 
+ 2144      6B202D6D 
+ 2144      6370753D 
+ 2145 0077 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
+ 2145      202D6D66 
+ 2145      6C6F6174 
+ 2145      2D616269 
+ 2145      3D736F66 
+ 2146 00aa 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
+ 2146      6174612D 
+ 2146      73656374 
+ 2146      696F6E73 
+ 2146      202D6666 
+ 2147              	.LASF22:
+ 2148 00cf 524E4778 		.ascii	"RNGx\000"
+ 2148      00
+ 2149              	.LASF23:
+ 2150 00d4 4C4C5F52 		.ascii	"LL_RNG_ReadRandData32\000"
+ 2150      4E475F52 
+ 2150      65616452 
+ 2150      616E6444 
+ 2150      61746133 
+ 2151              	.LASF26:
+ 2152 00ea 5F5F6165 		.ascii	"__aeabi_f2d\000"
+ 2152      6162695F 
+ 2152      66326400 
+ 2153              	.LASF37:
+ 2154 00f6 7368616E 		.ascii	"shannon_entropy\000"
+ 2154      6E6F6E5F 
+ 2154      656E7472 
+ 2154      6F707900 
+ 2155              	.LASF24:
+ 2156 0106 4C4C5F52 		.ascii	"LL_RNG_IsActiveFlag_DRDY\000"
+ 2156      4E475F49 
+ 2156      73416374 
+ 2156      69766546 
+ 2156      6C61675F 
+ 2157              	.LASF31:
+ 2158 011f 5F5F6165 		.ascii	"__aeabi_i2f\000"
+ 2158      6162695F 
+ 2158      69326600 
+ 2159              	.LASF0:
+ 2160 012b 666C6F61 		.ascii	"float\000"
+ 2160      7400
+ 2161              	.LASF13:
+ 2162 0131 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 2162      206C6F6E 
+ 2162      6720756E 
+ 2162      7369676E 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 49
+
+
+ 2162      65642069 
+ 2163              	.LASF28:
+ 2164 0148 5F5F6165 		.ascii	"__aeabi_fmul\000"
+ 2164      6162695F 
+ 2164      666D756C 
+ 2164      00
+ 2165              	.LASF7:
+ 2166 0155 756E7369 		.ascii	"unsigned char\000"
+ 2166      676E6564 
+ 2166      20636861 
+ 2166      7200
+ 2167              	.LASF40:
+ 2168 0163 5F5F6275 		.ascii	"__builtin_memset\000"
+ 2168      696C7469 
+ 2168      6E5F6D65 
+ 2168      6D736574 
+ 2168      00
+ 2169              	.LASF12:
+ 2170 0174 6C6F6E67 		.ascii	"long unsigned int\000"
+ 2170      20756E73 
+ 2170      69676E65 
+ 2170      6420696E 
+ 2170      7400
+ 2171              	.LASF9:
+ 2172 0186 73686F72 		.ascii	"short unsigned int\000"
+ 2172      7420756E 
+ 2172      7369676E 
+ 2172      65642069 
+ 2172      6E7400
+ 2173              	.LASF39:
+ 2174 0199 6D656D73 		.ascii	"memset\000"
+ 2174      657400
+ 2175              	.LASF15:
+ 2176 01a0 646F7562 		.ascii	"double\000"
+ 2176      6C6500
+ 2177              	.LASF11:
+ 2178 01a7 5F5F7569 		.ascii	"__uint32_t\000"
+ 2178      6E743332 
+ 2178      5F7400
+ 2179              	.LASF27:
+ 2180 01b2 5F5F6165 		.ascii	"__aeabi_d2f\000"
+ 2180      6162695F 
+ 2180      64326600 
+ 2181              	.LASF18:
+ 2182 01be 524E475F 		.ascii	"RNG_TypeDef\000"
+ 2182      54797065 
+ 2182      44656600 
+ 2183              	.LASF29:
+ 2184 01ca 5F5F6165 		.ascii	"__aeabi_fsub\000"
+ 2184      6162695F 
+ 2184      66737562 
+ 2184      00
+ 2185              	.LASF35:
+ 2186 01d7 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\NFC-SPI\\Ukey-stm32l432k"
+ 2186      73657273 
+ 2186      5C797077 
+ 2186      616E5C44 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 50
+
+
+ 2186      65736B74 
+ 2187 0205 622D6E66 		.ascii	"b-nfc-spi\000"
+ 2187      632D7370 
+ 2187      6900
+ 2188              	.LASF20:
+ 2189 020f 636F756E 		.ascii	"counts\000"
+ 2189      747300
+ 2190              	.LASF14:
+ 2191 0216 63686172 		.ascii	"char\000"
+ 2191      00
+ 2192              	.LASF16:
+ 2193 021b 75696E74 		.ascii	"uint8_t\000"
+ 2193      385F7400 
+ 2194              	.LASF36:
+ 2195 0223 726E675F 		.ascii	"rng_test\000"
+ 2195      74657374 
+ 2195      00
+ 2196              	.LASF2:
+ 2197 022c 6C6F6E67 		.ascii	"long long int\000"
+ 2197      206C6F6E 
+ 2197      6720696E 
+ 2197      7400
+ 2198              	.LASF38:
+ 2199 023a 726E675F 		.ascii	"rng_get_bytes\000"
+ 2199      6765745F 
+ 2199      62797465 
+ 2199      7300
+ 2200              	.LASF1:
+ 2201 0248 756E7369 		.ascii	"unsigned int\000"
+ 2201      676E6564 
+ 2201      20696E74 
+ 2201      00
+ 2202              	.LASF32:
+ 2203 0255 65786974 		.ascii	"exit\000"
+ 2203      00
+ 2204              	.LASF25:
+ 2205 025a 5F5F6165 		.ascii	"__aeabi_fcmpgt\000"
+ 2205      6162695F 
+ 2205      66636D70 
+ 2205      677400
+ 2206              	.LASF34:
+ 2207 0269 73746D33 		.ascii	"stm32l432/user/rng.c\000"
+ 2207      326C3433 
+ 2207      322F7573 
+ 2207      65722F72 
+ 2207      6E672E63 
+ 2208              	.LASF19:
+ 2209 027e 5F5F6572 		.ascii	"__errno\000"
+ 2209      726E6F00 
+ 2210              	.LASF21:
+ 2211 0286 656E7472 		.ascii	"entropy\000"
+ 2211      6F707900 
+ 2212              	.LASF8:
+ 2213 028e 73686F72 		.ascii	"short int\000"
+ 2213      7420696E 
+ 2213      7400
+ 2214              	.LASF17:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 51
+
+
+ 2215 0298 75696E74 		.ascii	"uint32_t\000"
+ 2215      33325F74 
+ 2215      00
+ 2216              	.LASF10:
+ 2217 02a1 6C6F6E67 		.ascii	"long int\000"
+ 2217      20696E74 
+ 2217      00
+ 2218              	.LASF3:
+ 2219 02aa 6C6F6E67 		.ascii	"long double\000"
+ 2219      20646F75 
+ 2219      626C6500 
+ 2220              	.LASF4:
+ 2221 02b6 7369676E 		.ascii	"signed char\000"
+ 2221      65642063 
+ 2221      68617200 
+ 2222              	.LASF30:
+ 2223 02c2 5F5F6165 		.ascii	"__aeabi_fdiv\000"
+ 2223      6162695F 
+ 2223      66646976 
+ 2223      00
+ 2224              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s 			page 52
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 rng.c
+C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s:18     .text.rng_get_bytes:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s:25     .text.rng_get_bytes:00000000 rng_get_bytes
+C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s:146    .text.rng_get_bytes:00000054 $d
+C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s:157    .text.shannon_entropy:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s:164    .text.shannon_entropy:00000000 shannon_entropy
+C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s:254    .text.shannon_entropy:00000054 $d
+C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s:260    .text.rng_test:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s:267    .text.rng_test:00000000 rng_test
+C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s:474    .text.rng_test:000000e8 $d
+C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s:483    .bss.__errno:00000000 __errno
+C:\Users\ypwan\AppData\Local\Temp\cciPbyfx.s:480    .bss.__errno:00000000 $d
+
+UNDEFINED SYMBOLS
+exit
+__aeabi_fcmpgt
+__aeabi_f2d
+__aeabi_d2f
+__aeabi_fmul
+__aeabi_fsub
+__aeabi_fdiv
+log
+__aeabi_i2f
+memset

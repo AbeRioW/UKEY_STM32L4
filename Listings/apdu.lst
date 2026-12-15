@@ -1,0 +1,1975 @@
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 2
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"apdu.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.apdu_decode,"ax",%progbits
+  18              		.align	1
+  19              		.p2align 2,,3
+  20              		.global	apdu_decode
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.type	apdu_decode, %function
+  25              	apdu_decode:
+  26              	.LVL0:
+  27              	.LFB0:
+  28              		.file 1 "fido2/apdu.c"
+   1:fido2/apdu.c  **** #include "apdu.h"
+   2:fido2/apdu.c  **** 
+   3:fido2/apdu.c  **** uint16_t apdu_decode(uint8_t *data, size_t len, APDU_STRUCT *apdu) 
+   4:fido2/apdu.c  **** {
+  29              		.loc 1 4 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+   5:fido2/apdu.c  ****     EXT_APDU_HEADER *hapdu = (EXT_APDU_HEADER *)data;
+  33              		.loc 1 5 5 view .LVU1
+   4:fido2/apdu.c  ****     EXT_APDU_HEADER *hapdu = (EXT_APDU_HEADER *)data;
+  34              		.loc 1 4 1 is_stmt 0 view .LVU2
+  35 0000 30B5     		push	{r4, r5, lr}
+  36              	.LCFI0:
+  37              		.cfi_def_cfa_offset 12
+  38              		.cfi_offset 4, -12
+  39              		.cfi_offset 5, -8
+  40              		.cfi_offset 14, -4
+   6:fido2/apdu.c  ****     
+   7:fido2/apdu.c  ****     apdu->cla = hapdu->cla & 0xef; // mask chaining bit if any
+  41              		.loc 1 7 28 view .LVU3
+  42 0002 0378     		ldrb	r3, [r0]	@ zero_extendqisi2
+  43 0004 23F01003 		bic	r3, r3, #16
+  44              		.loc 1 7 15 view .LVU4
+  45 0008 1370     		strb	r3, [r2]
+   8:fido2/apdu.c  ****     apdu->ins = hapdu->ins;
+  46              		.loc 1 8 15 view .LVU5
+  47 000a 4378     		ldrb	r3, [r0, #1]	@ zero_extendqisi2
+  48 000c 5370     		strb	r3, [r2, #1]
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 2
+
+
+   9:fido2/apdu.c  ****     apdu->p1 = hapdu->p1;
+  49              		.loc 1 9 14 view .LVU6
+  50 000e 8378     		ldrb	r3, [r0, #2]	@ zero_extendqisi2
+  51 0010 9370     		strb	r3, [r2, #2]
+  10:fido2/apdu.c  ****     apdu->p2 = hapdu->p2;
+  52              		.loc 1 10 14 view .LVU7
+  53 0012 90F803C0 		ldrb	ip, [r0, #3]	@ zero_extendqisi2
+  54 0016 82F803C0 		strb	ip, [r2, #3]
+  11:fido2/apdu.c  ****     
+  12:fido2/apdu.c  ****     apdu->lc = 0;
+  55              		.loc 1 12 14 view .LVU8
+  56 001a 0023     		movs	r3, #0
+  57 001c 1371     		strb	r3, [r2, #4]
+  58 001e 5371     		strb	r3, [r2, #5]
+  13:fido2/apdu.c  ****     apdu->data = NULL;
+  59              		.loc 1 13 16 view .LVU9
+  60 0020 9371     		strb	r3, [r2, #6]
+  61 0022 D371     		strb	r3, [r2, #7]
+  62 0024 1372     		strb	r3, [r2, #8]
+  63 0026 5372     		strb	r3, [r2, #9]
+  14:fido2/apdu.c  ****     apdu->le = 0;
+  64              		.loc 1 14 14 view .LVU10
+  65 0028 9372     		strb	r3, [r2, #10]
+  66 002a D372     		strb	r3, [r2, #11]
+  67 002c 1373     		strb	r3, [r2, #12]
+  68 002e 5373     		strb	r3, [r2, #13]
+  15:fido2/apdu.c  ****     apdu->extended_apdu = false;
+  69              		.loc 1 15 25 view .LVU11
+  70 0030 9373     		strb	r3, [r2, #14]
+  16:fido2/apdu.c  ****     apdu->case_type = 0x00;
+  71              		.loc 1 16 21 view .LVU12
+  72 0032 D373     		strb	r3, [r2, #15]
+  17:fido2/apdu.c  ****     
+  18:fido2/apdu.c  ****     uint8_t b0 = hapdu->lc[0];
+  19:fido2/apdu.c  ****     
+  20:fido2/apdu.c  ****     // case 1
+  21:fido2/apdu.c  ****     if (len == 4)
+  73              		.loc 1 21 8 view .LVU13
+  74 0034 0429     		cmp	r1, #4
+   4:fido2/apdu.c  ****     EXT_APDU_HEADER *hapdu = (EXT_APDU_HEADER *)data;
+  75              		.loc 1 4 1 view .LVU14
+  76 0036 8646     		mov	lr, r0
+  77              	.LVL1:
+   7:fido2/apdu.c  ****     apdu->ins = hapdu->ins;
+  78              		.loc 1 7 5 is_stmt 1 view .LVU15
+   8:fido2/apdu.c  ****     apdu->p1 = hapdu->p1;
+  79              		.loc 1 8 5 view .LVU16
+   9:fido2/apdu.c  ****     apdu->p2 = hapdu->p2;
+  80              		.loc 1 9 5 view .LVU17
+  10:fido2/apdu.c  ****     
+  81              		.loc 1 10 5 view .LVU18
+  12:fido2/apdu.c  ****     apdu->data = NULL;
+  82              		.loc 1 12 5 view .LVU19
+  13:fido2/apdu.c  ****     apdu->le = 0;
+  83              		.loc 1 13 5 view .LVU20
+  14:fido2/apdu.c  ****     apdu->extended_apdu = false;
+  84              		.loc 1 14 5 view .LVU21
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 3
+
+
+  15:fido2/apdu.c  ****     apdu->case_type = 0x00;
+  85              		.loc 1 15 5 view .LVU22
+  16:fido2/apdu.c  ****     
+  86              		.loc 1 16 5 view .LVU23
+  18:fido2/apdu.c  ****     
+  87              		.loc 1 18 5 view .LVU24
+  18:fido2/apdu.c  ****     
+  88              		.loc 1 18 13 is_stmt 0 view .LVU25
+  89 0038 0079     		ldrb	r0, [r0, #4]	@ zero_extendqisi2
+  90              	.LVL2:
+  91              		.loc 1 21 5 is_stmt 1 view .LVU26
+  92              		.loc 1 21 8 is_stmt 0 view .LVU27
+  93 003a 22D0     		beq	.L65
+  22:fido2/apdu.c  ****     {
+  23:fido2/apdu.c  ****         apdu->case_type = 0x01;
+  24:fido2/apdu.c  ****     }
+  25:fido2/apdu.c  ****     
+  26:fido2/apdu.c  ****      // case 2S (Le)
+  27:fido2/apdu.c  ****     if (len == 5)
+  94              		.loc 1 27 5 is_stmt 1 view .LVU28
+  95              		.loc 1 27 8 is_stmt 0 view .LVU29
+  96 003c 0529     		cmp	r1, #5
+  97 003e 0ED1     		bne	.L66
+  28:fido2/apdu.c  ****     {
+  29:fido2/apdu.c  ****         apdu->case_type = 0x02;
+  98              		.loc 1 29 9 is_stmt 1 view .LVU30
+  99              		.loc 1 29 25 is_stmt 0 view .LVU31
+ 100 0040 0223     		movs	r3, #2
+ 101 0042 D373     		strb	r3, [r2, #15]
+  30:fido2/apdu.c  ****         apdu->le = b0;
+ 102              		.loc 1 30 9 is_stmt 1 view .LVU32
+  31:fido2/apdu.c  ****         if (!apdu->le)
+ 103              		.loc 1 31 9 view .LVU33
+ 104              		.loc 1 31 12 is_stmt 0 view .LVU34
+ 105 0044 0028     		cmp	r0, #0
+ 106 0046 7FD1     		bne	.L67
+  32:fido2/apdu.c  ****             apdu->le = 0x100;
+ 107              		.loc 1 32 13 is_stmt 1 view .LVU35
+ 108              		.loc 1 32 22 is_stmt 0 view .LVU36
+ 109 0048 0123     		movs	r3, #1
+ 110 004a D372     		strb	r3, [r2, #11]
+  33:fido2/apdu.c  ****     }
+  34:fido2/apdu.c  ****    
+  35:fido2/apdu.c  ****     // case 3S (Lc + data)
+  36:fido2/apdu.c  ****     if (len == 5U + b0 && b0 != 0)
+ 111              		.loc 1 36 5 is_stmt 1 view .LVU37
+  37:fido2/apdu.c  ****     {
+  38:fido2/apdu.c  ****         apdu->case_type = 0x03;
+  39:fido2/apdu.c  ****         apdu->lc = b0;
+  40:fido2/apdu.c  ****     }
+  41:fido2/apdu.c  ****     
+  42:fido2/apdu.c  ****     // case 4S (Lc + data + Le)
+  43:fido2/apdu.c  ****     if (len == 5U + b0 + 1U && b0 != 0)
+ 112              		.loc 1 43 5 view .LVU38
+ 113              	.L58:
+  44:fido2/apdu.c  ****     {
+  45:fido2/apdu.c  ****         apdu->case_type = 0x04;
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 4
+
+
+  46:fido2/apdu.c  ****         apdu->lc = b0;
+  47:fido2/apdu.c  ****         apdu->le = data[len - 1];
+  48:fido2/apdu.c  ****         if (!apdu->le)
+  49:fido2/apdu.c  ****             apdu->le = 0x100;
+  50:fido2/apdu.c  ****     }
+  51:fido2/apdu.c  ****     
+  52:fido2/apdu.c  ****     // extended length apdu
+  53:fido2/apdu.c  ****     if (len >= 7 && b0 == 0)
+ 114              		.loc 1 53 8 is_stmt 0 view .LVU39
+ 115 004c 0023     		movs	r3, #0
+ 116              	.L12:
+  54:fido2/apdu.c  ****     {
+  55:fido2/apdu.c  ****         uint16_t extlen = (hapdu->lc[1] << 8) + hapdu->lc[2];
+  56:fido2/apdu.c  **** 
+  57:fido2/apdu.c  ****         if (len - 7 < extlen)
+  58:fido2/apdu.c  ****         {
+  59:fido2/apdu.c  ****             return SW_WRONG_LENGTH;
+  60:fido2/apdu.c  ****         }
+  61:fido2/apdu.c  ****         
+  62:fido2/apdu.c  ****          // case 2E (Le) - extended
+  63:fido2/apdu.c  ****         if (len == 7)
+  64:fido2/apdu.c  ****         {
+  65:fido2/apdu.c  ****             apdu->case_type = 0x12;
+  66:fido2/apdu.c  ****             apdu->extended_apdu = true;
+  67:fido2/apdu.c  ****             apdu->le = extlen;
+  68:fido2/apdu.c  ****             if (!apdu->le)
+  69:fido2/apdu.c  ****                 apdu->le = 0x10000;
+  70:fido2/apdu.c  ****         }
+  71:fido2/apdu.c  ****         
+  72:fido2/apdu.c  ****        // case 3E (Lc + data) - extended
+  73:fido2/apdu.c  ****        if (len == 7U + extlen)
+  74:fido2/apdu.c  ****         {
+  75:fido2/apdu.c  ****             apdu->case_type = 0x13;
+  76:fido2/apdu.c  ****             apdu->extended_apdu = true;
+  77:fido2/apdu.c  ****             apdu->lc = extlen;
+  78:fido2/apdu.c  ****         }
+  79:fido2/apdu.c  **** 
+  80:fido2/apdu.c  ****        // case 4E (Lc + data + Le) - extended 2-byte Le
+  81:fido2/apdu.c  ****        if (len == 7U + extlen + 2U)
+  82:fido2/apdu.c  ****         {
+  83:fido2/apdu.c  ****             apdu->case_type = 0x14;
+  84:fido2/apdu.c  ****             apdu->extended_apdu = true;
+  85:fido2/apdu.c  ****             apdu->lc = extlen;
+  86:fido2/apdu.c  ****             apdu->le = (data[len - 2] << 8) + data[len - 1];
+  87:fido2/apdu.c  ****         if (!apdu->le)
+  88:fido2/apdu.c  ****             apdu->le = 0x10000;
+  89:fido2/apdu.c  ****         }
+  90:fido2/apdu.c  **** 
+  91:fido2/apdu.c  ****        // case 4E (Lc + data + Le) - extended 3-byte Le
+  92:fido2/apdu.c  ****        if (len == 7U + extlen + 3U && data[len - 3] == 0)
+  93:fido2/apdu.c  ****         {
+  94:fido2/apdu.c  ****             apdu->case_type = 0x24;
+  95:fido2/apdu.c  ****             apdu->extended_apdu = true;
+  96:fido2/apdu.c  ****             apdu->lc = extlen;
+  97:fido2/apdu.c  ****             apdu->le = (data[len - 2] << 8) + data[len - 1];
+  98:fido2/apdu.c  ****         if (!apdu->le)
+  99:fido2/apdu.c  ****             apdu->le = 0x10000;
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 5
+
+
+ 100:fido2/apdu.c  ****         }
+ 101:fido2/apdu.c  ****     }
+ 102:fido2/apdu.c  ****     else
+ 103:fido2/apdu.c  ****     {
+ 104:fido2/apdu.c  ****         if ((len > 5) && (len - 5 < hapdu->lc[0]))
+ 117              		.loc 1 104 9 is_stmt 1 view .LVU40
+ 118              		.loc 1 104 12 is_stmt 0 view .LVU41
+ 119 004e 0529     		cmp	r1, #5
+ 120 0050 19D9     		bls	.L25
+ 121              	.L22:
+ 122              		.loc 1 104 31 discriminator 1 view .LVU42
+ 123 0052 0539     		subs	r1, r1, #5
+ 124              	.LVL3:
+ 125              		.loc 1 104 23 discriminator 1 view .LVU43
+ 126 0054 9942     		cmp	r1, r3
+ 127 0056 16D2     		bcs	.L25
+ 128              	.LVL4:
+ 129              	.L17:
+ 130              	.LBB2:
+  59:fido2/apdu.c  ****         }
+ 131              		.loc 1 59 20 view .LVU44
+ 132 0058 4FF4CE40 		mov	r0, #26368
+ 133              	.L45:
+ 134              	.LBE2:
+ 105:fido2/apdu.c  ****         {
+ 106:fido2/apdu.c  ****             return SW_WRONG_LENGTH;
+ 107:fido2/apdu.c  ****         }
+ 108:fido2/apdu.c  ****     }
+ 109:fido2/apdu.c  ****     
+ 110:fido2/apdu.c  ****     if (!apdu->case_type)
+ 111:fido2/apdu.c  ****     {
+ 112:fido2/apdu.c  ****         return SW_COND_USE_NOT_SATISFIED;
+ 113:fido2/apdu.c  ****     }
+ 114:fido2/apdu.c  ****     
+ 115:fido2/apdu.c  ****     if (apdu->lc)
+ 116:fido2/apdu.c  ****     {
+ 117:fido2/apdu.c  ****         if (apdu->extended_apdu)
+ 118:fido2/apdu.c  ****         {
+ 119:fido2/apdu.c  ****             apdu->data = data + 7;
+ 120:fido2/apdu.c  ****         } else {
+ 121:fido2/apdu.c  ****             apdu->data = data + 5;
+ 122:fido2/apdu.c  ****         }
+ 123:fido2/apdu.c  ****         
+ 124:fido2/apdu.c  ****     }   
+ 125:fido2/apdu.c  ****     
+ 126:fido2/apdu.c  ****     return 0;
+ 127:fido2/apdu.c  **** }
+ 135              		.loc 1 127 1 view .LVU45
+ 136 005c 30BD     		pop	{r4, r5, pc}
+ 137              	.LVL5:
+ 138              	.L66:
+  36:fido2/apdu.c  ****     {
+ 139              		.loc 1 36 5 is_stmt 1 view .LVU46
+  36:fido2/apdu.c  ****     {
+ 140              		.loc 1 36 19 is_stmt 0 view .LVU47
+ 141 005e 00F1050C 		add	ip, r0, #5
+  36:fido2/apdu.c  ****     {
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 6
+
+
+ 142              		.loc 1 36 8 view .LVU48
+ 143 0062 8C45     		cmp	ip, r1
+  36:fido2/apdu.c  ****     {
+ 144              		.loc 1 36 19 view .LVU49
+ 145 0064 0346     		mov	r3, r0
+  36:fido2/apdu.c  ****     {
+ 146              		.loc 1 36 8 view .LVU50
+ 147 0066 1CD1     		bne	.L68
+  36:fido2/apdu.c  ****     {
+ 148              		.loc 1 36 24 discriminator 1 view .LVU51
+ 149 0068 0028     		cmp	r0, #0
+ 150 006a 75D0     		beq	.L69
+  38:fido2/apdu.c  ****         apdu->lc = b0;
+ 151              		.loc 1 38 9 is_stmt 1 view .LVU52
+  43:fido2/apdu.c  ****     {
+ 152              		.loc 1 43 24 is_stmt 0 view .LVU53
+ 153 006c 00F1060C 		add	ip, r0, #6
+  38:fido2/apdu.c  ****         apdu->lc = b0;
+ 154              		.loc 1 38 25 view .LVU54
+ 155 0070 0324     		movs	r4, #3
+  43:fido2/apdu.c  ****     {
+ 156              		.loc 1 43 8 view .LVU55
+ 157 0072 6145     		cmp	r1, ip
+  38:fido2/apdu.c  ****         apdu->lc = b0;
+ 158              		.loc 1 38 25 view .LVU56
+ 159 0074 D473     		strb	r4, [r2, #15]
+  39:fido2/apdu.c  ****     }
+ 160              		.loc 1 39 9 is_stmt 1 view .LVU57
+  43:fido2/apdu.c  ****     {
+ 161              		.loc 1 43 5 view .LVU58
+  39:fido2/apdu.c  ****     }
+ 162              		.loc 1 39 18 is_stmt 0 view .LVU59
+ 163 0076 9080     		strh	r0, [r2, #4]	@ unaligned
+ 164 0078 84B2     		uxth	r4, r0
+  43:fido2/apdu.c  ****     {
+ 165              		.loc 1 43 8 view .LVU60
+ 166 007a 18D0     		beq	.L13
+  53:fido2/apdu.c  ****     {
+ 167              		.loc 1 53 5 is_stmt 1 view .LVU61
+  53:fido2/apdu.c  ****     {
+ 168              		.loc 1 53 8 is_stmt 0 view .LVU62
+ 169 007c 0629     		cmp	r1, #6
+ 170 007e E8D8     		bhi	.L22
+ 171 0080 E5E7     		b	.L12
+ 172              	.L65:
+  23:fido2/apdu.c  ****     }
+ 173              		.loc 1 23 9 is_stmt 1 view .LVU63
+  23:fido2/apdu.c  ****     }
+ 174              		.loc 1 23 25 is_stmt 0 view .LVU64
+ 175 0082 0123     		movs	r3, #1
+ 176 0084 D373     		strb	r3, [r2, #15]
+  27:fido2/apdu.c  ****     {
+ 177              		.loc 1 27 5 is_stmt 1 view .LVU65
+  36:fido2/apdu.c  ****     {
+ 178              		.loc 1 36 5 view .LVU66
+ 179              	.LVL6:
+ 180              	.L25:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 7
+
+
+ 110:fido2/apdu.c  ****     {
+ 181              		.loc 1 110 5 view .LVU67
+ 110:fido2/apdu.c  ****     {
+ 182              		.loc 1 110 8 is_stmt 0 view .LVU68
+ 183 0086 D37B     		ldrb	r3, [r2, #15]	@ zero_extendqisi2
+ 184 0088 002B     		cmp	r3, #0
+ 185 008a 62D0     		beq	.L70
+ 186              	.L32:
+ 115:fido2/apdu.c  ****     {
+ 187              		.loc 1 115 13 view .LVU69
+ 188 008c 9088     		ldrh	r0, [r2, #4]	@ unaligned
+ 115:fido2/apdu.c  ****     {
+ 189              		.loc 1 115 5 is_stmt 1 view .LVU70
+ 115:fido2/apdu.c  ****     {
+ 190              		.loc 1 115 8 is_stmt 0 view .LVU71
+ 191 008e 0028     		cmp	r0, #0
+ 192 0090 E4D0     		beq	.L45
+ 193              	.L39:
+ 117:fido2/apdu.c  ****         {
+ 194              		.loc 1 117 9 is_stmt 1 view .LVU72
+ 117:fido2/apdu.c  ****         {
+ 195              		.loc 1 117 12 is_stmt 0 view .LVU73
+ 196 0092 907B     		ldrb	r0, [r2, #14]	@ zero_extendqisi2
+ 197 0094 0028     		cmp	r0, #0
+ 198 0096 51D1     		bne	.L41
+ 121:fido2/apdu.c  ****         }
+ 199              		.loc 1 121 13 is_stmt 1 view .LVU74
+ 121:fido2/apdu.c  ****         }
+ 200              		.loc 1 121 31 is_stmt 0 view .LVU75
+ 201 0098 0EF1050E 		add	lr, lr, #5
+ 202              	.LVL7:
+ 121:fido2/apdu.c  ****         }
+ 203              		.loc 1 121 24 view .LVU76
+ 204 009c C2F806E0 		str	lr, [r2, #6]	@ unaligned
+ 205              		.loc 1 127 1 view .LVU77
+ 206 00a0 30BD     		pop	{r4, r5, pc}
+ 207              	.LVL8:
+ 208              	.L68:
+  43:fido2/apdu.c  ****     {
+ 209              		.loc 1 43 5 is_stmt 1 view .LVU78
+  43:fido2/apdu.c  ****     {
+ 210              		.loc 1 43 24 is_stmt 0 view .LVU79
+ 211 00a2 841D     		adds	r4, r0, #6
+  43:fido2/apdu.c  ****     {
+ 212              		.loc 1 43 8 view .LVU80
+ 213 00a4 8C42     		cmp	r4, r1
+ 214 00a6 16D1     		bne	.L71
+  43:fido2/apdu.c  ****     {
+ 215              		.loc 1 43 29 discriminator 1 view .LVU81
+ 216 00a8 0028     		cmp	r0, #0
+ 217 00aa D2D0     		beq	.L22
+  39:fido2/apdu.c  ****     }
+ 218              		.loc 1 39 18 view .LVU82
+ 219 00ac 84B2     		uxth	r4, r0
+ 220              	.L13:
+  45:fido2/apdu.c  ****         apdu->lc = b0;
+ 221              		.loc 1 45 9 is_stmt 1 view .LVU83
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 8
+
+
+  46:fido2/apdu.c  ****         apdu->le = data[len - 1];
+ 222              		.loc 1 46 18 is_stmt 0 view .LVU84
+ 223 00ae 9480     		strh	r4, [r2, #4]	@ unaligned
+  47:fido2/apdu.c  ****         if (!apdu->le)
+ 224              		.loc 1 47 24 view .LVU85
+ 225 00b0 0EEB0103 		add	r3, lr, r1
+  45:fido2/apdu.c  ****         apdu->lc = b0;
+ 226              		.loc 1 45 25 view .LVU86
+ 227 00b4 0424     		movs	r4, #4
+ 228 00b6 D473     		strb	r4, [r2, #15]
+  46:fido2/apdu.c  ****         apdu->le = data[len - 1];
+ 229              		.loc 1 46 9 is_stmt 1 view .LVU87
+  47:fido2/apdu.c  ****         if (!apdu->le)
+ 230              		.loc 1 47 9 view .LVU88
+  47:fido2/apdu.c  ****         if (!apdu->le)
+ 231              		.loc 1 47 24 is_stmt 0 view .LVU89
+ 232 00b8 13F8013C 		ldrb	r3, [r3, #-1]	@ zero_extendqisi2
+  48:fido2/apdu.c  ****             apdu->le = 0x100;
+ 233              		.loc 1 48 9 is_stmt 1 view .LVU90
+  48:fido2/apdu.c  ****             apdu->le = 0x100;
+ 234              		.loc 1 48 12 is_stmt 0 view .LVU91
+ 235 00bc 002B     		cmp	r3, #0
+ 236 00be 54D1     		bne	.L19
+  49:fido2/apdu.c  ****     }
+ 237              		.loc 1 49 13 is_stmt 1 view .LVU92
+  49:fido2/apdu.c  ****     }
+ 238              		.loc 1 49 22 is_stmt 0 view .LVU93
+ 239 00c0 9372     		strb	r3, [r2, #10]
+ 240 00c2 1373     		strb	r3, [r2, #12]
+ 241 00c4 5373     		strb	r3, [r2, #13]
+ 242 00c6 0123     		movs	r3, #1
+ 243 00c8 D372     		strb	r3, [r2, #11]
+ 244              	.L20:
+  53:fido2/apdu.c  ****     {
+ 245              		.loc 1 53 5 is_stmt 1 view .LVU94
+  53:fido2/apdu.c  ****     {
+ 246              		.loc 1 53 8 is_stmt 0 view .LVU95
+ 247 00ca 0629     		cmp	r1, #6
+ 248 00cc 49D9     		bls	.L72
+ 104:fido2/apdu.c  ****         {
+ 249              		.loc 1 104 31 view .LVU96
+ 250 00ce 0539     		subs	r1, r1, #5
+ 251              	.LVL9:
+ 104:fido2/apdu.c  ****         {
+ 252              		.loc 1 104 23 view .LVU97
+ 253 00d0 8842     		cmp	r0, r1
+ 254 00d2 DED9     		bls	.L39
+ 255 00d4 C0E7     		b	.L17
+ 256              	.LVL10:
+ 257              	.L71:
+  53:fido2/apdu.c  ****     {
+ 258              		.loc 1 53 5 is_stmt 1 view .LVU98
+  53:fido2/apdu.c  ****     {
+ 259              		.loc 1 53 8 is_stmt 0 view .LVU99
+ 260 00d6 0629     		cmp	r1, #6
+ 261 00d8 B9D9     		bls	.L12
+  53:fido2/apdu.c  ****     {
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 9
+
+
+ 262              		.loc 1 53 18 discriminator 1 view .LVU100
+ 263 00da 0028     		cmp	r0, #0
+ 264 00dc B9D1     		bne	.L22
+ 265              	.L21:
+ 266              	.LBB3:
+  55:fido2/apdu.c  **** 
+ 267              		.loc 1 55 9 is_stmt 1 view .LVU101
+  55:fido2/apdu.c  **** 
+ 268              		.loc 1 55 37 is_stmt 0 view .LVU102
+ 269 00de 9EF80530 		ldrb	r3, [lr, #5]	@ zero_extendqisi2
+  55:fido2/apdu.c  **** 
+ 270              		.loc 1 55 58 view .LVU103
+ 271 00e2 9EF80600 		ldrb	r0, [lr, #6]	@ zero_extendqisi2
+ 272              	.LVL11:
+  55:fido2/apdu.c  **** 
+ 273              		.loc 1 55 18 view .LVU104
+ 274 00e6 00EB0320 		add	r0, r0, r3, lsl #8
+ 275 00ea 80B2     		uxth	r0, r0
+ 276              	.LVL12:
+  57:fido2/apdu.c  ****         {
+ 277              		.loc 1 57 9 is_stmt 1 view .LVU105
+  57:fido2/apdu.c  ****         {
+ 278              		.loc 1 57 17 is_stmt 0 view .LVU106
+ 279 00ec CB1F     		subs	r3, r1, #7
+  57:fido2/apdu.c  ****         {
+ 280              		.loc 1 57 12 view .LVU107
+ 281 00ee 8342     		cmp	r3, r0
+ 282 00f0 B2D3     		bcc	.L17
+  63:fido2/apdu.c  ****         {
+ 283              		.loc 1 63 9 is_stmt 1 view .LVU108
+  63:fido2/apdu.c  ****         {
+ 284              		.loc 1 63 12 is_stmt 0 view .LVU109
+ 285 00f2 0729     		cmp	r1, #7
+ 286 00f4 54D0     		beq	.L73
+  73:fido2/apdu.c  ****         {
+ 287              		.loc 1 73 8 is_stmt 1 view .LVU110
+  73:fido2/apdu.c  ****         {
+ 288              		.loc 1 73 22 is_stmt 0 view .LVU111
+ 289 00f6 C31D     		adds	r3, r0, #7
+  73:fido2/apdu.c  ****         {
+ 290              		.loc 1 73 11 view .LVU112
+ 291 00f8 8B42     		cmp	r3, r1
+ 292 00fa 5ED0     		beq	.L26
+ 293              	.L27:
+  81:fido2/apdu.c  ****         {
+ 294              		.loc 1 81 8 is_stmt 1 view .LVU113
+  81:fido2/apdu.c  ****         {
+ 295              		.loc 1 81 31 is_stmt 0 view .LVU114
+ 296 00fc 00F10903 		add	r3, r0, #9
+  81:fido2/apdu.c  ****         {
+ 297              		.loc 1 81 11 view .LVU115
+ 298 0100 8B42     		cmp	r3, r1
+ 299 0102 35D0     		beq	.L74
+  92:fido2/apdu.c  ****         {
+ 300              		.loc 1 92 8 is_stmt 1 view .LVU116
+  92:fido2/apdu.c  ****         {
+ 301              		.loc 1 92 31 is_stmt 0 view .LVU117
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 10
+
+
+ 302 0104 00F10A03 		add	r3, r0, #10
+  92:fido2/apdu.c  ****         {
+ 303              		.loc 1 92 11 view .LVU118
+ 304 0108 8B42     		cmp	r3, r1
+ 305 010a BCD1     		bne	.L25
+ 306 010c 0EEB0104 		add	r4, lr, r1
+ 307              	.LVL13:
+ 308              	.L31:
+  92:fido2/apdu.c  ****         {
+ 309              		.loc 1 92 36 view .LVU119
+ 310 0110 14F8033C 		ldrb	r3, [r4, #-3]	@ zero_extendqisi2
+ 311 0114 002B     		cmp	r3, #0
+ 312 0116 B6D1     		bne	.L25
+  94:fido2/apdu.c  ****             apdu->extended_apdu = true;
+ 313              		.loc 1 94 13 is_stmt 1 view .LVU120
+  94:fido2/apdu.c  ****             apdu->extended_apdu = true;
+ 314              		.loc 1 94 29 is_stmt 0 view .LVU121
+ 315 0118 2423     		movs	r3, #36
+  95:fido2/apdu.c  ****             apdu->lc = extlen;
+ 316              		.loc 1 95 33 view .LVU122
+ 317 011a 0125     		movs	r5, #1
+  94:fido2/apdu.c  ****             apdu->extended_apdu = true;
+ 318              		.loc 1 94 29 view .LVU123
+ 319 011c D373     		strb	r3, [r2, #15]
+  95:fido2/apdu.c  ****             apdu->lc = extlen;
+ 320              		.loc 1 95 13 is_stmt 1 view .LVU124
+  95:fido2/apdu.c  ****             apdu->lc = extlen;
+ 321              		.loc 1 95 33 is_stmt 0 view .LVU125
+ 322 011e 9573     		strb	r5, [r2, #14]
+  96:fido2/apdu.c  ****             apdu->le = (data[len - 2] << 8) + data[len - 1];
+ 323              		.loc 1 96 13 is_stmt 1 view .LVU126
+  96:fido2/apdu.c  ****             apdu->le = (data[len - 2] << 8) + data[len - 1];
+ 324              		.loc 1 96 22 is_stmt 0 view .LVU127
+ 325 0120 9080     		strh	r0, [r2, #4]	@ unaligned
+  97:fido2/apdu.c  ****         if (!apdu->le)
+ 326              		.loc 1 97 13 is_stmt 1 view .LVU128
+  98:fido2/apdu.c  ****             apdu->le = 0x10000;
+ 327              		.loc 1 98 9 view .LVU129
+  97:fido2/apdu.c  ****         if (!apdu->le)
+ 328              		.loc 1 97 29 is_stmt 0 view .LVU130
+ 329 0122 14F8021C 		ldrb	r1, [r4, #-2]	@ zero_extendqisi2
+ 330              	.LVL14:
+  97:fido2/apdu.c  ****         if (!apdu->le)
+ 331              		.loc 1 97 51 view .LVU131
+ 332 0126 14F8013C 		ldrb	r3, [r4, #-1]	@ zero_extendqisi2
+  98:fido2/apdu.c  ****             apdu->le = 0x10000;
+ 333              		.loc 1 98 12 view .LVU132
+ 334 012a 13EB0123 		adds	r3, r3, r1, lsl #8
+ 335 012e 4FD1     		bne	.L33
+  99:fido2/apdu.c  ****         }
+ 336              		.loc 1 99 13 is_stmt 1 view .LVU133
+ 337              	.LBE3:
+ 115:fido2/apdu.c  ****     {
+ 338              		.loc 1 115 5 view .LVU134
+ 339              	.LBB4:
+  99:fido2/apdu.c  ****         }
+ 340              		.loc 1 99 22 is_stmt 0 view .LVU135
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 11
+
+
+ 341 0130 9372     		strb	r3, [r2, #10]
+ 342 0132 D372     		strb	r3, [r2, #11]
+ 343 0134 1573     		strb	r5, [r2, #12]
+ 344 0136 5373     		strb	r3, [r2, #13]
+ 345              	.LBE4:
+ 115:fido2/apdu.c  ****     {
+ 346              		.loc 1 115 8 view .LVU136
+ 347 0138 0028     		cmp	r0, #0
+ 348 013a 8FD0     		beq	.L45
+ 349              	.LVL15:
+ 350              	.L41:
+ 119:fido2/apdu.c  ****         } else {
+ 351              		.loc 1 119 13 is_stmt 1 view .LVU137
+ 119:fido2/apdu.c  ****         } else {
+ 352              		.loc 1 119 31 is_stmt 0 view .LVU138
+ 353 013c 0EF1070E 		add	lr, lr, #7
+ 354              	.LVL16:
+ 119:fido2/apdu.c  ****         } else {
+ 355              		.loc 1 119 24 view .LVU139
+ 356 0140 C2F806E0 		str	lr, [r2, #6]	@ unaligned
+ 126:fido2/apdu.c  **** }
+ 357              		.loc 1 126 12 view .LVU140
+ 358 0144 0020     		movs	r0, #0
+ 359              		.loc 1 127 1 view .LVU141
+ 360 0146 30BD     		pop	{r4, r5, pc}
+ 361              	.LVL17:
+ 362              	.L67:
+ 110:fido2/apdu.c  ****     {
+ 363              		.loc 1 110 8 view .LVU142
+ 364 0148 D37B     		ldrb	r3, [r2, #15]	@ zero_extendqisi2
+  30:fido2/apdu.c  ****         if (!apdu->le)
+ 365              		.loc 1 30 18 view .LVU143
+ 366 014a C2F80A00 		str	r0, [r2, #10]	@ unaligned
+ 110:fido2/apdu.c  ****     {
+ 367              		.loc 1 110 5 is_stmt 1 view .LVU144
+ 110:fido2/apdu.c  ****     {
+ 368              		.loc 1 110 8 is_stmt 0 view .LVU145
+ 369 014e 002B     		cmp	r3, #0
+ 370 0150 9CD1     		bne	.L32
+ 371              	.LVL18:
+ 372              	.L70:
+ 112:fido2/apdu.c  ****     }
+ 373              		.loc 1 112 16 view .LVU146
+ 374 0152 46F68510 		movw	r0, #27013
+ 375              		.loc 1 127 1 view .LVU147
+ 376 0156 30BD     		pop	{r4, r5, pc}
+ 377              	.LVL19:
+ 378              	.L69:
+  43:fido2/apdu.c  ****     {
+ 379              		.loc 1 43 5 is_stmt 1 view .LVU148
+  43:fido2/apdu.c  ****     {
+ 380              		.loc 1 43 8 is_stmt 0 view .LVU149
+ 381 0158 0629     		cmp	r1, #6
+ 382 015a 3FF47AAF 		beq	.L22
+  53:fido2/apdu.c  ****     {
+ 383              		.loc 1 53 5 is_stmt 1 view .LVU150
+  53:fido2/apdu.c  ****     {
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 12
+
+
+ 384              		.loc 1 53 8 is_stmt 0 view .LVU151
+ 385 015e BED8     		bhi	.L21
+ 386 0160 74E7     		b	.L58
+ 387              	.L72:
+ 104:fido2/apdu.c  ****         {
+ 388              		.loc 1 104 9 is_stmt 1 view .LVU152
+ 104:fido2/apdu.c  ****         {
+ 389              		.loc 1 104 12 is_stmt 0 view .LVU153
+ 390 0162 96D1     		bne	.L39
+ 104:fido2/apdu.c  ****         {
+ 391              		.loc 1 104 23 view .LVU154
+ 392 0164 0128     		cmp	r0, #1
+ 393 0166 91D9     		bls	.L32
+ 394 0168 76E7     		b	.L17
+ 395              	.L19:
+  47:fido2/apdu.c  ****         if (!apdu->le)
+ 396              		.loc 1 47 18 view .LVU155
+ 397 016a C2F80A30 		str	r3, [r2, #10]	@ unaligned
+ 398 016e ACE7     		b	.L20
+ 399              	.LVL20:
+ 400              	.L74:
+ 401              	.LBB5:
+  83:fido2/apdu.c  ****             apdu->extended_apdu = true;
+ 402              		.loc 1 83 13 is_stmt 1 view .LVU156
+  83:fido2/apdu.c  ****             apdu->extended_apdu = true;
+ 403              		.loc 1 83 29 is_stmt 0 view .LVU157
+ 404 0170 1423     		movs	r3, #20
+  86:fido2/apdu.c  ****         if (!apdu->le)
+ 405              		.loc 1 86 29 view .LVU158
+ 406 0172 0EEB0104 		add	r4, lr, r1
+  84:fido2/apdu.c  ****             apdu->lc = extlen;
+ 407              		.loc 1 84 33 view .LVU159
+ 408 0176 0125     		movs	r5, #1
+  83:fido2/apdu.c  ****             apdu->extended_apdu = true;
+ 409              		.loc 1 83 29 view .LVU160
+ 410 0178 D373     		strb	r3, [r2, #15]
+  84:fido2/apdu.c  ****             apdu->lc = extlen;
+ 411              		.loc 1 84 13 is_stmt 1 view .LVU161
+  84:fido2/apdu.c  ****             apdu->lc = extlen;
+ 412              		.loc 1 84 33 is_stmt 0 view .LVU162
+ 413 017a 9573     		strb	r5, [r2, #14]
+  85:fido2/apdu.c  ****             apdu->le = (data[len - 2] << 8) + data[len - 1];
+ 414              		.loc 1 85 13 is_stmt 1 view .LVU163
+  85:fido2/apdu.c  ****             apdu->le = (data[len - 2] << 8) + data[len - 1];
+ 415              		.loc 1 85 22 is_stmt 0 view .LVU164
+ 416 017c 9080     		strh	r0, [r2, #4]	@ unaligned
+  86:fido2/apdu.c  ****         if (!apdu->le)
+ 417              		.loc 1 86 13 is_stmt 1 view .LVU165
+  87:fido2/apdu.c  ****             apdu->le = 0x10000;
+ 418              		.loc 1 87 9 view .LVU166
+  86:fido2/apdu.c  ****         if (!apdu->le)
+ 419              		.loc 1 86 29 is_stmt 0 view .LVU167
+ 420 017e 14F802CC 		ldrb	ip, [r4, #-2]	@ zero_extendqisi2
+ 421              	.LVL21:
+  86:fido2/apdu.c  ****         if (!apdu->le)
+ 422              		.loc 1 86 51 view .LVU168
+ 423 0182 14F8013C 		ldrb	r3, [r4, #-1]	@ zero_extendqisi2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 13
+
+
+  87:fido2/apdu.c  ****             apdu->le = 0x10000;
+ 424              		.loc 1 87 12 view .LVU169
+ 425 0186 13EB0C23 		adds	r3, r3, ip, lsl #8
+ 426 018a 1CD0     		beq	.L75
+  86:fido2/apdu.c  ****         if (!apdu->le)
+ 427              		.loc 1 86 22 view .LVU170
+ 428 018c C2F80A30 		str	r3, [r2, #10]	@ unaligned
+ 429              	.L30:
+  92:fido2/apdu.c  ****         {
+ 430              		.loc 1 92 8 is_stmt 1 view .LVU171
+  92:fido2/apdu.c  ****         {
+ 431              		.loc 1 92 31 is_stmt 0 view .LVU172
+ 432 0190 00F10A03 		add	r3, r0, #10
+  92:fido2/apdu.c  ****         {
+ 433              		.loc 1 92 11 view .LVU173
+ 434 0194 9942     		cmp	r1, r3
+ 435 0196 BBD0     		beq	.L31
+ 436              	.LBE5:
+ 115:fido2/apdu.c  ****     {
+ 437              		.loc 1 115 5 is_stmt 1 view .LVU174
+ 115:fido2/apdu.c  ****     {
+ 438              		.loc 1 115 8 is_stmt 0 view .LVU175
+ 439 0198 0028     		cmp	r0, #0
+ 440 019a 3FF45FAF 		beq	.L45
+ 441 019e CDE7     		b	.L41
+ 442              	.LVL22:
+ 443              	.L73:
+ 444              	.LBB6:
+  65:fido2/apdu.c  ****             apdu->extended_apdu = true;
+ 445              		.loc 1 65 13 is_stmt 1 view .LVU176
+  65:fido2/apdu.c  ****             apdu->extended_apdu = true;
+ 446              		.loc 1 65 29 is_stmt 0 view .LVU177
+ 447 01a0 1223     		movs	r3, #18
+ 448 01a2 D373     		strb	r3, [r2, #15]
+  66:fido2/apdu.c  ****             apdu->le = extlen;
+ 449              		.loc 1 66 13 is_stmt 1 view .LVU178
+  66:fido2/apdu.c  ****             apdu->le = extlen;
+ 450              		.loc 1 66 33 is_stmt 0 view .LVU179
+ 451 01a4 0123     		movs	r3, #1
+ 452 01a6 9373     		strb	r3, [r2, #14]
+  67:fido2/apdu.c  ****             if (!apdu->le)
+ 453              		.loc 1 67 13 is_stmt 1 view .LVU180
+  67:fido2/apdu.c  ****             if (!apdu->le)
+ 454              		.loc 1 67 22 is_stmt 0 view .LVU181
+ 455 01a8 C2F80A00 		str	r0, [r2, #10]	@ unaligned
+  68:fido2/apdu.c  ****                 apdu->le = 0x10000;
+ 456              		.loc 1 68 13 is_stmt 1 view .LVU182
+  68:fido2/apdu.c  ****                 apdu->le = 0x10000;
+ 457              		.loc 1 68 16 is_stmt 0 view .LVU183
+ 458 01ac 0028     		cmp	r0, #0
+ 459 01ae 7FF46AAF 		bne	.L25
+  69:fido2/apdu.c  ****         }
+ 460              		.loc 1 69 17 is_stmt 1 view .LVU184
+  69:fido2/apdu.c  ****         }
+ 461              		.loc 1 69 26 is_stmt 0 view .LVU185
+ 462 01b2 9072     		strb	r0, [r2, #10]
+ 463 01b4 D072     		strb	r0, [r2, #11]
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 14
+
+
+ 464 01b6 1373     		strb	r3, [r2, #12]
+ 465 01b8 5073     		strb	r0, [r2, #13]
+  73:fido2/apdu.c  ****         {
+ 466              		.loc 1 73 8 is_stmt 1 view .LVU186
+ 467              	.L26:
+  75:fido2/apdu.c  ****             apdu->extended_apdu = true;
+ 468              		.loc 1 75 13 view .LVU187
+  75:fido2/apdu.c  ****             apdu->extended_apdu = true;
+ 469              		.loc 1 75 29 is_stmt 0 view .LVU188
+ 470 01ba 1323     		movs	r3, #19
+ 471 01bc D373     		strb	r3, [r2, #15]
+  76:fido2/apdu.c  ****             apdu->lc = extlen;
+ 472              		.loc 1 76 13 is_stmt 1 view .LVU189
+  76:fido2/apdu.c  ****             apdu->lc = extlen;
+ 473              		.loc 1 76 33 is_stmt 0 view .LVU190
+ 474 01be 0123     		movs	r3, #1
+ 475 01c0 9373     		strb	r3, [r2, #14]
+  77:fido2/apdu.c  ****         }
+ 476              		.loc 1 77 13 is_stmt 1 view .LVU191
+  77:fido2/apdu.c  ****         }
+ 477              		.loc 1 77 22 is_stmt 0 view .LVU192
+ 478 01c2 9080     		strh	r0, [r2, #4]	@ unaligned
+ 479 01c4 9AE7     		b	.L27
+ 480              	.LVL23:
+ 481              	.L75:
+  88:fido2/apdu.c  ****         }
+ 482              		.loc 1 88 13 is_stmt 1 view .LVU193
+  88:fido2/apdu.c  ****         }
+ 483              		.loc 1 88 22 is_stmt 0 view .LVU194
+ 484 01c6 1573     		strb	r5, [r2, #12]
+ 485 01c8 9372     		strb	r3, [r2, #10]
+ 486 01ca D372     		strb	r3, [r2, #11]
+ 487 01cc 5373     		strb	r3, [r2, #13]
+ 488 01ce DFE7     		b	.L30
+ 489              	.LVL24:
+ 490              	.L33:
+  97:fido2/apdu.c  ****         if (!apdu->le)
+ 491              		.loc 1 97 22 view .LVU195
+ 492 01d0 C2F80A30 		str	r3, [r2, #10]	@ unaligned
+ 493              	.LBE6:
+ 110:fido2/apdu.c  ****     {
+ 494              		.loc 1 110 5 is_stmt 1 view .LVU196
+ 115:fido2/apdu.c  ****     {
+ 495              		.loc 1 115 5 view .LVU197
+ 115:fido2/apdu.c  ****     {
+ 496              		.loc 1 115 8 is_stmt 0 view .LVU198
+ 497 01d4 0028     		cmp	r0, #0
+ 498 01d6 3FF441AF 		beq	.L45
+ 499 01da AFE7     		b	.L41
+ 500              		.cfi_endproc
+ 501              	.LFE0:
+ 502              		.size	apdu_decode, .-apdu_decode
+ 503              		.text
+ 504              	.Letext0:
+ 505              		.file 2 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\machine\\
+ 506              		.file 3 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\sys\\_std
+ 507              		.file 4 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\lib\\gcc\\arm-none-eabi\\10.3.1\\
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 15
+
+
+ 508              		.file 5 "fido2/apdu.h"
+ 509              		.section	.debug_info,"",%progbits
+ 510              	.Ldebug_info0:
+ 511 0000 7E020000 		.4byte	0x27e
+ 512 0004 0200     		.2byte	0x2
+ 513 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 514 000a 04       		.byte	0x4
+ 515 000b 01       		.uleb128 0x1
+ 516 000c 14010000 		.4byte	.LASF25
+ 517 0010 0C       		.byte	0xc
+ 518 0011 07010000 		.4byte	.LASF26
+ 519 0015 A0000000 		.4byte	.LASF27
+ 520 0019 30000000 		.4byte	.Ldebug_ranges0+0x30
+ 521 001d 00000000 		.4byte	0
+ 522 0021 00000000 		.4byte	0
+ 523 0025 00000000 		.4byte	.Ldebug_line0
+ 524 0029 02       		.uleb128 0x2
+ 525 002a 01       		.byte	0x1
+ 526 002b 06       		.byte	0x6
+ 527 002c 11020000 		.4byte	.LASF0
+ 528 0030 03       		.uleb128 0x3
+ 529 0031 00000000 		.4byte	.LASF3
+ 530 0035 02       		.byte	0x2
+ 531 0036 2B       		.byte	0x2b
+ 532 0037 18       		.byte	0x18
+ 533 0038 3C000000 		.4byte	0x3c
+ 534 003c 02       		.uleb128 0x2
+ 535 003d 01       		.byte	0x1
+ 536 003e 08       		.byte	0x8
+ 537 003f 36000000 		.4byte	.LASF1
+ 538 0043 02       		.uleb128 0x2
+ 539 0044 02       		.byte	0x2
+ 540 0045 05       		.byte	0x5
+ 541 0046 E0010000 		.4byte	.LASF2
+ 542 004a 03       		.uleb128 0x3
+ 543 004b 69000000 		.4byte	.LASF4
+ 544 004f 02       		.byte	0x2
+ 545 0050 39       		.byte	0x39
+ 546 0051 19       		.byte	0x19
+ 547 0052 56000000 		.4byte	0x56
+ 548 0056 02       		.uleb128 0x2
+ 549 0057 02       		.byte	0x2
+ 550 0058 07       		.byte	0x7
+ 551 0059 56000000 		.4byte	.LASF5
+ 552 005d 02       		.uleb128 0x2
+ 553 005e 04       		.byte	0x4
+ 554 005f 05       		.byte	0x5
+ 555 0060 FC010000 		.4byte	.LASF6
+ 556 0064 03       		.uleb128 0x3
+ 557 0065 8A000000 		.4byte	.LASF7
+ 558 0069 02       		.byte	0x2
+ 559 006a 4F       		.byte	0x4f
+ 560 006b 19       		.byte	0x19
+ 561 006c 70000000 		.4byte	0x70
+ 562 0070 02       		.uleb128 0x2
+ 563 0071 04       		.byte	0x4
+ 564 0072 07       		.byte	0x7
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 16
+
+
+ 565 0073 44000000 		.4byte	.LASF8
+ 566 0077 02       		.uleb128 0x2
+ 567 0078 08       		.byte	0x8
+ 568 0079 05       		.byte	0x5
+ 569 007a D2010000 		.4byte	.LASF9
+ 570 007e 02       		.uleb128 0x2
+ 571 007f 08       		.byte	0x8
+ 572 0080 07       		.byte	0x7
+ 573 0081 D8000000 		.4byte	.LASF10
+ 574 0085 04       		.uleb128 0x4
+ 575 0086 04       		.byte	0x4
+ 576 0087 05       		.byte	0x5
+ 577 0088 696E7400 		.ascii	"int\000"
+ 578 008c 02       		.uleb128 0x2
+ 579 008d 04       		.byte	0x4
+ 580 008e 07       		.byte	0x7
+ 581 008f 24000000 		.4byte	.LASF11
+ 582 0093 03       		.uleb128 0x3
+ 583 0094 EF000000 		.4byte	.LASF12
+ 584 0098 03       		.byte	0x3
+ 585 0099 18       		.byte	0x18
+ 586 009a 13       		.byte	0x13
+ 587 009b 30000000 		.4byte	0x30
+ 588 009f 03       		.uleb128 0x3
+ 589 00a0 EA010000 		.4byte	.LASF13
+ 590 00a4 03       		.byte	0x3
+ 591 00a5 24       		.byte	0x24
+ 592 00a6 14       		.byte	0x14
+ 593 00a7 4A000000 		.4byte	0x4a
+ 594 00ab 03       		.uleb128 0x3
+ 595 00ac F3010000 		.4byte	.LASF14
+ 596 00b0 03       		.byte	0x3
+ 597 00b1 30       		.byte	0x30
+ 598 00b2 14       		.byte	0x14
+ 599 00b3 64000000 		.4byte	0x64
+ 600 00b7 03       		.uleb128 0x3
+ 601 00b8 0A000000 		.4byte	.LASF15
+ 602 00bc 04       		.byte	0x4
+ 603 00bd D1       		.byte	0xd1
+ 604 00be 17       		.byte	0x17
+ 605 00bf 8C000000 		.4byte	0x8c
+ 606 00c3 02       		.uleb128 0x2
+ 607 00c4 08       		.byte	0x8
+ 608 00c5 04       		.byte	0x4
+ 609 00c6 05020000 		.4byte	.LASF16
+ 610 00ca 05       		.uleb128 0x5
+ 611 00cb 07       		.byte	0x7
+ 612 00cc 05       		.byte	0x5
+ 613 00cd 11       		.byte	0x11
+ 614 00ce 09       		.byte	0x9
+ 615 00cf 1C010000 		.4byte	0x11c
+ 616 00d3 06       		.uleb128 0x6
+ 617 00d4 636C6100 		.ascii	"cla\000"
+ 618 00d8 05       		.byte	0x5
+ 619 00d9 13       		.byte	0x13
+ 620 00da 0D       		.byte	0xd
+ 621 00db 93000000 		.4byte	0x93
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 17
+
+
+ 622 00df 02       		.byte	0x2
+ 623 00e0 23       		.byte	0x23
+ 624 00e1 00       		.uleb128 0
+ 625 00e2 06       		.uleb128 0x6
+ 626 00e3 696E7300 		.ascii	"ins\000"
+ 627 00e7 05       		.byte	0x5
+ 628 00e8 14       		.byte	0x14
+ 629 00e9 0D       		.byte	0xd
+ 630 00ea 93000000 		.4byte	0x93
+ 631 00ee 02       		.byte	0x2
+ 632 00ef 23       		.byte	0x23
+ 633 00f0 01       		.uleb128 0x1
+ 634 00f1 06       		.uleb128 0x6
+ 635 00f2 703100   		.ascii	"p1\000"
+ 636 00f5 05       		.byte	0x5
+ 637 00f6 15       		.byte	0x15
+ 638 00f7 0D       		.byte	0xd
+ 639 00f8 93000000 		.4byte	0x93
+ 640 00fc 02       		.byte	0x2
+ 641 00fd 23       		.byte	0x23
+ 642 00fe 02       		.uleb128 0x2
+ 643 00ff 06       		.uleb128 0x6
+ 644 0100 703200   		.ascii	"p2\000"
+ 645 0103 05       		.byte	0x5
+ 646 0104 16       		.byte	0x16
+ 647 0105 0D       		.byte	0xd
+ 648 0106 93000000 		.4byte	0x93
+ 649 010a 02       		.byte	0x2
+ 650 010b 23       		.byte	0x23
+ 651 010c 03       		.uleb128 0x3
+ 652 010d 06       		.uleb128 0x6
+ 653 010e 6C6300   		.ascii	"lc\000"
+ 654 0111 05       		.byte	0x5
+ 655 0112 17       		.byte	0x17
+ 656 0113 0D       		.byte	0xd
+ 657 0114 1C010000 		.4byte	0x11c
+ 658 0118 02       		.byte	0x2
+ 659 0119 23       		.byte	0x23
+ 660 011a 04       		.uleb128 0x4
+ 661 011b 00       		.byte	0
+ 662 011c 07       		.uleb128 0x7
+ 663 011d 93000000 		.4byte	0x93
+ 664 0121 2C010000 		.4byte	0x12c
+ 665 0125 08       		.uleb128 0x8
+ 666 0126 8C000000 		.4byte	0x8c
+ 667 012a 02       		.byte	0x2
+ 668 012b 00       		.byte	0
+ 669 012c 03       		.uleb128 0x3
+ 670 012d F7000000 		.4byte	.LASF17
+ 671 0131 05       		.byte	0x5
+ 672 0132 18       		.byte	0x18
+ 673 0133 1B       		.byte	0x1b
+ 674 0134 CA000000 		.4byte	0xca
+ 675 0138 05       		.uleb128 0x5
+ 676 0139 10       		.byte	0x10
+ 677 013a 05       		.byte	0x5
+ 678 013b 1A       		.byte	0x1a
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 18
+
+
+ 679 013c 09       		.byte	0x9
+ 680 013d C5010000 		.4byte	0x1c5
+ 681 0141 06       		.uleb128 0x6
+ 682 0142 636C6100 		.ascii	"cla\000"
+ 683 0146 05       		.byte	0x5
+ 684 0147 1C       		.byte	0x1c
+ 685 0148 0D       		.byte	0xd
+ 686 0149 93000000 		.4byte	0x93
+ 687 014d 02       		.byte	0x2
+ 688 014e 23       		.byte	0x23
+ 689 014f 00       		.uleb128 0
+ 690 0150 06       		.uleb128 0x6
+ 691 0151 696E7300 		.ascii	"ins\000"
+ 692 0155 05       		.byte	0x5
+ 693 0156 1D       		.byte	0x1d
+ 694 0157 0D       		.byte	0xd
+ 695 0158 93000000 		.4byte	0x93
+ 696 015c 02       		.byte	0x2
+ 697 015d 23       		.byte	0x23
+ 698 015e 01       		.uleb128 0x1
+ 699 015f 06       		.uleb128 0x6
+ 700 0160 703100   		.ascii	"p1\000"
+ 701 0163 05       		.byte	0x5
+ 702 0164 1E       		.byte	0x1e
+ 703 0165 0D       		.byte	0xd
+ 704 0166 93000000 		.4byte	0x93
+ 705 016a 02       		.byte	0x2
+ 706 016b 23       		.byte	0x23
+ 707 016c 02       		.uleb128 0x2
+ 708 016d 06       		.uleb128 0x6
+ 709 016e 703200   		.ascii	"p2\000"
+ 710 0171 05       		.byte	0x5
+ 711 0172 1F       		.byte	0x1f
+ 712 0173 0D       		.byte	0xd
+ 713 0174 93000000 		.4byte	0x93
+ 714 0178 02       		.byte	0x2
+ 715 0179 23       		.byte	0x23
+ 716 017a 03       		.uleb128 0x3
+ 717 017b 06       		.uleb128 0x6
+ 718 017c 6C6300   		.ascii	"lc\000"
+ 719 017f 05       		.byte	0x5
+ 720 0180 20       		.byte	0x20
+ 721 0181 0E       		.byte	0xe
+ 722 0182 9F000000 		.4byte	0x9f
+ 723 0186 02       		.byte	0x2
+ 724 0187 23       		.byte	0x23
+ 725 0188 04       		.uleb128 0x4
+ 726 0189 09       		.uleb128 0x9
+ 727 018a 31000000 		.4byte	.LASF18
+ 728 018e 05       		.byte	0x5
+ 729 018f 21       		.byte	0x21
+ 730 0190 0E       		.byte	0xe
+ 731 0191 C5010000 		.4byte	0x1c5
+ 732 0195 02       		.byte	0x2
+ 733 0196 23       		.byte	0x23
+ 734 0197 06       		.uleb128 0x6
+ 735 0198 06       		.uleb128 0x6
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 19
+
+
+ 736 0199 6C6500   		.ascii	"le\000"
+ 737 019c 05       		.byte	0x5
+ 738 019d 22       		.byte	0x22
+ 739 019e 0E       		.byte	0xe
+ 740 019f AB000000 		.4byte	0xab
+ 741 01a3 02       		.byte	0x2
+ 742 01a4 23       		.byte	0x23
+ 743 01a5 0A       		.uleb128 0xa
+ 744 01a6 09       		.uleb128 0x9
+ 745 01a7 23020000 		.4byte	.LASF19
+ 746 01ab 05       		.byte	0x5
+ 747 01ac 23       		.byte	0x23
+ 748 01ad 0A       		.byte	0xa
+ 749 01ae CB010000 		.4byte	0x1cb
+ 750 01b2 02       		.byte	0x2
+ 751 01b3 23       		.byte	0x23
+ 752 01b4 0E       		.uleb128 0xe
+ 753 01b5 09       		.uleb128 0x9
+ 754 01b6 74000000 		.4byte	.LASF20
+ 755 01ba 05       		.byte	0x5
+ 756 01bb 24       		.byte	0x24
+ 757 01bc 0D       		.byte	0xd
+ 758 01bd 93000000 		.4byte	0x93
+ 759 01c1 02       		.byte	0x2
+ 760 01c2 23       		.byte	0x23
+ 761 01c3 0F       		.uleb128 0xf
+ 762 01c4 00       		.byte	0
+ 763 01c5 0A       		.uleb128 0xa
+ 764 01c6 04       		.byte	0x4
+ 765 01c7 93000000 		.4byte	0x93
+ 766 01cb 02       		.uleb128 0x2
+ 767 01cc 01       		.byte	0x1
+ 768 01cd 02       		.byte	0x2
+ 769 01ce 1D020000 		.4byte	.LASF21
+ 770 01d2 03       		.uleb128 0x3
+ 771 01d3 7E000000 		.4byte	.LASF22
+ 772 01d7 05       		.byte	0x5
+ 773 01d8 25       		.byte	0x25
+ 774 01d9 1B       		.byte	0x1b
+ 775 01da 38010000 		.4byte	0x138
+ 776 01de 0B       		.uleb128 0xb
+ 777 01df 01       		.byte	0x1
+ 778 01e0 18000000 		.4byte	.LASF28
+ 779 01e4 01       		.byte	0x1
+ 780 01e5 03       		.byte	0x3
+ 781 01e6 0A       		.byte	0xa
+ 782 01e7 01       		.byte	0x1
+ 783 01e8 9F000000 		.4byte	0x9f
+ 784 01ec 00000000 		.4byte	.LFB0
+ 785 01f0 DC010000 		.4byte	.LFE0
+ 786 01f4 00000000 		.4byte	.LLST0
+ 787 01f8 01       		.byte	0x1
+ 788 01f9 75020000 		.4byte	0x275
+ 789 01fd 0C       		.uleb128 0xc
+ 790 01fe 31000000 		.4byte	.LASF18
+ 791 0202 01       		.byte	0x1
+ 792 0203 03       		.byte	0x3
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 20
+
+
+ 793 0204 1F       		.byte	0x1f
+ 794 0205 C5010000 		.4byte	0x1c5
+ 795 0209 2C000000 		.4byte	.LLST1
+ 796 020d 20000000 		.4byte	.LVUS1
+ 797 0211 0D       		.uleb128 0xd
+ 798 0212 6C656E00 		.ascii	"len\000"
+ 799 0216 01       		.byte	0x1
+ 800 0217 03       		.byte	0x3
+ 801 0218 2C       		.byte	0x2c
+ 802 0219 B7000000 		.4byte	0xb7
+ 803 021d 94000000 		.4byte	.LLST2
+ 804 0221 7A000000 		.4byte	.LVUS2
+ 805 0225 0E       		.uleb128 0xe
+ 806 0226 9B000000 		.4byte	.LASF29
+ 807 022a 01       		.byte	0x1
+ 808 022b 03       		.byte	0x3
+ 809 022c 3E       		.byte	0x3e
+ 810 022d 75020000 		.4byte	0x275
+ 811 0231 01       		.byte	0x1
+ 812 0232 52       		.byte	0x52
+ 813 0233 0F       		.uleb128 0xf
+ 814 0234 95000000 		.4byte	.LASF23
+ 815 0238 01       		.byte	0x1
+ 816 0239 05       		.byte	0x5
+ 817 023a 16       		.byte	0x16
+ 818 023b 7B020000 		.4byte	0x27b
+ 819 023f 4A010000 		.4byte	.LLST3
+ 820 0243 3E010000 		.4byte	.LVUS3
+ 821 0247 10       		.uleb128 0x10
+ 822 0248 623000   		.ascii	"b0\000"
+ 823 024b 01       		.byte	0x1
+ 824 024c 12       		.byte	0x12
+ 825 024d 0D       		.byte	0xd
+ 826 024e 93000000 		.4byte	0x93
+ 827 0252 A8010000 		.4byte	.LLST4
+ 828 0256 98010000 		.4byte	.LVUS4
+ 829 025a 11       		.uleb128 0x11
+ 830 025b 00000000 		.4byte	.Ldebug_ranges0+0
+ 831 025f 0F       		.uleb128 0xf
+ 832 0260 11000000 		.4byte	.LASF24
+ 833 0264 01       		.byte	0x1
+ 834 0265 37       		.byte	0x37
+ 835 0266 12       		.byte	0x12
+ 836 0267 9F000000 		.4byte	0x9f
+ 837 026b 12020000 		.4byte	.LLST5
+ 838 026f 0E020000 		.4byte	.LVUS5
+ 839 0273 00       		.byte	0
+ 840 0274 00       		.byte	0
+ 841 0275 0A       		.uleb128 0xa
+ 842 0276 04       		.byte	0x4
+ 843 0277 D2010000 		.4byte	0x1d2
+ 844 027b 0A       		.uleb128 0xa
+ 845 027c 04       		.byte	0x4
+ 846 027d 2C010000 		.4byte	0x12c
+ 847 0281 00       		.byte	0
+ 848              		.section	.debug_abbrev,"",%progbits
+ 849              	.Ldebug_abbrev0:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 21
+
+
+ 850 0000 01       		.uleb128 0x1
+ 851 0001 11       		.uleb128 0x11
+ 852 0002 01       		.byte	0x1
+ 853 0003 25       		.uleb128 0x25
+ 854 0004 0E       		.uleb128 0xe
+ 855 0005 13       		.uleb128 0x13
+ 856 0006 0B       		.uleb128 0xb
+ 857 0007 03       		.uleb128 0x3
+ 858 0008 0E       		.uleb128 0xe
+ 859 0009 1B       		.uleb128 0x1b
+ 860 000a 0E       		.uleb128 0xe
+ 861 000b 55       		.uleb128 0x55
+ 862 000c 06       		.uleb128 0x6
+ 863 000d 11       		.uleb128 0x11
+ 864 000e 01       		.uleb128 0x1
+ 865 000f 52       		.uleb128 0x52
+ 866 0010 01       		.uleb128 0x1
+ 867 0011 10       		.uleb128 0x10
+ 868 0012 06       		.uleb128 0x6
+ 869 0013 00       		.byte	0
+ 870 0014 00       		.byte	0
+ 871 0015 02       		.uleb128 0x2
+ 872 0016 24       		.uleb128 0x24
+ 873 0017 00       		.byte	0
+ 874 0018 0B       		.uleb128 0xb
+ 875 0019 0B       		.uleb128 0xb
+ 876 001a 3E       		.uleb128 0x3e
+ 877 001b 0B       		.uleb128 0xb
+ 878 001c 03       		.uleb128 0x3
+ 879 001d 0E       		.uleb128 0xe
+ 880 001e 00       		.byte	0
+ 881 001f 00       		.byte	0
+ 882 0020 03       		.uleb128 0x3
+ 883 0021 16       		.uleb128 0x16
+ 884 0022 00       		.byte	0
+ 885 0023 03       		.uleb128 0x3
+ 886 0024 0E       		.uleb128 0xe
+ 887 0025 3A       		.uleb128 0x3a
+ 888 0026 0B       		.uleb128 0xb
+ 889 0027 3B       		.uleb128 0x3b
+ 890 0028 0B       		.uleb128 0xb
+ 891 0029 39       		.uleb128 0x39
+ 892 002a 0B       		.uleb128 0xb
+ 893 002b 49       		.uleb128 0x49
+ 894 002c 13       		.uleb128 0x13
+ 895 002d 00       		.byte	0
+ 896 002e 00       		.byte	0
+ 897 002f 04       		.uleb128 0x4
+ 898 0030 24       		.uleb128 0x24
+ 899 0031 00       		.byte	0
+ 900 0032 0B       		.uleb128 0xb
+ 901 0033 0B       		.uleb128 0xb
+ 902 0034 3E       		.uleb128 0x3e
+ 903 0035 0B       		.uleb128 0xb
+ 904 0036 03       		.uleb128 0x3
+ 905 0037 08       		.uleb128 0x8
+ 906 0038 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 22
+
+
+ 907 0039 00       		.byte	0
+ 908 003a 05       		.uleb128 0x5
+ 909 003b 13       		.uleb128 0x13
+ 910 003c 01       		.byte	0x1
+ 911 003d 0B       		.uleb128 0xb
+ 912 003e 0B       		.uleb128 0xb
+ 913 003f 3A       		.uleb128 0x3a
+ 914 0040 0B       		.uleb128 0xb
+ 915 0041 3B       		.uleb128 0x3b
+ 916 0042 0B       		.uleb128 0xb
+ 917 0043 39       		.uleb128 0x39
+ 918 0044 0B       		.uleb128 0xb
+ 919 0045 01       		.uleb128 0x1
+ 920 0046 13       		.uleb128 0x13
+ 921 0047 00       		.byte	0
+ 922 0048 00       		.byte	0
+ 923 0049 06       		.uleb128 0x6
+ 924 004a 0D       		.uleb128 0xd
+ 925 004b 00       		.byte	0
+ 926 004c 03       		.uleb128 0x3
+ 927 004d 08       		.uleb128 0x8
+ 928 004e 3A       		.uleb128 0x3a
+ 929 004f 0B       		.uleb128 0xb
+ 930 0050 3B       		.uleb128 0x3b
+ 931 0051 0B       		.uleb128 0xb
+ 932 0052 39       		.uleb128 0x39
+ 933 0053 0B       		.uleb128 0xb
+ 934 0054 49       		.uleb128 0x49
+ 935 0055 13       		.uleb128 0x13
+ 936 0056 38       		.uleb128 0x38
+ 937 0057 0A       		.uleb128 0xa
+ 938 0058 00       		.byte	0
+ 939 0059 00       		.byte	0
+ 940 005a 07       		.uleb128 0x7
+ 941 005b 01       		.uleb128 0x1
+ 942 005c 01       		.byte	0x1
+ 943 005d 49       		.uleb128 0x49
+ 944 005e 13       		.uleb128 0x13
+ 945 005f 01       		.uleb128 0x1
+ 946 0060 13       		.uleb128 0x13
+ 947 0061 00       		.byte	0
+ 948 0062 00       		.byte	0
+ 949 0063 08       		.uleb128 0x8
+ 950 0064 21       		.uleb128 0x21
+ 951 0065 00       		.byte	0
+ 952 0066 49       		.uleb128 0x49
+ 953 0067 13       		.uleb128 0x13
+ 954 0068 2F       		.uleb128 0x2f
+ 955 0069 0B       		.uleb128 0xb
+ 956 006a 00       		.byte	0
+ 957 006b 00       		.byte	0
+ 958 006c 09       		.uleb128 0x9
+ 959 006d 0D       		.uleb128 0xd
+ 960 006e 00       		.byte	0
+ 961 006f 03       		.uleb128 0x3
+ 962 0070 0E       		.uleb128 0xe
+ 963 0071 3A       		.uleb128 0x3a
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 23
+
+
+ 964 0072 0B       		.uleb128 0xb
+ 965 0073 3B       		.uleb128 0x3b
+ 966 0074 0B       		.uleb128 0xb
+ 967 0075 39       		.uleb128 0x39
+ 968 0076 0B       		.uleb128 0xb
+ 969 0077 49       		.uleb128 0x49
+ 970 0078 13       		.uleb128 0x13
+ 971 0079 38       		.uleb128 0x38
+ 972 007a 0A       		.uleb128 0xa
+ 973 007b 00       		.byte	0
+ 974 007c 00       		.byte	0
+ 975 007d 0A       		.uleb128 0xa
+ 976 007e 0F       		.uleb128 0xf
+ 977 007f 00       		.byte	0
+ 978 0080 0B       		.uleb128 0xb
+ 979 0081 0B       		.uleb128 0xb
+ 980 0082 49       		.uleb128 0x49
+ 981 0083 13       		.uleb128 0x13
+ 982 0084 00       		.byte	0
+ 983 0085 00       		.byte	0
+ 984 0086 0B       		.uleb128 0xb
+ 985 0087 2E       		.uleb128 0x2e
+ 986 0088 01       		.byte	0x1
+ 987 0089 3F       		.uleb128 0x3f
+ 988 008a 0C       		.uleb128 0xc
+ 989 008b 03       		.uleb128 0x3
+ 990 008c 0E       		.uleb128 0xe
+ 991 008d 3A       		.uleb128 0x3a
+ 992 008e 0B       		.uleb128 0xb
+ 993 008f 3B       		.uleb128 0x3b
+ 994 0090 0B       		.uleb128 0xb
+ 995 0091 39       		.uleb128 0x39
+ 996 0092 0B       		.uleb128 0xb
+ 997 0093 27       		.uleb128 0x27
+ 998 0094 0C       		.uleb128 0xc
+ 999 0095 49       		.uleb128 0x49
+ 1000 0096 13       		.uleb128 0x13
+ 1001 0097 11       		.uleb128 0x11
+ 1002 0098 01       		.uleb128 0x1
+ 1003 0099 12       		.uleb128 0x12
+ 1004 009a 01       		.uleb128 0x1
+ 1005 009b 40       		.uleb128 0x40
+ 1006 009c 06       		.uleb128 0x6
+ 1007 009d 9742     		.uleb128 0x2117
+ 1008 009f 0C       		.uleb128 0xc
+ 1009 00a0 01       		.uleb128 0x1
+ 1010 00a1 13       		.uleb128 0x13
+ 1011 00a2 00       		.byte	0
+ 1012 00a3 00       		.byte	0
+ 1013 00a4 0C       		.uleb128 0xc
+ 1014 00a5 05       		.uleb128 0x5
+ 1015 00a6 00       		.byte	0
+ 1016 00a7 03       		.uleb128 0x3
+ 1017 00a8 0E       		.uleb128 0xe
+ 1018 00a9 3A       		.uleb128 0x3a
+ 1019 00aa 0B       		.uleb128 0xb
+ 1020 00ab 3B       		.uleb128 0x3b
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 24
+
+
+ 1021 00ac 0B       		.uleb128 0xb
+ 1022 00ad 39       		.uleb128 0x39
+ 1023 00ae 0B       		.uleb128 0xb
+ 1024 00af 49       		.uleb128 0x49
+ 1025 00b0 13       		.uleb128 0x13
+ 1026 00b1 02       		.uleb128 0x2
+ 1027 00b2 06       		.uleb128 0x6
+ 1028 00b3 B742     		.uleb128 0x2137
+ 1029 00b5 06       		.uleb128 0x6
+ 1030 00b6 00       		.byte	0
+ 1031 00b7 00       		.byte	0
+ 1032 00b8 0D       		.uleb128 0xd
+ 1033 00b9 05       		.uleb128 0x5
+ 1034 00ba 00       		.byte	0
+ 1035 00bb 03       		.uleb128 0x3
+ 1036 00bc 08       		.uleb128 0x8
+ 1037 00bd 3A       		.uleb128 0x3a
+ 1038 00be 0B       		.uleb128 0xb
+ 1039 00bf 3B       		.uleb128 0x3b
+ 1040 00c0 0B       		.uleb128 0xb
+ 1041 00c1 39       		.uleb128 0x39
+ 1042 00c2 0B       		.uleb128 0xb
+ 1043 00c3 49       		.uleb128 0x49
+ 1044 00c4 13       		.uleb128 0x13
+ 1045 00c5 02       		.uleb128 0x2
+ 1046 00c6 06       		.uleb128 0x6
+ 1047 00c7 B742     		.uleb128 0x2137
+ 1048 00c9 06       		.uleb128 0x6
+ 1049 00ca 00       		.byte	0
+ 1050 00cb 00       		.byte	0
+ 1051 00cc 0E       		.uleb128 0xe
+ 1052 00cd 05       		.uleb128 0x5
+ 1053 00ce 00       		.byte	0
+ 1054 00cf 03       		.uleb128 0x3
+ 1055 00d0 0E       		.uleb128 0xe
+ 1056 00d1 3A       		.uleb128 0x3a
+ 1057 00d2 0B       		.uleb128 0xb
+ 1058 00d3 3B       		.uleb128 0x3b
+ 1059 00d4 0B       		.uleb128 0xb
+ 1060 00d5 39       		.uleb128 0x39
+ 1061 00d6 0B       		.uleb128 0xb
+ 1062 00d7 49       		.uleb128 0x49
+ 1063 00d8 13       		.uleb128 0x13
+ 1064 00d9 02       		.uleb128 0x2
+ 1065 00da 0A       		.uleb128 0xa
+ 1066 00db 00       		.byte	0
+ 1067 00dc 00       		.byte	0
+ 1068 00dd 0F       		.uleb128 0xf
+ 1069 00de 34       		.uleb128 0x34
+ 1070 00df 00       		.byte	0
+ 1071 00e0 03       		.uleb128 0x3
+ 1072 00e1 0E       		.uleb128 0xe
+ 1073 00e2 3A       		.uleb128 0x3a
+ 1074 00e3 0B       		.uleb128 0xb
+ 1075 00e4 3B       		.uleb128 0x3b
+ 1076 00e5 0B       		.uleb128 0xb
+ 1077 00e6 39       		.uleb128 0x39
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 25
+
+
+ 1078 00e7 0B       		.uleb128 0xb
+ 1079 00e8 49       		.uleb128 0x49
+ 1080 00e9 13       		.uleb128 0x13
+ 1081 00ea 02       		.uleb128 0x2
+ 1082 00eb 06       		.uleb128 0x6
+ 1083 00ec B742     		.uleb128 0x2137
+ 1084 00ee 06       		.uleb128 0x6
+ 1085 00ef 00       		.byte	0
+ 1086 00f0 00       		.byte	0
+ 1087 00f1 10       		.uleb128 0x10
+ 1088 00f2 34       		.uleb128 0x34
+ 1089 00f3 00       		.byte	0
+ 1090 00f4 03       		.uleb128 0x3
+ 1091 00f5 08       		.uleb128 0x8
+ 1092 00f6 3A       		.uleb128 0x3a
+ 1093 00f7 0B       		.uleb128 0xb
+ 1094 00f8 3B       		.uleb128 0x3b
+ 1095 00f9 0B       		.uleb128 0xb
+ 1096 00fa 39       		.uleb128 0x39
+ 1097 00fb 0B       		.uleb128 0xb
+ 1098 00fc 49       		.uleb128 0x49
+ 1099 00fd 13       		.uleb128 0x13
+ 1100 00fe 02       		.uleb128 0x2
+ 1101 00ff 06       		.uleb128 0x6
+ 1102 0100 B742     		.uleb128 0x2137
+ 1103 0102 06       		.uleb128 0x6
+ 1104 0103 00       		.byte	0
+ 1105 0104 00       		.byte	0
+ 1106 0105 11       		.uleb128 0x11
+ 1107 0106 0B       		.uleb128 0xb
+ 1108 0107 01       		.byte	0x1
+ 1109 0108 55       		.uleb128 0x55
+ 1110 0109 06       		.uleb128 0x6
+ 1111 010a 00       		.byte	0
+ 1112 010b 00       		.byte	0
+ 1113 010c 00       		.byte	0
+ 1114              		.section	.debug_loc,"",%progbits
+ 1115              	.Ldebug_loc0:
+ 1116              	.LLST0:
+ 1117 0000 00000000 		.4byte	.LFB0
+ 1118 0004 02000000 		.4byte	.LCFI0
+ 1119 0008 0200     		.2byte	0x2
+ 1120 000a 7D       		.byte	0x7d
+ 1121 000b 00       		.sleb128 0
+ 1122 000c 02000000 		.4byte	.LCFI0
+ 1123 0010 DC010000 		.4byte	.LFE0
+ 1124 0014 0200     		.2byte	0x2
+ 1125 0016 7D       		.byte	0x7d
+ 1126 0017 0C       		.sleb128 12
+ 1127 0018 00000000 		.4byte	0
+ 1128 001c 00000000 		.4byte	0
+ 1129              	.LVUS1:
+ 1130 0020 00       		.uleb128 0
+ 1131 0021 00       		.uleb128 .LVU26
+ 1132 0022 00       		.uleb128 .LVU26
+ 1133 0023 00       		.uleb128 .LVU76
+ 1134 0024 00       		.uleb128 .LVU76
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 26
+
+
+ 1135 0025 00       		.uleb128 .LVU78
+ 1136 0026 00       		.uleb128 .LVU78
+ 1137 0027 00       		.uleb128 .LVU139
+ 1138 0028 00       		.uleb128 .LVU139
+ 1139 0029 00       		.uleb128 .LVU142
+ 1140 002a 00       		.uleb128 .LVU142
+ 1141 002b 00       		.uleb128 0
+ 1142              	.LLST1:
+ 1143 002c 00000000 		.4byte	.LVL0
+ 1144 0030 3A000000 		.4byte	.LVL2
+ 1145 0034 0100     		.2byte	0x1
+ 1146 0036 50       		.byte	0x50
+ 1147 0037 3A000000 		.4byte	.LVL2
+ 1148 003b 9C000000 		.4byte	.LVL7
+ 1149 003f 0100     		.2byte	0x1
+ 1150 0041 5E       		.byte	0x5e
+ 1151 0042 9C000000 		.4byte	.LVL7
+ 1152 0046 A2000000 		.4byte	.LVL8
+ 1153 004a 0300     		.2byte	0x3
+ 1154 004c 7E       		.byte	0x7e
+ 1155 004d 7B       		.sleb128 -5
+ 1156 004e 9F       		.byte	0x9f
+ 1157 004f A2000000 		.4byte	.LVL8
+ 1158 0053 40010000 		.4byte	.LVL16
+ 1159 0057 0100     		.2byte	0x1
+ 1160 0059 5E       		.byte	0x5e
+ 1161 005a 40010000 		.4byte	.LVL16
+ 1162 005e 48010000 		.4byte	.LVL17
+ 1163 0062 0300     		.2byte	0x3
+ 1164 0064 7E       		.byte	0x7e
+ 1165 0065 79       		.sleb128 -7
+ 1166 0066 9F       		.byte	0x9f
+ 1167 0067 48010000 		.4byte	.LVL17
+ 1168 006b DC010000 		.4byte	.LFE0
+ 1169 006f 0100     		.2byte	0x1
+ 1170 0071 5E       		.byte	0x5e
+ 1171 0072 00000000 		.4byte	0
+ 1172 0076 00000000 		.4byte	0
+ 1173              	.LVUS2:
+ 1174 007a 00       		.uleb128 0
+ 1175 007b 00       		.uleb128 .LVU43
+ 1176 007c 00       		.uleb128 .LVU43
+ 1177 007d 00       		.uleb128 .LVU44
+ 1178 007e 00       		.uleb128 .LVU44
+ 1179 007f 00       		.uleb128 .LVU46
+ 1180 0080 00       		.uleb128 .LVU46
+ 1181 0081 02       		.uleb128 .LVU67
+ 1182 0082 02       		.uleb128 .LVU67
+ 1183 0083 00       		.uleb128 .LVU78
+ 1184 0084 00       		.uleb128 .LVU78
+ 1185 0085 00       		.uleb128 .LVU97
+ 1186 0086 00       		.uleb128 .LVU97
+ 1187 0087 00       		.uleb128 .LVU98
+ 1188 0088 00       		.uleb128 .LVU98
+ 1189 0089 00       		.uleb128 .LVU131
+ 1190 008a 00       		.uleb128 .LVU131
+ 1191 008b 00       		.uleb128 .LVU142
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 27
+
+
+ 1192 008c 00       		.uleb128 .LVU142
+ 1193 008d 00       		.uleb128 .LVU146
+ 1194 008e 00       		.uleb128 .LVU146
+ 1195 008f 00       		.uleb128 .LVU148
+ 1196 0090 00       		.uleb128 .LVU148
+ 1197 0091 00       		.uleb128 .LVU195
+ 1198 0092 00       		.uleb128 .LVU195
+ 1199 0093 00       		.uleb128 0
+ 1200              	.LLST2:
+ 1201 0094 00000000 		.4byte	.LVL0
+ 1202 0098 54000000 		.4byte	.LVL3
+ 1203 009c 0100     		.2byte	0x1
+ 1204 009e 51       		.byte	0x51
+ 1205 009f 54000000 		.4byte	.LVL3
+ 1206 00a3 58000000 		.4byte	.LVL4
+ 1207 00a7 0300     		.2byte	0x3
+ 1208 00a9 71       		.byte	0x71
+ 1209 00aa 05       		.sleb128 5
+ 1210 00ab 9F       		.byte	0x9f
+ 1211 00ac 58000000 		.4byte	.LVL4
+ 1212 00b0 5E000000 		.4byte	.LVL5
+ 1213 00b4 0400     		.2byte	0x4
+ 1214 00b6 F3       		.byte	0xf3
+ 1215 00b7 01       		.uleb128 0x1
+ 1216 00b8 51       		.byte	0x51
+ 1217 00b9 9F       		.byte	0x9f
+ 1218 00ba 5E000000 		.4byte	.LVL5
+ 1219 00be 86000000 		.4byte	.LVL6
+ 1220 00c2 0100     		.2byte	0x1
+ 1221 00c4 51       		.byte	0x51
+ 1222 00c5 86000000 		.4byte	.LVL6
+ 1223 00c9 A2000000 		.4byte	.LVL8
+ 1224 00cd 0400     		.2byte	0x4
+ 1225 00cf F3       		.byte	0xf3
+ 1226 00d0 01       		.uleb128 0x1
+ 1227 00d1 51       		.byte	0x51
+ 1228 00d2 9F       		.byte	0x9f
+ 1229 00d3 A2000000 		.4byte	.LVL8
+ 1230 00d7 D0000000 		.4byte	.LVL9
+ 1231 00db 0100     		.2byte	0x1
+ 1232 00dd 51       		.byte	0x51
+ 1233 00de D0000000 		.4byte	.LVL9
+ 1234 00e2 D6000000 		.4byte	.LVL10
+ 1235 00e6 0300     		.2byte	0x3
+ 1236 00e8 71       		.byte	0x71
+ 1237 00e9 05       		.sleb128 5
+ 1238 00ea 9F       		.byte	0x9f
+ 1239 00eb D6000000 		.4byte	.LVL10
+ 1240 00ef 26010000 		.4byte	.LVL14
+ 1241 00f3 0100     		.2byte	0x1
+ 1242 00f5 51       		.byte	0x51
+ 1243 00f6 26010000 		.4byte	.LVL14
+ 1244 00fa 48010000 		.4byte	.LVL17
+ 1245 00fe 0400     		.2byte	0x4
+ 1246 0100 F3       		.byte	0xf3
+ 1247 0101 01       		.uleb128 0x1
+ 1248 0102 51       		.byte	0x51
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 28
+
+
+ 1249 0103 9F       		.byte	0x9f
+ 1250 0104 48010000 		.4byte	.LVL17
+ 1251 0108 52010000 		.4byte	.LVL18
+ 1252 010c 0100     		.2byte	0x1
+ 1253 010e 51       		.byte	0x51
+ 1254 010f 52010000 		.4byte	.LVL18
+ 1255 0113 58010000 		.4byte	.LVL19
+ 1256 0117 0400     		.2byte	0x4
+ 1257 0119 F3       		.byte	0xf3
+ 1258 011a 01       		.uleb128 0x1
+ 1259 011b 51       		.byte	0x51
+ 1260 011c 9F       		.byte	0x9f
+ 1261 011d 58010000 		.4byte	.LVL19
+ 1262 0121 D0010000 		.4byte	.LVL24
+ 1263 0125 0100     		.2byte	0x1
+ 1264 0127 51       		.byte	0x51
+ 1265 0128 D0010000 		.4byte	.LVL24
+ 1266 012c DC010000 		.4byte	.LFE0
+ 1267 0130 0400     		.2byte	0x4
+ 1268 0132 F3       		.byte	0xf3
+ 1269 0133 01       		.uleb128 0x1
+ 1270 0134 51       		.byte	0x51
+ 1271 0135 9F       		.byte	0x9f
+ 1272 0136 00000000 		.4byte	0
+ 1273 013a 00000000 		.4byte	0
+ 1274              	.LVUS3:
+ 1275 013e 00       		.uleb128 .LVU15
+ 1276 013f 00       		.uleb128 .LVU26
+ 1277 0140 00       		.uleb128 .LVU26
+ 1278 0141 00       		.uleb128 .LVU76
+ 1279 0142 00       		.uleb128 .LVU76
+ 1280 0143 00       		.uleb128 .LVU78
+ 1281 0144 00       		.uleb128 .LVU78
+ 1282 0145 00       		.uleb128 .LVU139
+ 1283 0146 00       		.uleb128 .LVU139
+ 1284 0147 00       		.uleb128 .LVU142
+ 1285 0148 00       		.uleb128 .LVU142
+ 1286 0149 00       		.uleb128 0
+ 1287              	.LLST3:
+ 1288 014a 38000000 		.4byte	.LVL1
+ 1289 014e 3A000000 		.4byte	.LVL2
+ 1290 0152 0100     		.2byte	0x1
+ 1291 0154 50       		.byte	0x50
+ 1292 0155 3A000000 		.4byte	.LVL2
+ 1293 0159 9C000000 		.4byte	.LVL7
+ 1294 015d 0100     		.2byte	0x1
+ 1295 015f 5E       		.byte	0x5e
+ 1296 0160 9C000000 		.4byte	.LVL7
+ 1297 0164 A2000000 		.4byte	.LVL8
+ 1298 0168 0300     		.2byte	0x3
+ 1299 016a 7E       		.byte	0x7e
+ 1300 016b 7B       		.sleb128 -5
+ 1301 016c 9F       		.byte	0x9f
+ 1302 016d A2000000 		.4byte	.LVL8
+ 1303 0171 40010000 		.4byte	.LVL16
+ 1304 0175 0100     		.2byte	0x1
+ 1305 0177 5E       		.byte	0x5e
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 29
+
+
+ 1306 0178 40010000 		.4byte	.LVL16
+ 1307 017c 48010000 		.4byte	.LVL17
+ 1308 0180 0300     		.2byte	0x3
+ 1309 0182 7E       		.byte	0x7e
+ 1310 0183 79       		.sleb128 -7
+ 1311 0184 9F       		.byte	0x9f
+ 1312 0185 48010000 		.4byte	.LVL17
+ 1313 0189 DC010000 		.4byte	.LFE0
+ 1314 018d 0100     		.2byte	0x1
+ 1315 018f 5E       		.byte	0x5e
+ 1316 0190 00000000 		.4byte	0
+ 1317 0194 00000000 		.4byte	0
+ 1318              	.LVUS4:
+ 1319 0198 00       		.uleb128 .LVU26
+ 1320 0199 00       		.uleb128 .LVU44
+ 1321 019a 00       		.uleb128 .LVU46
+ 1322 019b 02       		.uleb128 .LVU67
+ 1323 019c 00       		.uleb128 .LVU78
+ 1324 019d 00       		.uleb128 .LVU104
+ 1325 019e 00       		.uleb128 .LVU104
+ 1326 019f 00       		.uleb128 .LVU119
+ 1327 01a0 00       		.uleb128 .LVU142
+ 1328 01a1 00       		.uleb128 .LVU146
+ 1329 01a2 00       		.uleb128 .LVU148
+ 1330 01a3 00       		.uleb128 .LVU156
+ 1331 01a4 00       		.uleb128 .LVU156
+ 1332 01a5 00       		.uleb128 .LVU168
+ 1333 01a6 00       		.uleb128 .LVU176
+ 1334 01a7 00       		.uleb128 .LVU193
+ 1335              	.LLST4:
+ 1336 01a8 3A000000 		.4byte	.LVL2
+ 1337 01ac 58000000 		.4byte	.LVL4
+ 1338 01b0 0100     		.2byte	0x1
+ 1339 01b2 50       		.byte	0x50
+ 1340 01b3 5E000000 		.4byte	.LVL5
+ 1341 01b7 86000000 		.4byte	.LVL6
+ 1342 01bb 0100     		.2byte	0x1
+ 1343 01bd 50       		.byte	0x50
+ 1344 01be A2000000 		.4byte	.LVL8
+ 1345 01c2 E6000000 		.4byte	.LVL11
+ 1346 01c6 0100     		.2byte	0x1
+ 1347 01c8 50       		.byte	0x50
+ 1348 01c9 E6000000 		.4byte	.LVL11
+ 1349 01cd 10010000 		.4byte	.LVL13
+ 1350 01d1 0300     		.2byte	0x3
+ 1351 01d3 7C       		.byte	0x7c
+ 1352 01d4 7B       		.sleb128 -5
+ 1353 01d5 9F       		.byte	0x9f
+ 1354 01d6 48010000 		.4byte	.LVL17
+ 1355 01da 52010000 		.4byte	.LVL18
+ 1356 01de 0100     		.2byte	0x1
+ 1357 01e0 50       		.byte	0x50
+ 1358 01e1 58010000 		.4byte	.LVL19
+ 1359 01e5 70010000 		.4byte	.LVL20
+ 1360 01e9 0100     		.2byte	0x1
+ 1361 01eb 50       		.byte	0x50
+ 1362 01ec 70010000 		.4byte	.LVL20
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 30
+
+
+ 1363 01f0 82010000 		.4byte	.LVL21
+ 1364 01f4 0300     		.2byte	0x3
+ 1365 01f6 7C       		.byte	0x7c
+ 1366 01f7 7B       		.sleb128 -5
+ 1367 01f8 9F       		.byte	0x9f
+ 1368 01f9 A0010000 		.4byte	.LVL22
+ 1369 01fd C6010000 		.4byte	.LVL23
+ 1370 0201 0300     		.2byte	0x3
+ 1371 0203 7C       		.byte	0x7c
+ 1372 0204 7B       		.sleb128 -5
+ 1373 0205 9F       		.byte	0x9f
+ 1374 0206 00000000 		.4byte	0
+ 1375 020a 00000000 		.4byte	0
+ 1376              	.LVUS5:
+ 1377 020e 00       		.uleb128 .LVU105
+ 1378 020f 00       		.uleb128 .LVU137
+ 1379 0210 00       		.uleb128 .LVU156
+ 1380 0211 00       		.uleb128 0
+ 1381              	.LLST5:
+ 1382 0212 EC000000 		.4byte	.LVL12
+ 1383 0216 3C010000 		.4byte	.LVL15
+ 1384 021a 0100     		.2byte	0x1
+ 1385 021c 50       		.byte	0x50
+ 1386 021d 70010000 		.4byte	.LVL20
+ 1387 0221 DC010000 		.4byte	.LFE0
+ 1388 0225 0100     		.2byte	0x1
+ 1389 0227 50       		.byte	0x50
+ 1390 0228 00000000 		.4byte	0
+ 1391 022c 00000000 		.4byte	0
+ 1392              		.section	.debug_aranges,"",%progbits
+ 1393 0000 1C000000 		.4byte	0x1c
+ 1394 0004 0200     		.2byte	0x2
+ 1395 0006 00000000 		.4byte	.Ldebug_info0
+ 1396 000a 04       		.byte	0x4
+ 1397 000b 00       		.byte	0
+ 1398 000c 0000     		.2byte	0
+ 1399 000e 0000     		.2byte	0
+ 1400 0010 00000000 		.4byte	.LFB0
+ 1401 0014 DC010000 		.4byte	.LFE0-.LFB0
+ 1402 0018 00000000 		.4byte	0
+ 1403 001c 00000000 		.4byte	0
+ 1404              		.section	.debug_ranges,"",%progbits
+ 1405              	.Ldebug_ranges0:
+ 1406 0000 58000000 		.4byte	.LBB2
+ 1407 0004 5C000000 		.4byte	.LBE2
+ 1408 0008 DE000000 		.4byte	.LBB3
+ 1409 000c 30010000 		.4byte	.LBE3
+ 1410 0010 30010000 		.4byte	.LBB4
+ 1411 0014 38010000 		.4byte	.LBE4
+ 1412 0018 70010000 		.4byte	.LBB5
+ 1413 001c 98010000 		.4byte	.LBE5
+ 1414 0020 A0010000 		.4byte	.LBB6
+ 1415 0024 D4010000 		.4byte	.LBE6
+ 1416 0028 00000000 		.4byte	0
+ 1417 002c 00000000 		.4byte	0
+ 1418 0030 00000000 		.4byte	.LFB0
+ 1419 0034 DC010000 		.4byte	.LFE0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 31
+
+
+ 1420 0038 00000000 		.4byte	0
+ 1421 003c 00000000 		.4byte	0
+ 1422              		.section	.debug_line,"",%progbits
+ 1423              	.Ldebug_line0:
+ 1424 0000 5E040000 		.section	.debug_str,"MS",%progbits,1
+ 1424      03005301 
+ 1424      00000201 
+ 1424      FB0E0D00 
+ 1424      01010101 
+ 1425              	.LASF3:
+ 1426 0000 5F5F7569 		.ascii	"__uint8_t\000"
+ 1426      6E74385F 
+ 1426      7400
+ 1427              	.LASF15:
+ 1428 000a 73697A65 		.ascii	"size_t\000"
+ 1428      5F7400
+ 1429              	.LASF24:
+ 1430 0011 6578746C 		.ascii	"extlen\000"
+ 1430      656E00
+ 1431              	.LASF28:
+ 1432 0018 61706475 		.ascii	"apdu_decode\000"
+ 1432      5F646563 
+ 1432      6F646500 
+ 1433              	.LASF11:
+ 1434 0024 756E7369 		.ascii	"unsigned int\000"
+ 1434      676E6564 
+ 1434      20696E74 
+ 1434      00
+ 1435              	.LASF18:
+ 1436 0031 64617461 		.ascii	"data\000"
+ 1436      00
+ 1437              	.LASF1:
+ 1438 0036 756E7369 		.ascii	"unsigned char\000"
+ 1438      676E6564 
+ 1438      20636861 
+ 1438      7200
+ 1439              	.LASF8:
+ 1440 0044 6C6F6E67 		.ascii	"long unsigned int\000"
+ 1440      20756E73 
+ 1440      69676E65 
+ 1440      6420696E 
+ 1440      7400
+ 1441              	.LASF5:
+ 1442 0056 73686F72 		.ascii	"short unsigned int\000"
+ 1442      7420756E 
+ 1442      7369676E 
+ 1442      65642069 
+ 1442      6E7400
+ 1443              	.LASF4:
+ 1444 0069 5F5F7569 		.ascii	"__uint16_t\000"
+ 1444      6E743136 
+ 1444      5F7400
+ 1445              	.LASF20:
+ 1446 0074 63617365 		.ascii	"case_type\000"
+ 1446      5F747970 
+ 1446      6500
+ 1447              	.LASF22:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 32
+
+
+ 1448 007e 41504455 		.ascii	"APDU_STRUCT\000"
+ 1448      5F535452 
+ 1448      55435400 
+ 1449              	.LASF7:
+ 1450 008a 5F5F7569 		.ascii	"__uint32_t\000"
+ 1450      6E743332 
+ 1450      5F7400
+ 1451              	.LASF23:
+ 1452 0095 68617064 		.ascii	"hapdu\000"
+ 1452      7500
+ 1453              	.LASF29:
+ 1454 009b 61706475 		.ascii	"apdu\000"
+ 1454      00
+ 1455              	.LASF27:
+ 1456 00a0 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\NFC-SPI\\Ukey-stm32l432k"
+ 1456      73657273 
+ 1456      5C797077 
+ 1456      616E5C44 
+ 1456      65736B74 
+ 1457 00ce 622D6E66 		.ascii	"b-nfc-spi\000"
+ 1457      632D7370 
+ 1457      6900
+ 1458              	.LASF10:
+ 1459 00d8 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 1459      206C6F6E 
+ 1459      6720756E 
+ 1459      7369676E 
+ 1459      65642069 
+ 1460              	.LASF12:
+ 1461 00ef 75696E74 		.ascii	"uint8_t\000"
+ 1461      385F7400 
+ 1462              	.LASF17:
+ 1463 00f7 4558545F 		.ascii	"EXT_APDU_HEADER\000"
+ 1463      41504455 
+ 1463      5F484541 
+ 1463      44455200 
+ 1464              	.LASF26:
+ 1465 0107 6669646F 		.ascii	"fido2/apdu.c\000"
+ 1465      322F6170 
+ 1465      64752E63 
+ 1465      00
+ 1466              	.LASF25:
+ 1467 0114 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
+ 1467      43313720 
+ 1467      31302E33 
+ 1467      2E312032 
+ 1467      30323130 
+ 1468 0147 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
+ 1468      696E7465 
+ 1468      72776F72 
+ 1468      6B202D6D 
+ 1468      6370753D 
+ 1469 017a 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
+ 1469      202D6D66 
+ 1469      6C6F6174 
+ 1469      2D616269 
+ 1469      3D736F66 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 33
+
+
+ 1470 01ad 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
+ 1470      6174612D 
+ 1470      73656374 
+ 1470      696F6E73 
+ 1470      202D6666 
+ 1471              	.LASF9:
+ 1472 01d2 6C6F6E67 		.ascii	"long long int\000"
+ 1472      206C6F6E 
+ 1472      6720696E 
+ 1472      7400
+ 1473              	.LASF2:
+ 1474 01e0 73686F72 		.ascii	"short int\000"
+ 1474      7420696E 
+ 1474      7400
+ 1475              	.LASF13:
+ 1476 01ea 75696E74 		.ascii	"uint16_t\000"
+ 1476      31365F74 
+ 1476      00
+ 1477              	.LASF14:
+ 1478 01f3 75696E74 		.ascii	"uint32_t\000"
+ 1478      33325F74 
+ 1478      00
+ 1479              	.LASF6:
+ 1480 01fc 6C6F6E67 		.ascii	"long int\000"
+ 1480      20696E74 
+ 1480      00
+ 1481              	.LASF16:
+ 1482 0205 6C6F6E67 		.ascii	"long double\000"
+ 1482      20646F75 
+ 1482      626C6500 
+ 1483              	.LASF0:
+ 1484 0211 7369676E 		.ascii	"signed char\000"
+ 1484      65642063 
+ 1484      68617200 
+ 1485              	.LASF21:
+ 1486 021d 5F426F6F 		.ascii	"_Bool\000"
+ 1486      6C00
+ 1487              	.LASF19:
+ 1488 0223 65787465 		.ascii	"extended_apdu\000"
+ 1488      6E646564 
+ 1488      5F617064 
+ 1488      7500
+ 1489              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s 			page 34
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 apdu.c
+C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s:18     .text.apdu_decode:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccIn5TSn.s:25     .text.apdu_decode:00000000 apdu_decode
+
+NO UNDEFINED SYMBOLS

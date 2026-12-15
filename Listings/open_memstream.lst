@@ -1,0 +1,2928 @@
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 2
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"open_memstream.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.open_memstream,"ax",%progbits
+  18              		.align	1
+  19              		.p2align 2,,3
+  20              		.global	open_memstream
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.type	open_memstream, %function
+  25              	open_memstream:
+  26              	.LVL0:
+  27              	.LFB55:
+  28              		.file 1 "tinycbor/src/open_memstream.c"
+   1:tinycbor/src/open_memstream.c **** /****************************************************************************
+   2:tinycbor/src/open_memstream.c **** **
+   3:tinycbor/src/open_memstream.c **** ** Copyright (C) 2015 Intel Corporation
+   4:tinycbor/src/open_memstream.c **** **
+   5:tinycbor/src/open_memstream.c **** ** Permission is hereby granted, free of charge, to any person obtaining a copy
+   6:tinycbor/src/open_memstream.c **** ** of this software and associated documentation files (the "Software"), to deal
+   7:tinycbor/src/open_memstream.c **** ** in the Software without restriction, including without limitation the rights
+   8:tinycbor/src/open_memstream.c **** ** to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   9:tinycbor/src/open_memstream.c **** ** copies of the Software, and to permit persons to whom the Software is
+  10:tinycbor/src/open_memstream.c **** ** furnished to do so, subject to the following conditions:
+  11:tinycbor/src/open_memstream.c **** **
+  12:tinycbor/src/open_memstream.c **** ** The above copyright notice and this permission notice shall be included in
+  13:tinycbor/src/open_memstream.c **** ** all copies or substantial portions of the Software.
+  14:tinycbor/src/open_memstream.c **** **
+  15:tinycbor/src/open_memstream.c **** ** THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  16:tinycbor/src/open_memstream.c **** ** IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  17:tinycbor/src/open_memstream.c **** ** FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  18:tinycbor/src/open_memstream.c **** ** AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  19:tinycbor/src/open_memstream.c **** ** LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  20:tinycbor/src/open_memstream.c **** ** OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+  21:tinycbor/src/open_memstream.c **** ** THE SOFTWARE.
+  22:tinycbor/src/open_memstream.c **** **
+  23:tinycbor/src/open_memstream.c **** ****************************************************************************/
+  24:tinycbor/src/open_memstream.c **** 
+  25:tinycbor/src/open_memstream.c **** #define _BSD_SOURCE 1
+  26:tinycbor/src/open_memstream.c **** #define _DEFAULT_SOURCE 1
+  27:tinycbor/src/open_memstream.c **** #define _GNU_SOURCE 1
+  28:tinycbor/src/open_memstream.c **** 
+  29:tinycbor/src/open_memstream.c **** #include <sys/types.h>
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 2
+
+
+  30:tinycbor/src/open_memstream.c **** #include <errno.h>
+  31:tinycbor/src/open_memstream.c **** #include <stdio.h>
+  32:tinycbor/src/open_memstream.c **** #include <stdlib.h>
+  33:tinycbor/src/open_memstream.c **** #include <string.h>
+  34:tinycbor/src/open_memstream.c **** 
+  35:tinycbor/src/open_memstream.c **** #if defined(__unix__) || defined(__APPLE__)
+  36:tinycbor/src/open_memstream.c **** #  include <unistd.h>
+  37:tinycbor/src/open_memstream.c **** #endif
+  38:tinycbor/src/open_memstream.c **** #ifdef __APPLE__
+  39:tinycbor/src/open_memstream.c **** typedef int RetType;
+  40:tinycbor/src/open_memstream.c **** typedef int LenType;
+  41:tinycbor/src/open_memstream.c **** #elif 1
+  42:tinycbor/src/open_memstream.c **** typedef ssize_t RetType;
+  43:tinycbor/src/open_memstream.c **** typedef size_t LenType;
+  44:tinycbor/src/open_memstream.c **** #else
+  45:tinycbor/src/open_memstream.c **** #  error "Cannot implement open_memstream!"
+  46:tinycbor/src/open_memstream.c **** #endif
+  47:tinycbor/src/open_memstream.c **** 
+  48:tinycbor/src/open_memstream.c **** #include "compilersupport_p.h"
+  49:tinycbor/src/open_memstream.c **** 
+  50:tinycbor/src/open_memstream.c **** struct Buffer
+  51:tinycbor/src/open_memstream.c **** {
+  52:tinycbor/src/open_memstream.c ****     char **ptr;
+  53:tinycbor/src/open_memstream.c ****     size_t *len;
+  54:tinycbor/src/open_memstream.c ****     size_t alloc;
+  55:tinycbor/src/open_memstream.c **** };
+  56:tinycbor/src/open_memstream.c **** 
+  57:tinycbor/src/open_memstream.c **** static RetType write_to_buffer(void *cookie, const char *data, LenType len)
+  58:tinycbor/src/open_memstream.c **** {
+  59:tinycbor/src/open_memstream.c ****     struct Buffer *b = (struct Buffer *)cookie;
+  60:tinycbor/src/open_memstream.c ****     char *ptr = *b->ptr;
+  61:tinycbor/src/open_memstream.c ****     size_t newsize;
+  62:tinycbor/src/open_memstream.c **** 
+  63:tinycbor/src/open_memstream.c ****     errno = EFBIG;
+  64:tinycbor/src/open_memstream.c ****     if (unlikely(add_check_overflow(*b->len, len, &newsize)))
+  65:tinycbor/src/open_memstream.c ****         return -1;
+  66:tinycbor/src/open_memstream.c **** 
+  67:tinycbor/src/open_memstream.c ****     if (newsize >= b->alloc) { // NB! one extra byte is needed to avoid buffer overflow at close_bu
+  68:tinycbor/src/open_memstream.c ****         // make room
+  69:tinycbor/src/open_memstream.c ****         size_t newalloc = newsize + newsize / 2 + 1;    // give 50% more room
+  70:tinycbor/src/open_memstream.c ****         ptr = realloc(ptr, newalloc);
+  71:tinycbor/src/open_memstream.c ****         if (ptr == NULL)
+  72:tinycbor/src/open_memstream.c ****             return -1;
+  73:tinycbor/src/open_memstream.c ****         b->alloc = newalloc;
+  74:tinycbor/src/open_memstream.c ****         *b->ptr = ptr;
+  75:tinycbor/src/open_memstream.c ****     }
+  76:tinycbor/src/open_memstream.c **** 
+  77:tinycbor/src/open_memstream.c ****     memcpy(ptr + *b->len, data, len);
+  78:tinycbor/src/open_memstream.c ****     *b->len = newsize;
+  79:tinycbor/src/open_memstream.c ****     return len;
+  80:tinycbor/src/open_memstream.c **** }
+  81:tinycbor/src/open_memstream.c **** 
+  82:tinycbor/src/open_memstream.c **** static int close_buffer(void *cookie)
+  83:tinycbor/src/open_memstream.c **** {
+  84:tinycbor/src/open_memstream.c ****     struct Buffer *b = (struct Buffer *)cookie;
+  85:tinycbor/src/open_memstream.c ****     if (*b->ptr)
+  86:tinycbor/src/open_memstream.c ****         (*b->ptr)[*b->len] = '\0';
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 3
+
+
+  87:tinycbor/src/open_memstream.c ****     free(b);
+  88:tinycbor/src/open_memstream.c ****     return 0;
+  89:tinycbor/src/open_memstream.c **** }
+  90:tinycbor/src/open_memstream.c **** 
+  91:tinycbor/src/open_memstream.c **** FILE *open_memstream(char **bufptr, size_t *lenptr)
+  92:tinycbor/src/open_memstream.c **** {
+  29              		.loc 1 92 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  93:tinycbor/src/open_memstream.c ****     struct Buffer *b = (struct Buffer *)malloc(sizeof(struct Buffer));
+  33              		.loc 1 93 5 view .LVU1
+  92:tinycbor/src/open_memstream.c ****     struct Buffer *b = (struct Buffer *)malloc(sizeof(struct Buffer));
+  34              		.loc 1 92 1 is_stmt 0 view .LVU2
+  35 0000 38B5     		push	{r3, r4, r5, lr}
+  36              	.LCFI0:
+  37              		.cfi_def_cfa_offset 16
+  38              		.cfi_offset 3, -16
+  39              		.cfi_offset 4, -12
+  40              		.cfi_offset 5, -8
+  41              		.cfi_offset 14, -4
+  92:tinycbor/src/open_memstream.c ****     struct Buffer *b = (struct Buffer *)malloc(sizeof(struct Buffer));
+  42              		.loc 1 92 1 view .LVU3
+  43 0002 0546     		mov	r5, r0
+  44              		.loc 1 93 41 view .LVU4
+  45 0004 0C20     		movs	r0, #12
+  46              	.LVL1:
+  92:tinycbor/src/open_memstream.c ****     struct Buffer *b = (struct Buffer *)malloc(sizeof(struct Buffer));
+  47              		.loc 1 92 1 view .LVU5
+  48 0006 0C46     		mov	r4, r1
+  49              		.loc 1 93 41 view .LVU6
+  50 0008 FFF7FEFF 		bl	malloc
+  51              	.LVL2:
+  94:tinycbor/src/open_memstream.c ****     if (b == NULL)
+  52              		.loc 1 94 5 is_stmt 1 view .LVU7
+  53              		.loc 1 94 8 is_stmt 0 view .LVU8
+  54 000c 10B1     		cbz	r0, .L1
+  95:tinycbor/src/open_memstream.c ****         return NULL;
+  96:tinycbor/src/open_memstream.c ****     b->alloc = 0;
+  55              		.loc 1 96 5 is_stmt 1 view .LVU9
+  97:tinycbor/src/open_memstream.c ****     b->len = lenptr;
+  56              		.loc 1 97 5 view .LVU10
+  98:tinycbor/src/open_memstream.c ****     b->ptr = bufptr;
+  57              		.loc 1 98 5 view .LVU11
+  99:tinycbor/src/open_memstream.c ****     *bufptr = NULL;
+  58              		.loc 1 99 5 view .LVU12
+  59              		.loc 1 99 13 is_stmt 0 view .LVU13
+  60 000e 0023     		movs	r3, #0
+  61 0010 2B60     		str	r3, [r5]
+ 100:tinycbor/src/open_memstream.c ****     *lenptr = 0;
+  62              		.loc 1 100 5 is_stmt 1 view .LVU14
+  63              		.loc 1 100 13 is_stmt 0 view .LVU15
+  64 0012 2360     		str	r3, [r4]
+  65              	.LVL3:
+  66              	.L1:
+ 101:tinycbor/src/open_memstream.c **** 
+ 102:tinycbor/src/open_memstream.c **** #ifdef __APPLE__
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 4
+
+
+ 103:tinycbor/src/open_memstream.c ****     return funopen(b, NULL, write_to_buffer, NULL, close_buffer);
+ 104:tinycbor/src/open_memstream.c **** #elif __linux__
+ 105:tinycbor/src/open_memstream.c ****     static const cookie_io_functions_t vtable = {
+ 106:tinycbor/src/open_memstream.c ****         NULL,
+ 107:tinycbor/src/open_memstream.c ****         write_to_buffer,
+ 108:tinycbor/src/open_memstream.c ****         NULL,
+ 109:tinycbor/src/open_memstream.c ****         close_buffer
+ 110:tinycbor/src/open_memstream.c ****     };
+ 111:tinycbor/src/open_memstream.c ****     return fopencookie(b, "w", vtable);
+ 112:tinycbor/src/open_memstream.c **** #endif
+ 113:tinycbor/src/open_memstream.c **** }
+  67              		.loc 1 113 1 view .LVU16
+  68 0014 38BD     		pop	{r3, r4, r5, pc}
+  69              		.loc 1 113 1 view .LVU17
+  70              		.cfi_endproc
+  71              	.LFE55:
+  72              		.size	open_memstream, .-open_memstream
+  73 0016 00BF     		.text
+  74              	.Letext0:
+  75              		.file 2 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\lib\\gcc\\arm-none-eabi\\10.3.1\\
+  76              		.file 3 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\sys\\_typ
+  77              		.file 4 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\sys\\reen
+  78              		.file 5 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\sys\\lock
+  79              		.file 6 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\stdio.h"
+  80              		.file 7 "tinycbor/src/cbor.h"
+  81              		.file 8 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\stdlib.h"
+  82              		.section	.debug_info,"",%progbits
+  83              	.Ldebug_info0:
+  84 0000 CA0A0000 		.4byte	0xaca
+  85 0004 0200     		.2byte	0x2
+  86 0006 00000000 		.4byte	.Ldebug_abbrev0
+  87 000a 04       		.byte	0x4
+  88 000b 01       		.uleb128 0x1
+  89 000c 39040000 		.4byte	.LASF125
+  90 0010 0C       		.byte	0xc
+  91 0011 3E010000 		.4byte	.LASF126
+  92 0015 1A020000 		.4byte	.LASF127
+  93 0019 00000000 		.4byte	.Ldebug_ranges0+0
+  94 001d 00000000 		.4byte	0
+  95 0021 00000000 		.4byte	0
+  96 0025 00000000 		.4byte	.Ldebug_line0
+  97 0029 02       		.uleb128 0x2
+  98 002a 01       		.byte	0x1
+  99 002b 06       		.byte	0x6
+ 100 002c 07050000 		.4byte	.LASF0
+ 101 0030 02       		.uleb128 0x2
+ 102 0031 01       		.byte	0x1
+ 103 0032 08       		.byte	0x8
+ 104 0033 E9030000 		.4byte	.LASF1
+ 105 0037 02       		.uleb128 0x2
+ 106 0038 02       		.byte	0x2
+ 107 0039 05       		.byte	0x5
+ 108 003a 19030000 		.4byte	.LASF2
+ 109 003e 02       		.uleb128 0x2
+ 110 003f 02       		.byte	0x2
+ 111 0040 07       		.byte	0x7
+ 112 0041 1A050000 		.4byte	.LASF3
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 5
+
+
+ 113 0045 02       		.uleb128 0x2
+ 114 0046 04       		.byte	0x4
+ 115 0047 05       		.byte	0x5
+ 116 0048 2A030000 		.4byte	.LASF4
+ 117 004c 02       		.uleb128 0x2
+ 118 004d 04       		.byte	0x4
+ 119 004e 07       		.byte	0x7
+ 120 004f 9F030000 		.4byte	.LASF5
+ 121 0053 02       		.uleb128 0x2
+ 122 0054 08       		.byte	0x8
+ 123 0055 05       		.byte	0x5
+ 124 0056 68020000 		.4byte	.LASF6
+ 125 005a 02       		.uleb128 0x2
+ 126 005b 08       		.byte	0x8
+ 127 005c 07       		.byte	0x7
+ 128 005d EC000000 		.4byte	.LASF7
+ 129 0061 03       		.uleb128 0x3
+ 130 0062 04       		.byte	0x4
+ 131 0063 05       		.byte	0x5
+ 132 0064 696E7400 		.ascii	"int\000"
+ 133 0068 02       		.uleb128 0x2
+ 134 0069 04       		.byte	0x4
+ 135 006a 07       		.byte	0x7
+ 136 006b 34000000 		.4byte	.LASF8
+ 137 006f 04       		.uleb128 0x4
+ 138 0070 5C010000 		.4byte	.LASF10
+ 139 0074 02       		.byte	0x2
+ 140 0075 D1       		.byte	0xd1
+ 141 0076 17       		.byte	0x17
+ 142 0077 68000000 		.4byte	0x68
+ 143 007b 05       		.uleb128 0x5
+ 144 007c 6F000000 		.4byte	0x6f
+ 145 0080 02       		.uleb128 0x2
+ 146 0081 08       		.byte	0x8
+ 147 0082 04       		.byte	0x4
+ 148 0083 F0020000 		.4byte	.LASF9
+ 149 0087 06       		.uleb128 0x6
+ 150 0088 B8030000 		.4byte	.LASF11
+ 151 008c 02       		.byte	0x2
+ 152 008d 5E01     		.2byte	0x15e
+ 153 008f 17       		.byte	0x17
+ 154 0090 68000000 		.4byte	0x68
+ 155 0094 04       		.uleb128 0x4
+ 156 0095 3C050000 		.4byte	.LASF12
+ 157 0099 03       		.byte	0x3
+ 158 009a 2E       		.byte	0x2e
+ 159 009b 0E       		.byte	0xe
+ 160 009c 45000000 		.4byte	0x45
+ 161 00a0 04       		.uleb128 0x4
+ 162 00a1 82000000 		.4byte	.LASF13
+ 163 00a5 03       		.byte	0x3
+ 164 00a6 74       		.byte	0x74
+ 165 00a7 0E       		.byte	0xe
+ 166 00a8 45000000 		.4byte	0x45
+ 167 00ac 07       		.uleb128 0x7
+ 168 00ad 04       		.byte	0x4
+ 169 00ae 03       		.byte	0x3
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 6
+
+
+ 170 00af A5       		.byte	0xa5
+ 171 00b0 03       		.byte	0x3
+ 172 00b1 CE000000 		.4byte	0xce
+ 173 00b5 08       		.uleb128 0x8
+ 174 00b6 FC010000 		.4byte	.LASF14
+ 175 00ba 03       		.byte	0x3
+ 176 00bb A7       		.byte	0xa7
+ 177 00bc 0C       		.byte	0xc
+ 178 00bd 87000000 		.4byte	0x87
+ 179 00c1 08       		.uleb128 0x8
+ 180 00c2 44030000 		.4byte	.LASF15
+ 181 00c6 03       		.byte	0x3
+ 182 00c7 A8       		.byte	0xa8
+ 183 00c8 13       		.byte	0x13
+ 184 00c9 CE000000 		.4byte	0xce
+ 185 00cd 00       		.byte	0
+ 186 00ce 09       		.uleb128 0x9
+ 187 00cf 30000000 		.4byte	0x30
+ 188 00d3 DE000000 		.4byte	0xde
+ 189 00d7 0A       		.uleb128 0xa
+ 190 00d8 68000000 		.4byte	0x68
+ 191 00dc 03       		.byte	0x3
+ 192 00dd 00       		.byte	0
+ 193 00de 0B       		.uleb128 0xb
+ 194 00df 08       		.byte	0x8
+ 195 00e0 03       		.byte	0x3
+ 196 00e1 A2       		.byte	0xa2
+ 197 00e2 09       		.byte	0x9
+ 198 00e3 06010000 		.4byte	0x106
+ 199 00e7 0C       		.uleb128 0xc
+ 200 00e8 BB000000 		.4byte	.LASF16
+ 201 00ec 03       		.byte	0x3
+ 202 00ed A4       		.byte	0xa4
+ 203 00ee 07       		.byte	0x7
+ 204 00ef 61000000 		.4byte	0x61
+ 205 00f3 02       		.byte	0x2
+ 206 00f4 23       		.byte	0x23
+ 207 00f5 00       		.uleb128 0
+ 208 00f6 0C       		.uleb128 0xc
+ 209 00f7 97010000 		.4byte	.LASF17
+ 210 00fb 03       		.byte	0x3
+ 211 00fc A9       		.byte	0xa9
+ 212 00fd 05       		.byte	0x5
+ 213 00fe AC000000 		.4byte	0xac
+ 214 0102 02       		.byte	0x2
+ 215 0103 23       		.byte	0x23
+ 216 0104 04       		.uleb128 0x4
+ 217 0105 00       		.byte	0
+ 218 0106 04       		.uleb128 0x4
+ 219 0107 B3020000 		.4byte	.LASF18
+ 220 010b 03       		.byte	0x3
+ 221 010c AA       		.byte	0xaa
+ 222 010d 03       		.byte	0x3
+ 223 010e DE000000 		.4byte	0xde
+ 224 0112 0D       		.uleb128 0xd
+ 225 0113 04       		.byte	0x4
+ 226 0114 0E       		.uleb128 0xe
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 7
+
+
+ 227 0115 04       		.byte	0x4
+ 228 0116 1A010000 		.4byte	0x11a
+ 229 011a 02       		.uleb128 0x2
+ 230 011b 01       		.byte	0x1
+ 231 011c 08       		.byte	0x8
+ 232 011d C2010000 		.4byte	.LASF19
+ 233 0121 05       		.uleb128 0x5
+ 234 0122 1A010000 		.4byte	0x11a
+ 235 0126 04       		.uleb128 0x4
+ 236 0127 8C020000 		.4byte	.LASF20
+ 237 012b 04       		.byte	0x4
+ 238 012c 16       		.byte	0x16
+ 239 012d 19       		.byte	0x19
+ 240 012e 4C000000 		.4byte	0x4c
+ 241 0132 04       		.uleb128 0x4
+ 242 0133 FC020000 		.4byte	.LASF21
+ 243 0137 05       		.byte	0x5
+ 244 0138 22       		.byte	0x22
+ 245 0139 19       		.byte	0x19
+ 246 013a 3E010000 		.4byte	0x13e
+ 247 013e 0E       		.uleb128 0xe
+ 248 013f 04       		.byte	0x4
+ 249 0140 44010000 		.4byte	0x144
+ 250 0144 0F       		.uleb128 0xf
+ 251 0145 DA030000 		.4byte	.LASF118
+ 252 0149 01       		.byte	0x1
+ 253 014a 04       		.uleb128 0x4
+ 254 014b F3010000 		.4byte	.LASF22
+ 255 014f 04       		.byte	0x4
+ 256 0150 23       		.byte	0x23
+ 257 0151 1B       		.byte	0x1b
+ 258 0152 32010000 		.4byte	0x132
+ 259 0156 10       		.uleb128 0x10
+ 260 0157 97000000 		.4byte	.LASF27
+ 261 015b 18       		.byte	0x18
+ 262 015c 04       		.byte	0x4
+ 263 015d 34       		.byte	0x34
+ 264 015e 08       		.byte	0x8
+ 265 015f BC010000 		.4byte	0x1bc
+ 266 0163 0C       		.uleb128 0xc
+ 267 0164 80010000 		.4byte	.LASF23
+ 268 0168 04       		.byte	0x4
+ 269 0169 36       		.byte	0x36
+ 270 016a 13       		.byte	0x13
+ 271 016b BC010000 		.4byte	0x1bc
+ 272 016f 02       		.byte	0x2
+ 273 0170 23       		.byte	0x23
+ 274 0171 00       		.uleb128 0
+ 275 0172 11       		.uleb128 0x11
+ 276 0173 5F6B00   		.ascii	"_k\000"
+ 277 0176 04       		.byte	0x4
+ 278 0177 37       		.byte	0x37
+ 279 0178 07       		.byte	0x7
+ 280 0179 61000000 		.4byte	0x61
+ 281 017d 02       		.byte	0x2
+ 282 017e 23       		.byte	0x23
+ 283 017f 04       		.uleb128 0x4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 8
+
+
+ 284 0180 0C       		.uleb128 0xc
+ 285 0181 79030000 		.4byte	.LASF24
+ 286 0185 04       		.byte	0x4
+ 287 0186 37       		.byte	0x37
+ 288 0187 0B       		.byte	0xb
+ 289 0188 61000000 		.4byte	0x61
+ 290 018c 02       		.byte	0x2
+ 291 018d 23       		.byte	0x23
+ 292 018e 08       		.uleb128 0x8
+ 293 018f 0C       		.uleb128 0xc
+ 294 0190 38030000 		.4byte	.LASF25
+ 295 0194 04       		.byte	0x4
+ 296 0195 37       		.byte	0x37
+ 297 0196 14       		.byte	0x14
+ 298 0197 61000000 		.4byte	0x61
+ 299 019b 02       		.byte	0x2
+ 300 019c 23       		.byte	0x23
+ 301 019d 0C       		.uleb128 0xc
+ 302 019e 0C       		.uleb128 0xc
+ 303 019f 18010000 		.4byte	.LASF26
+ 304 01a3 04       		.byte	0x4
+ 305 01a4 37       		.byte	0x37
+ 306 01a5 1B       		.byte	0x1b
+ 307 01a6 61000000 		.4byte	0x61
+ 308 01aa 02       		.byte	0x2
+ 309 01ab 23       		.byte	0x23
+ 310 01ac 10       		.uleb128 0x10
+ 311 01ad 11       		.uleb128 0x11
+ 312 01ae 5F7800   		.ascii	"_x\000"
+ 313 01b1 04       		.byte	0x4
+ 314 01b2 38       		.byte	0x38
+ 315 01b3 0B       		.byte	0xb
+ 316 01b4 C2010000 		.4byte	0x1c2
+ 317 01b8 02       		.byte	0x2
+ 318 01b9 23       		.byte	0x23
+ 319 01ba 14       		.uleb128 0x14
+ 320 01bb 00       		.byte	0
+ 321 01bc 0E       		.uleb128 0xe
+ 322 01bd 04       		.byte	0x4
+ 323 01be 56010000 		.4byte	0x156
+ 324 01c2 09       		.uleb128 0x9
+ 325 01c3 26010000 		.4byte	0x126
+ 326 01c7 D2010000 		.4byte	0x1d2
+ 327 01cb 0A       		.uleb128 0xa
+ 328 01cc 68000000 		.4byte	0x68
+ 329 01d0 00       		.byte	0
+ 330 01d1 00       		.byte	0
+ 331 01d2 10       		.uleb128 0x10
+ 332 01d3 94030000 		.4byte	.LASF28
+ 333 01d7 24       		.byte	0x24
+ 334 01d8 04       		.byte	0x4
+ 335 01d9 3C       		.byte	0x3c
+ 336 01da 08       		.byte	0x8
+ 337 01db 67020000 		.4byte	0x267
+ 338 01df 0C       		.uleb128 0xc
+ 339 01e0 63010000 		.4byte	.LASF29
+ 340 01e4 04       		.byte	0x4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 9
+
+
+ 341 01e5 3E       		.byte	0x3e
+ 342 01e6 09       		.byte	0x9
+ 343 01e7 61000000 		.4byte	0x61
+ 344 01eb 02       		.byte	0x2
+ 345 01ec 23       		.byte	0x23
+ 346 01ed 00       		.uleb128 0
+ 347 01ee 0C       		.uleb128 0xc
+ 348 01ef C3000000 		.4byte	.LASF30
+ 349 01f3 04       		.byte	0x4
+ 350 01f4 3F       		.byte	0x3f
+ 351 01f5 09       		.byte	0x9
+ 352 01f6 61000000 		.4byte	0x61
+ 353 01fa 02       		.byte	0x2
+ 354 01fb 23       		.byte	0x23
+ 355 01fc 04       		.uleb128 0x4
+ 356 01fd 0C       		.uleb128 0xc
+ 357 01fe B1000000 		.4byte	.LASF31
+ 358 0202 04       		.byte	0x4
+ 359 0203 40       		.byte	0x40
+ 360 0204 09       		.byte	0x9
+ 361 0205 61000000 		.4byte	0x61
+ 362 0209 02       		.byte	0x2
+ 363 020a 23       		.byte	0x23
+ 364 020b 08       		.uleb128 0x8
+ 365 020c 0C       		.uleb128 0xc
+ 366 020d C7010000 		.4byte	.LASF32
+ 367 0211 04       		.byte	0x4
+ 368 0212 41       		.byte	0x41
+ 369 0213 09       		.byte	0x9
+ 370 0214 61000000 		.4byte	0x61
+ 371 0218 02       		.byte	0x2
+ 372 0219 23       		.byte	0x23
+ 373 021a 0C       		.uleb128 0xc
+ 374 021b 0C       		.uleb128 0xc
+ 375 021c E7020000 		.4byte	.LASF33
+ 376 0220 04       		.byte	0x4
+ 377 0221 42       		.byte	0x42
+ 378 0222 09       		.byte	0x9
+ 379 0223 61000000 		.4byte	0x61
+ 380 0227 02       		.byte	0x2
+ 381 0228 23       		.byte	0x23
+ 382 0229 10       		.uleb128 0x10
+ 383 022a 0C       		.uleb128 0xc
+ 384 022b 4B030000 		.4byte	.LASF34
+ 385 022f 04       		.byte	0x4
+ 386 0230 43       		.byte	0x43
+ 387 0231 09       		.byte	0x9
+ 388 0232 61000000 		.4byte	0x61
+ 389 0236 02       		.byte	0x2
+ 390 0237 23       		.byte	0x23
+ 391 0238 14       		.uleb128 0x14
+ 392 0239 0C       		.uleb128 0xc
+ 393 023a 9F000000 		.4byte	.LASF35
+ 394 023e 04       		.byte	0x4
+ 395 023f 44       		.byte	0x44
+ 396 0240 09       		.byte	0x9
+ 397 0241 61000000 		.4byte	0x61
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 10
+
+
+ 398 0245 02       		.byte	0x2
+ 399 0246 23       		.byte	0x23
+ 400 0247 18       		.uleb128 0x18
+ 401 0248 0C       		.uleb128 0xc
+ 402 0249 6C010000 		.4byte	.LASF36
+ 403 024d 04       		.byte	0x4
+ 404 024e 45       		.byte	0x45
+ 405 024f 09       		.byte	0x9
+ 406 0250 61000000 		.4byte	0x61
+ 407 0254 02       		.byte	0x2
+ 408 0255 23       		.byte	0x23
+ 409 0256 1C       		.uleb128 0x1c
+ 410 0257 0C       		.uleb128 0xc
+ 411 0258 BE020000 		.4byte	.LASF37
+ 412 025c 04       		.byte	0x4
+ 413 025d 46       		.byte	0x46
+ 414 025e 09       		.byte	0x9
+ 415 025f 61000000 		.4byte	0x61
+ 416 0263 02       		.byte	0x2
+ 417 0264 23       		.byte	0x23
+ 418 0265 20       		.uleb128 0x20
+ 419 0266 00       		.byte	0
+ 420 0267 12       		.uleb128 0x12
+ 421 0268 07000000 		.4byte	.LASF38
+ 422 026c 0801     		.2byte	0x108
+ 423 026e 04       		.byte	0x4
+ 424 026f 4F       		.byte	0x4f
+ 425 0270 08       		.byte	0x8
+ 426 0271 B5020000 		.4byte	0x2b5
+ 427 0275 0C       		.uleb128 0xc
+ 428 0276 FF040000 		.4byte	.LASF39
+ 429 027a 04       		.byte	0x4
+ 430 027b 50       		.byte	0x50
+ 431 027c 0A       		.byte	0xa
+ 432 027d B5020000 		.4byte	0x2b5
+ 433 0281 02       		.byte	0x2
+ 434 0282 23       		.byte	0x23
+ 435 0283 00       		.uleb128 0
+ 436 0284 0C       		.uleb128 0xc
+ 437 0285 CE030000 		.4byte	.LASF40
+ 438 0289 04       		.byte	0x4
+ 439 028a 51       		.byte	0x51
+ 440 028b 09       		.byte	0x9
+ 441 028c B5020000 		.4byte	0x2b5
+ 442 0290 03       		.byte	0x3
+ 443 0291 23       		.byte	0x23
+ 444 0292 8001     		.uleb128 0x80
+ 445 0294 0C       		.uleb128 0xc
+ 446 0295 2D050000 		.4byte	.LASF41
+ 447 0299 04       		.byte	0x4
+ 448 029a 53       		.byte	0x53
+ 449 029b 0A       		.byte	0xa
+ 450 029c 26010000 		.4byte	0x126
+ 451 02a0 03       		.byte	0x3
+ 452 02a1 23       		.byte	0x23
+ 453 02a2 8002     		.uleb128 0x100
+ 454 02a4 0C       		.uleb128 0xc
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 11
+
+
+ 455 02a5 77050000 		.4byte	.LASF42
+ 456 02a9 04       		.byte	0x4
+ 457 02aa 56       		.byte	0x56
+ 458 02ab 0A       		.byte	0xa
+ 459 02ac 26010000 		.4byte	0x126
+ 460 02b0 03       		.byte	0x3
+ 461 02b1 23       		.byte	0x23
+ 462 02b2 8402     		.uleb128 0x104
+ 463 02b4 00       		.byte	0
+ 464 02b5 09       		.uleb128 0x9
+ 465 02b6 12010000 		.4byte	0x112
+ 466 02ba C5020000 		.4byte	0x2c5
+ 467 02be 0A       		.uleb128 0xa
+ 468 02bf 68000000 		.4byte	0x68
+ 469 02c3 1F       		.byte	0x1f
+ 470 02c4 00       		.byte	0
+ 471 02c5 12       		.uleb128 0x12
+ 472 02c6 0B030000 		.4byte	.LASF43
+ 473 02ca 9001     		.2byte	0x190
+ 474 02cc 04       		.byte	0x4
+ 475 02cd 62       		.byte	0x62
+ 476 02ce 08       		.byte	0x8
+ 477 02cf 11030000 		.4byte	0x311
+ 478 02d3 0C       		.uleb128 0xc
+ 479 02d4 80010000 		.4byte	.LASF23
+ 480 02d8 04       		.byte	0x4
+ 481 02d9 63       		.byte	0x63
+ 482 02da 12       		.byte	0x12
+ 483 02db 11030000 		.4byte	0x311
+ 484 02df 02       		.byte	0x2
+ 485 02e0 23       		.byte	0x23
+ 486 02e1 00       		.uleb128 0
+ 487 02e2 0C       		.uleb128 0xc
+ 488 02e3 7B010000 		.4byte	.LASF44
+ 489 02e7 04       		.byte	0x4
+ 490 02e8 64       		.byte	0x64
+ 491 02e9 06       		.byte	0x6
+ 492 02ea 61000000 		.4byte	0x61
+ 493 02ee 02       		.byte	0x2
+ 494 02ef 23       		.byte	0x23
+ 495 02f0 04       		.uleb128 0x4
+ 496 02f1 0C       		.uleb128 0xc
+ 497 02f2 8A000000 		.4byte	.LASF45
+ 498 02f6 04       		.byte	0x4
+ 499 02f7 66       		.byte	0x66
+ 500 02f8 09       		.byte	0x9
+ 501 02f9 17030000 		.4byte	0x317
+ 502 02fd 02       		.byte	0x2
+ 503 02fe 23       		.byte	0x23
+ 504 02ff 08       		.uleb128 0x8
+ 505 0300 0C       		.uleb128 0xc
+ 506 0301 07000000 		.4byte	.LASF38
+ 507 0305 04       		.byte	0x4
+ 508 0306 67       		.byte	0x67
+ 509 0307 1E       		.byte	0x1e
+ 510 0308 67020000 		.4byte	0x267
+ 511 030c 03       		.byte	0x3
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 12
+
+
+ 512 030d 23       		.byte	0x23
+ 513 030e 8801     		.uleb128 0x88
+ 514 0310 00       		.byte	0
+ 515 0311 0E       		.uleb128 0xe
+ 516 0312 04       		.byte	0x4
+ 517 0313 C5020000 		.4byte	0x2c5
+ 518 0317 09       		.uleb128 0x9
+ 519 0318 27030000 		.4byte	0x327
+ 520 031c 27030000 		.4byte	0x327
+ 521 0320 0A       		.uleb128 0xa
+ 522 0321 68000000 		.4byte	0x68
+ 523 0325 1F       		.byte	0x1f
+ 524 0326 00       		.byte	0
+ 525 0327 0E       		.uleb128 0xe
+ 526 0328 04       		.byte	0x4
+ 527 0329 2D030000 		.4byte	0x32d
+ 528 032d 13       		.uleb128 0x13
+ 529 032e 01       		.byte	0x1
+ 530 032f 10       		.uleb128 0x10
+ 531 0330 09040000 		.4byte	.LASF46
+ 532 0334 08       		.byte	0x8
+ 533 0335 04       		.byte	0x4
+ 534 0336 7A       		.byte	0x7a
+ 535 0337 08       		.byte	0x8
+ 536 0338 5B030000 		.4byte	0x35b
+ 537 033c 0C       		.uleb128 0xc
+ 538 033d 76020000 		.4byte	.LASF47
+ 539 0341 04       		.byte	0x4
+ 540 0342 7B       		.byte	0x7b
+ 541 0343 11       		.byte	0x11
+ 542 0344 5B030000 		.4byte	0x35b
+ 543 0348 02       		.byte	0x2
+ 544 0349 23       		.byte	0x23
+ 545 034a 00       		.uleb128 0
+ 546 034b 0C       		.uleb128 0xc
+ 547 034c 36050000 		.4byte	.LASF48
+ 548 0350 04       		.byte	0x4
+ 549 0351 7C       		.byte	0x7c
+ 550 0352 06       		.byte	0x6
+ 551 0353 61000000 		.4byte	0x61
+ 552 0357 02       		.byte	0x2
+ 553 0358 23       		.byte	0x23
+ 554 0359 04       		.uleb128 0x4
+ 555 035a 00       		.byte	0
+ 556 035b 0E       		.uleb128 0xe
+ 557 035c 04       		.byte	0x4
+ 558 035d 30000000 		.4byte	0x30
+ 559 0361 10       		.uleb128 0x10
+ 560 0362 10010000 		.4byte	.LASF49
+ 561 0366 68       		.byte	0x68
+ 562 0367 04       		.byte	0x4
+ 563 0368 BA       		.byte	0xba
+ 564 0369 08       		.byte	0x8
+ 565 036a D4040000 		.4byte	0x4d4
+ 566 036e 11       		.uleb128 0x11
+ 567 036f 5F7000   		.ascii	"_p\000"
+ 568 0372 04       		.byte	0x4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 13
+
+
+ 569 0373 BB       		.byte	0xbb
+ 570 0374 12       		.byte	0x12
+ 571 0375 5B030000 		.4byte	0x35b
+ 572 0379 02       		.byte	0x2
+ 573 037a 23       		.byte	0x23
+ 574 037b 00       		.uleb128 0
+ 575 037c 11       		.uleb128 0x11
+ 576 037d 5F7200   		.ascii	"_r\000"
+ 577 0380 04       		.byte	0x4
+ 578 0381 BC       		.byte	0xbc
+ 579 0382 07       		.byte	0x7
+ 580 0383 61000000 		.4byte	0x61
+ 581 0387 02       		.byte	0x2
+ 582 0388 23       		.byte	0x23
+ 583 0389 04       		.uleb128 0x4
+ 584 038a 11       		.uleb128 0x11
+ 585 038b 5F7700   		.ascii	"_w\000"
+ 586 038e 04       		.byte	0x4
+ 587 038f BD       		.byte	0xbd
+ 588 0390 07       		.byte	0x7
+ 589 0391 61000000 		.4byte	0x61
+ 590 0395 02       		.byte	0x2
+ 591 0396 23       		.byte	0x23
+ 592 0397 08       		.uleb128 0x8
+ 593 0398 0C       		.uleb128 0xc
+ 594 0399 4A000000 		.4byte	.LASF50
+ 595 039d 04       		.byte	0x4
+ 596 039e BE       		.byte	0xbe
+ 597 039f 09       		.byte	0x9
+ 598 03a0 37000000 		.4byte	0x37
+ 599 03a4 02       		.byte	0x2
+ 600 03a5 23       		.byte	0x23
+ 601 03a6 0C       		.uleb128 0xc
+ 602 03a7 0C       		.uleb128 0xc
+ 603 03a8 A3020000 		.4byte	.LASF51
+ 604 03ac 04       		.byte	0x4
+ 605 03ad BF       		.byte	0xbf
+ 606 03ae 09       		.byte	0x9
+ 607 03af 37000000 		.4byte	0x37
+ 608 03b3 02       		.byte	0x2
+ 609 03b4 23       		.byte	0x23
+ 610 03b5 0E       		.uleb128 0xe
+ 611 03b6 11       		.uleb128 0x11
+ 612 03b7 5F626600 		.ascii	"_bf\000"
+ 613 03bb 04       		.byte	0x4
+ 614 03bc C0       		.byte	0xc0
+ 615 03bd 11       		.byte	0x11
+ 616 03be 2F030000 		.4byte	0x32f
+ 617 03c2 02       		.byte	0x2
+ 618 03c3 23       		.byte	0x23
+ 619 03c4 10       		.uleb128 0x10
+ 620 03c5 0C       		.uleb128 0xc
+ 621 03c6 41000000 		.4byte	.LASF52
+ 622 03ca 04       		.byte	0x4
+ 623 03cb C1       		.byte	0xc1
+ 624 03cc 07       		.byte	0x7
+ 625 03cd 61000000 		.4byte	0x61
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 14
+
+
+ 626 03d1 02       		.byte	0x2
+ 627 03d2 23       		.byte	0x23
+ 628 03d3 18       		.uleb128 0x18
+ 629 03d4 0C       		.uleb128 0xc
+ 630 03d5 8F000000 		.4byte	.LASF53
+ 631 03d9 04       		.byte	0x4
+ 632 03da C8       		.byte	0xc8
+ 633 03db 0A       		.byte	0xa
+ 634 03dc 12010000 		.4byte	0x112
+ 635 03e0 02       		.byte	0x2
+ 636 03e1 23       		.byte	0x23
+ 637 03e2 1C       		.uleb128 0x1c
+ 638 03e3 0C       		.uleb128 0xc
+ 639 03e4 66000000 		.4byte	.LASF54
+ 640 03e8 04       		.byte	0x4
+ 641 03e9 CA       		.byte	0xca
+ 642 03ea 1D       		.byte	0x1d
+ 643 03eb 6E060000 		.4byte	0x66e
+ 644 03ef 02       		.byte	0x2
+ 645 03f0 23       		.byte	0x23
+ 646 03f1 20       		.uleb128 0x20
+ 647 03f2 0C       		.uleb128 0xc
+ 648 03f3 04030000 		.4byte	.LASF55
+ 649 03f7 04       		.byte	0x4
+ 650 03f8 CC       		.byte	0xcc
+ 651 03f9 1D       		.byte	0x1d
+ 652 03fa 99060000 		.4byte	0x699
+ 653 03fe 02       		.byte	0x2
+ 654 03ff 23       		.byte	0x23
+ 655 0400 24       		.uleb128 0x24
+ 656 0401 0C       		.uleb128 0xc
+ 657 0402 9B050000 		.4byte	.LASF56
+ 658 0406 04       		.byte	0x4
+ 659 0407 CF       		.byte	0xcf
+ 660 0408 0D       		.byte	0xd
+ 661 0409 BE060000 		.4byte	0x6be
+ 662 040d 02       		.byte	0x2
+ 663 040e 23       		.byte	0x23
+ 664 040f 28       		.uleb128 0x28
+ 665 0410 0C       		.uleb128 0xc
+ 666 0411 08020000 		.4byte	.LASF57
+ 667 0415 04       		.byte	0x4
+ 668 0416 D0       		.byte	0xd0
+ 669 0417 09       		.byte	0x9
+ 670 0418 D9060000 		.4byte	0x6d9
+ 671 041c 02       		.byte	0x2
+ 672 041d 23       		.byte	0x23
+ 673 041e 2C       		.uleb128 0x2c
+ 674 041f 11       		.uleb128 0x11
+ 675 0420 5F756200 		.ascii	"_ub\000"
+ 676 0424 04       		.byte	0x4
+ 677 0425 D3       		.byte	0xd3
+ 678 0426 11       		.byte	0x11
+ 679 0427 2F030000 		.4byte	0x32f
+ 680 042b 02       		.byte	0x2
+ 681 042c 23       		.byte	0x23
+ 682 042d 30       		.uleb128 0x30
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 15
+
+
+ 683 042e 11       		.uleb128 0x11
+ 684 042f 5F757000 		.ascii	"_up\000"
+ 685 0433 04       		.byte	0x4
+ 686 0434 D4       		.byte	0xd4
+ 687 0435 12       		.byte	0x12
+ 688 0436 5B030000 		.4byte	0x35b
+ 689 043a 02       		.byte	0x2
+ 690 043b 23       		.byte	0x23
+ 691 043c 38       		.uleb128 0x38
+ 692 043d 11       		.uleb128 0x11
+ 693 043e 5F757200 		.ascii	"_ur\000"
+ 694 0442 04       		.byte	0x4
+ 695 0443 D5       		.byte	0xd5
+ 696 0444 07       		.byte	0x7
+ 697 0445 61000000 		.4byte	0x61
+ 698 0449 02       		.byte	0x2
+ 699 044a 23       		.byte	0x23
+ 700 044b 3C       		.uleb128 0x3c
+ 701 044c 0C       		.uleb128 0xc
+ 702 044d B2050000 		.4byte	.LASF58
+ 703 0451 04       		.byte	0x4
+ 704 0452 D8       		.byte	0xd8
+ 705 0453 11       		.byte	0x11
+ 706 0454 DF060000 		.4byte	0x6df
+ 707 0458 02       		.byte	0x2
+ 708 0459 23       		.byte	0x23
+ 709 045a 40       		.uleb128 0x40
+ 710 045b 0C       		.uleb128 0xc
+ 711 045c 43050000 		.4byte	.LASF59
+ 712 0460 04       		.byte	0x4
+ 713 0461 D9       		.byte	0xd9
+ 714 0462 11       		.byte	0x11
+ 715 0463 EF060000 		.4byte	0x6ef
+ 716 0467 02       		.byte	0x2
+ 717 0468 23       		.byte	0x23
+ 718 0469 43       		.uleb128 0x43
+ 719 046a 11       		.uleb128 0x11
+ 720 046b 5F6C6200 		.ascii	"_lb\000"
+ 721 046f 04       		.byte	0x4
+ 722 0470 DC       		.byte	0xdc
+ 723 0471 11       		.byte	0x11
+ 724 0472 2F030000 		.4byte	0x32f
+ 725 0476 02       		.byte	0x2
+ 726 0477 23       		.byte	0x23
+ 727 0478 44       		.uleb128 0x44
+ 728 0479 0C       		.uleb128 0xc
+ 729 047a 8B030000 		.4byte	.LASF60
+ 730 047e 04       		.byte	0x4
+ 731 047f DF       		.byte	0xdf
+ 732 0480 07       		.byte	0x7
+ 733 0481 61000000 		.4byte	0x61
+ 734 0485 02       		.byte	0x2
+ 735 0486 23       		.byte	0x23
+ 736 0487 4C       		.uleb128 0x4c
+ 737 0488 0C       		.uleb128 0xc
+ 738 0489 2B010000 		.4byte	.LASF61
+ 739 048d 04       		.byte	0x4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 16
+
+
+ 740 048e E0       		.byte	0xe0
+ 741 048f 0A       		.byte	0xa
+ 742 0490 94000000 		.4byte	0x94
+ 743 0494 02       		.byte	0x2
+ 744 0495 23       		.byte	0x23
+ 745 0496 50       		.uleb128 0x50
+ 746 0497 0C       		.uleb128 0xc
+ 747 0498 3E030000 		.4byte	.LASF62
+ 748 049c 04       		.byte	0x4
+ 749 049d E3       		.byte	0xe3
+ 750 049e 12       		.byte	0x12
+ 751 049f F3040000 		.4byte	0x4f3
+ 752 04a3 02       		.byte	0x2
+ 753 04a4 23       		.byte	0x23
+ 754 04a5 54       		.uleb128 0x54
+ 755 04a6 0C       		.uleb128 0xc
+ 756 04a7 99030000 		.4byte	.LASF63
+ 757 04ab 04       		.byte	0x4
+ 758 04ac E7       		.byte	0xe7
+ 759 04ad 0C       		.byte	0xc
+ 760 04ae 4A010000 		.4byte	0x14a
+ 761 04b2 02       		.byte	0x2
+ 762 04b3 23       		.byte	0x23
+ 763 04b4 58       		.uleb128 0x58
+ 764 04b5 0C       		.uleb128 0xc
+ 765 04b6 5D000000 		.4byte	.LASF64
+ 766 04ba 04       		.byte	0x4
+ 767 04bb E9       		.byte	0xe9
+ 768 04bc 0E       		.byte	0xe
+ 769 04bd 06010000 		.4byte	0x106
+ 770 04c1 02       		.byte	0x2
+ 771 04c2 23       		.byte	0x23
+ 772 04c3 5C       		.uleb128 0x5c
+ 773 04c4 0C       		.uleb128 0xc
+ 774 04c5 6F050000 		.4byte	.LASF65
+ 775 04c9 04       		.byte	0x4
+ 776 04ca EA       		.byte	0xea
+ 777 04cb 09       		.byte	0x9
+ 778 04cc 61000000 		.4byte	0x61
+ 779 04d0 02       		.byte	0x2
+ 780 04d1 23       		.byte	0x23
+ 781 04d2 64       		.uleb128 0x64
+ 782 04d3 00       		.byte	0
+ 783 04d4 14       		.uleb128 0x14
+ 784 04d5 01       		.byte	0x1
+ 785 04d6 61000000 		.4byte	0x61
+ 786 04da F3040000 		.4byte	0x4f3
+ 787 04de 15       		.uleb128 0x15
+ 788 04df F3040000 		.4byte	0x4f3
+ 789 04e3 15       		.uleb128 0x15
+ 790 04e4 12010000 		.4byte	0x112
+ 791 04e8 15       		.uleb128 0x15
+ 792 04e9 14010000 		.4byte	0x114
+ 793 04ed 15       		.uleb128 0x15
+ 794 04ee 61000000 		.4byte	0x61
+ 795 04f2 00       		.byte	0
+ 796 04f3 0E       		.uleb128 0xe
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 17
+
+
+ 797 04f4 04       		.byte	0x4
+ 798 04f5 F9040000 		.4byte	0x4f9
+ 799 04f9 16       		.uleb128 0x16
+ 800 04fa 13050000 		.4byte	.LASF66
+ 801 04fe 2804     		.2byte	0x428
+ 802 0500 04       		.byte	0x4
+ 803 0501 6502     		.2byte	0x265
+ 804 0503 08       		.byte	0x8
+ 805 0504 6E060000 		.4byte	0x66e
+ 806 0508 17       		.uleb128 0x17
+ 807 0509 56000000 		.4byte	.LASF67
+ 808 050d 04       		.byte	0x4
+ 809 050e 6702     		.2byte	0x267
+ 810 0510 07       		.byte	0x7
+ 811 0511 61000000 		.4byte	0x61
+ 812 0515 02       		.byte	0x2
+ 813 0516 23       		.byte	0x23
+ 814 0517 00       		.uleb128 0
+ 815 0518 17       		.uleb128 0x17
+ 816 0519 52020000 		.4byte	.LASF68
+ 817 051d 04       		.byte	0x4
+ 818 051e 6C02     		.2byte	0x26c
+ 819 0520 0B       		.byte	0xb
+ 820 0521 51070000 		.4byte	0x751
+ 821 0525 02       		.byte	0x2
+ 822 0526 23       		.byte	0x23
+ 823 0527 04       		.uleb128 0x4
+ 824 0528 17       		.uleb128 0x17
+ 825 0529 7A000000 		.4byte	.LASF69
+ 826 052d 04       		.byte	0x4
+ 827 052e 6C02     		.2byte	0x26c
+ 828 0530 14       		.byte	0x14
+ 829 0531 51070000 		.4byte	0x751
+ 830 0535 02       		.byte	0x2
+ 831 0536 23       		.byte	0x23
+ 832 0537 08       		.uleb128 0x8
+ 833 0538 17       		.uleb128 0x17
+ 834 0539 A1050000 		.4byte	.LASF70
+ 835 053d 04       		.byte	0x4
+ 836 053e 6C02     		.2byte	0x26c
+ 837 0540 1E       		.byte	0x1e
+ 838 0541 51070000 		.4byte	0x751
+ 839 0545 02       		.byte	0x2
+ 840 0546 23       		.byte	0x23
+ 841 0547 0C       		.uleb128 0xc
+ 842 0548 17       		.uleb128 0x17
+ 843 0549 76010000 		.4byte	.LASF71
+ 844 054d 04       		.byte	0x4
+ 845 054e 6E02     		.2byte	0x26e
+ 846 0550 08       		.byte	0x8
+ 847 0551 61000000 		.4byte	0x61
+ 848 0555 02       		.byte	0x2
+ 849 0556 23       		.byte	0x23
+ 850 0557 10       		.uleb128 0x10
+ 851 0558 17       		.uleb128 0x17
+ 852 0559 33010000 		.4byte	.LASF72
+ 853 055d 04       		.byte	0x4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 18
+
+
+ 854 055e 6F02     		.2byte	0x26f
+ 855 0560 08       		.byte	0x8
+ 856 0561 8A090000 		.4byte	0x98a
+ 857 0565 02       		.byte	0x2
+ 858 0566 23       		.byte	0x23
+ 859 0567 14       		.uleb128 0x14
+ 860 0568 17       		.uleb128 0x17
+ 861 0569 56050000 		.4byte	.LASF73
+ 862 056d 04       		.byte	0x4
+ 863 056e 7202     		.2byte	0x272
+ 864 0570 07       		.byte	0x7
+ 865 0571 61000000 		.4byte	0x61
+ 866 0575 02       		.byte	0x2
+ 867 0576 23       		.byte	0x23
+ 868 0577 30       		.uleb128 0x30
+ 869 0578 17       		.uleb128 0x17
+ 870 0579 F7040000 		.4byte	.LASF74
+ 871 057d 04       		.byte	0x4
+ 872 057e 7302     		.2byte	0x273
+ 873 0580 16       		.byte	0x16
+ 874 0581 A0090000 		.4byte	0x9a0
+ 875 0585 02       		.byte	0x2
+ 876 0586 23       		.byte	0x23
+ 877 0587 34       		.uleb128 0x34
+ 878 0588 17       		.uleb128 0x17
+ 879 0589 0F020000 		.4byte	.LASF75
+ 880 058d 04       		.byte	0x4
+ 881 058e 7502     		.2byte	0x275
+ 882 0590 07       		.byte	0x7
+ 883 0591 61000000 		.4byte	0x61
+ 884 0595 02       		.byte	0x2
+ 885 0596 23       		.byte	0x23
+ 886 0597 38       		.uleb128 0x38
+ 887 0598 17       		.uleb128 0x17
+ 888 0599 A9020000 		.4byte	.LASF76
+ 889 059d 04       		.byte	0x4
+ 890 059e 7702     		.2byte	0x277
+ 891 05a0 0A       		.byte	0xa
+ 892 05a1 B2090000 		.4byte	0x9b2
+ 893 05a5 02       		.byte	0x2
+ 894 05a6 23       		.byte	0x23
+ 895 05a7 3C       		.uleb128 0x3c
+ 896 05a8 17       		.uleb128 0x17
+ 897 05a9 A9000000 		.4byte	.LASF77
+ 898 05ad 04       		.byte	0x4
+ 899 05ae 7A02     		.2byte	0x27a
+ 900 05b0 13       		.byte	0x13
+ 901 05b1 BC010000 		.4byte	0x1bc
+ 902 05b5 02       		.byte	0x2
+ 903 05b6 23       		.byte	0x23
+ 904 05b7 40       		.uleb128 0x40
+ 905 05b8 17       		.uleb128 0x17
+ 906 05b9 E2000000 		.4byte	.LASF78
+ 907 05bd 04       		.byte	0x4
+ 908 05be 7B02     		.2byte	0x27b
+ 909 05c0 07       		.byte	0x7
+ 910 05c1 61000000 		.4byte	0x61
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 19
+
+
+ 911 05c5 02       		.byte	0x2
+ 912 05c6 23       		.byte	0x23
+ 913 05c7 44       		.uleb128 0x44
+ 914 05c8 17       		.uleb128 0x17
+ 915 05c9 9F010000 		.4byte	.LASF79
+ 916 05cd 04       		.byte	0x4
+ 917 05ce 7C02     		.2byte	0x27c
+ 918 05d0 13       		.byte	0x13
+ 919 05d1 BC010000 		.4byte	0x1bc
+ 920 05d5 02       		.byte	0x2
+ 921 05d6 23       		.byte	0x23
+ 922 05d7 48       		.uleb128 0x48
+ 923 05d8 17       		.uleb128 0x17
+ 924 05d9 7C020000 		.4byte	.LASF80
+ 925 05dd 04       		.byte	0x4
+ 926 05de 7D02     		.2byte	0x27d
+ 927 05e0 14       		.byte	0x14
+ 928 05e1 B8090000 		.4byte	0x9b8
+ 929 05e5 02       		.byte	0x2
+ 930 05e6 23       		.byte	0x23
+ 931 05e7 4C       		.uleb128 0x4c
+ 932 05e8 17       		.uleb128 0x17
+ 933 05e9 71030000 		.4byte	.LASF81
+ 934 05ed 04       		.byte	0x4
+ 935 05ee 8002     		.2byte	0x280
+ 936 05f0 07       		.byte	0x7
+ 937 05f1 61000000 		.4byte	0x61
+ 938 05f5 02       		.byte	0x2
+ 939 05f6 23       		.byte	0x23
+ 940 05f7 50       		.uleb128 0x50
+ 941 05f8 17       		.uleb128 0x17
+ 942 05f9 E1030000 		.4byte	.LASF82
+ 943 05fd 04       		.byte	0x4
+ 944 05fe 8102     		.2byte	0x281
+ 945 0600 09       		.byte	0x9
+ 946 0601 14010000 		.4byte	0x114
+ 947 0605 02       		.byte	0x2
+ 948 0606 23       		.byte	0x23
+ 949 0607 54       		.uleb128 0x54
+ 950 0608 17       		.uleb128 0x17
+ 951 0609 6C030000 		.4byte	.LASF83
+ 952 060d 04       		.byte	0x4
+ 953 060e A402     		.2byte	0x2a4
+ 954 0610 07       		.byte	0x7
+ 955 0611 65090000 		.4byte	0x965
+ 956 0615 02       		.byte	0x2
+ 957 0616 23       		.byte	0x23
+ 958 0617 58       		.uleb128 0x58
+ 959 0618 17       		.uleb128 0x17
+ 960 0619 0B030000 		.4byte	.LASF43
+ 961 061d 04       		.byte	0x4
+ 962 061e A802     		.2byte	0x2a8
+ 963 0620 13       		.byte	0x13
+ 964 0621 11030000 		.4byte	0x311
+ 965 0625 03       		.byte	0x3
+ 966 0626 23       		.byte	0x23
+ 967 0627 C802     		.uleb128 0x148
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 20
+
+
+ 968 0629 17       		.uleb128 0x17
+ 969 062a EA010000 		.4byte	.LASF84
+ 970 062e 04       		.byte	0x4
+ 971 062f A902     		.2byte	0x2a9
+ 972 0631 12       		.byte	0x12
+ 973 0632 C5020000 		.4byte	0x2c5
+ 974 0636 03       		.byte	0x3
+ 975 0637 23       		.byte	0x23
+ 976 0638 CC02     		.uleb128 0x14c
+ 977 063a 17       		.uleb128 0x17
+ 978 063b D1010000 		.4byte	.LASF85
+ 979 063f 04       		.byte	0x4
+ 980 0640 AD02     		.2byte	0x2ad
+ 981 0642 0C       		.byte	0xc
+ 982 0643 CA090000 		.4byte	0x9ca
+ 983 0647 03       		.byte	0x3
+ 984 0648 23       		.byte	0x23
+ 985 0649 DC05     		.uleb128 0x2dc
+ 986 064b 17       		.uleb128 0x17
+ 987 064c 16040000 		.4byte	.LASF86
+ 988 0650 04       		.byte	0x4
+ 989 0651 B202     		.2byte	0x2b2
+ 990 0653 10       		.byte	0x10
+ 991 0654 0C070000 		.4byte	0x70c
+ 992 0658 03       		.byte	0x3
+ 993 0659 23       		.byte	0x23
+ 994 065a E005     		.uleb128 0x2e0
+ 995 065c 17       		.uleb128 0x17
+ 996 065d 33030000 		.4byte	.LASF87
+ 997 0661 04       		.byte	0x4
+ 998 0662 B402     		.2byte	0x2b4
+ 999 0664 0A       		.byte	0xa
+ 1000 0665 D6090000 		.4byte	0x9d6
+ 1001 0669 03       		.byte	0x3
+ 1002 066a 23       		.byte	0x23
+ 1003 066b EC05     		.uleb128 0x2ec
+ 1004 066d 00       		.byte	0
+ 1005 066e 0E       		.uleb128 0xe
+ 1006 066f 04       		.byte	0x4
+ 1007 0670 D4040000 		.4byte	0x4d4
+ 1008 0674 14       		.uleb128 0x14
+ 1009 0675 01       		.byte	0x1
+ 1010 0676 61000000 		.4byte	0x61
+ 1011 067a 93060000 		.4byte	0x693
+ 1012 067e 15       		.uleb128 0x15
+ 1013 067f F3040000 		.4byte	0x4f3
+ 1014 0683 15       		.uleb128 0x15
+ 1015 0684 12010000 		.4byte	0x112
+ 1016 0688 15       		.uleb128 0x15
+ 1017 0689 93060000 		.4byte	0x693
+ 1018 068d 15       		.uleb128 0x15
+ 1019 068e 61000000 		.4byte	0x61
+ 1020 0692 00       		.byte	0
+ 1021 0693 0E       		.uleb128 0xe
+ 1022 0694 04       		.byte	0x4
+ 1023 0695 21010000 		.4byte	0x121
+ 1024 0699 0E       		.uleb128 0xe
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 21
+
+
+ 1025 069a 04       		.byte	0x4
+ 1026 069b 74060000 		.4byte	0x674
+ 1027 069f 14       		.uleb128 0x14
+ 1028 06a0 01       		.byte	0x1
+ 1029 06a1 A0000000 		.4byte	0xa0
+ 1030 06a5 BE060000 		.4byte	0x6be
+ 1031 06a9 15       		.uleb128 0x15
+ 1032 06aa F3040000 		.4byte	0x4f3
+ 1033 06ae 15       		.uleb128 0x15
+ 1034 06af 12010000 		.4byte	0x112
+ 1035 06b3 15       		.uleb128 0x15
+ 1036 06b4 A0000000 		.4byte	0xa0
+ 1037 06b8 15       		.uleb128 0x15
+ 1038 06b9 61000000 		.4byte	0x61
+ 1039 06bd 00       		.byte	0
+ 1040 06be 0E       		.uleb128 0xe
+ 1041 06bf 04       		.byte	0x4
+ 1042 06c0 9F060000 		.4byte	0x69f
+ 1043 06c4 14       		.uleb128 0x14
+ 1044 06c5 01       		.byte	0x1
+ 1045 06c6 61000000 		.4byte	0x61
+ 1046 06ca D9060000 		.4byte	0x6d9
+ 1047 06ce 15       		.uleb128 0x15
+ 1048 06cf F3040000 		.4byte	0x4f3
+ 1049 06d3 15       		.uleb128 0x15
+ 1050 06d4 12010000 		.4byte	0x112
+ 1051 06d8 00       		.byte	0
+ 1052 06d9 0E       		.uleb128 0xe
+ 1053 06da 04       		.byte	0x4
+ 1054 06db C4060000 		.4byte	0x6c4
+ 1055 06df 09       		.uleb128 0x9
+ 1056 06e0 30000000 		.4byte	0x30
+ 1057 06e4 EF060000 		.4byte	0x6ef
+ 1058 06e8 0A       		.uleb128 0xa
+ 1059 06e9 68000000 		.4byte	0x68
+ 1060 06ed 02       		.byte	0x2
+ 1061 06ee 00       		.byte	0
+ 1062 06ef 09       		.uleb128 0x9
+ 1063 06f0 30000000 		.4byte	0x30
+ 1064 06f4 FF060000 		.4byte	0x6ff
+ 1065 06f8 0A       		.uleb128 0xa
+ 1066 06f9 68000000 		.4byte	0x68
+ 1067 06fd 00       		.byte	0
+ 1068 06fe 00       		.byte	0
+ 1069 06ff 06       		.uleb128 0x6
+ 1070 0700 1D010000 		.4byte	.LASF88
+ 1071 0704 04       		.byte	0x4
+ 1072 0705 2401     		.2byte	0x124
+ 1073 0707 1A       		.byte	0x1a
+ 1074 0708 61030000 		.4byte	0x361
+ 1075 070c 18       		.uleb128 0x18
+ 1076 070d 10040000 		.4byte	.LASF89
+ 1077 0711 0C       		.byte	0xc
+ 1078 0712 04       		.byte	0x4
+ 1079 0713 2801     		.2byte	0x128
+ 1080 0715 08       		.byte	0x8
+ 1081 0716 4B070000 		.4byte	0x74b
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 22
+
+
+ 1082 071a 17       		.uleb128 0x17
+ 1083 071b 80010000 		.4byte	.LASF23
+ 1084 071f 04       		.byte	0x4
+ 1085 0720 2A01     		.2byte	0x12a
+ 1086 0722 11       		.byte	0x11
+ 1087 0723 4B070000 		.4byte	0x74b
+ 1088 0727 02       		.byte	0x2
+ 1089 0728 23       		.byte	0x23
+ 1090 0729 00       		.uleb128 0
+ 1091 072a 17       		.uleb128 0x17
+ 1092 072b B1030000 		.4byte	.LASF90
+ 1093 072f 04       		.byte	0x4
+ 1094 0730 2B01     		.2byte	0x12b
+ 1095 0732 07       		.byte	0x7
+ 1096 0733 61000000 		.4byte	0x61
+ 1097 0737 02       		.byte	0x2
+ 1098 0738 23       		.byte	0x23
+ 1099 0739 04       		.uleb128 0x4
+ 1100 073a 17       		.uleb128 0x17
+ 1101 073b 02020000 		.4byte	.LASF91
+ 1102 073f 04       		.byte	0x4
+ 1103 0740 2C01     		.2byte	0x12c
+ 1104 0742 0B       		.byte	0xb
+ 1105 0743 51070000 		.4byte	0x751
+ 1106 0747 02       		.byte	0x2
+ 1107 0748 23       		.byte	0x23
+ 1108 0749 08       		.uleb128 0x8
+ 1109 074a 00       		.byte	0
+ 1110 074b 0E       		.uleb128 0xe
+ 1111 074c 04       		.byte	0x4
+ 1112 074d 0C070000 		.4byte	0x70c
+ 1113 0751 0E       		.uleb128 0xe
+ 1114 0752 04       		.byte	0x4
+ 1115 0753 FF060000 		.4byte	0x6ff
+ 1116 0757 18       		.uleb128 0x18
+ 1117 0758 DA000000 		.4byte	.LASF92
+ 1118 075c 0E       		.byte	0xe
+ 1119 075d 04       		.byte	0x4
+ 1120 075e 4401     		.2byte	0x144
+ 1121 0760 08       		.byte	0x8
+ 1122 0761 96070000 		.4byte	0x796
+ 1123 0765 17       		.uleb128 0x17
+ 1124 0766 7F050000 		.4byte	.LASF93
+ 1125 076a 04       		.byte	0x4
+ 1126 076b 4501     		.2byte	0x145
+ 1127 076d 12       		.byte	0x12
+ 1128 076e 96070000 		.4byte	0x796
+ 1129 0772 02       		.byte	0x2
+ 1130 0773 23       		.byte	0x23
+ 1131 0774 00       		.uleb128 0
+ 1132 0775 17       		.uleb128 0x17
+ 1133 0776 86020000 		.4byte	.LASF94
+ 1134 077a 04       		.byte	0x4
+ 1135 077b 4601     		.2byte	0x146
+ 1136 077d 12       		.byte	0x12
+ 1137 077e 96070000 		.4byte	0x796
+ 1138 0782 02       		.byte	0x2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 23
+
+
+ 1139 0783 23       		.byte	0x23
+ 1140 0784 06       		.uleb128 0x6
+ 1141 0785 17       		.uleb128 0x17
+ 1142 0786 04040000 		.4byte	.LASF95
+ 1143 078a 04       		.byte	0x4
+ 1144 078b 4701     		.2byte	0x147
+ 1145 078d 12       		.byte	0x12
+ 1146 078e 3E000000 		.4byte	0x3e
+ 1147 0792 02       		.byte	0x2
+ 1148 0793 23       		.byte	0x23
+ 1149 0794 0C       		.uleb128 0xc
+ 1150 0795 00       		.byte	0
+ 1151 0796 09       		.uleb128 0x9
+ 1152 0797 3E000000 		.4byte	0x3e
+ 1153 079b A6070000 		.4byte	0x7a6
+ 1154 079f 0A       		.uleb128 0xa
+ 1155 07a0 68000000 		.4byte	0x68
+ 1156 07a4 02       		.byte	0x2
+ 1157 07a5 00       		.byte	0
+ 1158 07a6 19       		.uleb128 0x19
+ 1159 07a7 D0       		.byte	0xd0
+ 1160 07a8 04       		.byte	0x4
+ 1161 07a9 8502     		.2byte	0x285
+ 1162 07ab 07       		.byte	0x7
+ 1163 07ac EA080000 		.4byte	0x8ea
+ 1164 07b0 17       		.uleb128 0x17
+ 1165 07b1 49050000 		.4byte	.LASF96
+ 1166 07b5 04       		.byte	0x4
+ 1167 07b6 8702     		.2byte	0x287
+ 1168 07b8 18       		.byte	0x18
+ 1169 07b9 68000000 		.4byte	0x68
+ 1170 07bd 02       		.byte	0x2
+ 1171 07be 23       		.byte	0x23
+ 1172 07bf 00       		.uleb128 0
+ 1173 07c0 17       		.uleb128 0x17
+ 1174 07c1 1E040000 		.4byte	.LASF97
+ 1175 07c5 04       		.byte	0x4
+ 1176 07c6 8802     		.2byte	0x288
+ 1177 07c8 12       		.byte	0x12
+ 1178 07c9 14010000 		.4byte	0x114
+ 1179 07cd 02       		.byte	0x2
+ 1180 07ce 23       		.byte	0x23
+ 1181 07cf 04       		.uleb128 0x4
+ 1182 07d0 17       		.uleb128 0x17
+ 1183 07d1 03010000 		.4byte	.LASF98
+ 1184 07d5 04       		.byte	0x4
+ 1185 07d6 8902     		.2byte	0x289
+ 1186 07d8 10       		.byte	0x10
+ 1187 07d9 EA080000 		.4byte	0x8ea
+ 1188 07dd 02       		.byte	0x2
+ 1189 07de 23       		.byte	0x23
+ 1190 07df 08       		.uleb128 0x8
+ 1191 07e0 17       		.uleb128 0x17
+ 1192 07e1 55030000 		.4byte	.LASF99
+ 1193 07e5 04       		.byte	0x4
+ 1194 07e6 8A02     		.2byte	0x28a
+ 1195 07e8 17       		.byte	0x17
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 24
+
+
+ 1196 07e9 D2010000 		.4byte	0x1d2
+ 1197 07ed 02       		.byte	0x2
+ 1198 07ee 23       		.byte	0x23
+ 1199 07ef 24       		.uleb128 0x24
+ 1200 07f0 17       		.uleb128 0x17
+ 1201 07f1 59020000 		.4byte	.LASF100
+ 1202 07f5 04       		.byte	0x4
+ 1203 07f6 8B02     		.2byte	0x28b
+ 1204 07f8 0F       		.byte	0xf
+ 1205 07f9 61000000 		.4byte	0x61
+ 1206 07fd 02       		.byte	0x2
+ 1207 07fe 23       		.byte	0x23
+ 1208 07ff 48       		.uleb128 0x48
+ 1209 0800 17       		.uleb128 0x17
+ 1210 0801 85050000 		.4byte	.LASF101
+ 1211 0805 04       		.byte	0x4
+ 1212 0806 8C02     		.2byte	0x28c
+ 1213 0808 2C       		.byte	0x2c
+ 1214 0809 5A000000 		.4byte	0x5a
+ 1215 080d 02       		.byte	0x2
+ 1216 080e 23       		.byte	0x23
+ 1217 080f 50       		.uleb128 0x50
+ 1218 0810 17       		.uleb128 0x17
+ 1219 0811 23000000 		.4byte	.LASF102
+ 1220 0815 04       		.byte	0x4
+ 1221 0816 8D02     		.2byte	0x28d
+ 1222 0818 1A       		.byte	0x1a
+ 1223 0819 57070000 		.4byte	0x757
+ 1224 081d 02       		.byte	0x2
+ 1225 081e 23       		.byte	0x23
+ 1226 081f 58       		.uleb128 0x58
+ 1227 0820 17       		.uleb128 0x17
+ 1228 0821 B5010000 		.4byte	.LASF103
+ 1229 0825 04       		.byte	0x4
+ 1230 0826 8E02     		.2byte	0x28e
+ 1231 0828 16       		.byte	0x16
+ 1232 0829 06010000 		.4byte	0x106
+ 1233 082d 02       		.byte	0x2
+ 1234 082e 23       		.byte	0x23
+ 1235 082f 68       		.uleb128 0x68
+ 1236 0830 17       		.uleb128 0x17
+ 1237 0831 2B040000 		.4byte	.LASF104
+ 1238 0835 04       		.byte	0x4
+ 1239 0836 8F02     		.2byte	0x28f
+ 1240 0838 16       		.byte	0x16
+ 1241 0839 06010000 		.4byte	0x106
+ 1242 083d 02       		.byte	0x2
+ 1243 083e 23       		.byte	0x23
+ 1244 083f 70       		.uleb128 0x70
+ 1245 0840 17       		.uleb128 0x17
+ 1246 0841 15000000 		.4byte	.LASF105
+ 1247 0845 04       		.byte	0x4
+ 1248 0846 9002     		.2byte	0x290
+ 1249 0848 16       		.byte	0x16
+ 1250 0849 06010000 		.4byte	0x106
+ 1251 084d 02       		.byte	0x2
+ 1252 084e 23       		.byte	0x23
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 25
+
+
+ 1253 084f 78       		.uleb128 0x78
+ 1254 0850 17       		.uleb128 0x17
+ 1255 0851 81030000 		.4byte	.LASF106
+ 1256 0855 04       		.byte	0x4
+ 1257 0856 9102     		.2byte	0x291
+ 1258 0858 10       		.byte	0x10
+ 1259 0859 FA080000 		.4byte	0x8fa
+ 1260 085d 03       		.byte	0x3
+ 1261 085e 23       		.byte	0x23
+ 1262 085f 8001     		.uleb128 0x80
+ 1263 0861 17       		.uleb128 0x17
+ 1264 0862 28000000 		.4byte	.LASF107
+ 1265 0866 04       		.byte	0x4
+ 1266 0867 9202     		.2byte	0x292
+ 1267 0869 10       		.byte	0x10
+ 1268 086a 0A090000 		.4byte	0x90a
+ 1269 086e 03       		.byte	0x3
+ 1270 086f 23       		.byte	0x23
+ 1271 0870 8801     		.uleb128 0x88
+ 1272 0872 17       		.uleb128 0x17
+ 1273 0873 F7030000 		.4byte	.LASF108
+ 1274 0877 04       		.byte	0x4
+ 1275 0878 9302     		.2byte	0x293
+ 1276 087a 0F       		.byte	0xf
+ 1277 087b 61000000 		.4byte	0x61
+ 1278 087f 03       		.byte	0x3
+ 1279 0880 23       		.byte	0x23
+ 1280 0881 A001     		.uleb128 0xa0
+ 1281 0883 17       		.uleb128 0x17
+ 1282 0884 6C000000 		.4byte	.LASF109
+ 1283 0888 04       		.byte	0x4
+ 1284 0889 9402     		.2byte	0x294
+ 1285 088b 16       		.byte	0x16
+ 1286 088c 06010000 		.4byte	0x106
+ 1287 0890 03       		.byte	0x3
+ 1288 0891 23       		.byte	0x23
+ 1289 0892 A401     		.uleb128 0xa4
+ 1290 0894 17       		.uleb128 0x17
+ 1291 0895 DB010000 		.4byte	.LASF110
+ 1292 0899 04       		.byte	0x4
+ 1293 089a 9502     		.2byte	0x295
+ 1294 089c 16       		.byte	0x16
+ 1295 089d 06010000 		.4byte	0x106
+ 1296 08a1 03       		.byte	0x3
+ 1297 08a2 23       		.byte	0x23
+ 1298 08a3 AC01     		.uleb128 0xac
+ 1299 08a5 17       		.uleb128 0x17
+ 1300 08a6 86010000 		.4byte	.LASF111
+ 1301 08aa 04       		.byte	0x4
+ 1302 08ab 9602     		.2byte	0x296
+ 1303 08ad 16       		.byte	0x16
+ 1304 08ae 06010000 		.4byte	0x106
+ 1305 08b2 03       		.byte	0x3
+ 1306 08b3 23       		.byte	0x23
+ 1307 08b4 B401     		.uleb128 0xb4
+ 1308 08b6 17       		.uleb128 0x17
+ 1309 08b7 94020000 		.4byte	.LASF112
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 26
+
+
+ 1310 08bb 04       		.byte	0x4
+ 1311 08bc 9702     		.2byte	0x297
+ 1312 08be 16       		.byte	0x16
+ 1313 08bf 06010000 		.4byte	0x106
+ 1314 08c3 03       		.byte	0x3
+ 1315 08c4 23       		.byte	0x23
+ 1316 08c5 BC01     		.uleb128 0xbc
+ 1317 08c7 17       		.uleb128 0x17
+ 1318 08c8 A4010000 		.4byte	.LASF113
+ 1319 08cc 04       		.byte	0x4
+ 1320 08cd 9802     		.2byte	0x298
+ 1321 08cf 16       		.byte	0x16
+ 1322 08d0 06010000 		.4byte	0x106
+ 1323 08d4 03       		.byte	0x3
+ 1324 08d5 23       		.byte	0x23
+ 1325 08d6 C401     		.uleb128 0xc4
+ 1326 08d8 17       		.uleb128 0x17
+ 1327 08d9 C9020000 		.4byte	.LASF114
+ 1328 08dd 04       		.byte	0x4
+ 1329 08de 9902     		.2byte	0x299
+ 1330 08e0 08       		.byte	0x8
+ 1331 08e1 61000000 		.4byte	0x61
+ 1332 08e5 03       		.byte	0x3
+ 1333 08e6 23       		.byte	0x23
+ 1334 08e7 CC01     		.uleb128 0xcc
+ 1335 08e9 00       		.byte	0
+ 1336 08ea 09       		.uleb128 0x9
+ 1337 08eb 1A010000 		.4byte	0x11a
+ 1338 08ef FA080000 		.4byte	0x8fa
+ 1339 08f3 0A       		.uleb128 0xa
+ 1340 08f4 68000000 		.4byte	0x68
+ 1341 08f8 19       		.byte	0x19
+ 1342 08f9 00       		.byte	0
+ 1343 08fa 09       		.uleb128 0x9
+ 1344 08fb 1A010000 		.4byte	0x11a
+ 1345 08ff 0A090000 		.4byte	0x90a
+ 1346 0903 0A       		.uleb128 0xa
+ 1347 0904 68000000 		.4byte	0x68
+ 1348 0908 07       		.byte	0x7
+ 1349 0909 00       		.byte	0
+ 1350 090a 09       		.uleb128 0x9
+ 1351 090b 1A010000 		.4byte	0x11a
+ 1352 090f 1A090000 		.4byte	0x91a
+ 1353 0913 0A       		.uleb128 0xa
+ 1354 0914 68000000 		.4byte	0x68
+ 1355 0918 17       		.byte	0x17
+ 1356 0919 00       		.byte	0
+ 1357 091a 19       		.uleb128 0x19
+ 1358 091b F0       		.byte	0xf0
+ 1359 091c 04       		.byte	0x4
+ 1360 091d 9E02     		.2byte	0x29e
+ 1361 091f 07       		.byte	0x7
+ 1362 0920 45090000 		.4byte	0x945
+ 1363 0924 17       		.uleb128 0x17
+ 1364 0925 D3000000 		.4byte	.LASF115
+ 1365 0929 04       		.byte	0x4
+ 1366 092a A102     		.2byte	0x2a1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 27
+
+
+ 1367 092c 1B       		.byte	0x1b
+ 1368 092d 45090000 		.4byte	0x945
+ 1369 0931 02       		.byte	0x2
+ 1370 0932 23       		.byte	0x23
+ 1371 0933 00       		.uleb128 0
+ 1372 0934 17       		.uleb128 0x17
+ 1373 0935 A9050000 		.4byte	.LASF116
+ 1374 0939 04       		.byte	0x4
+ 1375 093a A202     		.2byte	0x2a2
+ 1376 093c 18       		.byte	0x18
+ 1377 093d 55090000 		.4byte	0x955
+ 1378 0941 02       		.byte	0x2
+ 1379 0942 23       		.byte	0x23
+ 1380 0943 78       		.uleb128 0x78
+ 1381 0944 00       		.byte	0
+ 1382 0945 09       		.uleb128 0x9
+ 1383 0946 5B030000 		.4byte	0x35b
+ 1384 094a 55090000 		.4byte	0x955
+ 1385 094e 0A       		.uleb128 0xa
+ 1386 094f 68000000 		.4byte	0x68
+ 1387 0953 1D       		.byte	0x1d
+ 1388 0954 00       		.byte	0
+ 1389 0955 09       		.uleb128 0x9
+ 1390 0956 68000000 		.4byte	0x68
+ 1391 095a 65090000 		.4byte	0x965
+ 1392 095e 0A       		.uleb128 0xa
+ 1393 095f 68000000 		.4byte	0x68
+ 1394 0963 1D       		.byte	0x1d
+ 1395 0964 00       		.byte	0
+ 1396 0965 1A       		.uleb128 0x1a
+ 1397 0966 F0       		.byte	0xf0
+ 1398 0967 04       		.byte	0x4
+ 1399 0968 8302     		.2byte	0x283
+ 1400 096a 03       		.byte	0x3
+ 1401 096b 8A090000 		.4byte	0x98a
+ 1402 096f 1B       		.uleb128 0x1b
+ 1403 0970 13050000 		.4byte	.LASF66
+ 1404 0974 04       		.byte	0x4
+ 1405 0975 9A02     		.2byte	0x29a
+ 1406 0977 0B       		.byte	0xb
+ 1407 0978 A6070000 		.4byte	0x7a6
+ 1408 097c 1B       		.uleb128 0x1b
+ 1409 097d 64030000 		.4byte	.LASF117
+ 1410 0981 04       		.byte	0x4
+ 1411 0982 A302     		.2byte	0x2a3
+ 1412 0984 0B       		.byte	0xb
+ 1413 0985 1A090000 		.4byte	0x91a
+ 1414 0989 00       		.byte	0
+ 1415 098a 09       		.uleb128 0x9
+ 1416 098b 1A010000 		.4byte	0x11a
+ 1417 098f 9A090000 		.4byte	0x99a
+ 1418 0993 0A       		.uleb128 0xa
+ 1419 0994 68000000 		.4byte	0x68
+ 1420 0998 18       		.byte	0x18
+ 1421 0999 00       		.byte	0
+ 1422 099a 0F       		.uleb128 0xf
+ 1423 099b 90050000 		.4byte	.LASF119
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 28
+
+
+ 1424 099f 01       		.byte	0x1
+ 1425 09a0 0E       		.uleb128 0xe
+ 1426 09a1 04       		.byte	0x4
+ 1427 09a2 9A090000 		.4byte	0x99a
+ 1428 09a6 1C       		.uleb128 0x1c
+ 1429 09a7 01       		.byte	0x1
+ 1430 09a8 B2090000 		.4byte	0x9b2
+ 1431 09ac 15       		.uleb128 0x15
+ 1432 09ad F3040000 		.4byte	0x4f3
+ 1433 09b1 00       		.byte	0
+ 1434 09b2 0E       		.uleb128 0xe
+ 1435 09b3 04       		.byte	0x4
+ 1436 09b4 A6090000 		.4byte	0x9a6
+ 1437 09b8 0E       		.uleb128 0xe
+ 1438 09b9 04       		.byte	0x4
+ 1439 09ba BC010000 		.4byte	0x1bc
+ 1440 09be 1C       		.uleb128 0x1c
+ 1441 09bf 01       		.byte	0x1
+ 1442 09c0 CA090000 		.4byte	0x9ca
+ 1443 09c4 15       		.uleb128 0x15
+ 1444 09c5 61000000 		.4byte	0x61
+ 1445 09c9 00       		.byte	0
+ 1446 09ca 0E       		.uleb128 0xe
+ 1447 09cb 04       		.byte	0x4
+ 1448 09cc D0090000 		.4byte	0x9d0
+ 1449 09d0 0E       		.uleb128 0xe
+ 1450 09d1 04       		.byte	0x4
+ 1451 09d2 BE090000 		.4byte	0x9be
+ 1452 09d6 09       		.uleb128 0x9
+ 1453 09d7 FF060000 		.4byte	0x6ff
+ 1454 09db E6090000 		.4byte	0x9e6
+ 1455 09df 0A       		.uleb128 0xa
+ 1456 09e0 68000000 		.4byte	0x68
+ 1457 09e4 02       		.byte	0x2
+ 1458 09e5 00       		.byte	0
+ 1459 09e6 04       		.uleb128 0x4
+ 1460 09e7 51000000 		.4byte	.LASF120
+ 1461 09eb 06       		.byte	0x6
+ 1462 09ec 42       		.byte	0x42
+ 1463 09ed 10       		.byte	0x10
+ 1464 09ee FF060000 		.4byte	0x6ff
+ 1465 09f2 1D       		.uleb128 0x1d
+ 1466 09f3 D2020000 		.4byte	.LASF128
+ 1467 09f7 07       		.byte	0x7
+ 1468 09f8 D9       		.byte	0xd9
+ 1469 09f9 15       		.byte	0x15
+ 1470 09fa 7B000000 		.4byte	0x7b
+ 1471 09fe FFFFFFFF 		.4byte	0xffffffff
+ 1472 0a02 10       		.uleb128 0x10
+ 1473 0a03 23030000 		.4byte	.LASF121
+ 1474 0a07 0C       		.byte	0xc
+ 1475 0a08 01       		.byte	0x1
+ 1476 0a09 32       		.byte	0x32
+ 1477 0a0a 08       		.byte	0x8
+ 1478 0a0b 3D0A0000 		.4byte	0xa3d
+ 1479 0a0f 11       		.uleb128 0x11
+ 1480 0a10 70747200 		.ascii	"ptr\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 29
+
+
+ 1481 0a14 01       		.byte	0x1
+ 1482 0a15 34       		.byte	0x34
+ 1483 0a16 0C       		.byte	0xc
+ 1484 0a17 3D0A0000 		.4byte	0xa3d
+ 1485 0a1b 02       		.byte	0x2
+ 1486 0a1c 23       		.byte	0x23
+ 1487 0a1d 00       		.uleb128 0
+ 1488 0a1e 11       		.uleb128 0x11
+ 1489 0a1f 6C656E00 		.ascii	"len\000"
+ 1490 0a23 01       		.byte	0x1
+ 1491 0a24 35       		.byte	0x35
+ 1492 0a25 0D       		.byte	0xd
+ 1493 0a26 430A0000 		.4byte	0xa43
+ 1494 0a2a 02       		.byte	0x2
+ 1495 0a2b 23       		.byte	0x23
+ 1496 0a2c 04       		.uleb128 0x4
+ 1497 0a2d 0C       		.uleb128 0xc
+ 1498 0a2e 13030000 		.4byte	.LASF122
+ 1499 0a32 01       		.byte	0x1
+ 1500 0a33 36       		.byte	0x36
+ 1501 0a34 0C       		.byte	0xc
+ 1502 0a35 6F000000 		.4byte	0x6f
+ 1503 0a39 02       		.byte	0x2
+ 1504 0a3a 23       		.byte	0x23
+ 1505 0a3b 08       		.uleb128 0x8
+ 1506 0a3c 00       		.byte	0
+ 1507 0a3d 0E       		.uleb128 0xe
+ 1508 0a3e 04       		.byte	0x4
+ 1509 0a3f 14010000 		.4byte	0x114
+ 1510 0a43 0E       		.uleb128 0xe
+ 1511 0a44 04       		.byte	0x4
+ 1512 0a45 6F000000 		.4byte	0x6f
+ 1513 0a49 1E       		.uleb128 0x1e
+ 1514 0a4a 01       		.byte	0x1
+ 1515 0a4b BF030000 		.4byte	.LASF129
+ 1516 0a4f 06       		.byte	0x6
+ 1517 0a50 7C01     		.2byte	0x17c
+ 1518 0a52 08       		.byte	0x8
+ 1519 0a53 01       		.byte	0x1
+ 1520 0a54 B30A0000 		.4byte	0xab3
+ 1521 0a58 00000000 		.4byte	.LFB55
+ 1522 0a5c 16000000 		.4byte	.LFE55
+ 1523 0a60 00000000 		.4byte	.LLST0
+ 1524 0a64 01       		.byte	0x1
+ 1525 0a65 B30A0000 		.4byte	0xab3
+ 1526 0a69 1F       		.uleb128 0x1f
+ 1527 0a6a 00000000 		.4byte	.LASF123
+ 1528 0a6e 01       		.byte	0x1
+ 1529 0a6f 5B       		.byte	0x5b
+ 1530 0a70 1D       		.byte	0x1d
+ 1531 0a71 3D0A0000 		.4byte	0xa3d
+ 1532 0a75 24000000 		.4byte	.LLST1
+ 1533 0a79 20000000 		.4byte	.LVUS1
+ 1534 0a7d 1F       		.uleb128 0x1f
+ 1535 0a7e 24010000 		.4byte	.LASF124
+ 1536 0a82 01       		.byte	0x1
+ 1537 0a83 5B       		.byte	0x5b
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 30
+
+
+ 1538 0a84 2D       		.byte	0x2d
+ 1539 0a85 430A0000 		.4byte	0xa43
+ 1540 0a89 46000000 		.4byte	.LLST2
+ 1541 0a8d 42000000 		.4byte	.LVUS2
+ 1542 0a91 20       		.uleb128 0x20
+ 1543 0a92 6200     		.ascii	"b\000"
+ 1544 0a94 01       		.byte	0x1
+ 1545 0a95 5D       		.byte	0x5d
+ 1546 0a96 14       		.byte	0x14
+ 1547 0a97 B90A0000 		.4byte	0xab9
+ 1548 0a9b 66000000 		.4byte	.LLST3
+ 1549 0a9f 64000000 		.4byte	.LVUS3
+ 1550 0aa3 21       		.uleb128 0x21
+ 1551 0aa4 0C000000 		.4byte	.LVL2
+ 1552 0aa8 BF0A0000 		.4byte	0xabf
+ 1553 0aac 22       		.uleb128 0x22
+ 1554 0aad 01       		.byte	0x1
+ 1555 0aae 50       		.byte	0x50
+ 1556 0aaf 01       		.byte	0x1
+ 1557 0ab0 3C       		.byte	0x3c
+ 1558 0ab1 00       		.byte	0
+ 1559 0ab2 00       		.byte	0
+ 1560 0ab3 0E       		.uleb128 0xe
+ 1561 0ab4 04       		.byte	0x4
+ 1562 0ab5 E6090000 		.4byte	0x9e6
+ 1563 0ab9 0E       		.uleb128 0xe
+ 1564 0aba 04       		.byte	0x4
+ 1565 0abb 020A0000 		.4byte	0xa02
+ 1566 0abf 23       		.uleb128 0x23
+ 1567 0ac0 01       		.byte	0x1
+ 1568 0ac1 01       		.byte	0x1
+ 1569 0ac2 CC000000 		.4byte	.LASF130
+ 1570 0ac6 CC000000 		.4byte	.LASF130
+ 1571 0aca 08       		.byte	0x8
+ 1572 0acb 6C       		.byte	0x6c
+ 1573 0acc 07       		.byte	0x7
+ 1574 0acd 00       		.byte	0
+ 1575              		.section	.debug_abbrev,"",%progbits
+ 1576              	.Ldebug_abbrev0:
+ 1577 0000 01       		.uleb128 0x1
+ 1578 0001 11       		.uleb128 0x11
+ 1579 0002 01       		.byte	0x1
+ 1580 0003 25       		.uleb128 0x25
+ 1581 0004 0E       		.uleb128 0xe
+ 1582 0005 13       		.uleb128 0x13
+ 1583 0006 0B       		.uleb128 0xb
+ 1584 0007 03       		.uleb128 0x3
+ 1585 0008 0E       		.uleb128 0xe
+ 1586 0009 1B       		.uleb128 0x1b
+ 1587 000a 0E       		.uleb128 0xe
+ 1588 000b 55       		.uleb128 0x55
+ 1589 000c 06       		.uleb128 0x6
+ 1590 000d 11       		.uleb128 0x11
+ 1591 000e 01       		.uleb128 0x1
+ 1592 000f 52       		.uleb128 0x52
+ 1593 0010 01       		.uleb128 0x1
+ 1594 0011 10       		.uleb128 0x10
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 31
+
+
+ 1595 0012 06       		.uleb128 0x6
+ 1596 0013 00       		.byte	0
+ 1597 0014 00       		.byte	0
+ 1598 0015 02       		.uleb128 0x2
+ 1599 0016 24       		.uleb128 0x24
+ 1600 0017 00       		.byte	0
+ 1601 0018 0B       		.uleb128 0xb
+ 1602 0019 0B       		.uleb128 0xb
+ 1603 001a 3E       		.uleb128 0x3e
+ 1604 001b 0B       		.uleb128 0xb
+ 1605 001c 03       		.uleb128 0x3
+ 1606 001d 0E       		.uleb128 0xe
+ 1607 001e 00       		.byte	0
+ 1608 001f 00       		.byte	0
+ 1609 0020 03       		.uleb128 0x3
+ 1610 0021 24       		.uleb128 0x24
+ 1611 0022 00       		.byte	0
+ 1612 0023 0B       		.uleb128 0xb
+ 1613 0024 0B       		.uleb128 0xb
+ 1614 0025 3E       		.uleb128 0x3e
+ 1615 0026 0B       		.uleb128 0xb
+ 1616 0027 03       		.uleb128 0x3
+ 1617 0028 08       		.uleb128 0x8
+ 1618 0029 00       		.byte	0
+ 1619 002a 00       		.byte	0
+ 1620 002b 04       		.uleb128 0x4
+ 1621 002c 16       		.uleb128 0x16
+ 1622 002d 00       		.byte	0
+ 1623 002e 03       		.uleb128 0x3
+ 1624 002f 0E       		.uleb128 0xe
+ 1625 0030 3A       		.uleb128 0x3a
+ 1626 0031 0B       		.uleb128 0xb
+ 1627 0032 3B       		.uleb128 0x3b
+ 1628 0033 0B       		.uleb128 0xb
+ 1629 0034 39       		.uleb128 0x39
+ 1630 0035 0B       		.uleb128 0xb
+ 1631 0036 49       		.uleb128 0x49
+ 1632 0037 13       		.uleb128 0x13
+ 1633 0038 00       		.byte	0
+ 1634 0039 00       		.byte	0
+ 1635 003a 05       		.uleb128 0x5
+ 1636 003b 26       		.uleb128 0x26
+ 1637 003c 00       		.byte	0
+ 1638 003d 49       		.uleb128 0x49
+ 1639 003e 13       		.uleb128 0x13
+ 1640 003f 00       		.byte	0
+ 1641 0040 00       		.byte	0
+ 1642 0041 06       		.uleb128 0x6
+ 1643 0042 16       		.uleb128 0x16
+ 1644 0043 00       		.byte	0
+ 1645 0044 03       		.uleb128 0x3
+ 1646 0045 0E       		.uleb128 0xe
+ 1647 0046 3A       		.uleb128 0x3a
+ 1648 0047 0B       		.uleb128 0xb
+ 1649 0048 3B       		.uleb128 0x3b
+ 1650 0049 05       		.uleb128 0x5
+ 1651 004a 39       		.uleb128 0x39
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 32
+
+
+ 1652 004b 0B       		.uleb128 0xb
+ 1653 004c 49       		.uleb128 0x49
+ 1654 004d 13       		.uleb128 0x13
+ 1655 004e 00       		.byte	0
+ 1656 004f 00       		.byte	0
+ 1657 0050 07       		.uleb128 0x7
+ 1658 0051 17       		.uleb128 0x17
+ 1659 0052 01       		.byte	0x1
+ 1660 0053 0B       		.uleb128 0xb
+ 1661 0054 0B       		.uleb128 0xb
+ 1662 0055 3A       		.uleb128 0x3a
+ 1663 0056 0B       		.uleb128 0xb
+ 1664 0057 3B       		.uleb128 0x3b
+ 1665 0058 0B       		.uleb128 0xb
+ 1666 0059 39       		.uleb128 0x39
+ 1667 005a 0B       		.uleb128 0xb
+ 1668 005b 01       		.uleb128 0x1
+ 1669 005c 13       		.uleb128 0x13
+ 1670 005d 00       		.byte	0
+ 1671 005e 00       		.byte	0
+ 1672 005f 08       		.uleb128 0x8
+ 1673 0060 0D       		.uleb128 0xd
+ 1674 0061 00       		.byte	0
+ 1675 0062 03       		.uleb128 0x3
+ 1676 0063 0E       		.uleb128 0xe
+ 1677 0064 3A       		.uleb128 0x3a
+ 1678 0065 0B       		.uleb128 0xb
+ 1679 0066 3B       		.uleb128 0x3b
+ 1680 0067 0B       		.uleb128 0xb
+ 1681 0068 39       		.uleb128 0x39
+ 1682 0069 0B       		.uleb128 0xb
+ 1683 006a 49       		.uleb128 0x49
+ 1684 006b 13       		.uleb128 0x13
+ 1685 006c 00       		.byte	0
+ 1686 006d 00       		.byte	0
+ 1687 006e 09       		.uleb128 0x9
+ 1688 006f 01       		.uleb128 0x1
+ 1689 0070 01       		.byte	0x1
+ 1690 0071 49       		.uleb128 0x49
+ 1691 0072 13       		.uleb128 0x13
+ 1692 0073 01       		.uleb128 0x1
+ 1693 0074 13       		.uleb128 0x13
+ 1694 0075 00       		.byte	0
+ 1695 0076 00       		.byte	0
+ 1696 0077 0A       		.uleb128 0xa
+ 1697 0078 21       		.uleb128 0x21
+ 1698 0079 00       		.byte	0
+ 1699 007a 49       		.uleb128 0x49
+ 1700 007b 13       		.uleb128 0x13
+ 1701 007c 2F       		.uleb128 0x2f
+ 1702 007d 0B       		.uleb128 0xb
+ 1703 007e 00       		.byte	0
+ 1704 007f 00       		.byte	0
+ 1705 0080 0B       		.uleb128 0xb
+ 1706 0081 13       		.uleb128 0x13
+ 1707 0082 01       		.byte	0x1
+ 1708 0083 0B       		.uleb128 0xb
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 33
+
+
+ 1709 0084 0B       		.uleb128 0xb
+ 1710 0085 3A       		.uleb128 0x3a
+ 1711 0086 0B       		.uleb128 0xb
+ 1712 0087 3B       		.uleb128 0x3b
+ 1713 0088 0B       		.uleb128 0xb
+ 1714 0089 39       		.uleb128 0x39
+ 1715 008a 0B       		.uleb128 0xb
+ 1716 008b 01       		.uleb128 0x1
+ 1717 008c 13       		.uleb128 0x13
+ 1718 008d 00       		.byte	0
+ 1719 008e 00       		.byte	0
+ 1720 008f 0C       		.uleb128 0xc
+ 1721 0090 0D       		.uleb128 0xd
+ 1722 0091 00       		.byte	0
+ 1723 0092 03       		.uleb128 0x3
+ 1724 0093 0E       		.uleb128 0xe
+ 1725 0094 3A       		.uleb128 0x3a
+ 1726 0095 0B       		.uleb128 0xb
+ 1727 0096 3B       		.uleb128 0x3b
+ 1728 0097 0B       		.uleb128 0xb
+ 1729 0098 39       		.uleb128 0x39
+ 1730 0099 0B       		.uleb128 0xb
+ 1731 009a 49       		.uleb128 0x49
+ 1732 009b 13       		.uleb128 0x13
+ 1733 009c 38       		.uleb128 0x38
+ 1734 009d 0A       		.uleb128 0xa
+ 1735 009e 00       		.byte	0
+ 1736 009f 00       		.byte	0
+ 1737 00a0 0D       		.uleb128 0xd
+ 1738 00a1 0F       		.uleb128 0xf
+ 1739 00a2 00       		.byte	0
+ 1740 00a3 0B       		.uleb128 0xb
+ 1741 00a4 0B       		.uleb128 0xb
+ 1742 00a5 00       		.byte	0
+ 1743 00a6 00       		.byte	0
+ 1744 00a7 0E       		.uleb128 0xe
+ 1745 00a8 0F       		.uleb128 0xf
+ 1746 00a9 00       		.byte	0
+ 1747 00aa 0B       		.uleb128 0xb
+ 1748 00ab 0B       		.uleb128 0xb
+ 1749 00ac 49       		.uleb128 0x49
+ 1750 00ad 13       		.uleb128 0x13
+ 1751 00ae 00       		.byte	0
+ 1752 00af 00       		.byte	0
+ 1753 00b0 0F       		.uleb128 0xf
+ 1754 00b1 13       		.uleb128 0x13
+ 1755 00b2 00       		.byte	0
+ 1756 00b3 03       		.uleb128 0x3
+ 1757 00b4 0E       		.uleb128 0xe
+ 1758 00b5 3C       		.uleb128 0x3c
+ 1759 00b6 0C       		.uleb128 0xc
+ 1760 00b7 00       		.byte	0
+ 1761 00b8 00       		.byte	0
+ 1762 00b9 10       		.uleb128 0x10
+ 1763 00ba 13       		.uleb128 0x13
+ 1764 00bb 01       		.byte	0x1
+ 1765 00bc 03       		.uleb128 0x3
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 34
+
+
+ 1766 00bd 0E       		.uleb128 0xe
+ 1767 00be 0B       		.uleb128 0xb
+ 1768 00bf 0B       		.uleb128 0xb
+ 1769 00c0 3A       		.uleb128 0x3a
+ 1770 00c1 0B       		.uleb128 0xb
+ 1771 00c2 3B       		.uleb128 0x3b
+ 1772 00c3 0B       		.uleb128 0xb
+ 1773 00c4 39       		.uleb128 0x39
+ 1774 00c5 0B       		.uleb128 0xb
+ 1775 00c6 01       		.uleb128 0x1
+ 1776 00c7 13       		.uleb128 0x13
+ 1777 00c8 00       		.byte	0
+ 1778 00c9 00       		.byte	0
+ 1779 00ca 11       		.uleb128 0x11
+ 1780 00cb 0D       		.uleb128 0xd
+ 1781 00cc 00       		.byte	0
+ 1782 00cd 03       		.uleb128 0x3
+ 1783 00ce 08       		.uleb128 0x8
+ 1784 00cf 3A       		.uleb128 0x3a
+ 1785 00d0 0B       		.uleb128 0xb
+ 1786 00d1 3B       		.uleb128 0x3b
+ 1787 00d2 0B       		.uleb128 0xb
+ 1788 00d3 39       		.uleb128 0x39
+ 1789 00d4 0B       		.uleb128 0xb
+ 1790 00d5 49       		.uleb128 0x49
+ 1791 00d6 13       		.uleb128 0x13
+ 1792 00d7 38       		.uleb128 0x38
+ 1793 00d8 0A       		.uleb128 0xa
+ 1794 00d9 00       		.byte	0
+ 1795 00da 00       		.byte	0
+ 1796 00db 12       		.uleb128 0x12
+ 1797 00dc 13       		.uleb128 0x13
+ 1798 00dd 01       		.byte	0x1
+ 1799 00de 03       		.uleb128 0x3
+ 1800 00df 0E       		.uleb128 0xe
+ 1801 00e0 0B       		.uleb128 0xb
+ 1802 00e1 05       		.uleb128 0x5
+ 1803 00e2 3A       		.uleb128 0x3a
+ 1804 00e3 0B       		.uleb128 0xb
+ 1805 00e4 3B       		.uleb128 0x3b
+ 1806 00e5 0B       		.uleb128 0xb
+ 1807 00e6 39       		.uleb128 0x39
+ 1808 00e7 0B       		.uleb128 0xb
+ 1809 00e8 01       		.uleb128 0x1
+ 1810 00e9 13       		.uleb128 0x13
+ 1811 00ea 00       		.byte	0
+ 1812 00eb 00       		.byte	0
+ 1813 00ec 13       		.uleb128 0x13
+ 1814 00ed 15       		.uleb128 0x15
+ 1815 00ee 00       		.byte	0
+ 1816 00ef 27       		.uleb128 0x27
+ 1817 00f0 0C       		.uleb128 0xc
+ 1818 00f1 00       		.byte	0
+ 1819 00f2 00       		.byte	0
+ 1820 00f3 14       		.uleb128 0x14
+ 1821 00f4 15       		.uleb128 0x15
+ 1822 00f5 01       		.byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 35
+
+
+ 1823 00f6 27       		.uleb128 0x27
+ 1824 00f7 0C       		.uleb128 0xc
+ 1825 00f8 49       		.uleb128 0x49
+ 1826 00f9 13       		.uleb128 0x13
+ 1827 00fa 01       		.uleb128 0x1
+ 1828 00fb 13       		.uleb128 0x13
+ 1829 00fc 00       		.byte	0
+ 1830 00fd 00       		.byte	0
+ 1831 00fe 15       		.uleb128 0x15
+ 1832 00ff 05       		.uleb128 0x5
+ 1833 0100 00       		.byte	0
+ 1834 0101 49       		.uleb128 0x49
+ 1835 0102 13       		.uleb128 0x13
+ 1836 0103 00       		.byte	0
+ 1837 0104 00       		.byte	0
+ 1838 0105 16       		.uleb128 0x16
+ 1839 0106 13       		.uleb128 0x13
+ 1840 0107 01       		.byte	0x1
+ 1841 0108 03       		.uleb128 0x3
+ 1842 0109 0E       		.uleb128 0xe
+ 1843 010a 0B       		.uleb128 0xb
+ 1844 010b 05       		.uleb128 0x5
+ 1845 010c 3A       		.uleb128 0x3a
+ 1846 010d 0B       		.uleb128 0xb
+ 1847 010e 3B       		.uleb128 0x3b
+ 1848 010f 05       		.uleb128 0x5
+ 1849 0110 39       		.uleb128 0x39
+ 1850 0111 0B       		.uleb128 0xb
+ 1851 0112 01       		.uleb128 0x1
+ 1852 0113 13       		.uleb128 0x13
+ 1853 0114 00       		.byte	0
+ 1854 0115 00       		.byte	0
+ 1855 0116 17       		.uleb128 0x17
+ 1856 0117 0D       		.uleb128 0xd
+ 1857 0118 00       		.byte	0
+ 1858 0119 03       		.uleb128 0x3
+ 1859 011a 0E       		.uleb128 0xe
+ 1860 011b 3A       		.uleb128 0x3a
+ 1861 011c 0B       		.uleb128 0xb
+ 1862 011d 3B       		.uleb128 0x3b
+ 1863 011e 05       		.uleb128 0x5
+ 1864 011f 39       		.uleb128 0x39
+ 1865 0120 0B       		.uleb128 0xb
+ 1866 0121 49       		.uleb128 0x49
+ 1867 0122 13       		.uleb128 0x13
+ 1868 0123 38       		.uleb128 0x38
+ 1869 0124 0A       		.uleb128 0xa
+ 1870 0125 00       		.byte	0
+ 1871 0126 00       		.byte	0
+ 1872 0127 18       		.uleb128 0x18
+ 1873 0128 13       		.uleb128 0x13
+ 1874 0129 01       		.byte	0x1
+ 1875 012a 03       		.uleb128 0x3
+ 1876 012b 0E       		.uleb128 0xe
+ 1877 012c 0B       		.uleb128 0xb
+ 1878 012d 0B       		.uleb128 0xb
+ 1879 012e 3A       		.uleb128 0x3a
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 36
+
+
+ 1880 012f 0B       		.uleb128 0xb
+ 1881 0130 3B       		.uleb128 0x3b
+ 1882 0131 05       		.uleb128 0x5
+ 1883 0132 39       		.uleb128 0x39
+ 1884 0133 0B       		.uleb128 0xb
+ 1885 0134 01       		.uleb128 0x1
+ 1886 0135 13       		.uleb128 0x13
+ 1887 0136 00       		.byte	0
+ 1888 0137 00       		.byte	0
+ 1889 0138 19       		.uleb128 0x19
+ 1890 0139 13       		.uleb128 0x13
+ 1891 013a 01       		.byte	0x1
+ 1892 013b 0B       		.uleb128 0xb
+ 1893 013c 0B       		.uleb128 0xb
+ 1894 013d 3A       		.uleb128 0x3a
+ 1895 013e 0B       		.uleb128 0xb
+ 1896 013f 3B       		.uleb128 0x3b
+ 1897 0140 05       		.uleb128 0x5
+ 1898 0141 39       		.uleb128 0x39
+ 1899 0142 0B       		.uleb128 0xb
+ 1900 0143 01       		.uleb128 0x1
+ 1901 0144 13       		.uleb128 0x13
+ 1902 0145 00       		.byte	0
+ 1903 0146 00       		.byte	0
+ 1904 0147 1A       		.uleb128 0x1a
+ 1905 0148 17       		.uleb128 0x17
+ 1906 0149 01       		.byte	0x1
+ 1907 014a 0B       		.uleb128 0xb
+ 1908 014b 0B       		.uleb128 0xb
+ 1909 014c 3A       		.uleb128 0x3a
+ 1910 014d 0B       		.uleb128 0xb
+ 1911 014e 3B       		.uleb128 0x3b
+ 1912 014f 05       		.uleb128 0x5
+ 1913 0150 39       		.uleb128 0x39
+ 1914 0151 0B       		.uleb128 0xb
+ 1915 0152 01       		.uleb128 0x1
+ 1916 0153 13       		.uleb128 0x13
+ 1917 0154 00       		.byte	0
+ 1918 0155 00       		.byte	0
+ 1919 0156 1B       		.uleb128 0x1b
+ 1920 0157 0D       		.uleb128 0xd
+ 1921 0158 00       		.byte	0
+ 1922 0159 03       		.uleb128 0x3
+ 1923 015a 0E       		.uleb128 0xe
+ 1924 015b 3A       		.uleb128 0x3a
+ 1925 015c 0B       		.uleb128 0xb
+ 1926 015d 3B       		.uleb128 0x3b
+ 1927 015e 05       		.uleb128 0x5
+ 1928 015f 39       		.uleb128 0x39
+ 1929 0160 0B       		.uleb128 0xb
+ 1930 0161 49       		.uleb128 0x49
+ 1931 0162 13       		.uleb128 0x13
+ 1932 0163 00       		.byte	0
+ 1933 0164 00       		.byte	0
+ 1934 0165 1C       		.uleb128 0x1c
+ 1935 0166 15       		.uleb128 0x15
+ 1936 0167 01       		.byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 37
+
+
+ 1937 0168 27       		.uleb128 0x27
+ 1938 0169 0C       		.uleb128 0xc
+ 1939 016a 01       		.uleb128 0x1
+ 1940 016b 13       		.uleb128 0x13
+ 1941 016c 00       		.byte	0
+ 1942 016d 00       		.byte	0
+ 1943 016e 1D       		.uleb128 0x1d
+ 1944 016f 34       		.uleb128 0x34
+ 1945 0170 00       		.byte	0
+ 1946 0171 03       		.uleb128 0x3
+ 1947 0172 0E       		.uleb128 0xe
+ 1948 0173 3A       		.uleb128 0x3a
+ 1949 0174 0B       		.uleb128 0xb
+ 1950 0175 3B       		.uleb128 0x3b
+ 1951 0176 0B       		.uleb128 0xb
+ 1952 0177 39       		.uleb128 0x39
+ 1953 0178 0B       		.uleb128 0xb
+ 1954 0179 49       		.uleb128 0x49
+ 1955 017a 13       		.uleb128 0x13
+ 1956 017b 1C       		.uleb128 0x1c
+ 1957 017c 06       		.uleb128 0x6
+ 1958 017d 00       		.byte	0
+ 1959 017e 00       		.byte	0
+ 1960 017f 1E       		.uleb128 0x1e
+ 1961 0180 2E       		.uleb128 0x2e
+ 1962 0181 01       		.byte	0x1
+ 1963 0182 3F       		.uleb128 0x3f
+ 1964 0183 0C       		.uleb128 0xc
+ 1965 0184 03       		.uleb128 0x3
+ 1966 0185 0E       		.uleb128 0xe
+ 1967 0186 3A       		.uleb128 0x3a
+ 1968 0187 0B       		.uleb128 0xb
+ 1969 0188 3B       		.uleb128 0x3b
+ 1970 0189 05       		.uleb128 0x5
+ 1971 018a 39       		.uleb128 0x39
+ 1972 018b 0B       		.uleb128 0xb
+ 1973 018c 27       		.uleb128 0x27
+ 1974 018d 0C       		.uleb128 0xc
+ 1975 018e 49       		.uleb128 0x49
+ 1976 018f 13       		.uleb128 0x13
+ 1977 0190 11       		.uleb128 0x11
+ 1978 0191 01       		.uleb128 0x1
+ 1979 0192 12       		.uleb128 0x12
+ 1980 0193 01       		.uleb128 0x1
+ 1981 0194 40       		.uleb128 0x40
+ 1982 0195 06       		.uleb128 0x6
+ 1983 0196 9742     		.uleb128 0x2117
+ 1984 0198 0C       		.uleb128 0xc
+ 1985 0199 01       		.uleb128 0x1
+ 1986 019a 13       		.uleb128 0x13
+ 1987 019b 00       		.byte	0
+ 1988 019c 00       		.byte	0
+ 1989 019d 1F       		.uleb128 0x1f
+ 1990 019e 05       		.uleb128 0x5
+ 1991 019f 00       		.byte	0
+ 1992 01a0 03       		.uleb128 0x3
+ 1993 01a1 0E       		.uleb128 0xe
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 38
+
+
+ 1994 01a2 3A       		.uleb128 0x3a
+ 1995 01a3 0B       		.uleb128 0xb
+ 1996 01a4 3B       		.uleb128 0x3b
+ 1997 01a5 0B       		.uleb128 0xb
+ 1998 01a6 39       		.uleb128 0x39
+ 1999 01a7 0B       		.uleb128 0xb
+ 2000 01a8 49       		.uleb128 0x49
+ 2001 01a9 13       		.uleb128 0x13
+ 2002 01aa 02       		.uleb128 0x2
+ 2003 01ab 06       		.uleb128 0x6
+ 2004 01ac B742     		.uleb128 0x2137
+ 2005 01ae 06       		.uleb128 0x6
+ 2006 01af 00       		.byte	0
+ 2007 01b0 00       		.byte	0
+ 2008 01b1 20       		.uleb128 0x20
+ 2009 01b2 34       		.uleb128 0x34
+ 2010 01b3 00       		.byte	0
+ 2011 01b4 03       		.uleb128 0x3
+ 2012 01b5 08       		.uleb128 0x8
+ 2013 01b6 3A       		.uleb128 0x3a
+ 2014 01b7 0B       		.uleb128 0xb
+ 2015 01b8 3B       		.uleb128 0x3b
+ 2016 01b9 0B       		.uleb128 0xb
+ 2017 01ba 39       		.uleb128 0x39
+ 2018 01bb 0B       		.uleb128 0xb
+ 2019 01bc 49       		.uleb128 0x49
+ 2020 01bd 13       		.uleb128 0x13
+ 2021 01be 02       		.uleb128 0x2
+ 2022 01bf 06       		.uleb128 0x6
+ 2023 01c0 B742     		.uleb128 0x2137
+ 2024 01c2 06       		.uleb128 0x6
+ 2025 01c3 00       		.byte	0
+ 2026 01c4 00       		.byte	0
+ 2027 01c5 21       		.uleb128 0x21
+ 2028 01c6 898201   		.uleb128 0x4109
+ 2029 01c9 01       		.byte	0x1
+ 2030 01ca 11       		.uleb128 0x11
+ 2031 01cb 01       		.uleb128 0x1
+ 2032 01cc 31       		.uleb128 0x31
+ 2033 01cd 13       		.uleb128 0x13
+ 2034 01ce 00       		.byte	0
+ 2035 01cf 00       		.byte	0
+ 2036 01d0 22       		.uleb128 0x22
+ 2037 01d1 8A8201   		.uleb128 0x410a
+ 2038 01d4 00       		.byte	0
+ 2039 01d5 02       		.uleb128 0x2
+ 2040 01d6 0A       		.uleb128 0xa
+ 2041 01d7 9142     		.uleb128 0x2111
+ 2042 01d9 0A       		.uleb128 0xa
+ 2043 01da 00       		.byte	0
+ 2044 01db 00       		.byte	0
+ 2045 01dc 23       		.uleb128 0x23
+ 2046 01dd 2E       		.uleb128 0x2e
+ 2047 01de 00       		.byte	0
+ 2048 01df 3F       		.uleb128 0x3f
+ 2049 01e0 0C       		.uleb128 0xc
+ 2050 01e1 3C       		.uleb128 0x3c
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 39
+
+
+ 2051 01e2 0C       		.uleb128 0xc
+ 2052 01e3 8740     		.uleb128 0x2007
+ 2053 01e5 0E       		.uleb128 0xe
+ 2054 01e6 03       		.uleb128 0x3
+ 2055 01e7 0E       		.uleb128 0xe
+ 2056 01e8 3A       		.uleb128 0x3a
+ 2057 01e9 0B       		.uleb128 0xb
+ 2058 01ea 3B       		.uleb128 0x3b
+ 2059 01eb 0B       		.uleb128 0xb
+ 2060 01ec 39       		.uleb128 0x39
+ 2061 01ed 0B       		.uleb128 0xb
+ 2062 01ee 00       		.byte	0
+ 2063 01ef 00       		.byte	0
+ 2064 01f0 00       		.byte	0
+ 2065              		.section	.debug_loc,"",%progbits
+ 2066              	.Ldebug_loc0:
+ 2067              	.LLST0:
+ 2068 0000 00000000 		.4byte	.LFB55
+ 2069 0004 02000000 		.4byte	.LCFI0
+ 2070 0008 0200     		.2byte	0x2
+ 2071 000a 7D       		.byte	0x7d
+ 2072 000b 00       		.sleb128 0
+ 2073 000c 02000000 		.4byte	.LCFI0
+ 2074 0010 16000000 		.4byte	.LFE55
+ 2075 0014 0200     		.2byte	0x2
+ 2076 0016 7D       		.byte	0x7d
+ 2077 0017 10       		.sleb128 16
+ 2078 0018 00000000 		.4byte	0
+ 2079 001c 00000000 		.4byte	0
+ 2080              	.LVUS1:
+ 2081 0020 00       		.uleb128 0
+ 2082 0021 00       		.uleb128 .LVU5
+ 2083 0022 00       		.uleb128 .LVU5
+ 2084 0023 00       		.uleb128 0
+ 2085              	.LLST1:
+ 2086 0024 00000000 		.4byte	.LVL0
+ 2087 0028 06000000 		.4byte	.LVL1
+ 2088 002c 0100     		.2byte	0x1
+ 2089 002e 50       		.byte	0x50
+ 2090 002f 06000000 		.4byte	.LVL1
+ 2091 0033 16000000 		.4byte	.LFE55
+ 2092 0037 0100     		.2byte	0x1
+ 2093 0039 55       		.byte	0x55
+ 2094 003a 00000000 		.4byte	0
+ 2095 003e 00000000 		.4byte	0
+ 2096              	.LVUS2:
+ 2097 0042 00       		.uleb128 0
+ 2098 0043 00       		.uleb128 .LVU7
+ 2099 0044 00       		.uleb128 .LVU7
+ 2100 0045 00       		.uleb128 0
+ 2101              	.LLST2:
+ 2102 0046 00000000 		.4byte	.LVL0
+ 2103 004a 0B000000 		.4byte	.LVL2-1
+ 2104 004e 0100     		.2byte	0x1
+ 2105 0050 51       		.byte	0x51
+ 2106 0051 0B000000 		.4byte	.LVL2-1
+ 2107 0055 16000000 		.4byte	.LFE55
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 40
+
+
+ 2108 0059 0100     		.2byte	0x1
+ 2109 005b 54       		.byte	0x54
+ 2110 005c 00000000 		.4byte	0
+ 2111 0060 00000000 		.4byte	0
+ 2112              	.LVUS3:
+ 2113 0064 00       		.uleb128 .LVU7
+ 2114 0065 00       		.uleb128 .LVU16
+ 2115              	.LLST3:
+ 2116 0066 0C000000 		.4byte	.LVL2
+ 2117 006a 14000000 		.4byte	.LVL3
+ 2118 006e 0100     		.2byte	0x1
+ 2119 0070 50       		.byte	0x50
+ 2120 0071 00000000 		.4byte	0
+ 2121 0075 00000000 		.4byte	0
+ 2122              		.section	.debug_aranges,"",%progbits
+ 2123 0000 1C000000 		.4byte	0x1c
+ 2124 0004 0200     		.2byte	0x2
+ 2125 0006 00000000 		.4byte	.Ldebug_info0
+ 2126 000a 04       		.byte	0x4
+ 2127 000b 00       		.byte	0
+ 2128 000c 0000     		.2byte	0
+ 2129 000e 0000     		.2byte	0
+ 2130 0010 00000000 		.4byte	.LFB55
+ 2131 0014 16000000 		.4byte	.LFE55-.LFB55
+ 2132 0018 00000000 		.4byte	0
+ 2133 001c 00000000 		.4byte	0
+ 2134              		.section	.debug_ranges,"",%progbits
+ 2135              	.Ldebug_ranges0:
+ 2136 0000 00000000 		.4byte	.LFB55
+ 2137 0004 16000000 		.4byte	.LFE55
+ 2138 0008 00000000 		.4byte	0
+ 2139 000c 00000000 		.4byte	0
+ 2140              		.section	.debug_line,"",%progbits
+ 2141              	.Ldebug_line0:
+ 2142 0000 BB010000 		.section	.debug_str,"MS",%progbits,1
+ 2142      03007301 
+ 2142      00000201 
+ 2142      FB0E0D00 
+ 2142      01010101 
+ 2143              	.LASF123:
+ 2144 0000 62756670 		.ascii	"bufptr\000"
+ 2144      747200
+ 2145              	.LASF38:
+ 2146 0007 5F6F6E5F 		.ascii	"_on_exit_args\000"
+ 2146      65786974 
+ 2146      5F617267 
+ 2146      7300
+ 2147              	.LASF105:
+ 2148 0015 5F776374 		.ascii	"_wctomb_state\000"
+ 2148      6F6D625F 
+ 2148      73746174 
+ 2148      6500
+ 2149              	.LASF102:
+ 2150 0023 5F723438 		.ascii	"_r48\000"
+ 2150      00
+ 2151              	.LASF107:
+ 2152 0028 5F736967 		.ascii	"_signal_buf\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 41
+
+
+ 2152      6E616C5F 
+ 2152      62756600 
+ 2153              	.LASF8:
+ 2154 0034 756E7369 		.ascii	"unsigned int\000"
+ 2154      676E6564 
+ 2154      20696E74 
+ 2154      00
+ 2155              	.LASF52:
+ 2156 0041 5F6C6266 		.ascii	"_lbfsize\000"
+ 2156      73697A65 
+ 2156      00
+ 2157              	.LASF50:
+ 2158 004a 5F666C61 		.ascii	"_flags\000"
+ 2158      677300
+ 2159              	.LASF120:
+ 2160 0051 46494C45 		.ascii	"FILE\000"
+ 2160      00
+ 2161              	.LASF67:
+ 2162 0056 5F657272 		.ascii	"_errno\000"
+ 2162      6E6F00
+ 2163              	.LASF64:
+ 2164 005d 5F6D6273 		.ascii	"_mbstate\000"
+ 2164      74617465 
+ 2164      00
+ 2165              	.LASF54:
+ 2166 0066 5F726561 		.ascii	"_read\000"
+ 2166      6400
+ 2167              	.LASF109:
+ 2168 006c 5F6D6272 		.ascii	"_mbrlen_state\000"
+ 2168      6C656E5F 
+ 2168      73746174 
+ 2168      6500
+ 2169              	.LASF69:
+ 2170 007a 5F737464 		.ascii	"_stdout\000"
+ 2170      6F757400 
+ 2171              	.LASF13:
+ 2172 0082 5F66706F 		.ascii	"_fpos_t\000"
+ 2172      735F7400 
+ 2173              	.LASF45:
+ 2174 008a 5F666E73 		.ascii	"_fns\000"
+ 2174      00
+ 2175              	.LASF53:
+ 2176 008f 5F636F6F 		.ascii	"_cookie\000"
+ 2176      6B696500 
+ 2177              	.LASF27:
+ 2178 0097 5F426967 		.ascii	"_Bigint\000"
+ 2178      696E7400 
+ 2179              	.LASF35:
+ 2180 009f 5F5F746D 		.ascii	"__tm_wday\000"
+ 2180      5F776461 
+ 2180      7900
+ 2181              	.LASF77:
+ 2182 00a9 5F726573 		.ascii	"_result\000"
+ 2182      756C7400 
+ 2183              	.LASF31:
+ 2184 00b1 5F5F746D 		.ascii	"__tm_hour\000"
+ 2184      5F686F75 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 42
+
+
+ 2184      7200
+ 2185              	.LASF16:
+ 2186 00bb 5F5F636F 		.ascii	"__count\000"
+ 2186      756E7400 
+ 2187              	.LASF30:
+ 2188 00c3 5F5F746D 		.ascii	"__tm_min\000"
+ 2188      5F6D696E 
+ 2188      00
+ 2189              	.LASF130:
+ 2190 00cc 6D616C6C 		.ascii	"malloc\000"
+ 2190      6F6300
+ 2191              	.LASF115:
+ 2192 00d3 5F6E6578 		.ascii	"_nextf\000"
+ 2192      746600
+ 2193              	.LASF92:
+ 2194 00da 5F72616E 		.ascii	"_rand48\000"
+ 2194      64343800 
+ 2195              	.LASF78:
+ 2196 00e2 5F726573 		.ascii	"_result_k\000"
+ 2196      756C745F 
+ 2196      6B00
+ 2197              	.LASF7:
+ 2198 00ec 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 2198      206C6F6E 
+ 2198      6720756E 
+ 2198      7369676E 
+ 2198      65642069 
+ 2199              	.LASF98:
+ 2200 0103 5F617363 		.ascii	"_asctime_buf\000"
+ 2200      74696D65 
+ 2200      5F627566 
+ 2200      00
+ 2201              	.LASF49:
+ 2202 0110 5F5F7346 		.ascii	"__sFILE\000"
+ 2202      494C4500 
+ 2203              	.LASF26:
+ 2204 0118 5F776473 		.ascii	"_wds\000"
+ 2204      00
+ 2205              	.LASF88:
+ 2206 011d 5F5F4649 		.ascii	"__FILE\000"
+ 2206      4C4500
+ 2207              	.LASF124:
+ 2208 0124 6C656E70 		.ascii	"lenptr\000"
+ 2208      747200
+ 2209              	.LASF61:
+ 2210 012b 5F6F6666 		.ascii	"_offset\000"
+ 2210      73657400 
+ 2211              	.LASF72:
+ 2212 0133 5F656D65 		.ascii	"_emergency\000"
+ 2212      7267656E 
+ 2212      637900
+ 2213              	.LASF126:
+ 2214 013e 74696E79 		.ascii	"tinycbor/src/open_memstream.c\000"
+ 2214      63626F72 
+ 2214      2F737263 
+ 2214      2F6F7065 
+ 2214      6E5F6D65 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 43
+
+
+ 2215              	.LASF10:
+ 2216 015c 73697A65 		.ascii	"size_t\000"
+ 2216      5F7400
+ 2217              	.LASF29:
+ 2218 0163 5F5F746D 		.ascii	"__tm_sec\000"
+ 2218      5F736563 
+ 2218      00
+ 2219              	.LASF36:
+ 2220 016c 5F5F746D 		.ascii	"__tm_yday\000"
+ 2220      5F796461 
+ 2220      7900
+ 2221              	.LASF71:
+ 2222 0176 5F696E63 		.ascii	"_inc\000"
+ 2222      00
+ 2223              	.LASF44:
+ 2224 017b 5F696E64 		.ascii	"_ind\000"
+ 2224      00
+ 2225              	.LASF23:
+ 2226 0180 5F6E6578 		.ascii	"_next\000"
+ 2226      7400
+ 2227              	.LASF111:
+ 2228 0186 5F6D6273 		.ascii	"_mbsrtowcs_state\000"
+ 2228      72746F77 
+ 2228      63735F73 
+ 2228      74617465 
+ 2228      00
+ 2229              	.LASF17:
+ 2230 0197 5F5F7661 		.ascii	"__value\000"
+ 2230      6C756500 
+ 2231              	.LASF79:
+ 2232 019f 5F703573 		.ascii	"_p5s\000"
+ 2232      00
+ 2233              	.LASF113:
+ 2234 01a4 5F776373 		.ascii	"_wcsrtombs_state\000"
+ 2234      72746F6D 
+ 2234      62735F73 
+ 2234      74617465 
+ 2234      00
+ 2235              	.LASF103:
+ 2236 01b5 5F6D626C 		.ascii	"_mblen_state\000"
+ 2236      656E5F73 
+ 2236      74617465 
+ 2236      00
+ 2237              	.LASF19:
+ 2238 01c2 63686172 		.ascii	"char\000"
+ 2238      00
+ 2239              	.LASF32:
+ 2240 01c7 5F5F746D 		.ascii	"__tm_mday\000"
+ 2240      5F6D6461 
+ 2240      7900
+ 2241              	.LASF85:
+ 2242 01d1 5F736967 		.ascii	"_sig_func\000"
+ 2242      5F66756E 
+ 2242      6300
+ 2243              	.LASF110:
+ 2244 01db 5F6D6272 		.ascii	"_mbrtowc_state\000"
+ 2244      746F7763 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 44
+
+
+ 2244      5F737461 
+ 2244      746500
+ 2245              	.LASF84:
+ 2246 01ea 5F617465 		.ascii	"_atexit0\000"
+ 2246      78697430 
+ 2246      00
+ 2247              	.LASF22:
+ 2248 01f3 5F666C6F 		.ascii	"_flock_t\000"
+ 2248      636B5F74 
+ 2248      00
+ 2249              	.LASF14:
+ 2250 01fc 5F5F7763 		.ascii	"__wch\000"
+ 2250      6800
+ 2251              	.LASF91:
+ 2252 0202 5F696F62 		.ascii	"_iobs\000"
+ 2252      7300
+ 2253              	.LASF57:
+ 2254 0208 5F636C6F 		.ascii	"_close\000"
+ 2254      736500
+ 2255              	.LASF75:
+ 2256 020f 5F5F7364 		.ascii	"__sdidinit\000"
+ 2256      6964696E 
+ 2256      697400
+ 2257              	.LASF127:
+ 2258 021a 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\NFC-SPI\\Ukey-stm32l432k"
+ 2258      73657273 
+ 2258      5C797077 
+ 2258      616E5C44 
+ 2258      65736B74 
+ 2259 0248 622D6E66 		.ascii	"b-nfc-spi\000"
+ 2259      632D7370 
+ 2259      6900
+ 2260              	.LASF68:
+ 2261 0252 5F737464 		.ascii	"_stdin\000"
+ 2261      696E00
+ 2262              	.LASF100:
+ 2263 0259 5F67616D 		.ascii	"_gamma_signgam\000"
+ 2263      6D615F73 
+ 2263      69676E67 
+ 2263      616D00
+ 2264              	.LASF6:
+ 2265 0268 6C6F6E67 		.ascii	"long long int\000"
+ 2265      206C6F6E 
+ 2265      6720696E 
+ 2265      7400
+ 2266              	.LASF47:
+ 2267 0276 5F626173 		.ascii	"_base\000"
+ 2267      6500
+ 2268              	.LASF80:
+ 2269 027c 5F667265 		.ascii	"_freelist\000"
+ 2269      656C6973 
+ 2269      7400
+ 2270              	.LASF94:
+ 2271 0286 5F6D756C 		.ascii	"_mult\000"
+ 2271      7400
+ 2272              	.LASF20:
+ 2273 028c 5F5F554C 		.ascii	"__ULong\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 45
+
+
+ 2273      6F6E6700 
+ 2274              	.LASF112:
+ 2275 0294 5F776372 		.ascii	"_wcrtomb_state\000"
+ 2275      746F6D62 
+ 2275      5F737461 
+ 2275      746500
+ 2276              	.LASF51:
+ 2277 02a3 5F66696C 		.ascii	"_file\000"
+ 2277      6500
+ 2278              	.LASF76:
+ 2279 02a9 5F5F636C 		.ascii	"__cleanup\000"
+ 2279      65616E75 
+ 2279      7000
+ 2280              	.LASF18:
+ 2281 02b3 5F6D6273 		.ascii	"_mbstate_t\000"
+ 2281      74617465 
+ 2281      5F7400
+ 2282              	.LASF37:
+ 2283 02be 5F5F746D 		.ascii	"__tm_isdst\000"
+ 2283      5F697364 
+ 2283      737400
+ 2284              	.LASF114:
+ 2285 02c9 5F685F65 		.ascii	"_h_errno\000"
+ 2285      72726E6F 
+ 2285      00
+ 2286              	.LASF128:
+ 2287 02d2 43626F72 		.ascii	"CborIndefiniteLength\000"
+ 2287      496E6465 
+ 2287      66696E69 
+ 2287      74654C65 
+ 2287      6E677468 
+ 2288              	.LASF33:
+ 2289 02e7 5F5F746D 		.ascii	"__tm_mon\000"
+ 2289      5F6D6F6E 
+ 2289      00
+ 2290              	.LASF9:
+ 2291 02f0 6C6F6E67 		.ascii	"long double\000"
+ 2291      20646F75 
+ 2291      626C6500 
+ 2292              	.LASF21:
+ 2293 02fc 5F4C4F43 		.ascii	"_LOCK_T\000"
+ 2293      4B5F5400 
+ 2294              	.LASF55:
+ 2295 0304 5F777269 		.ascii	"_write\000"
+ 2295      746500
+ 2296              	.LASF43:
+ 2297 030b 5F617465 		.ascii	"_atexit\000"
+ 2297      78697400 
+ 2298              	.LASF122:
+ 2299 0313 616C6C6F 		.ascii	"alloc\000"
+ 2299      6300
+ 2300              	.LASF2:
+ 2301 0319 73686F72 		.ascii	"short int\000"
+ 2301      7420696E 
+ 2301      7400
+ 2302              	.LASF121:
+ 2303 0323 42756666 		.ascii	"Buffer\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 46
+
+
+ 2303      657200
+ 2304              	.LASF4:
+ 2305 032a 6C6F6E67 		.ascii	"long int\000"
+ 2305      20696E74 
+ 2305      00
+ 2306              	.LASF87:
+ 2307 0333 5F5F7366 		.ascii	"__sf\000"
+ 2307      00
+ 2308              	.LASF25:
+ 2309 0338 5F736967 		.ascii	"_sign\000"
+ 2309      6E00
+ 2310              	.LASF62:
+ 2311 033e 5F646174 		.ascii	"_data\000"
+ 2311      6100
+ 2312              	.LASF15:
+ 2313 0344 5F5F7763 		.ascii	"__wchb\000"
+ 2313      686200
+ 2314              	.LASF34:
+ 2315 034b 5F5F746D 		.ascii	"__tm_year\000"
+ 2315      5F796561 
+ 2315      7200
+ 2316              	.LASF99:
+ 2317 0355 5F6C6F63 		.ascii	"_localtime_buf\000"
+ 2317      616C7469 
+ 2317      6D655F62 
+ 2317      756600
+ 2318              	.LASF117:
+ 2319 0364 5F756E75 		.ascii	"_unused\000"
+ 2319      73656400 
+ 2320              	.LASF83:
+ 2321 036c 5F6E6577 		.ascii	"_new\000"
+ 2321      00
+ 2322              	.LASF81:
+ 2323 0371 5F637674 		.ascii	"_cvtlen\000"
+ 2323      6C656E00 
+ 2324              	.LASF24:
+ 2325 0379 5F6D6178 		.ascii	"_maxwds\000"
+ 2325      77647300 
+ 2326              	.LASF106:
+ 2327 0381 5F6C3634 		.ascii	"_l64a_buf\000"
+ 2327      615F6275 
+ 2327      6600
+ 2328              	.LASF60:
+ 2329 038b 5F626C6B 		.ascii	"_blksize\000"
+ 2329      73697A65 
+ 2329      00
+ 2330              	.LASF28:
+ 2331 0394 5F5F746D 		.ascii	"__tm\000"
+ 2331      00
+ 2332              	.LASF63:
+ 2333 0399 5F6C6F63 		.ascii	"_lock\000"
+ 2333      6B00
+ 2334              	.LASF5:
+ 2335 039f 6C6F6E67 		.ascii	"long unsigned int\000"
+ 2335      20756E73 
+ 2335      69676E65 
+ 2335      6420696E 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 47
+
+
+ 2335      7400
+ 2336              	.LASF90:
+ 2337 03b1 5F6E696F 		.ascii	"_niobs\000"
+ 2337      627300
+ 2338              	.LASF11:
+ 2339 03b8 77696E74 		.ascii	"wint_t\000"
+ 2339      5F7400
+ 2340              	.LASF129:
+ 2341 03bf 6F70656E 		.ascii	"open_memstream\000"
+ 2341      5F6D656D 
+ 2341      73747265 
+ 2341      616D00
+ 2342              	.LASF40:
+ 2343 03ce 5F64736F 		.ascii	"_dso_handle\000"
+ 2343      5F68616E 
+ 2343      646C6500 
+ 2344              	.LASF118:
+ 2345 03da 5F5F6C6F 		.ascii	"__lock\000"
+ 2345      636B00
+ 2346              	.LASF82:
+ 2347 03e1 5F637674 		.ascii	"_cvtbuf\000"
+ 2347      62756600 
+ 2348              	.LASF1:
+ 2349 03e9 756E7369 		.ascii	"unsigned char\000"
+ 2349      676E6564 
+ 2349      20636861 
+ 2349      7200
+ 2350              	.LASF108:
+ 2351 03f7 5F676574 		.ascii	"_getdate_err\000"
+ 2351      64617465 
+ 2351      5F657272 
+ 2351      00
+ 2352              	.LASF95:
+ 2353 0404 5F616464 		.ascii	"_add\000"
+ 2353      00
+ 2354              	.LASF46:
+ 2355 0409 5F5F7362 		.ascii	"__sbuf\000"
+ 2355      756600
+ 2356              	.LASF89:
+ 2357 0410 5F676C75 		.ascii	"_glue\000"
+ 2357      6500
+ 2358              	.LASF86:
+ 2359 0416 5F5F7367 		.ascii	"__sglue\000"
+ 2359      6C756500 
+ 2360              	.LASF97:
+ 2361 041e 5F737472 		.ascii	"_strtok_last\000"
+ 2361      746F6B5F 
+ 2361      6C617374 
+ 2361      00
+ 2362              	.LASF104:
+ 2363 042b 5F6D6274 		.ascii	"_mbtowc_state\000"
+ 2363      6F77635F 
+ 2363      73746174 
+ 2363      6500
+ 2364              	.LASF125:
+ 2365 0439 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
+ 2365      43313720 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 48
+
+
+ 2365      31302E33 
+ 2365      2E312032 
+ 2365      30323130 
+ 2366 046c 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
+ 2366      696E7465 
+ 2366      72776F72 
+ 2366      6B202D6D 
+ 2366      6370753D 
+ 2367 049f 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
+ 2367      202D6D66 
+ 2367      6C6F6174 
+ 2367      2D616269 
+ 2367      3D736F66 
+ 2368 04d2 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
+ 2368      6174612D 
+ 2368      73656374 
+ 2368      696F6E73 
+ 2368      202D6666 
+ 2369              	.LASF74:
+ 2370 04f7 5F6C6F63 		.ascii	"_locale\000"
+ 2370      616C6500 
+ 2371              	.LASF39:
+ 2372 04ff 5F666E61 		.ascii	"_fnargs\000"
+ 2372      72677300 
+ 2373              	.LASF0:
+ 2374 0507 7369676E 		.ascii	"signed char\000"
+ 2374      65642063 
+ 2374      68617200 
+ 2375              	.LASF66:
+ 2376 0513 5F726565 		.ascii	"_reent\000"
+ 2376      6E7400
+ 2377              	.LASF3:
+ 2378 051a 73686F72 		.ascii	"short unsigned int\000"
+ 2378      7420756E 
+ 2378      7369676E 
+ 2378      65642069 
+ 2378      6E7400
+ 2379              	.LASF41:
+ 2380 052d 5F666E74 		.ascii	"_fntypes\000"
+ 2380      79706573 
+ 2380      00
+ 2381              	.LASF48:
+ 2382 0536 5F73697A 		.ascii	"_size\000"
+ 2382      6500
+ 2383              	.LASF12:
+ 2384 053c 5F6F6666 		.ascii	"_off_t\000"
+ 2384      5F7400
+ 2385              	.LASF59:
+ 2386 0543 5F6E6275 		.ascii	"_nbuf\000"
+ 2386      6600
+ 2387              	.LASF96:
+ 2388 0549 5F756E75 		.ascii	"_unused_rand\000"
+ 2388      7365645F 
+ 2388      72616E64 
+ 2388      00
+ 2389              	.LASF73:
+ 2390 0556 5F756E73 		.ascii	"_unspecified_locale_info\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 49
+
+
+ 2390      70656369 
+ 2390      66696564 
+ 2390      5F6C6F63 
+ 2390      616C655F 
+ 2391              	.LASF65:
+ 2392 056f 5F666C61 		.ascii	"_flags2\000"
+ 2392      67733200 
+ 2393              	.LASF42:
+ 2394 0577 5F69735F 		.ascii	"_is_cxa\000"
+ 2394      63786100 
+ 2395              	.LASF93:
+ 2396 057f 5F736565 		.ascii	"_seed\000"
+ 2396      6400
+ 2397              	.LASF101:
+ 2398 0585 5F72616E 		.ascii	"_rand_next\000"
+ 2398      645F6E65 
+ 2398      787400
+ 2399              	.LASF119:
+ 2400 0590 5F5F6C6F 		.ascii	"__locale_t\000"
+ 2400      63616C65 
+ 2400      5F7400
+ 2401              	.LASF56:
+ 2402 059b 5F736565 		.ascii	"_seek\000"
+ 2402      6B00
+ 2403              	.LASF70:
+ 2404 05a1 5F737464 		.ascii	"_stderr\000"
+ 2404      65727200 
+ 2405              	.LASF116:
+ 2406 05a9 5F6E6D61 		.ascii	"_nmalloc\000"
+ 2406      6C6C6F63 
+ 2406      00
+ 2407              	.LASF58:
+ 2408 05b2 5F756275 		.ascii	"_ubuf\000"
+ 2408      6600
+ 2409              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s 			page 50
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 open_memstream.c
+C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s:18     .text.open_memstream:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc4PKAhw.s:25     .text.open_memstream:00000000 open_memstream
+
+UNDEFINED SYMBOLS
+malloc

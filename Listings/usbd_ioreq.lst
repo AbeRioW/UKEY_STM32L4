@@ -1,0 +1,3007 @@
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 2
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"usbd_ioreq.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.USBD_CtlSendData,"ax",%progbits
+  18              		.align	1
+  19              		.p2align 2,,3
+  20              		.global	USBD_CtlSendData
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.type	USBD_CtlSendData, %function
+  25              	USBD_CtlSendData:
+  26              	.LVL0:
+  27              	.LFB126:
+  28              		.file 1 "stm32l432/lib/usbd/usbd_ioreq.c"
+   1:stm32l432/lib/usbd/usbd_ioreq.c **** /**
+   2:stm32l432/lib/usbd/usbd_ioreq.c ****   ******************************************************************************
+   3:stm32l432/lib/usbd/usbd_ioreq.c ****   * @file    usbd_ioreq.c
+   4:stm32l432/lib/usbd/usbd_ioreq.c ****   * @author  MCD Application Team
+   5:stm32l432/lib/usbd/usbd_ioreq.c ****   * @brief   This file provides the IO requests APIs for control endpoints.
+   6:stm32l432/lib/usbd/usbd_ioreq.c ****   ******************************************************************************
+   7:stm32l432/lib/usbd/usbd_ioreq.c ****   * @attention
+   8:stm32l432/lib/usbd/usbd_ioreq.c ****   *
+   9:stm32l432/lib/usbd/usbd_ioreq.c ****   * <h2><center>&copy; Copyright (c) 2017 STMicroelectronics International N.V.
+  10:stm32l432/lib/usbd/usbd_ioreq.c ****   * All rights reserved.</center></h2>
+  11:stm32l432/lib/usbd/usbd_ioreq.c ****   *
+  12:stm32l432/lib/usbd/usbd_ioreq.c ****   * Redistribution and use in source and binary forms, with or without
+  13:stm32l432/lib/usbd/usbd_ioreq.c ****   * modification, are permitted, provided that the following conditions are met:
+  14:stm32l432/lib/usbd/usbd_ioreq.c ****   *
+  15:stm32l432/lib/usbd/usbd_ioreq.c ****   * 1. Redistribution of source code must retain the above copyright notice,
+  16:stm32l432/lib/usbd/usbd_ioreq.c ****   *    this list of conditions and the following disclaimer.
+  17:stm32l432/lib/usbd/usbd_ioreq.c ****   * 2. Redistributions in binary form must reproduce the above copyright notice,
+  18:stm32l432/lib/usbd/usbd_ioreq.c ****   *    this list of conditions and the following disclaimer in the documentation
+  19:stm32l432/lib/usbd/usbd_ioreq.c ****   *    and/or other materials provided with the distribution.
+  20:stm32l432/lib/usbd/usbd_ioreq.c ****   * 3. Neither the name of STMicroelectronics nor the names of other
+  21:stm32l432/lib/usbd/usbd_ioreq.c ****   *    contributors to this software may be used to endorse or promote products
+  22:stm32l432/lib/usbd/usbd_ioreq.c ****   *    derived from this software without specific written permission.
+  23:stm32l432/lib/usbd/usbd_ioreq.c ****   * 4. This software, including modifications and/or derivative works of this
+  24:stm32l432/lib/usbd/usbd_ioreq.c ****   *    software, must execute solely and exclusively on microcontroller or
+  25:stm32l432/lib/usbd/usbd_ioreq.c ****   *    microprocessor devices manufactured by or for STMicroelectronics.
+  26:stm32l432/lib/usbd/usbd_ioreq.c ****   * 5. Redistribution and use of this software other than as permitted under
+  27:stm32l432/lib/usbd/usbd_ioreq.c ****   *    this license is void and will automatically terminate your rights under
+  28:stm32l432/lib/usbd/usbd_ioreq.c ****   *    this license.
+  29:stm32l432/lib/usbd/usbd_ioreq.c ****   *
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 2
+
+
+  30:stm32l432/lib/usbd/usbd_ioreq.c ****   * THIS SOFTWARE IS PROVIDED BY STMICROELECTRONICS AND CONTRIBUTORS "AS IS"
+  31:stm32l432/lib/usbd/usbd_ioreq.c ****   * AND ANY EXPRESS, IMPLIED OR STATUTORY WARRANTIES, INCLUDING, BUT NOT
+  32:stm32l432/lib/usbd/usbd_ioreq.c ****   * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+  33:stm32l432/lib/usbd/usbd_ioreq.c ****   * PARTICULAR PURPOSE AND NON-INFRINGEMENT OF THIRD PARTY INTELLECTUAL PROPERTY
+  34:stm32l432/lib/usbd/usbd_ioreq.c ****   * RIGHTS ARE DISCLAIMED TO THE FULLEST EXTENT PERMITTED BY LAW. IN NO EVENT
+  35:stm32l432/lib/usbd/usbd_ioreq.c ****   * SHALL STMICROELECTRONICS OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+  36:stm32l432/lib/usbd/usbd_ioreq.c ****   * INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  37:stm32l432/lib/usbd/usbd_ioreq.c ****   * LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA,
+  38:stm32l432/lib/usbd/usbd_ioreq.c ****   * OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+  39:stm32l432/lib/usbd/usbd_ioreq.c ****   * LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+  40:stm32l432/lib/usbd/usbd_ioreq.c ****   * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+  41:stm32l432/lib/usbd/usbd_ioreq.c ****   * EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  42:stm32l432/lib/usbd/usbd_ioreq.c ****   *
+  43:stm32l432/lib/usbd/usbd_ioreq.c ****   ******************************************************************************
+  44:stm32l432/lib/usbd/usbd_ioreq.c ****   */
+  45:stm32l432/lib/usbd/usbd_ioreq.c **** 
+  46:stm32l432/lib/usbd/usbd_ioreq.c **** /* Includes ------------------------------------------------------------------*/
+  47:stm32l432/lib/usbd/usbd_ioreq.c **** #include "usbd_ioreq.h"
+  48:stm32l432/lib/usbd/usbd_ioreq.c **** 
+  49:stm32l432/lib/usbd/usbd_ioreq.c **** 
+  50:stm32l432/lib/usbd/usbd_ioreq.c **** /**
+  51:stm32l432/lib/usbd/usbd_ioreq.c **** * @brief  USBD_CtlSendData
+  52:stm32l432/lib/usbd/usbd_ioreq.c **** *         send data on the ctl pipe
+  53:stm32l432/lib/usbd/usbd_ioreq.c **** * @param  pdev: device instance
+  54:stm32l432/lib/usbd/usbd_ioreq.c **** * @param  buff: pointer to data buffer
+  55:stm32l432/lib/usbd/usbd_ioreq.c **** * @param  len: length of data to be sent
+  56:stm32l432/lib/usbd/usbd_ioreq.c **** * @retval status
+  57:stm32l432/lib/usbd/usbd_ioreq.c **** */
+  58:stm32l432/lib/usbd/usbd_ioreq.c **** USBD_StatusTypeDef USBD_CtlSendData (USBD_HandleTypeDef *pdev, uint8_t *pbuf,
+  59:stm32l432/lib/usbd/usbd_ioreq.c ****                                      uint16_t len)
+  60:stm32l432/lib/usbd/usbd_ioreq.c **** {
+  29              		.loc 1 60 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  61:stm32l432/lib/usbd/usbd_ioreq.c ****   /* Set EP0 State */
+  62:stm32l432/lib/usbd/usbd_ioreq.c ****   pdev->ep0_state = USBD_EP0_DATA_IN;
+  33              		.loc 1 62 3 view .LVU1
+  60:stm32l432/lib/usbd/usbd_ioreq.c ****   /* Set EP0 State */
+  34              		.loc 1 60 1 is_stmt 0 view .LVU2
+  35 0000 08B5     		push	{r3, lr}
+  36              	.LCFI0:
+  37              		.cfi_def_cfa_offset 8
+  38              		.cfi_offset 3, -8
+  39              		.cfi_offset 14, -4
+  60:stm32l432/lib/usbd/usbd_ioreq.c ****   /* Set EP0 State */
+  40              		.loc 1 60 1 view .LVU3
+  41 0002 1346     		mov	r3, r2
+  42 0004 0A46     		mov	r2, r1
+  43              	.LVL1:
+  44              		.loc 1 62 19 view .LVU4
+  45 0006 0221     		movs	r1, #2
+  46              	.LVL2:
+  63:stm32l432/lib/usbd/usbd_ioreq.c ****   pdev->ep_in[0].total_length = len;
+  64:stm32l432/lib/usbd/usbd_ioreq.c ****   pdev->ep_in[0].rem_length   = len;
+  47              		.loc 1 64 31 view .LVU5
+  48 0008 C0E90733 		strd	r3, r3, [r0, #28]
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 3
+
+
+  62:stm32l432/lib/usbd/usbd_ioreq.c ****   pdev->ep_in[0].total_length = len;
+  49              		.loc 1 62 19 view .LVU6
+  50 000c C0F86C12 		str	r1, [r0, #620]
+  63:stm32l432/lib/usbd/usbd_ioreq.c ****   pdev->ep_in[0].total_length = len;
+  51              		.loc 1 63 3 is_stmt 1 view .LVU7
+  65:stm32l432/lib/usbd/usbd_ioreq.c **** 
+  66:stm32l432/lib/usbd/usbd_ioreq.c ****  /* Start the transfer */
+  67:stm32l432/lib/usbd/usbd_ioreq.c ****   USBD_LL_Transmit (pdev, 0x00U, pbuf, len);
+  52              		.loc 1 67 3 view .LVU8
+  53 0010 0021     		movs	r1, #0
+  54 0012 FFF7FEFF 		bl	USBD_LL_Transmit
+  55              	.LVL3:
+  68:stm32l432/lib/usbd/usbd_ioreq.c **** 
+  69:stm32l432/lib/usbd/usbd_ioreq.c ****   return USBD_OK;
+  56              		.loc 1 69 3 view .LVU9
+  70:stm32l432/lib/usbd/usbd_ioreq.c **** }
+  57              		.loc 1 70 1 is_stmt 0 view .LVU10
+  58 0016 0020     		movs	r0, #0
+  59 0018 08BD     		pop	{r3, pc}
+  60              		.cfi_endproc
+  61              	.LFE126:
+  62              		.size	USBD_CtlSendData, .-USBD_CtlSendData
+  63 001a 00BF     		.section	.text.USBD_CtlContinueSendData,"ax",%progbits
+  64              		.align	1
+  65              		.p2align 2,,3
+  66              		.global	USBD_CtlContinueSendData
+  67              		.syntax unified
+  68              		.thumb
+  69              		.thumb_func
+  70              		.type	USBD_CtlContinueSendData, %function
+  71              	USBD_CtlContinueSendData:
+  72              	.LVL4:
+  73              	.LFB127:
+  71:stm32l432/lib/usbd/usbd_ioreq.c **** 
+  72:stm32l432/lib/usbd/usbd_ioreq.c **** /**
+  73:stm32l432/lib/usbd/usbd_ioreq.c **** * @brief  USBD_CtlContinueSendData
+  74:stm32l432/lib/usbd/usbd_ioreq.c **** *         continue sending data on the ctl pipe
+  75:stm32l432/lib/usbd/usbd_ioreq.c **** * @param  pdev: device instance
+  76:stm32l432/lib/usbd/usbd_ioreq.c **** * @param  buff: pointer to data buffer
+  77:stm32l432/lib/usbd/usbd_ioreq.c **** * @param  len: length of data to be sent
+  78:stm32l432/lib/usbd/usbd_ioreq.c **** * @retval status
+  79:stm32l432/lib/usbd/usbd_ioreq.c **** */
+  80:stm32l432/lib/usbd/usbd_ioreq.c **** USBD_StatusTypeDef USBD_CtlContinueSendData (USBD_HandleTypeDef *pdev,
+  81:stm32l432/lib/usbd/usbd_ioreq.c ****                                              uint8_t *pbuf, uint16_t len)
+  82:stm32l432/lib/usbd/usbd_ioreq.c **** {
+  74              		.loc 1 82 1 is_stmt 1 view -0
+  75              		.cfi_startproc
+  76              		@ args = 0, pretend = 0, frame = 0
+  77              		@ frame_needed = 0, uses_anonymous_args = 0
+  83:stm32l432/lib/usbd/usbd_ioreq.c ****  /* Start the next transfer */
+  84:stm32l432/lib/usbd/usbd_ioreq.c ****   USBD_LL_Transmit (pdev, 0x00U, pbuf, len);
+  78              		.loc 1 84 3 view .LVU12
+  82:stm32l432/lib/usbd/usbd_ioreq.c ****  /* Start the next transfer */
+  79              		.loc 1 82 1 is_stmt 0 view .LVU13
+  80 0000 08B5     		push	{r3, lr}
+  81              	.LCFI1:
+  82              		.cfi_def_cfa_offset 8
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 4
+
+
+  83              		.cfi_offset 3, -8
+  84              		.cfi_offset 14, -4
+  82:stm32l432/lib/usbd/usbd_ioreq.c ****  /* Start the next transfer */
+  85              		.loc 1 82 1 view .LVU14
+  86 0002 1346     		mov	r3, r2
+  87              		.loc 1 84 3 view .LVU15
+  88 0004 0A46     		mov	r2, r1
+  89              	.LVL5:
+  90              		.loc 1 84 3 view .LVU16
+  91 0006 0021     		movs	r1, #0
+  92              	.LVL6:
+  93              		.loc 1 84 3 view .LVU17
+  94 0008 FFF7FEFF 		bl	USBD_LL_Transmit
+  95              	.LVL7:
+  85:stm32l432/lib/usbd/usbd_ioreq.c **** 
+  86:stm32l432/lib/usbd/usbd_ioreq.c ****   return USBD_OK;
+  96              		.loc 1 86 3 is_stmt 1 view .LVU18
+  87:stm32l432/lib/usbd/usbd_ioreq.c **** }
+  97              		.loc 1 87 1 is_stmt 0 view .LVU19
+  98 000c 0020     		movs	r0, #0
+  99 000e 08BD     		pop	{r3, pc}
+ 100              		.cfi_endproc
+ 101              	.LFE127:
+ 102              		.size	USBD_CtlContinueSendData, .-USBD_CtlContinueSendData
+ 103              		.section	.text.USBD_CtlPrepareRx,"ax",%progbits
+ 104              		.align	1
+ 105              		.p2align 2,,3
+ 106              		.global	USBD_CtlPrepareRx
+ 107              		.syntax unified
+ 108              		.thumb
+ 109              		.thumb_func
+ 110              		.type	USBD_CtlPrepareRx, %function
+ 111              	USBD_CtlPrepareRx:
+ 112              	.LVL8:
+ 113              	.LFB128:
+  88:stm32l432/lib/usbd/usbd_ioreq.c **** 
+  89:stm32l432/lib/usbd/usbd_ioreq.c **** /**
+  90:stm32l432/lib/usbd/usbd_ioreq.c **** * @brief  USBD_CtlPrepareRx
+  91:stm32l432/lib/usbd/usbd_ioreq.c **** *         receive data on the ctl pipe
+  92:stm32l432/lib/usbd/usbd_ioreq.c **** * @param  pdev: device instance
+  93:stm32l432/lib/usbd/usbd_ioreq.c **** * @param  buff: pointer to data buffer
+  94:stm32l432/lib/usbd/usbd_ioreq.c **** * @param  len: length of data to be received
+  95:stm32l432/lib/usbd/usbd_ioreq.c **** * @retval status
+  96:stm32l432/lib/usbd/usbd_ioreq.c **** */
+  97:stm32l432/lib/usbd/usbd_ioreq.c **** USBD_StatusTypeDef USBD_CtlPrepareRx (USBD_HandleTypeDef *pdev, uint8_t *pbuf,
+  98:stm32l432/lib/usbd/usbd_ioreq.c ****                                       uint16_t len)
+  99:stm32l432/lib/usbd/usbd_ioreq.c **** {
+ 114              		.loc 1 99 1 is_stmt 1 view -0
+ 115              		.cfi_startproc
+ 116              		@ args = 0, pretend = 0, frame = 0
+ 117              		@ frame_needed = 0, uses_anonymous_args = 0
+ 100:stm32l432/lib/usbd/usbd_ioreq.c ****   /* Set EP0 State */
+ 101:stm32l432/lib/usbd/usbd_ioreq.c ****   pdev->ep0_state = USBD_EP0_DATA_OUT;
+ 118              		.loc 1 101 3 view .LVU21
+  99:stm32l432/lib/usbd/usbd_ioreq.c ****   /* Set EP0 State */
+ 119              		.loc 1 99 1 is_stmt 0 view .LVU22
+ 120 0000 08B5     		push	{r3, lr}
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 5
+
+
+ 121              	.LCFI2:
+ 122              		.cfi_def_cfa_offset 8
+ 123              		.cfi_offset 3, -8
+ 124              		.cfi_offset 14, -4
+  99:stm32l432/lib/usbd/usbd_ioreq.c ****   /* Set EP0 State */
+ 125              		.loc 1 99 1 view .LVU23
+ 126 0002 1346     		mov	r3, r2
+ 127 0004 0A46     		mov	r2, r1
+ 128              	.LVL9:
+ 129              		.loc 1 101 19 view .LVU24
+ 130 0006 0321     		movs	r1, #3
+ 131              	.LVL10:
+ 102:stm32l432/lib/usbd/usbd_ioreq.c ****   pdev->ep_out[0].total_length = len;
+ 103:stm32l432/lib/usbd/usbd_ioreq.c ****   pdev->ep_out[0].rem_length   = len;
+ 132              		.loc 1 103 32 view .LVU25
+ 133 0008 C0E95233 		strd	r3, r3, [r0, #328]
+ 101:stm32l432/lib/usbd/usbd_ioreq.c ****   pdev->ep_out[0].total_length = len;
+ 134              		.loc 1 101 19 view .LVU26
+ 135 000c C0F86C12 		str	r1, [r0, #620]
+ 102:stm32l432/lib/usbd/usbd_ioreq.c ****   pdev->ep_out[0].total_length = len;
+ 136              		.loc 1 102 3 is_stmt 1 view .LVU27
+ 104:stm32l432/lib/usbd/usbd_ioreq.c **** 
+ 105:stm32l432/lib/usbd/usbd_ioreq.c ****   /* Start the transfer */
+ 106:stm32l432/lib/usbd/usbd_ioreq.c ****   USBD_LL_PrepareReceive (pdev, 0U, pbuf, len);
+ 137              		.loc 1 106 3 view .LVU28
+ 138 0010 0021     		movs	r1, #0
+ 139 0012 FFF7FEFF 		bl	USBD_LL_PrepareReceive
+ 140              	.LVL11:
+ 107:stm32l432/lib/usbd/usbd_ioreq.c **** 
+ 108:stm32l432/lib/usbd/usbd_ioreq.c ****   return USBD_OK;
+ 141              		.loc 1 108 3 view .LVU29
+ 109:stm32l432/lib/usbd/usbd_ioreq.c **** }
+ 142              		.loc 1 109 1 is_stmt 0 view .LVU30
+ 143 0016 0020     		movs	r0, #0
+ 144 0018 08BD     		pop	{r3, pc}
+ 145              		.cfi_endproc
+ 146              	.LFE128:
+ 147              		.size	USBD_CtlPrepareRx, .-USBD_CtlPrepareRx
+ 148 001a 00BF     		.section	.text.USBD_CtlContinueRx,"ax",%progbits
+ 149              		.align	1
+ 150              		.p2align 2,,3
+ 151              		.global	USBD_CtlContinueRx
+ 152              		.syntax unified
+ 153              		.thumb
+ 154              		.thumb_func
+ 155              		.type	USBD_CtlContinueRx, %function
+ 156              	USBD_CtlContinueRx:
+ 157              	.LVL12:
+ 158              	.LFB129:
+ 110:stm32l432/lib/usbd/usbd_ioreq.c **** 
+ 111:stm32l432/lib/usbd/usbd_ioreq.c **** /**
+ 112:stm32l432/lib/usbd/usbd_ioreq.c **** * @brief  USBD_CtlContinueRx
+ 113:stm32l432/lib/usbd/usbd_ioreq.c **** *         continue receive data on the ctl pipe
+ 114:stm32l432/lib/usbd/usbd_ioreq.c **** * @param  pdev: device instance
+ 115:stm32l432/lib/usbd/usbd_ioreq.c **** * @param  buff: pointer to data buffer
+ 116:stm32l432/lib/usbd/usbd_ioreq.c **** * @param  len: length of data to be received
+ 117:stm32l432/lib/usbd/usbd_ioreq.c **** * @retval status
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 6
+
+
+ 118:stm32l432/lib/usbd/usbd_ioreq.c **** */
+ 119:stm32l432/lib/usbd/usbd_ioreq.c **** USBD_StatusTypeDef USBD_CtlContinueRx (USBD_HandleTypeDef *pdev, uint8_t *pbuf,
+ 120:stm32l432/lib/usbd/usbd_ioreq.c ****                                        uint16_t len)
+ 121:stm32l432/lib/usbd/usbd_ioreq.c **** {
+ 159              		.loc 1 121 1 is_stmt 1 view -0
+ 160              		.cfi_startproc
+ 161              		@ args = 0, pretend = 0, frame = 0
+ 162              		@ frame_needed = 0, uses_anonymous_args = 0
+ 122:stm32l432/lib/usbd/usbd_ioreq.c ****   USBD_LL_PrepareReceive(pdev, 0U, pbuf, len);
+ 163              		.loc 1 122 3 view .LVU32
+ 121:stm32l432/lib/usbd/usbd_ioreq.c ****   USBD_LL_PrepareReceive(pdev, 0U, pbuf, len);
+ 164              		.loc 1 121 1 is_stmt 0 view .LVU33
+ 165 0000 08B5     		push	{r3, lr}
+ 166              	.LCFI3:
+ 167              		.cfi_def_cfa_offset 8
+ 168              		.cfi_offset 3, -8
+ 169              		.cfi_offset 14, -4
+ 121:stm32l432/lib/usbd/usbd_ioreq.c ****   USBD_LL_PrepareReceive(pdev, 0U, pbuf, len);
+ 170              		.loc 1 121 1 view .LVU34
+ 171 0002 1346     		mov	r3, r2
+ 172              		.loc 1 122 3 view .LVU35
+ 173 0004 0A46     		mov	r2, r1
+ 174              	.LVL13:
+ 175              		.loc 1 122 3 view .LVU36
+ 176 0006 0021     		movs	r1, #0
+ 177              	.LVL14:
+ 178              		.loc 1 122 3 view .LVU37
+ 179 0008 FFF7FEFF 		bl	USBD_LL_PrepareReceive
+ 180              	.LVL15:
+ 123:stm32l432/lib/usbd/usbd_ioreq.c **** 
+ 124:stm32l432/lib/usbd/usbd_ioreq.c ****   return USBD_OK;
+ 181              		.loc 1 124 3 is_stmt 1 view .LVU38
+ 125:stm32l432/lib/usbd/usbd_ioreq.c **** }
+ 182              		.loc 1 125 1 is_stmt 0 view .LVU39
+ 183 000c 0020     		movs	r0, #0
+ 184 000e 08BD     		pop	{r3, pc}
+ 185              		.cfi_endproc
+ 186              	.LFE129:
+ 187              		.size	USBD_CtlContinueRx, .-USBD_CtlContinueRx
+ 188              		.section	.text.USBD_CtlSendStatus,"ax",%progbits
+ 189              		.align	1
+ 190              		.p2align 2,,3
+ 191              		.global	USBD_CtlSendStatus
+ 192              		.syntax unified
+ 193              		.thumb
+ 194              		.thumb_func
+ 195              		.type	USBD_CtlSendStatus, %function
+ 196              	USBD_CtlSendStatus:
+ 197              	.LVL16:
+ 198              	.LFB130:
+ 126:stm32l432/lib/usbd/usbd_ioreq.c **** 
+ 127:stm32l432/lib/usbd/usbd_ioreq.c **** /**
+ 128:stm32l432/lib/usbd/usbd_ioreq.c **** * @brief  USBD_CtlSendStatus
+ 129:stm32l432/lib/usbd/usbd_ioreq.c **** *         send zero lzngth packet on the ctl pipe
+ 130:stm32l432/lib/usbd/usbd_ioreq.c **** * @param  pdev: device instance
+ 131:stm32l432/lib/usbd/usbd_ioreq.c **** * @retval status
+ 132:stm32l432/lib/usbd/usbd_ioreq.c **** */
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 7
+
+
+ 133:stm32l432/lib/usbd/usbd_ioreq.c **** USBD_StatusTypeDef USBD_CtlSendStatus (USBD_HandleTypeDef *pdev)
+ 134:stm32l432/lib/usbd/usbd_ioreq.c **** {
+ 199              		.loc 1 134 1 is_stmt 1 view -0
+ 200              		.cfi_startproc
+ 201              		@ args = 0, pretend = 0, frame = 0
+ 202              		@ frame_needed = 0, uses_anonymous_args = 0
+ 135:stm32l432/lib/usbd/usbd_ioreq.c ****   /* Set EP0 State */
+ 136:stm32l432/lib/usbd/usbd_ioreq.c ****   pdev->ep0_state = USBD_EP0_STATUS_IN;
+ 203              		.loc 1 136 3 view .LVU41
+ 134:stm32l432/lib/usbd/usbd_ioreq.c ****   /* Set EP0 State */
+ 204              		.loc 1 134 1 is_stmt 0 view .LVU42
+ 205 0000 08B5     		push	{r3, lr}
+ 206              	.LCFI4:
+ 207              		.cfi_def_cfa_offset 8
+ 208              		.cfi_offset 3, -8
+ 209              		.cfi_offset 14, -4
+ 210              		.loc 1 136 19 view .LVU43
+ 211 0002 0422     		movs	r2, #4
+ 137:stm32l432/lib/usbd/usbd_ioreq.c **** 
+ 138:stm32l432/lib/usbd/usbd_ioreq.c ****   /* Start the transfer */
+ 139:stm32l432/lib/usbd/usbd_ioreq.c ****   USBD_LL_Transmit(pdev, 0x00U, NULL, 0U);
+ 212              		.loc 1 139 3 view .LVU44
+ 213 0004 0023     		movs	r3, #0
+ 136:stm32l432/lib/usbd/usbd_ioreq.c **** 
+ 214              		.loc 1 136 19 view .LVU45
+ 215 0006 C0F86C22 		str	r2, [r0, #620]
+ 216              		.loc 1 139 3 is_stmt 1 view .LVU46
+ 217 000a 1946     		mov	r1, r3
+ 218 000c 1A46     		mov	r2, r3
+ 219 000e FFF7FEFF 		bl	USBD_LL_Transmit
+ 220              	.LVL17:
+ 140:stm32l432/lib/usbd/usbd_ioreq.c **** 
+ 141:stm32l432/lib/usbd/usbd_ioreq.c ****   return USBD_OK;
+ 221              		.loc 1 141 3 view .LVU47
+ 142:stm32l432/lib/usbd/usbd_ioreq.c **** }
+ 222              		.loc 1 142 1 is_stmt 0 view .LVU48
+ 223 0012 0020     		movs	r0, #0
+ 224 0014 08BD     		pop	{r3, pc}
+ 225              		.cfi_endproc
+ 226              	.LFE130:
+ 227              		.size	USBD_CtlSendStatus, .-USBD_CtlSendStatus
+ 228 0016 00BF     		.section	.text.USBD_CtlReceiveStatus,"ax",%progbits
+ 229              		.align	1
+ 230              		.p2align 2,,3
+ 231              		.global	USBD_CtlReceiveStatus
+ 232              		.syntax unified
+ 233              		.thumb
+ 234              		.thumb_func
+ 235              		.type	USBD_CtlReceiveStatus, %function
+ 236              	USBD_CtlReceiveStatus:
+ 237              	.LVL18:
+ 238              	.LFB131:
+ 143:stm32l432/lib/usbd/usbd_ioreq.c **** 
+ 144:stm32l432/lib/usbd/usbd_ioreq.c **** /**
+ 145:stm32l432/lib/usbd/usbd_ioreq.c **** * @brief  USBD_CtlReceiveStatus
+ 146:stm32l432/lib/usbd/usbd_ioreq.c **** *         receive zero lzngth packet on the ctl pipe
+ 147:stm32l432/lib/usbd/usbd_ioreq.c **** * @param  pdev: device instance
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 8
+
+
+ 148:stm32l432/lib/usbd/usbd_ioreq.c **** * @retval status
+ 149:stm32l432/lib/usbd/usbd_ioreq.c **** */
+ 150:stm32l432/lib/usbd/usbd_ioreq.c **** USBD_StatusTypeDef USBD_CtlReceiveStatus (USBD_HandleTypeDef *pdev)
+ 151:stm32l432/lib/usbd/usbd_ioreq.c **** {
+ 239              		.loc 1 151 1 is_stmt 1 view -0
+ 240              		.cfi_startproc
+ 241              		@ args = 0, pretend = 0, frame = 0
+ 242              		@ frame_needed = 0, uses_anonymous_args = 0
+ 152:stm32l432/lib/usbd/usbd_ioreq.c ****   /* Set EP0 State */
+ 153:stm32l432/lib/usbd/usbd_ioreq.c ****   pdev->ep0_state = USBD_EP0_STATUS_OUT;
+ 243              		.loc 1 153 3 view .LVU50
+ 151:stm32l432/lib/usbd/usbd_ioreq.c ****   /* Set EP0 State */
+ 244              		.loc 1 151 1 is_stmt 0 view .LVU51
+ 245 0000 08B5     		push	{r3, lr}
+ 246              	.LCFI5:
+ 247              		.cfi_def_cfa_offset 8
+ 248              		.cfi_offset 3, -8
+ 249              		.cfi_offset 14, -4
+ 250              		.loc 1 153 19 view .LVU52
+ 251 0002 0522     		movs	r2, #5
+ 154:stm32l432/lib/usbd/usbd_ioreq.c **** 
+ 155:stm32l432/lib/usbd/usbd_ioreq.c ****  /* Start the transfer */
+ 156:stm32l432/lib/usbd/usbd_ioreq.c ****   USBD_LL_PrepareReceive (pdev, 0U, NULL, 0U);
+ 252              		.loc 1 156 3 view .LVU53
+ 253 0004 0023     		movs	r3, #0
+ 153:stm32l432/lib/usbd/usbd_ioreq.c **** 
+ 254              		.loc 1 153 19 view .LVU54
+ 255 0006 C0F86C22 		str	r2, [r0, #620]
+ 256              		.loc 1 156 3 is_stmt 1 view .LVU55
+ 257 000a 1946     		mov	r1, r3
+ 258 000c 1A46     		mov	r2, r3
+ 259 000e FFF7FEFF 		bl	USBD_LL_PrepareReceive
+ 260              	.LVL19:
+ 157:stm32l432/lib/usbd/usbd_ioreq.c **** 
+ 158:stm32l432/lib/usbd/usbd_ioreq.c ****   return USBD_OK;
+ 261              		.loc 1 158 3 view .LVU56
+ 159:stm32l432/lib/usbd/usbd_ioreq.c **** }
+ 262              		.loc 1 159 1 is_stmt 0 view .LVU57
+ 263 0012 0020     		movs	r0, #0
+ 264 0014 08BD     		pop	{r3, pc}
+ 265              		.cfi_endproc
+ 266              	.LFE131:
+ 267              		.size	USBD_CtlReceiveStatus, .-USBD_CtlReceiveStatus
+ 268 0016 00BF     		.text
+ 269              	.Letext0:
+ 270              		.file 2 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\machine\\
+ 271              		.file 3 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\sys\\_std
+ 272              		.file 4 "stm32l432/lib/usbd/usbd_def.h"
+ 273              		.file 5 "stm32l432/lib/usbd/usbd_core.h"
+ 274              		.section	.debug_info,"",%progbits
+ 275              	.Ldebug_info0:
+ 276 0000 28080000 		.4byte	0x828
+ 277 0004 0200     		.2byte	0x2
+ 278 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 279 000a 04       		.byte	0x4
+ 280 000b 01       		.uleb128 0x1
+ 281 000c 14020000 		.4byte	.LASF93
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 9
+
+
+ 282 0010 0C       		.byte	0xc
+ 283 0011 73000000 		.4byte	.LASF94
+ 284 0015 AF040000 		.4byte	.LASF95
+ 285 0019 00000000 		.4byte	.Ldebug_ranges0+0
+ 286 001d 00000000 		.4byte	0
+ 287 0021 00000000 		.4byte	0
+ 288 0025 00000000 		.4byte	.Ldebug_line0
+ 289 0029 02       		.uleb128 0x2
+ 290 002a 01       		.byte	0x1
+ 291 002b 06       		.byte	0x6
+ 292 002c F3030000 		.4byte	.LASF0
+ 293 0030 03       		.uleb128 0x3
+ 294 0031 1A030000 		.4byte	.LASF3
+ 295 0035 02       		.byte	0x2
+ 296 0036 2B       		.byte	0x2b
+ 297 0037 18       		.byte	0x18
+ 298 0038 3C000000 		.4byte	0x3c
+ 299 003c 02       		.uleb128 0x2
+ 300 003d 01       		.byte	0x1
+ 301 003e 08       		.byte	0x8
+ 302 003f 96030000 		.4byte	.LASF1
+ 303 0043 02       		.uleb128 0x2
+ 304 0044 02       		.byte	0x2
+ 305 0045 05       		.byte	0x5
+ 306 0046 69000000 		.4byte	.LASF2
+ 307 004a 03       		.uleb128 0x3
+ 308 004b 32010000 		.4byte	.LASF4
+ 309 004f 02       		.byte	0x2
+ 310 0050 39       		.byte	0x39
+ 311 0051 19       		.byte	0x19
+ 312 0052 56000000 		.4byte	0x56
+ 313 0056 02       		.uleb128 0x2
+ 314 0057 02       		.byte	0x2
+ 315 0058 07       		.byte	0x7
+ 316 0059 4E040000 		.4byte	.LASF5
+ 317 005d 02       		.uleb128 0x2
+ 318 005e 04       		.byte	0x4
+ 319 005f 05       		.byte	0x5
+ 320 0060 D9020000 		.4byte	.LASF6
+ 321 0064 03       		.uleb128 0x3
+ 322 0065 1D010000 		.4byte	.LASF7
+ 323 0069 02       		.byte	0x2
+ 324 006a 4F       		.byte	0x4f
+ 325 006b 19       		.byte	0x19
+ 326 006c 70000000 		.4byte	0x70
+ 327 0070 02       		.uleb128 0x2
+ 328 0071 04       		.byte	0x4
+ 329 0072 07       		.byte	0x7
+ 330 0073 FF040000 		.4byte	.LASF8
+ 331 0077 02       		.uleb128 0x2
+ 332 0078 08       		.byte	0x8
+ 333 0079 05       		.byte	0x5
+ 334 007a 06020000 		.4byte	.LASF9
+ 335 007e 02       		.uleb128 0x2
+ 336 007f 08       		.byte	0x8
+ 337 0080 07       		.byte	0x7
+ 338 0081 FF030000 		.4byte	.LASF10
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 10
+
+
+ 339 0085 04       		.uleb128 0x4
+ 340 0086 04       		.byte	0x4
+ 341 0087 05       		.byte	0x5
+ 342 0088 696E7400 		.ascii	"int\000"
+ 343 008c 02       		.uleb128 0x2
+ 344 008d 04       		.byte	0x4
+ 345 008e 07       		.byte	0x7
+ 346 008f EB010000 		.4byte	.LASF11
+ 347 0093 03       		.uleb128 0x3
+ 348 0094 66010000 		.4byte	.LASF12
+ 349 0098 03       		.byte	0x3
+ 350 0099 18       		.byte	0x18
+ 351 009a 13       		.byte	0x13
+ 352 009b 30000000 		.4byte	0x30
+ 353 009f 03       		.uleb128 0x3
+ 354 00a0 7C040000 		.4byte	.LASF13
+ 355 00a4 03       		.byte	0x3
+ 356 00a5 24       		.byte	0x24
+ 357 00a6 14       		.byte	0x14
+ 358 00a7 4A000000 		.4byte	0x4a
+ 359 00ab 03       		.uleb128 0x3
+ 360 00ac 16040000 		.4byte	.LASF14
+ 361 00b0 03       		.byte	0x3
+ 362 00b1 30       		.byte	0x30
+ 363 00b2 14       		.byte	0x14
+ 364 00b3 64000000 		.4byte	0x64
+ 365 00b7 02       		.uleb128 0x2
+ 366 00b8 08       		.byte	0x8
+ 367 00b9 04       		.byte	0x4
+ 368 00ba 8A030000 		.4byte	.LASF15
+ 369 00be 05       		.uleb128 0x5
+ 370 00bf 04       		.byte	0x4
+ 371 00c0 06       		.uleb128 0x6
+ 372 00c1 04       		.byte	0x4
+ 373 00c2 93000000 		.4byte	0x93
+ 374 00c6 02       		.uleb128 0x2
+ 375 00c7 01       		.byte	0x1
+ 376 00c8 08       		.byte	0x8
+ 377 00c9 77040000 		.4byte	.LASF16
+ 378 00cd 07       		.uleb128 0x7
+ 379 00ce 52000000 		.4byte	.LASF23
+ 380 00d2 08       		.byte	0x8
+ 381 00d3 04       		.byte	0x4
+ 382 00d4 B1       		.byte	0xb1
+ 383 00d5 12       		.byte	0x12
+ 384 00d6 26010000 		.4byte	0x126
+ 385 00da 08       		.uleb128 0x8
+ 386 00db 6B050000 		.4byte	.LASF17
+ 387 00df 04       		.byte	0x4
+ 388 00e0 B4       		.byte	0xb4
+ 389 00e1 0F       		.byte	0xf
+ 390 00e2 93000000 		.4byte	0x93
+ 391 00e6 02       		.byte	0x2
+ 392 00e7 23       		.byte	0x23
+ 393 00e8 00       		.uleb128 0
+ 394 00e9 08       		.uleb128 0x8
+ 395 00ea 60000000 		.4byte	.LASF18
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 11
+
+
+ 396 00ee 04       		.byte	0x4
+ 397 00ef B5       		.byte	0xb5
+ 398 00f0 0F       		.byte	0xf
+ 399 00f1 93000000 		.4byte	0x93
+ 400 00f5 02       		.byte	0x2
+ 401 00f6 23       		.byte	0x23
+ 402 00f7 01       		.uleb128 0x1
+ 403 00f8 08       		.uleb128 0x8
+ 404 00f9 4A030000 		.4byte	.LASF19
+ 405 00fd 04       		.byte	0x4
+ 406 00fe B6       		.byte	0xb6
+ 407 00ff 0F       		.byte	0xf
+ 408 0100 9F000000 		.4byte	0x9f
+ 409 0104 02       		.byte	0x2
+ 410 0105 23       		.byte	0x23
+ 411 0106 02       		.uleb128 0x2
+ 412 0107 08       		.uleb128 0x8
+ 413 0108 22060000 		.4byte	.LASF20
+ 414 010c 04       		.byte	0x4
+ 415 010d B7       		.byte	0xb7
+ 416 010e 0F       		.byte	0xf
+ 417 010f 9F000000 		.4byte	0x9f
+ 418 0113 02       		.byte	0x2
+ 419 0114 23       		.byte	0x23
+ 420 0115 04       		.uleb128 0x4
+ 421 0116 08       		.uleb128 0x8
+ 422 0117 0D060000 		.4byte	.LASF21
+ 423 011b 04       		.byte	0x4
+ 424 011c B8       		.byte	0xb8
+ 425 011d 0F       		.byte	0xf
+ 426 011e 9F000000 		.4byte	0x9f
+ 427 0122 02       		.byte	0x2
+ 428 0123 23       		.byte	0x23
+ 429 0124 06       		.uleb128 0x6
+ 430 0125 00       		.byte	0
+ 431 0126 03       		.uleb128 0x3
+ 432 0127 3F050000 		.4byte	.LASF22
+ 433 012b 04       		.byte	0x4
+ 434 012c B9       		.byte	0xb9
+ 435 012d 02       		.byte	0x2
+ 436 012e CD000000 		.4byte	0xcd
+ 437 0132 07       		.uleb128 0x7
+ 438 0133 24040000 		.4byte	.LASF24
+ 439 0137 38       		.byte	0x38
+ 440 0138 04       		.byte	0x4
+ 441 0139 BD       		.byte	0xbd
+ 442 013a 10       		.byte	0x10
+ 443 013b 12020000 		.4byte	0x212
+ 444 013f 08       		.uleb128 0x8
+ 445 0140 45030000 		.4byte	.LASF25
+ 446 0144 04       		.byte	0x4
+ 447 0145 BF       		.byte	0xbf
+ 448 0146 0E       		.byte	0xe
+ 449 0147 9A030000 		.4byte	0x39a
+ 450 014b 02       		.byte	0x2
+ 451 014c 23       		.byte	0x23
+ 452 014d 00       		.uleb128 0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 12
+
+
+ 453 014e 08       		.uleb128 0x8
+ 454 014f D2020000 		.4byte	.LASF26
+ 455 0153 04       		.byte	0x4
+ 456 0154 C0       		.byte	0xc0
+ 457 0155 0E       		.byte	0xe
+ 458 0156 9A030000 		.4byte	0x39a
+ 459 015a 02       		.byte	0x2
+ 460 015b 23       		.byte	0x23
+ 461 015c 04       		.uleb128 0x4
+ 462 015d 08       		.uleb128 0x8
+ 463 015e 37040000 		.4byte	.LASF27
+ 464 0162 04       		.byte	0x4
+ 465 0163 C2       		.byte	0xc2
+ 466 0164 0E       		.byte	0xe
+ 467 0165 BB030000 		.4byte	0x3bb
+ 468 0169 02       		.byte	0x2
+ 469 016a 23       		.byte	0x23
+ 470 016b 08       		.uleb128 0x8
+ 471 016c 08       		.uleb128 0x8
+ 472 016d E8030000 		.4byte	.LASF28
+ 473 0171 04       		.byte	0x4
+ 474 0172 C3       		.byte	0xc3
+ 475 0173 0E       		.byte	0xe
+ 476 0174 D1030000 		.4byte	0x3d1
+ 477 0178 02       		.byte	0x2
+ 478 0179 23       		.byte	0x23
+ 479 017a 0C       		.uleb128 0xc
+ 480 017b 08       		.uleb128 0x8
+ 481 017c 40000000 		.4byte	.LASF29
+ 482 0180 04       		.byte	0x4
+ 483 0181 C4       		.byte	0xc4
+ 484 0182 0E       		.byte	0xe
+ 485 0183 D1030000 		.4byte	0x3d1
+ 486 0187 02       		.byte	0x2
+ 487 0188 23       		.byte	0x23
+ 488 0189 10       		.uleb128 0x10
+ 489 018a 08       		.uleb128 0x8
+ 490 018b 70040000 		.4byte	.LASF30
+ 491 018f 04       		.byte	0x4
+ 492 0190 C6       		.byte	0xc6
+ 493 0191 0E       		.byte	0xe
+ 494 0192 9A030000 		.4byte	0x39a
+ 495 0196 02       		.byte	0x2
+ 496 0197 23       		.byte	0x23
+ 497 0198 14       		.uleb128 0x14
+ 498 0199 08       		.uleb128 0x8
+ 499 019a 61040000 		.4byte	.LASF31
+ 500 019e 04       		.byte	0x4
+ 501 019f C7       		.byte	0xc7
+ 502 01a0 0E       		.byte	0xe
+ 503 01a1 9A030000 		.4byte	0x39a
+ 504 01a5 02       		.byte	0x2
+ 505 01a6 23       		.byte	0x23
+ 506 01a7 18       		.uleb128 0x18
+ 507 01a8 09       		.uleb128 0x9
+ 508 01a9 534F4600 		.ascii	"SOF\000"
+ 509 01ad 04       		.byte	0x4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 13
+
+
+ 510 01ae C8       		.byte	0xc8
+ 511 01af 0E       		.byte	0xe
+ 512 01b0 D1030000 		.4byte	0x3d1
+ 513 01b4 02       		.byte	0x2
+ 514 01b5 23       		.byte	0x23
+ 515 01b6 1C       		.uleb128 0x1c
+ 516 01b7 08       		.uleb128 0x8
+ 517 01b8 51030000 		.4byte	.LASF32
+ 518 01bc 04       		.byte	0x4
+ 519 01bd C9       		.byte	0xc9
+ 520 01be 0E       		.byte	0xe
+ 521 01bf 9A030000 		.4byte	0x39a
+ 522 01c3 02       		.byte	0x2
+ 523 01c4 23       		.byte	0x23
+ 524 01c5 20       		.uleb128 0x20
+ 525 01c6 08       		.uleb128 0x8
+ 526 01c7 3D010000 		.4byte	.LASF33
+ 527 01cb 04       		.byte	0x4
+ 528 01cc CA       		.byte	0xca
+ 529 01cd 0E       		.byte	0xe
+ 530 01ce 9A030000 		.4byte	0x39a
+ 531 01d2 02       		.byte	0x2
+ 532 01d3 23       		.byte	0x23
+ 533 01d4 24       		.uleb128 0x24
+ 534 01d5 08       		.uleb128 0x8
+ 535 01d6 29060000 		.4byte	.LASF34
+ 536 01da 04       		.byte	0x4
+ 537 01db CC       		.byte	0xcc
+ 538 01dc 0F       		.byte	0xf
+ 539 01dd ED030000 		.4byte	0x3ed
+ 540 01e1 02       		.byte	0x2
+ 541 01e2 23       		.byte	0x23
+ 542 01e3 28       		.uleb128 0x28
+ 543 01e4 08       		.uleb128 0x8
+ 544 01e5 7F050000 		.4byte	.LASF35
+ 545 01e9 04       		.byte	0x4
+ 546 01ea CD       		.byte	0xcd
+ 547 01eb 0F       		.byte	0xf
+ 548 01ec ED030000 		.4byte	0x3ed
+ 549 01f0 02       		.byte	0x2
+ 550 01f1 23       		.byte	0x23
+ 551 01f2 2C       		.uleb128 0x2c
+ 552 01f3 08       		.uleb128 0x8
+ 553 01f4 22000000 		.4byte	.LASF36
+ 554 01f8 04       		.byte	0x4
+ 555 01f9 CE       		.byte	0xce
+ 556 01fa 0F       		.byte	0xf
+ 557 01fb ED030000 		.4byte	0x3ed
+ 558 01ff 02       		.byte	0x2
+ 559 0200 23       		.byte	0x23
+ 560 0201 30       		.uleb128 0x30
+ 561 0202 08       		.uleb128 0x8
+ 562 0203 B7030000 		.4byte	.LASF37
+ 563 0207 04       		.byte	0x4
+ 564 0208 CF       		.byte	0xcf
+ 565 0209 0F       		.byte	0xf
+ 566 020a ED030000 		.4byte	0x3ed
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 14
+
+
+ 567 020e 02       		.byte	0x2
+ 568 020f 23       		.byte	0x23
+ 569 0210 34       		.uleb128 0x34
+ 570 0211 00       		.byte	0
+ 571 0212 0A       		.uleb128 0xa
+ 572 0213 01       		.byte	0x1
+ 573 0214 93000000 		.4byte	0x93
+ 574 0218 27020000 		.4byte	0x227
+ 575 021c 0B       		.uleb128 0xb
+ 576 021d 27020000 		.4byte	0x227
+ 577 0221 0B       		.uleb128 0xb
+ 578 0222 93000000 		.4byte	0x93
+ 579 0226 00       		.byte	0
+ 580 0227 06       		.uleb128 0x6
+ 581 0228 04       		.byte	0x4
+ 582 0229 2D020000 		.4byte	0x22d
+ 583 022d 0C       		.uleb128 0xc
+ 584 022e D4030000 		.4byte	.LASF38
+ 585 0232 9C02     		.2byte	0x29c
+ 586 0234 04       		.byte	0x4
+ 587 0235 FF       		.byte	0xff
+ 588 0236 10       		.byte	0x10
+ 589 0237 9A030000 		.4byte	0x39a
+ 590 023b 0D       		.uleb128 0xd
+ 591 023c 696400   		.ascii	"id\000"
+ 592 023f 04       		.byte	0x4
+ 593 0240 0101     		.2byte	0x101
+ 594 0242 1B       		.byte	0x1b
+ 595 0243 93000000 		.4byte	0x93
+ 596 0247 02       		.byte	0x2
+ 597 0248 23       		.byte	0x23
+ 598 0249 00       		.uleb128 0
+ 599 024a 0E       		.uleb128 0xe
+ 600 024b 17000000 		.4byte	.LASF39
+ 601 024f 04       		.byte	0x4
+ 602 0250 0201     		.2byte	0x102
+ 603 0252 1B       		.byte	0x1b
+ 604 0253 AB000000 		.4byte	0xab
+ 605 0257 02       		.byte	0x2
+ 606 0258 23       		.byte	0x23
+ 607 0259 04       		.uleb128 0x4
+ 608 025a 0E       		.uleb128 0xe
+ 609 025b 9B010000 		.4byte	.LASF40
+ 610 025f 04       		.byte	0x4
+ 611 0260 0301     		.2byte	0x103
+ 612 0262 1B       		.byte	0x1b
+ 613 0263 AB000000 		.4byte	0xab
+ 614 0267 02       		.byte	0x2
+ 615 0268 23       		.byte	0x23
+ 616 0269 08       		.uleb128 0x8
+ 617 026a 0E       		.uleb128 0xe
+ 618 026b D9000000 		.4byte	.LASF41
+ 619 026f 04       		.byte	0x4
+ 620 0270 0401     		.2byte	0x104
+ 621 0272 1B       		.byte	0x1b
+ 622 0273 AB000000 		.4byte	0xab
+ 623 0277 02       		.byte	0x2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 15
+
+
+ 624 0278 23       		.byte	0x23
+ 625 0279 0C       		.uleb128 0xc
+ 626 027a 0E       		.uleb128 0xe
+ 627 027b E1010000 		.4byte	.LASF42
+ 628 027f 04       		.byte	0x4
+ 629 0280 0501     		.2byte	0x105
+ 630 0282 1B       		.byte	0x1b
+ 631 0283 20040000 		.4byte	0x420
+ 632 0287 02       		.byte	0x2
+ 633 0288 23       		.byte	0x23
+ 634 0289 10       		.uleb128 0x10
+ 635 028a 0E       		.uleb128 0xe
+ 636 028b 15060000 		.4byte	.LASF43
+ 637 028f 04       		.byte	0x4
+ 638 0290 0601     		.2byte	0x106
+ 639 0292 1B       		.byte	0x1b
+ 640 0293 54050000 		.4byte	0x554
+ 641 0297 02       		.byte	0x2
+ 642 0298 23       		.byte	0x23
+ 643 0299 14       		.uleb128 0x14
+ 644 029a 0E       		.uleb128 0xe
+ 645 029b E2020000 		.4byte	.LASF44
+ 646 029f 04       		.byte	0x4
+ 647 02a0 0701     		.2byte	0x107
+ 648 02a2 1B       		.byte	0x1b
+ 649 02a3 54050000 		.4byte	0x554
+ 650 02a7 03       		.byte	0x3
+ 651 02a8 23       		.byte	0x23
+ 652 02a9 C002     		.uleb128 0x140
+ 653 02ab 0E       		.uleb128 0xe
+ 654 02ac 28010000 		.4byte	.LASF45
+ 655 02b0 04       		.byte	0x4
+ 656 02b1 0801     		.2byte	0x108
+ 657 02b3 1B       		.byte	0x1b
+ 658 02b4 AB000000 		.4byte	0xab
+ 659 02b8 03       		.byte	0x3
+ 660 02b9 23       		.byte	0x23
+ 661 02ba EC04     		.uleb128 0x26c
+ 662 02bc 0E       		.uleb128 0xe
+ 663 02bd 20050000 		.4byte	.LASF46
+ 664 02c1 04       		.byte	0x4
+ 665 02c2 0901     		.2byte	0x109
+ 666 02c4 1B       		.byte	0x1b
+ 667 02c5 AB000000 		.4byte	0xab
+ 668 02c9 03       		.byte	0x3
+ 669 02ca 23       		.byte	0x23
+ 670 02cb F004     		.uleb128 0x270
+ 671 02cd 0E       		.uleb128 0xe
+ 672 02ce 75050000 		.4byte	.LASF47
+ 673 02d2 04       		.byte	0x4
+ 674 02d3 0A01     		.2byte	0x10a
+ 675 02d5 1B       		.byte	0x1b
+ 676 02d6 93000000 		.4byte	0x93
+ 677 02da 03       		.byte	0x3
+ 678 02db 23       		.byte	0x23
+ 679 02dc F404     		.uleb128 0x274
+ 680 02de 0E       		.uleb128 0xe
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 16
+
+
+ 681 02df AE010000 		.4byte	.LASF48
+ 682 02e3 04       		.byte	0x4
+ 683 02e4 0B01     		.2byte	0x10b
+ 684 02e6 1B       		.byte	0x1b
+ 685 02e7 93000000 		.4byte	0x93
+ 686 02eb 03       		.byte	0x3
+ 687 02ec 23       		.byte	0x23
+ 688 02ed F504     		.uleb128 0x275
+ 689 02ef 0E       		.uleb128 0xe
+ 690 02f0 61030000 		.4byte	.LASF49
+ 691 02f4 04       		.byte	0x4
+ 692 02f5 0C01     		.2byte	0x10c
+ 693 02f7 1B       		.byte	0x1b
+ 694 02f8 93000000 		.4byte	0x93
+ 695 02fc 03       		.byte	0x3
+ 696 02fd 23       		.byte	0x23
+ 697 02fe F604     		.uleb128 0x276
+ 698 0300 0E       		.uleb128 0xe
+ 699 0301 AA050000 		.4byte	.LASF50
+ 700 0305 04       		.byte	0x4
+ 701 0306 0D01     		.2byte	0x10d
+ 702 0308 1B       		.byte	0x1b
+ 703 0309 93000000 		.4byte	0x93
+ 704 030d 03       		.byte	0x3
+ 705 030e 23       		.byte	0x23
+ 706 030f F704     		.uleb128 0x277
+ 707 0311 0E       		.uleb128 0xe
+ 708 0312 F8010000 		.4byte	.LASF51
+ 709 0316 04       		.byte	0x4
+ 710 0317 0E01     		.2byte	0x10e
+ 711 0319 1B       		.byte	0x1b
+ 712 031a 93000000 		.4byte	0x93
+ 713 031e 03       		.byte	0x3
+ 714 031f 23       		.byte	0x23
+ 715 0320 F804     		.uleb128 0x278
+ 716 0322 0E       		.uleb128 0xe
+ 717 0323 F5000000 		.4byte	.LASF52
+ 718 0327 04       		.byte	0x4
+ 719 0328 0F01     		.2byte	0x10f
+ 720 032a 1B       		.byte	0x1b
+ 721 032b AB000000 		.4byte	0xab
+ 722 032f 03       		.byte	0x3
+ 723 0330 23       		.byte	0x23
+ 724 0331 FC04     		.uleb128 0x27c
+ 725 0333 0E       		.uleb128 0xe
+ 726 0334 2F040000 		.4byte	.LASF53
+ 727 0338 04       		.byte	0x4
+ 728 0339 1101     		.2byte	0x111
+ 729 033b 1B       		.byte	0x1b
+ 730 033c 26010000 		.4byte	0x126
+ 731 0340 03       		.byte	0x3
+ 732 0341 23       		.byte	0x23
+ 733 0342 8005     		.uleb128 0x280
+ 734 0344 0E       		.uleb128 0xe
+ 735 0345 85040000 		.4byte	.LASF54
+ 736 0349 04       		.byte	0x4
+ 737 034a 1201     		.2byte	0x112
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 17
+
+
+ 738 034c 1C       		.byte	0x1c
+ 739 034d 64050000 		.4byte	0x564
+ 740 0351 03       		.byte	0x3
+ 741 0352 23       		.byte	0x23
+ 742 0353 8805     		.uleb128 0x288
+ 743 0355 0E       		.uleb128 0xe
+ 744 0356 1B060000 		.4byte	.LASF55
+ 745 035a 04       		.byte	0x4
+ 746 035b 1301     		.2byte	0x113
+ 747 035d 1C       		.byte	0x1c
+ 748 035e 6A050000 		.4byte	0x56a
+ 749 0362 03       		.byte	0x3
+ 750 0363 23       		.byte	0x23
+ 751 0364 8C05     		.uleb128 0x28c
+ 752 0366 0E       		.uleb128 0xe
+ 753 0367 8B040000 		.4byte	.LASF56
+ 754 036b 04       		.byte	0x4
+ 755 036c 1401     		.2byte	0x114
+ 756 036e 1C       		.byte	0x1c
+ 757 036f BE000000 		.4byte	0xbe
+ 758 0373 03       		.byte	0x3
+ 759 0374 23       		.byte	0x23
+ 760 0375 9005     		.uleb128 0x290
+ 761 0377 0E       		.uleb128 0xe
+ 762 0378 BC010000 		.4byte	.LASF57
+ 763 037c 04       		.byte	0x4
+ 764 037d 1501     		.2byte	0x115
+ 765 037f 1C       		.byte	0x1c
+ 766 0380 BE000000 		.4byte	0xbe
+ 767 0384 03       		.byte	0x3
+ 768 0385 23       		.byte	0x23
+ 769 0386 9405     		.uleb128 0x294
+ 770 0388 0E       		.uleb128 0xe
+ 771 0389 4C000000 		.4byte	.LASF58
+ 772 038d 04       		.byte	0x4
+ 773 038e 1601     		.2byte	0x116
+ 774 0390 1C       		.byte	0x1c
+ 775 0391 BE000000 		.4byte	0xbe
+ 776 0395 03       		.byte	0x3
+ 777 0396 23       		.byte	0x23
+ 778 0397 9805     		.uleb128 0x298
+ 779 0399 00       		.byte	0
+ 780 039a 06       		.uleb128 0x6
+ 781 039b 04       		.byte	0x4
+ 782 039c 12020000 		.4byte	0x212
+ 783 03a0 0A       		.uleb128 0xa
+ 784 03a1 01       		.byte	0x1
+ 785 03a2 93000000 		.4byte	0x93
+ 786 03a6 B5030000 		.4byte	0x3b5
+ 787 03aa 0B       		.uleb128 0xb
+ 788 03ab 27020000 		.4byte	0x227
+ 789 03af 0B       		.uleb128 0xb
+ 790 03b0 B5030000 		.4byte	0x3b5
+ 791 03b4 00       		.byte	0
+ 792 03b5 06       		.uleb128 0x6
+ 793 03b6 04       		.byte	0x4
+ 794 03b7 26010000 		.4byte	0x126
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 18
+
+
+ 795 03bb 06       		.uleb128 0x6
+ 796 03bc 04       		.byte	0x4
+ 797 03bd A0030000 		.4byte	0x3a0
+ 798 03c1 0A       		.uleb128 0xa
+ 799 03c2 01       		.byte	0x1
+ 800 03c3 93000000 		.4byte	0x93
+ 801 03c7 D1030000 		.4byte	0x3d1
+ 802 03cb 0B       		.uleb128 0xb
+ 803 03cc 27020000 		.4byte	0x227
+ 804 03d0 00       		.byte	0
+ 805 03d1 06       		.uleb128 0x6
+ 806 03d2 04       		.byte	0x4
+ 807 03d3 C1030000 		.4byte	0x3c1
+ 808 03d7 0A       		.uleb128 0xa
+ 809 03d8 01       		.byte	0x1
+ 810 03d9 C0000000 		.4byte	0xc0
+ 811 03dd E7030000 		.4byte	0x3e7
+ 812 03e1 0B       		.uleb128 0xb
+ 813 03e2 E7030000 		.4byte	0x3e7
+ 814 03e6 00       		.byte	0
+ 815 03e7 06       		.uleb128 0x6
+ 816 03e8 04       		.byte	0x4
+ 817 03e9 9F000000 		.4byte	0x9f
+ 818 03ed 06       		.uleb128 0x6
+ 819 03ee 04       		.byte	0x4
+ 820 03ef D7030000 		.4byte	0x3d7
+ 821 03f3 03       		.uleb128 0x3
+ 822 03f4 2D050000 		.4byte	.LASF59
+ 823 03f8 04       		.byte	0x4
+ 824 03f9 D4       		.byte	0xd4
+ 825 03fa 03       		.byte	0x3
+ 826 03fb 32010000 		.4byte	0x132
+ 827 03ff 0F       		.uleb128 0xf
+ 828 0400 07       		.byte	0x7
+ 829 0401 01       		.byte	0x1
+ 830 0402 3C000000 		.4byte	0x3c
+ 831 0406 04       		.byte	0x4
+ 832 0407 D8       		.byte	0xd8
+ 833 0408 01       		.byte	0x1
+ 834 0409 20040000 		.4byte	0x420
+ 835 040d 10       		.uleb128 0x10
+ 836 040e D1010000 		.4byte	.LASF60
+ 837 0412 00       		.byte	0
+ 838 0413 10       		.uleb128 0x10
+ 839 0414 EF040000 		.4byte	.LASF61
+ 840 0418 01       		.byte	0x1
+ 841 0419 10       		.uleb128 0x10
+ 842 041a 11050000 		.4byte	.LASF62
+ 843 041e 02       		.byte	0x2
+ 844 041f 00       		.byte	0
+ 845 0420 03       		.uleb128 0x3
+ 846 0421 C8050000 		.4byte	.LASF63
+ 847 0425 04       		.byte	0x4
+ 848 0426 DC       		.byte	0xdc
+ 849 0427 02       		.byte	0x2
+ 850 0428 FF030000 		.4byte	0x3ff
+ 851 042c 0F       		.uleb128 0xf
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 19
+
+
+ 852 042d 07       		.byte	0x7
+ 853 042e 01       		.byte	0x1
+ 854 042f 3C000000 		.4byte	0x3c
+ 855 0433 04       		.byte	0x4
+ 856 0434 DF       		.byte	0xdf
+ 857 0435 0E       		.byte	0xe
+ 858 0436 4D040000 		.4byte	0x44d
+ 859 043a 10       		.uleb128 0x10
+ 860 043b E7040000 		.4byte	.LASF64
+ 861 043f 00       		.byte	0
+ 862 0440 10       		.uleb128 0x10
+ 863 0441 EB000000 		.4byte	.LASF65
+ 864 0445 01       		.byte	0x1
+ 865 0446 10       		.uleb128 0x10
+ 866 0447 B7000000 		.4byte	.LASF66
+ 867 044b 02       		.byte	0x2
+ 868 044c 00       		.byte	0
+ 869 044d 03       		.uleb128 0x3
+ 870 044e E9020000 		.4byte	.LASF67
+ 871 0452 04       		.byte	0x4
+ 872 0453 E3       		.byte	0xe3
+ 873 0454 02       		.byte	0x2
+ 874 0455 2C040000 		.4byte	0x42c
+ 875 0459 11       		.uleb128 0x11
+ 876 045a 1C       		.byte	0x1c
+ 877 045b 04       		.byte	0x4
+ 878 045c E6       		.byte	0xe6
+ 879 045d 09       		.byte	0x9
+ 880 045e CC040000 		.4byte	0x4cc
+ 881 0462 08       		.uleb128 0x8
+ 882 0463 31030000 		.4byte	.LASF68
+ 883 0467 04       		.byte	0x4
+ 884 0468 E8       		.byte	0xe8
+ 885 0469 0F       		.byte	0xf
+ 886 046a E1040000 		.4byte	0x4e1
+ 887 046e 02       		.byte	0x2
+ 888 046f 23       		.byte	0x23
+ 889 0470 00       		.uleb128 0
+ 890 0471 08       		.uleb128 0x8
+ 891 0472 00000000 		.4byte	.LASF69
+ 892 0476 04       		.byte	0x4
+ 893 0477 E9       		.byte	0xe9
+ 894 0478 0F       		.byte	0xf
+ 895 0479 E1040000 		.4byte	0x4e1
+ 896 047d 02       		.byte	0x2
+ 897 047e 23       		.byte	0x23
+ 898 047f 04       		.uleb128 0x4
+ 899 0480 08       		.uleb128 0x8
+ 900 0481 6D030000 		.4byte	.LASF70
+ 901 0485 04       		.byte	0x4
+ 902 0486 EA       		.byte	0xea
+ 903 0487 0F       		.byte	0xf
+ 904 0488 E1040000 		.4byte	0x4e1
+ 905 048c 02       		.byte	0x2
+ 906 048d 23       		.byte	0x23
+ 907 048e 08       		.uleb128 0x8
+ 908 048f 08       		.uleb128 0x8
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 20
+
+
+ 909 0490 4E010000 		.4byte	.LASF71
+ 910 0494 04       		.byte	0x4
+ 911 0495 EB       		.byte	0xeb
+ 912 0496 0F       		.byte	0xf
+ 913 0497 E1040000 		.4byte	0x4e1
+ 914 049b 02       		.byte	0x2
+ 915 049c 23       		.byte	0x23
+ 916 049d 0C       		.uleb128 0xc
+ 917 049e 08       		.uleb128 0x8
+ 918 049f 54050000 		.4byte	.LASF72
+ 919 04a3 04       		.byte	0x4
+ 920 04a4 EC       		.byte	0xec
+ 921 04a5 0F       		.byte	0xf
+ 922 04a6 E1040000 		.4byte	0x4e1
+ 923 04aa 02       		.byte	0x2
+ 924 04ab 23       		.byte	0x23
+ 925 04ac 10       		.uleb128 0x10
+ 926 04ad 08       		.uleb128 0x8
+ 927 04ae FC020000 		.4byte	.LASF73
+ 928 04b2 04       		.byte	0x4
+ 929 04b3 ED       		.byte	0xed
+ 930 04b4 0F       		.byte	0xf
+ 931 04b5 E1040000 		.4byte	0x4e1
+ 932 04b9 02       		.byte	0x2
+ 933 04ba 23       		.byte	0x23
+ 934 04bb 14       		.uleb128 0x14
+ 935 04bc 08       		.uleb128 0x8
+ 936 04bd 6E010000 		.4byte	.LASF74
+ 937 04c1 04       		.byte	0x4
+ 938 04c2 EE       		.byte	0xee
+ 939 04c3 0F       		.byte	0xf
+ 940 04c4 E1040000 		.4byte	0x4e1
+ 941 04c8 02       		.byte	0x2
+ 942 04c9 23       		.byte	0x23
+ 943 04ca 18       		.uleb128 0x18
+ 944 04cb 00       		.byte	0
+ 945 04cc 0A       		.uleb128 0xa
+ 946 04cd 01       		.byte	0x1
+ 947 04ce C0000000 		.4byte	0xc0
+ 948 04d2 E1040000 		.4byte	0x4e1
+ 949 04d6 0B       		.uleb128 0xb
+ 950 04d7 20040000 		.4byte	0x420
+ 951 04db 0B       		.uleb128 0xb
+ 952 04dc E7030000 		.4byte	0x3e7
+ 953 04e0 00       		.byte	0
+ 954 04e1 06       		.uleb128 0x6
+ 955 04e2 04       		.byte	0x4
+ 956 04e3 CC040000 		.4byte	0x4cc
+ 957 04e7 03       		.uleb128 0x3
+ 958 04e8 C1000000 		.4byte	.LASF75
+ 959 04ec 04       		.byte	0x4
+ 960 04ed F2       		.byte	0xf2
+ 961 04ee 03       		.byte	0x3
+ 962 04ef 59040000 		.4byte	0x459
+ 963 04f3 11       		.uleb128 0x11
+ 964 04f4 14       		.byte	0x14
+ 965 04f5 04       		.byte	0x4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 21
+
+
+ 966 04f6 F5       		.byte	0xf5
+ 967 04f7 09       		.byte	0x9
+ 968 04f8 48050000 		.4byte	0x548
+ 969 04fc 08       		.uleb128 0x8
+ 970 04fd 69040000 		.4byte	.LASF76
+ 971 0501 04       		.byte	0x4
+ 972 0502 F7       		.byte	0xf7
+ 973 0503 1B       		.byte	0x1b
+ 974 0504 AB000000 		.4byte	0xab
+ 975 0508 02       		.byte	0x2
+ 976 0509 23       		.byte	0x23
+ 977 050a 00       		.uleb128 0
+ 978 050b 08       		.uleb128 0x8
+ 979 050c C0050000 		.4byte	.LASF77
+ 980 0510 04       		.byte	0x4
+ 981 0511 F8       		.byte	0xf8
+ 982 0512 1B       		.byte	0x1b
+ 983 0513 AB000000 		.4byte	0xab
+ 984 0517 02       		.byte	0x2
+ 985 0518 23       		.byte	0x23
+ 986 0519 04       		.uleb128 0x4
+ 987 051a 08       		.uleb128 0x8
+ 988 051b 24030000 		.4byte	.LASF78
+ 989 051f 04       		.byte	0x4
+ 990 0520 F9       		.byte	0xf9
+ 991 0521 1B       		.byte	0x1b
+ 992 0522 AB000000 		.4byte	0xab
+ 993 0526 02       		.byte	0x2
+ 994 0527 23       		.byte	0x23
+ 995 0528 08       		.uleb128 0x8
+ 996 0529 08       		.uleb128 0x8
+ 997 052a C6010000 		.4byte	.LASF79
+ 998 052e 04       		.byte	0x4
+ 999 052f FA       		.byte	0xfa
+ 1000 0530 1B       		.byte	0x1b
+ 1001 0531 AB000000 		.4byte	0xab
+ 1002 0535 02       		.byte	0x2
+ 1003 0536 23       		.byte	0x23
+ 1004 0537 0C       		.uleb128 0xc
+ 1005 0538 08       		.uleb128 0x8
+ 1006 0539 EC050000 		.4byte	.LASF80
+ 1007 053d 04       		.byte	0x4
+ 1008 053e FB       		.byte	0xfb
+ 1009 053f 1B       		.byte	0x1b
+ 1010 0540 AB000000 		.4byte	0xab
+ 1011 0544 02       		.byte	0x2
+ 1012 0545 23       		.byte	0x23
+ 1013 0546 10       		.uleb128 0x10
+ 1014 0547 00       		.byte	0
+ 1015 0548 03       		.uleb128 0x3
+ 1016 0549 95050000 		.4byte	.LASF81
+ 1017 054d 04       		.byte	0x4
+ 1018 054e FC       		.byte	0xfc
+ 1019 054f 03       		.byte	0x3
+ 1020 0550 F3040000 		.4byte	0x4f3
+ 1021 0554 12       		.uleb128 0x12
+ 1022 0555 48050000 		.4byte	0x548
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 22
+
+
+ 1023 0559 64050000 		.4byte	0x564
+ 1024 055d 13       		.uleb128 0x13
+ 1025 055e 8C000000 		.4byte	0x8c
+ 1026 0562 0E       		.byte	0xe
+ 1027 0563 00       		.byte	0
+ 1028 0564 06       		.uleb128 0x6
+ 1029 0565 04       		.byte	0x4
+ 1030 0566 E7040000 		.4byte	0x4e7
+ 1031 056a 06       		.uleb128 0x6
+ 1032 056b 04       		.byte	0x4
+ 1033 056c F3030000 		.4byte	0x3f3
+ 1034 0570 14       		.uleb128 0x14
+ 1035 0571 A4030000 		.4byte	.LASF82
+ 1036 0575 04       		.byte	0x4
+ 1037 0576 1701     		.2byte	0x117
+ 1038 0578 03       		.byte	0x3
+ 1039 0579 2D020000 		.4byte	0x22d
+ 1040 057d 15       		.uleb128 0x15
+ 1041 057e 01       		.byte	0x1
+ 1042 057f 07010000 		.4byte	.LASF83
+ 1043 0583 01       		.byte	0x1
+ 1044 0584 96       		.byte	0x96
+ 1045 0585 14       		.byte	0x14
+ 1046 0586 01       		.byte	0x1
+ 1047 0587 4D040000 		.4byte	0x44d
+ 1048 058b 00000000 		.4byte	.LFB131
+ 1049 058f 16000000 		.4byte	.LFE131
+ 1050 0593 00000000 		.4byte	.LLST18
+ 1051 0597 01       		.byte	0x1
+ 1052 0598 D1050000 		.4byte	0x5d1
+ 1053 059c 16       		.uleb128 0x16
+ 1054 059d 1F040000 		.4byte	.LASF85
+ 1055 05a1 01       		.byte	0x1
+ 1056 05a2 96       		.byte	0x96
+ 1057 05a3 3F       		.byte	0x3f
+ 1058 05a4 D1050000 		.4byte	0x5d1
+ 1059 05a8 24000000 		.4byte	.LLST19
+ 1060 05ac 20000000 		.4byte	.LVUS19
+ 1061 05b0 17       		.uleb128 0x17
+ 1062 05b1 12000000 		.4byte	.LVL19
+ 1063 05b5 0F080000 		.4byte	0x80f
+ 1064 05b9 18       		.uleb128 0x18
+ 1065 05ba 01       		.byte	0x1
+ 1066 05bb 50       		.byte	0x50
+ 1067 05bc 03       		.byte	0x3
+ 1068 05bd F3       		.byte	0xf3
+ 1069 05be 01       		.uleb128 0x1
+ 1070 05bf 50       		.byte	0x50
+ 1071 05c0 18       		.uleb128 0x18
+ 1072 05c1 01       		.byte	0x1
+ 1073 05c2 51       		.byte	0x51
+ 1074 05c3 01       		.byte	0x1
+ 1075 05c4 30       		.byte	0x30
+ 1076 05c5 18       		.uleb128 0x18
+ 1077 05c6 01       		.byte	0x1
+ 1078 05c7 52       		.byte	0x52
+ 1079 05c8 01       		.byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 23
+
+
+ 1080 05c9 30       		.byte	0x30
+ 1081 05ca 18       		.uleb128 0x18
+ 1082 05cb 01       		.byte	0x1
+ 1083 05cc 53       		.byte	0x53
+ 1084 05cd 01       		.byte	0x1
+ 1085 05ce 30       		.byte	0x30
+ 1086 05cf 00       		.byte	0
+ 1087 05d0 00       		.byte	0
+ 1088 05d1 06       		.uleb128 0x6
+ 1089 05d2 04       		.byte	0x4
+ 1090 05d3 70050000 		.4byte	0x570
+ 1091 05d7 15       		.uleb128 0x15
+ 1092 05d8 01       		.byte	0x1
+ 1093 05d9 93000000 		.4byte	.LASF84
+ 1094 05dd 01       		.byte	0x1
+ 1095 05de 85       		.byte	0x85
+ 1096 05df 14       		.byte	0x14
+ 1097 05e0 01       		.byte	0x1
+ 1098 05e1 4D040000 		.4byte	0x44d
+ 1099 05e5 00000000 		.4byte	.LFB130
+ 1100 05e9 16000000 		.4byte	.LFE130
+ 1101 05ed 45000000 		.4byte	.LLST16
+ 1102 05f1 01       		.byte	0x1
+ 1103 05f2 2B060000 		.4byte	0x62b
+ 1104 05f6 16       		.uleb128 0x16
+ 1105 05f7 1F040000 		.4byte	.LASF85
+ 1106 05fb 01       		.byte	0x1
+ 1107 05fc 85       		.byte	0x85
+ 1108 05fd 3C       		.byte	0x3c
+ 1109 05fe D1050000 		.4byte	0x5d1
+ 1110 0602 69000000 		.4byte	.LLST17
+ 1111 0606 65000000 		.4byte	.LVUS17
+ 1112 060a 17       		.uleb128 0x17
+ 1113 060b 12000000 		.4byte	.LVL17
+ 1114 060f 1D080000 		.4byte	0x81d
+ 1115 0613 18       		.uleb128 0x18
+ 1116 0614 01       		.byte	0x1
+ 1117 0615 50       		.byte	0x50
+ 1118 0616 03       		.byte	0x3
+ 1119 0617 F3       		.byte	0xf3
+ 1120 0618 01       		.uleb128 0x1
+ 1121 0619 50       		.byte	0x50
+ 1122 061a 18       		.uleb128 0x18
+ 1123 061b 01       		.byte	0x1
+ 1124 061c 51       		.byte	0x51
+ 1125 061d 01       		.byte	0x1
+ 1126 061e 30       		.byte	0x30
+ 1127 061f 18       		.uleb128 0x18
+ 1128 0620 01       		.byte	0x1
+ 1129 0621 52       		.byte	0x52
+ 1130 0622 01       		.byte	0x1
+ 1131 0623 30       		.byte	0x30
+ 1132 0624 18       		.uleb128 0x18
+ 1133 0625 01       		.byte	0x1
+ 1134 0626 53       		.byte	0x53
+ 1135 0627 01       		.byte	0x1
+ 1136 0628 30       		.byte	0x30
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 24
+
+
+ 1137 0629 00       		.byte	0
+ 1138 062a 00       		.byte	0
+ 1139 062b 15       		.uleb128 0x15
+ 1140 062c 01       		.byte	0x1
+ 1141 062d 88010000 		.4byte	.LASF86
+ 1142 0631 01       		.byte	0x1
+ 1143 0632 77       		.byte	0x77
+ 1144 0633 14       		.byte	0x14
+ 1145 0634 01       		.byte	0x1
+ 1146 0635 4D040000 		.4byte	0x44d
+ 1147 0639 00000000 		.4byte	.LFB129
+ 1148 063d 10000000 		.4byte	.LFE129
+ 1149 0641 8A000000 		.4byte	.LLST12
+ 1150 0645 01       		.byte	0x1
+ 1151 0646 A4060000 		.4byte	0x6a4
+ 1152 064a 16       		.uleb128 0x16
+ 1153 064b 1F040000 		.4byte	.LASF85
+ 1154 064f 01       		.byte	0x1
+ 1155 0650 77       		.byte	0x77
+ 1156 0651 3C       		.byte	0x3c
+ 1157 0652 D1050000 		.4byte	0x5d1
+ 1158 0656 AE000000 		.4byte	.LLST13
+ 1159 065a AA000000 		.4byte	.LVUS13
+ 1160 065e 16       		.uleb128 0x16
+ 1161 065f 3F060000 		.4byte	.LASF87
+ 1162 0663 01       		.byte	0x1
+ 1163 0664 77       		.byte	0x77
+ 1164 0665 4B       		.byte	0x4b
+ 1165 0666 C0000000 		.4byte	0xc0
+ 1166 066a D5000000 		.4byte	.LLST14
+ 1167 066e CF000000 		.4byte	.LVUS14
+ 1168 0672 19       		.uleb128 0x19
+ 1169 0673 6C656E00 		.ascii	"len\000"
+ 1170 0677 01       		.byte	0x1
+ 1171 0678 78       		.byte	0x78
+ 1172 0679 31       		.byte	0x31
+ 1173 067a 9F000000 		.4byte	0x9f
+ 1174 067e 05010000 		.4byte	.LLST15
+ 1175 0682 01010000 		.4byte	.LVUS15
+ 1176 0686 17       		.uleb128 0x17
+ 1177 0687 0C000000 		.4byte	.LVL15
+ 1178 068b 0F080000 		.4byte	0x80f
+ 1179 068f 18       		.uleb128 0x18
+ 1180 0690 01       		.byte	0x1
+ 1181 0691 50       		.byte	0x50
+ 1182 0692 03       		.byte	0x3
+ 1183 0693 F3       		.byte	0xf3
+ 1184 0694 01       		.uleb128 0x1
+ 1185 0695 50       		.byte	0x50
+ 1186 0696 18       		.uleb128 0x18
+ 1187 0697 01       		.byte	0x1
+ 1188 0698 51       		.byte	0x51
+ 1189 0699 01       		.byte	0x1
+ 1190 069a 30       		.byte	0x30
+ 1191 069b 18       		.uleb128 0x18
+ 1192 069c 01       		.byte	0x1
+ 1193 069d 52       		.byte	0x52
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 25
+
+
+ 1194 069e 03       		.byte	0x3
+ 1195 069f F3       		.byte	0xf3
+ 1196 06a0 01       		.uleb128 0x1
+ 1197 06a1 51       		.byte	0x51
+ 1198 06a2 00       		.byte	0
+ 1199 06a3 00       		.byte	0
+ 1200 06a4 15       		.uleb128 0x15
+ 1201 06a5 01       		.byte	0x1
+ 1202 06a6 DA050000 		.4byte	.LASF88
+ 1203 06aa 01       		.byte	0x1
+ 1204 06ab 61       		.byte	0x61
+ 1205 06ac 14       		.byte	0x14
+ 1206 06ad 01       		.byte	0x1
+ 1207 06ae 4D040000 		.4byte	0x44d
+ 1208 06b2 00000000 		.4byte	.LFB128
+ 1209 06b6 1A000000 		.4byte	.LFE128
+ 1210 06ba 26010000 		.4byte	.LLST8
+ 1211 06be 01       		.byte	0x1
+ 1212 06bf 1D070000 		.4byte	0x71d
+ 1213 06c3 16       		.uleb128 0x16
+ 1214 06c4 1F040000 		.4byte	.LASF85
+ 1215 06c8 01       		.byte	0x1
+ 1216 06c9 61       		.byte	0x61
+ 1217 06ca 3B       		.byte	0x3b
+ 1218 06cb D1050000 		.4byte	0x5d1
+ 1219 06cf 4A010000 		.4byte	.LLST9
+ 1220 06d3 46010000 		.4byte	.LVUS9
+ 1221 06d7 16       		.uleb128 0x16
+ 1222 06d8 3F060000 		.4byte	.LASF87
+ 1223 06dc 01       		.byte	0x1
+ 1224 06dd 61       		.byte	0x61
+ 1225 06de 4A       		.byte	0x4a
+ 1226 06df C0000000 		.4byte	0xc0
+ 1227 06e3 71010000 		.4byte	.LLST10
+ 1228 06e7 6B010000 		.4byte	.LVUS10
+ 1229 06eb 19       		.uleb128 0x19
+ 1230 06ec 6C656E00 		.ascii	"len\000"
+ 1231 06f0 01       		.byte	0x1
+ 1232 06f1 62       		.byte	0x62
+ 1233 06f2 30       		.byte	0x30
+ 1234 06f3 9F000000 		.4byte	0x9f
+ 1235 06f7 A1010000 		.4byte	.LLST11
+ 1236 06fb 9D010000 		.4byte	.LVUS11
+ 1237 06ff 17       		.uleb128 0x17
+ 1238 0700 16000000 		.4byte	.LVL11
+ 1239 0704 0F080000 		.4byte	0x80f
+ 1240 0708 18       		.uleb128 0x18
+ 1241 0709 01       		.byte	0x1
+ 1242 070a 50       		.byte	0x50
+ 1243 070b 03       		.byte	0x3
+ 1244 070c F3       		.byte	0xf3
+ 1245 070d 01       		.uleb128 0x1
+ 1246 070e 50       		.byte	0x50
+ 1247 070f 18       		.uleb128 0x18
+ 1248 0710 01       		.byte	0x1
+ 1249 0711 51       		.byte	0x51
+ 1250 0712 01       		.byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 26
+
+
+ 1251 0713 30       		.byte	0x30
+ 1252 0714 18       		.uleb128 0x18
+ 1253 0715 01       		.byte	0x1
+ 1254 0716 52       		.byte	0x52
+ 1255 0717 03       		.byte	0x3
+ 1256 0718 F3       		.byte	0xf3
+ 1257 0719 01       		.uleb128 0x1
+ 1258 071a 51       		.byte	0x51
+ 1259 071b 00       		.byte	0
+ 1260 071c 00       		.byte	0
+ 1261 071d 15       		.uleb128 0x15
+ 1262 071e 01       		.byte	0x1
+ 1263 071f 96040000 		.4byte	.LASF89
+ 1264 0723 01       		.byte	0x1
+ 1265 0724 50       		.byte	0x50
+ 1266 0725 14       		.byte	0x14
+ 1267 0726 01       		.byte	0x1
+ 1268 0727 4D040000 		.4byte	0x44d
+ 1269 072b 00000000 		.4byte	.LFB127
+ 1270 072f 10000000 		.4byte	.LFE127
+ 1271 0733 C2010000 		.4byte	.LLST4
+ 1272 0737 01       		.byte	0x1
+ 1273 0738 96070000 		.4byte	0x796
+ 1274 073c 16       		.uleb128 0x16
+ 1275 073d 1F040000 		.4byte	.LASF85
+ 1276 0741 01       		.byte	0x1
+ 1277 0742 50       		.byte	0x50
+ 1278 0743 42       		.byte	0x42
+ 1279 0744 D1050000 		.4byte	0x5d1
+ 1280 0748 E6010000 		.4byte	.LLST5
+ 1281 074c E2010000 		.4byte	.LVUS5
+ 1282 0750 16       		.uleb128 0x16
+ 1283 0751 3F060000 		.4byte	.LASF87
+ 1284 0755 01       		.byte	0x1
+ 1285 0756 51       		.byte	0x51
+ 1286 0757 37       		.byte	0x37
+ 1287 0758 C0000000 		.4byte	0xc0
+ 1288 075c 0D020000 		.4byte	.LLST6
+ 1289 0760 07020000 		.4byte	.LVUS6
+ 1290 0764 19       		.uleb128 0x19
+ 1291 0765 6C656E00 		.ascii	"len\000"
+ 1292 0769 01       		.byte	0x1
+ 1293 076a 51       		.byte	0x51
+ 1294 076b 46       		.byte	0x46
+ 1295 076c 9F000000 		.4byte	0x9f
+ 1296 0770 3D020000 		.4byte	.LLST7
+ 1297 0774 39020000 		.4byte	.LVUS7
+ 1298 0778 17       		.uleb128 0x17
+ 1299 0779 0C000000 		.4byte	.LVL7
+ 1300 077d 1D080000 		.4byte	0x81d
+ 1301 0781 18       		.uleb128 0x18
+ 1302 0782 01       		.byte	0x1
+ 1303 0783 50       		.byte	0x50
+ 1304 0784 03       		.byte	0x3
+ 1305 0785 F3       		.byte	0xf3
+ 1306 0786 01       		.uleb128 0x1
+ 1307 0787 50       		.byte	0x50
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 27
+
+
+ 1308 0788 18       		.uleb128 0x18
+ 1309 0789 01       		.byte	0x1
+ 1310 078a 51       		.byte	0x51
+ 1311 078b 01       		.byte	0x1
+ 1312 078c 30       		.byte	0x30
+ 1313 078d 18       		.uleb128 0x18
+ 1314 078e 01       		.byte	0x1
+ 1315 078f 52       		.byte	0x52
+ 1316 0790 03       		.byte	0x3
+ 1317 0791 F3       		.byte	0xf3
+ 1318 0792 01       		.uleb128 0x1
+ 1319 0793 51       		.byte	0x51
+ 1320 0794 00       		.byte	0
+ 1321 0795 00       		.byte	0
+ 1322 0796 15       		.uleb128 0x15
+ 1323 0797 01       		.byte	0x1
+ 1324 0798 3D040000 		.4byte	.LASF90
+ 1325 079c 01       		.byte	0x1
+ 1326 079d 3A       		.byte	0x3a
+ 1327 079e 14       		.byte	0x14
+ 1328 079f 01       		.byte	0x1
+ 1329 07a0 4D040000 		.4byte	0x44d
+ 1330 07a4 00000000 		.4byte	.LFB126
+ 1331 07a8 1A000000 		.4byte	.LFE126
+ 1332 07ac 5E020000 		.4byte	.LLST0
+ 1333 07b0 01       		.byte	0x1
+ 1334 07b1 0F080000 		.4byte	0x80f
+ 1335 07b5 16       		.uleb128 0x16
+ 1336 07b6 1F040000 		.4byte	.LASF85
+ 1337 07ba 01       		.byte	0x1
+ 1338 07bb 3A       		.byte	0x3a
+ 1339 07bc 3A       		.byte	0x3a
+ 1340 07bd D1050000 		.4byte	0x5d1
+ 1341 07c1 82020000 		.4byte	.LLST1
+ 1342 07c5 7E020000 		.4byte	.LVUS1
+ 1343 07c9 16       		.uleb128 0x16
+ 1344 07ca 3F060000 		.4byte	.LASF87
+ 1345 07ce 01       		.byte	0x1
+ 1346 07cf 3A       		.byte	0x3a
+ 1347 07d0 49       		.byte	0x49
+ 1348 07d1 C0000000 		.4byte	0xc0
+ 1349 07d5 A9020000 		.4byte	.LLST2
+ 1350 07d9 A3020000 		.4byte	.LVUS2
+ 1351 07dd 19       		.uleb128 0x19
+ 1352 07de 6C656E00 		.ascii	"len\000"
+ 1353 07e2 01       		.byte	0x1
+ 1354 07e3 3B       		.byte	0x3b
+ 1355 07e4 2F       		.byte	0x2f
+ 1356 07e5 9F000000 		.4byte	0x9f
+ 1357 07e9 D9020000 		.4byte	.LLST3
+ 1358 07ed D5020000 		.4byte	.LVUS3
+ 1359 07f1 17       		.uleb128 0x17
+ 1360 07f2 16000000 		.4byte	.LVL3
+ 1361 07f6 1D080000 		.4byte	0x81d
+ 1362 07fa 18       		.uleb128 0x18
+ 1363 07fb 01       		.byte	0x1
+ 1364 07fc 50       		.byte	0x50
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 28
+
+
+ 1365 07fd 03       		.byte	0x3
+ 1366 07fe F3       		.byte	0xf3
+ 1367 07ff 01       		.uleb128 0x1
+ 1368 0800 50       		.byte	0x50
+ 1369 0801 18       		.uleb128 0x18
+ 1370 0802 01       		.byte	0x1
+ 1371 0803 51       		.byte	0x51
+ 1372 0804 01       		.byte	0x1
+ 1373 0805 30       		.byte	0x30
+ 1374 0806 18       		.uleb128 0x18
+ 1375 0807 01       		.byte	0x1
+ 1376 0808 52       		.byte	0x52
+ 1377 0809 03       		.byte	0x3
+ 1378 080a F3       		.byte	0xf3
+ 1379 080b 01       		.uleb128 0x1
+ 1380 080c 51       		.byte	0x51
+ 1381 080d 00       		.byte	0
+ 1382 080e 00       		.byte	0
+ 1383 080f 1A       		.uleb128 0x1a
+ 1384 0810 01       		.byte	0x1
+ 1385 0811 01       		.byte	0x1
+ 1386 0812 F6050000 		.4byte	.LASF91
+ 1387 0816 F6050000 		.4byte	.LASF91
+ 1388 081a 05       		.byte	0x5
+ 1389 081b 9E       		.byte	0x9e
+ 1390 081c 15       		.byte	0x15
+ 1391 081d 1A       		.uleb128 0x1a
+ 1392 081e 01       		.byte	0x1
+ 1393 081f 01       		.byte	0x1
+ 1394 0820 A6000000 		.4byte	.LASF92
+ 1395 0824 A6000000 		.4byte	.LASF92
+ 1396 0828 05       		.byte	0x5
+ 1397 0829 99       		.byte	0x99
+ 1398 082a 15       		.byte	0x15
+ 1399 082b 00       		.byte	0
+ 1400              		.section	.debug_abbrev,"",%progbits
+ 1401              	.Ldebug_abbrev0:
+ 1402 0000 01       		.uleb128 0x1
+ 1403 0001 11       		.uleb128 0x11
+ 1404 0002 01       		.byte	0x1
+ 1405 0003 25       		.uleb128 0x25
+ 1406 0004 0E       		.uleb128 0xe
+ 1407 0005 13       		.uleb128 0x13
+ 1408 0006 0B       		.uleb128 0xb
+ 1409 0007 03       		.uleb128 0x3
+ 1410 0008 0E       		.uleb128 0xe
+ 1411 0009 1B       		.uleb128 0x1b
+ 1412 000a 0E       		.uleb128 0xe
+ 1413 000b 55       		.uleb128 0x55
+ 1414 000c 06       		.uleb128 0x6
+ 1415 000d 11       		.uleb128 0x11
+ 1416 000e 01       		.uleb128 0x1
+ 1417 000f 52       		.uleb128 0x52
+ 1418 0010 01       		.uleb128 0x1
+ 1419 0011 10       		.uleb128 0x10
+ 1420 0012 06       		.uleb128 0x6
+ 1421 0013 00       		.byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 29
+
+
+ 1422 0014 00       		.byte	0
+ 1423 0015 02       		.uleb128 0x2
+ 1424 0016 24       		.uleb128 0x24
+ 1425 0017 00       		.byte	0
+ 1426 0018 0B       		.uleb128 0xb
+ 1427 0019 0B       		.uleb128 0xb
+ 1428 001a 3E       		.uleb128 0x3e
+ 1429 001b 0B       		.uleb128 0xb
+ 1430 001c 03       		.uleb128 0x3
+ 1431 001d 0E       		.uleb128 0xe
+ 1432 001e 00       		.byte	0
+ 1433 001f 00       		.byte	0
+ 1434 0020 03       		.uleb128 0x3
+ 1435 0021 16       		.uleb128 0x16
+ 1436 0022 00       		.byte	0
+ 1437 0023 03       		.uleb128 0x3
+ 1438 0024 0E       		.uleb128 0xe
+ 1439 0025 3A       		.uleb128 0x3a
+ 1440 0026 0B       		.uleb128 0xb
+ 1441 0027 3B       		.uleb128 0x3b
+ 1442 0028 0B       		.uleb128 0xb
+ 1443 0029 39       		.uleb128 0x39
+ 1444 002a 0B       		.uleb128 0xb
+ 1445 002b 49       		.uleb128 0x49
+ 1446 002c 13       		.uleb128 0x13
+ 1447 002d 00       		.byte	0
+ 1448 002e 00       		.byte	0
+ 1449 002f 04       		.uleb128 0x4
+ 1450 0030 24       		.uleb128 0x24
+ 1451 0031 00       		.byte	0
+ 1452 0032 0B       		.uleb128 0xb
+ 1453 0033 0B       		.uleb128 0xb
+ 1454 0034 3E       		.uleb128 0x3e
+ 1455 0035 0B       		.uleb128 0xb
+ 1456 0036 03       		.uleb128 0x3
+ 1457 0037 08       		.uleb128 0x8
+ 1458 0038 00       		.byte	0
+ 1459 0039 00       		.byte	0
+ 1460 003a 05       		.uleb128 0x5
+ 1461 003b 0F       		.uleb128 0xf
+ 1462 003c 00       		.byte	0
+ 1463 003d 0B       		.uleb128 0xb
+ 1464 003e 0B       		.uleb128 0xb
+ 1465 003f 00       		.byte	0
+ 1466 0040 00       		.byte	0
+ 1467 0041 06       		.uleb128 0x6
+ 1468 0042 0F       		.uleb128 0xf
+ 1469 0043 00       		.byte	0
+ 1470 0044 0B       		.uleb128 0xb
+ 1471 0045 0B       		.uleb128 0xb
+ 1472 0046 49       		.uleb128 0x49
+ 1473 0047 13       		.uleb128 0x13
+ 1474 0048 00       		.byte	0
+ 1475 0049 00       		.byte	0
+ 1476 004a 07       		.uleb128 0x7
+ 1477 004b 13       		.uleb128 0x13
+ 1478 004c 01       		.byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 30
+
+
+ 1479 004d 03       		.uleb128 0x3
+ 1480 004e 0E       		.uleb128 0xe
+ 1481 004f 0B       		.uleb128 0xb
+ 1482 0050 0B       		.uleb128 0xb
+ 1483 0051 3A       		.uleb128 0x3a
+ 1484 0052 0B       		.uleb128 0xb
+ 1485 0053 3B       		.uleb128 0x3b
+ 1486 0054 0B       		.uleb128 0xb
+ 1487 0055 39       		.uleb128 0x39
+ 1488 0056 0B       		.uleb128 0xb
+ 1489 0057 01       		.uleb128 0x1
+ 1490 0058 13       		.uleb128 0x13
+ 1491 0059 00       		.byte	0
+ 1492 005a 00       		.byte	0
+ 1493 005b 08       		.uleb128 0x8
+ 1494 005c 0D       		.uleb128 0xd
+ 1495 005d 00       		.byte	0
+ 1496 005e 03       		.uleb128 0x3
+ 1497 005f 0E       		.uleb128 0xe
+ 1498 0060 3A       		.uleb128 0x3a
+ 1499 0061 0B       		.uleb128 0xb
+ 1500 0062 3B       		.uleb128 0x3b
+ 1501 0063 0B       		.uleb128 0xb
+ 1502 0064 39       		.uleb128 0x39
+ 1503 0065 0B       		.uleb128 0xb
+ 1504 0066 49       		.uleb128 0x49
+ 1505 0067 13       		.uleb128 0x13
+ 1506 0068 38       		.uleb128 0x38
+ 1507 0069 0A       		.uleb128 0xa
+ 1508 006a 00       		.byte	0
+ 1509 006b 00       		.byte	0
+ 1510 006c 09       		.uleb128 0x9
+ 1511 006d 0D       		.uleb128 0xd
+ 1512 006e 00       		.byte	0
+ 1513 006f 03       		.uleb128 0x3
+ 1514 0070 08       		.uleb128 0x8
+ 1515 0071 3A       		.uleb128 0x3a
+ 1516 0072 0B       		.uleb128 0xb
+ 1517 0073 3B       		.uleb128 0x3b
+ 1518 0074 0B       		.uleb128 0xb
+ 1519 0075 39       		.uleb128 0x39
+ 1520 0076 0B       		.uleb128 0xb
+ 1521 0077 49       		.uleb128 0x49
+ 1522 0078 13       		.uleb128 0x13
+ 1523 0079 38       		.uleb128 0x38
+ 1524 007a 0A       		.uleb128 0xa
+ 1525 007b 00       		.byte	0
+ 1526 007c 00       		.byte	0
+ 1527 007d 0A       		.uleb128 0xa
+ 1528 007e 15       		.uleb128 0x15
+ 1529 007f 01       		.byte	0x1
+ 1530 0080 27       		.uleb128 0x27
+ 1531 0081 0C       		.uleb128 0xc
+ 1532 0082 49       		.uleb128 0x49
+ 1533 0083 13       		.uleb128 0x13
+ 1534 0084 01       		.uleb128 0x1
+ 1535 0085 13       		.uleb128 0x13
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 31
+
+
+ 1536 0086 00       		.byte	0
+ 1537 0087 00       		.byte	0
+ 1538 0088 0B       		.uleb128 0xb
+ 1539 0089 05       		.uleb128 0x5
+ 1540 008a 00       		.byte	0
+ 1541 008b 49       		.uleb128 0x49
+ 1542 008c 13       		.uleb128 0x13
+ 1543 008d 00       		.byte	0
+ 1544 008e 00       		.byte	0
+ 1545 008f 0C       		.uleb128 0xc
+ 1546 0090 13       		.uleb128 0x13
+ 1547 0091 01       		.byte	0x1
+ 1548 0092 03       		.uleb128 0x3
+ 1549 0093 0E       		.uleb128 0xe
+ 1550 0094 0B       		.uleb128 0xb
+ 1551 0095 05       		.uleb128 0x5
+ 1552 0096 3A       		.uleb128 0x3a
+ 1553 0097 0B       		.uleb128 0xb
+ 1554 0098 3B       		.uleb128 0x3b
+ 1555 0099 0B       		.uleb128 0xb
+ 1556 009a 39       		.uleb128 0x39
+ 1557 009b 0B       		.uleb128 0xb
+ 1558 009c 01       		.uleb128 0x1
+ 1559 009d 13       		.uleb128 0x13
+ 1560 009e 00       		.byte	0
+ 1561 009f 00       		.byte	0
+ 1562 00a0 0D       		.uleb128 0xd
+ 1563 00a1 0D       		.uleb128 0xd
+ 1564 00a2 00       		.byte	0
+ 1565 00a3 03       		.uleb128 0x3
+ 1566 00a4 08       		.uleb128 0x8
+ 1567 00a5 3A       		.uleb128 0x3a
+ 1568 00a6 0B       		.uleb128 0xb
+ 1569 00a7 3B       		.uleb128 0x3b
+ 1570 00a8 05       		.uleb128 0x5
+ 1571 00a9 39       		.uleb128 0x39
+ 1572 00aa 0B       		.uleb128 0xb
+ 1573 00ab 49       		.uleb128 0x49
+ 1574 00ac 13       		.uleb128 0x13
+ 1575 00ad 38       		.uleb128 0x38
+ 1576 00ae 0A       		.uleb128 0xa
+ 1577 00af 00       		.byte	0
+ 1578 00b0 00       		.byte	0
+ 1579 00b1 0E       		.uleb128 0xe
+ 1580 00b2 0D       		.uleb128 0xd
+ 1581 00b3 00       		.byte	0
+ 1582 00b4 03       		.uleb128 0x3
+ 1583 00b5 0E       		.uleb128 0xe
+ 1584 00b6 3A       		.uleb128 0x3a
+ 1585 00b7 0B       		.uleb128 0xb
+ 1586 00b8 3B       		.uleb128 0x3b
+ 1587 00b9 05       		.uleb128 0x5
+ 1588 00ba 39       		.uleb128 0x39
+ 1589 00bb 0B       		.uleb128 0xb
+ 1590 00bc 49       		.uleb128 0x49
+ 1591 00bd 13       		.uleb128 0x13
+ 1592 00be 38       		.uleb128 0x38
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 32
+
+
+ 1593 00bf 0A       		.uleb128 0xa
+ 1594 00c0 00       		.byte	0
+ 1595 00c1 00       		.byte	0
+ 1596 00c2 0F       		.uleb128 0xf
+ 1597 00c3 04       		.uleb128 0x4
+ 1598 00c4 01       		.byte	0x1
+ 1599 00c5 3E       		.uleb128 0x3e
+ 1600 00c6 0B       		.uleb128 0xb
+ 1601 00c7 0B       		.uleb128 0xb
+ 1602 00c8 0B       		.uleb128 0xb
+ 1603 00c9 49       		.uleb128 0x49
+ 1604 00ca 13       		.uleb128 0x13
+ 1605 00cb 3A       		.uleb128 0x3a
+ 1606 00cc 0B       		.uleb128 0xb
+ 1607 00cd 3B       		.uleb128 0x3b
+ 1608 00ce 0B       		.uleb128 0xb
+ 1609 00cf 39       		.uleb128 0x39
+ 1610 00d0 0B       		.uleb128 0xb
+ 1611 00d1 01       		.uleb128 0x1
+ 1612 00d2 13       		.uleb128 0x13
+ 1613 00d3 00       		.byte	0
+ 1614 00d4 00       		.byte	0
+ 1615 00d5 10       		.uleb128 0x10
+ 1616 00d6 28       		.uleb128 0x28
+ 1617 00d7 00       		.byte	0
+ 1618 00d8 03       		.uleb128 0x3
+ 1619 00d9 0E       		.uleb128 0xe
+ 1620 00da 1C       		.uleb128 0x1c
+ 1621 00db 0B       		.uleb128 0xb
+ 1622 00dc 00       		.byte	0
+ 1623 00dd 00       		.byte	0
+ 1624 00de 11       		.uleb128 0x11
+ 1625 00df 13       		.uleb128 0x13
+ 1626 00e0 01       		.byte	0x1
+ 1627 00e1 0B       		.uleb128 0xb
+ 1628 00e2 0B       		.uleb128 0xb
+ 1629 00e3 3A       		.uleb128 0x3a
+ 1630 00e4 0B       		.uleb128 0xb
+ 1631 00e5 3B       		.uleb128 0x3b
+ 1632 00e6 0B       		.uleb128 0xb
+ 1633 00e7 39       		.uleb128 0x39
+ 1634 00e8 0B       		.uleb128 0xb
+ 1635 00e9 01       		.uleb128 0x1
+ 1636 00ea 13       		.uleb128 0x13
+ 1637 00eb 00       		.byte	0
+ 1638 00ec 00       		.byte	0
+ 1639 00ed 12       		.uleb128 0x12
+ 1640 00ee 01       		.uleb128 0x1
+ 1641 00ef 01       		.byte	0x1
+ 1642 00f0 49       		.uleb128 0x49
+ 1643 00f1 13       		.uleb128 0x13
+ 1644 00f2 01       		.uleb128 0x1
+ 1645 00f3 13       		.uleb128 0x13
+ 1646 00f4 00       		.byte	0
+ 1647 00f5 00       		.byte	0
+ 1648 00f6 13       		.uleb128 0x13
+ 1649 00f7 21       		.uleb128 0x21
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 33
+
+
+ 1650 00f8 00       		.byte	0
+ 1651 00f9 49       		.uleb128 0x49
+ 1652 00fa 13       		.uleb128 0x13
+ 1653 00fb 2F       		.uleb128 0x2f
+ 1654 00fc 0B       		.uleb128 0xb
+ 1655 00fd 00       		.byte	0
+ 1656 00fe 00       		.byte	0
+ 1657 00ff 14       		.uleb128 0x14
+ 1658 0100 16       		.uleb128 0x16
+ 1659 0101 00       		.byte	0
+ 1660 0102 03       		.uleb128 0x3
+ 1661 0103 0E       		.uleb128 0xe
+ 1662 0104 3A       		.uleb128 0x3a
+ 1663 0105 0B       		.uleb128 0xb
+ 1664 0106 3B       		.uleb128 0x3b
+ 1665 0107 05       		.uleb128 0x5
+ 1666 0108 39       		.uleb128 0x39
+ 1667 0109 0B       		.uleb128 0xb
+ 1668 010a 49       		.uleb128 0x49
+ 1669 010b 13       		.uleb128 0x13
+ 1670 010c 00       		.byte	0
+ 1671 010d 00       		.byte	0
+ 1672 010e 15       		.uleb128 0x15
+ 1673 010f 2E       		.uleb128 0x2e
+ 1674 0110 01       		.byte	0x1
+ 1675 0111 3F       		.uleb128 0x3f
+ 1676 0112 0C       		.uleb128 0xc
+ 1677 0113 03       		.uleb128 0x3
+ 1678 0114 0E       		.uleb128 0xe
+ 1679 0115 3A       		.uleb128 0x3a
+ 1680 0116 0B       		.uleb128 0xb
+ 1681 0117 3B       		.uleb128 0x3b
+ 1682 0118 0B       		.uleb128 0xb
+ 1683 0119 39       		.uleb128 0x39
+ 1684 011a 0B       		.uleb128 0xb
+ 1685 011b 27       		.uleb128 0x27
+ 1686 011c 0C       		.uleb128 0xc
+ 1687 011d 49       		.uleb128 0x49
+ 1688 011e 13       		.uleb128 0x13
+ 1689 011f 11       		.uleb128 0x11
+ 1690 0120 01       		.uleb128 0x1
+ 1691 0121 12       		.uleb128 0x12
+ 1692 0122 01       		.uleb128 0x1
+ 1693 0123 40       		.uleb128 0x40
+ 1694 0124 06       		.uleb128 0x6
+ 1695 0125 9742     		.uleb128 0x2117
+ 1696 0127 0C       		.uleb128 0xc
+ 1697 0128 01       		.uleb128 0x1
+ 1698 0129 13       		.uleb128 0x13
+ 1699 012a 00       		.byte	0
+ 1700 012b 00       		.byte	0
+ 1701 012c 16       		.uleb128 0x16
+ 1702 012d 05       		.uleb128 0x5
+ 1703 012e 00       		.byte	0
+ 1704 012f 03       		.uleb128 0x3
+ 1705 0130 0E       		.uleb128 0xe
+ 1706 0131 3A       		.uleb128 0x3a
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 34
+
+
+ 1707 0132 0B       		.uleb128 0xb
+ 1708 0133 3B       		.uleb128 0x3b
+ 1709 0134 0B       		.uleb128 0xb
+ 1710 0135 39       		.uleb128 0x39
+ 1711 0136 0B       		.uleb128 0xb
+ 1712 0137 49       		.uleb128 0x49
+ 1713 0138 13       		.uleb128 0x13
+ 1714 0139 02       		.uleb128 0x2
+ 1715 013a 06       		.uleb128 0x6
+ 1716 013b B742     		.uleb128 0x2137
+ 1717 013d 06       		.uleb128 0x6
+ 1718 013e 00       		.byte	0
+ 1719 013f 00       		.byte	0
+ 1720 0140 17       		.uleb128 0x17
+ 1721 0141 898201   		.uleb128 0x4109
+ 1722 0144 01       		.byte	0x1
+ 1723 0145 11       		.uleb128 0x11
+ 1724 0146 01       		.uleb128 0x1
+ 1725 0147 31       		.uleb128 0x31
+ 1726 0148 13       		.uleb128 0x13
+ 1727 0149 00       		.byte	0
+ 1728 014a 00       		.byte	0
+ 1729 014b 18       		.uleb128 0x18
+ 1730 014c 8A8201   		.uleb128 0x410a
+ 1731 014f 00       		.byte	0
+ 1732 0150 02       		.uleb128 0x2
+ 1733 0151 0A       		.uleb128 0xa
+ 1734 0152 9142     		.uleb128 0x2111
+ 1735 0154 0A       		.uleb128 0xa
+ 1736 0155 00       		.byte	0
+ 1737 0156 00       		.byte	0
+ 1738 0157 19       		.uleb128 0x19
+ 1739 0158 05       		.uleb128 0x5
+ 1740 0159 00       		.byte	0
+ 1741 015a 03       		.uleb128 0x3
+ 1742 015b 08       		.uleb128 0x8
+ 1743 015c 3A       		.uleb128 0x3a
+ 1744 015d 0B       		.uleb128 0xb
+ 1745 015e 3B       		.uleb128 0x3b
+ 1746 015f 0B       		.uleb128 0xb
+ 1747 0160 39       		.uleb128 0x39
+ 1748 0161 0B       		.uleb128 0xb
+ 1749 0162 49       		.uleb128 0x49
+ 1750 0163 13       		.uleb128 0x13
+ 1751 0164 02       		.uleb128 0x2
+ 1752 0165 06       		.uleb128 0x6
+ 1753 0166 B742     		.uleb128 0x2137
+ 1754 0168 06       		.uleb128 0x6
+ 1755 0169 00       		.byte	0
+ 1756 016a 00       		.byte	0
+ 1757 016b 1A       		.uleb128 0x1a
+ 1758 016c 2E       		.uleb128 0x2e
+ 1759 016d 00       		.byte	0
+ 1760 016e 3F       		.uleb128 0x3f
+ 1761 016f 0C       		.uleb128 0xc
+ 1762 0170 3C       		.uleb128 0x3c
+ 1763 0171 0C       		.uleb128 0xc
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 35
+
+
+ 1764 0172 8740     		.uleb128 0x2007
+ 1765 0174 0E       		.uleb128 0xe
+ 1766 0175 03       		.uleb128 0x3
+ 1767 0176 0E       		.uleb128 0xe
+ 1768 0177 3A       		.uleb128 0x3a
+ 1769 0178 0B       		.uleb128 0xb
+ 1770 0179 3B       		.uleb128 0x3b
+ 1771 017a 0B       		.uleb128 0xb
+ 1772 017b 39       		.uleb128 0x39
+ 1773 017c 0B       		.uleb128 0xb
+ 1774 017d 00       		.byte	0
+ 1775 017e 00       		.byte	0
+ 1776 017f 00       		.byte	0
+ 1777              		.section	.debug_loc,"",%progbits
+ 1778              	.Ldebug_loc0:
+ 1779              	.LLST18:
+ 1780 0000 00000000 		.4byte	.LFB131
+ 1781 0004 02000000 		.4byte	.LCFI5
+ 1782 0008 0200     		.2byte	0x2
+ 1783 000a 7D       		.byte	0x7d
+ 1784 000b 00       		.sleb128 0
+ 1785 000c 02000000 		.4byte	.LCFI5
+ 1786 0010 16000000 		.4byte	.LFE131
+ 1787 0014 0200     		.2byte	0x2
+ 1788 0016 7D       		.byte	0x7d
+ 1789 0017 08       		.sleb128 8
+ 1790 0018 00000000 		.4byte	0
+ 1791 001c 00000000 		.4byte	0
+ 1792              	.LVUS19:
+ 1793 0020 00       		.uleb128 0
+ 1794 0021 00       		.uleb128 .LVU56
+ 1795 0022 00       		.uleb128 .LVU56
+ 1796 0023 00       		.uleb128 0
+ 1797              	.LLST19:
+ 1798 0024 00000000 		.4byte	.LVL18
+ 1799 0028 11000000 		.4byte	.LVL19-1
+ 1800 002c 0100     		.2byte	0x1
+ 1801 002e 50       		.byte	0x50
+ 1802 002f 11000000 		.4byte	.LVL19-1
+ 1803 0033 16000000 		.4byte	.LFE131
+ 1804 0037 0400     		.2byte	0x4
+ 1805 0039 F3       		.byte	0xf3
+ 1806 003a 01       		.uleb128 0x1
+ 1807 003b 50       		.byte	0x50
+ 1808 003c 9F       		.byte	0x9f
+ 1809 003d 00000000 		.4byte	0
+ 1810 0041 00000000 		.4byte	0
+ 1811              	.LLST16:
+ 1812 0045 00000000 		.4byte	.LFB130
+ 1813 0049 02000000 		.4byte	.LCFI4
+ 1814 004d 0200     		.2byte	0x2
+ 1815 004f 7D       		.byte	0x7d
+ 1816 0050 00       		.sleb128 0
+ 1817 0051 02000000 		.4byte	.LCFI4
+ 1818 0055 16000000 		.4byte	.LFE130
+ 1819 0059 0200     		.2byte	0x2
+ 1820 005b 7D       		.byte	0x7d
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 36
+
+
+ 1821 005c 08       		.sleb128 8
+ 1822 005d 00000000 		.4byte	0
+ 1823 0061 00000000 		.4byte	0
+ 1824              	.LVUS17:
+ 1825 0065 00       		.uleb128 0
+ 1826 0066 00       		.uleb128 .LVU47
+ 1827 0067 00       		.uleb128 .LVU47
+ 1828 0068 00       		.uleb128 0
+ 1829              	.LLST17:
+ 1830 0069 00000000 		.4byte	.LVL16
+ 1831 006d 11000000 		.4byte	.LVL17-1
+ 1832 0071 0100     		.2byte	0x1
+ 1833 0073 50       		.byte	0x50
+ 1834 0074 11000000 		.4byte	.LVL17-1
+ 1835 0078 16000000 		.4byte	.LFE130
+ 1836 007c 0400     		.2byte	0x4
+ 1837 007e F3       		.byte	0xf3
+ 1838 007f 01       		.uleb128 0x1
+ 1839 0080 50       		.byte	0x50
+ 1840 0081 9F       		.byte	0x9f
+ 1841 0082 00000000 		.4byte	0
+ 1842 0086 00000000 		.4byte	0
+ 1843              	.LLST12:
+ 1844 008a 00000000 		.4byte	.LFB129
+ 1845 008e 02000000 		.4byte	.LCFI3
+ 1846 0092 0200     		.2byte	0x2
+ 1847 0094 7D       		.byte	0x7d
+ 1848 0095 00       		.sleb128 0
+ 1849 0096 02000000 		.4byte	.LCFI3
+ 1850 009a 10000000 		.4byte	.LFE129
+ 1851 009e 0200     		.2byte	0x2
+ 1852 00a0 7D       		.byte	0x7d
+ 1853 00a1 08       		.sleb128 8
+ 1854 00a2 00000000 		.4byte	0
+ 1855 00a6 00000000 		.4byte	0
+ 1856              	.LVUS13:
+ 1857 00aa 00       		.uleb128 0
+ 1858 00ab 00       		.uleb128 .LVU38
+ 1859 00ac 00       		.uleb128 .LVU38
+ 1860 00ad 00       		.uleb128 0
+ 1861              	.LLST13:
+ 1862 00ae 00000000 		.4byte	.LVL12
+ 1863 00b2 0B000000 		.4byte	.LVL15-1
+ 1864 00b6 0100     		.2byte	0x1
+ 1865 00b8 50       		.byte	0x50
+ 1866 00b9 0B000000 		.4byte	.LVL15-1
+ 1867 00bd 10000000 		.4byte	.LFE129
+ 1868 00c1 0400     		.2byte	0x4
+ 1869 00c3 F3       		.byte	0xf3
+ 1870 00c4 01       		.uleb128 0x1
+ 1871 00c5 50       		.byte	0x50
+ 1872 00c6 9F       		.byte	0x9f
+ 1873 00c7 00000000 		.4byte	0
+ 1874 00cb 00000000 		.4byte	0
+ 1875              	.LVUS14:
+ 1876 00cf 00       		.uleb128 0
+ 1877 00d0 00       		.uleb128 .LVU37
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 37
+
+
+ 1878 00d1 00       		.uleb128 .LVU37
+ 1879 00d2 00       		.uleb128 .LVU38
+ 1880 00d3 00       		.uleb128 .LVU38
+ 1881 00d4 00       		.uleb128 0
+ 1882              	.LLST14:
+ 1883 00d5 00000000 		.4byte	.LVL12
+ 1884 00d9 08000000 		.4byte	.LVL14
+ 1885 00dd 0100     		.2byte	0x1
+ 1886 00df 51       		.byte	0x51
+ 1887 00e0 08000000 		.4byte	.LVL14
+ 1888 00e4 0B000000 		.4byte	.LVL15-1
+ 1889 00e8 0100     		.2byte	0x1
+ 1890 00ea 52       		.byte	0x52
+ 1891 00eb 0B000000 		.4byte	.LVL15-1
+ 1892 00ef 10000000 		.4byte	.LFE129
+ 1893 00f3 0400     		.2byte	0x4
+ 1894 00f5 F3       		.byte	0xf3
+ 1895 00f6 01       		.uleb128 0x1
+ 1896 00f7 51       		.byte	0x51
+ 1897 00f8 9F       		.byte	0x9f
+ 1898 00f9 00000000 		.4byte	0
+ 1899 00fd 00000000 		.4byte	0
+ 1900              	.LVUS15:
+ 1901 0101 00       		.uleb128 0
+ 1902 0102 00       		.uleb128 .LVU36
+ 1903 0103 00       		.uleb128 .LVU36
+ 1904 0104 00       		.uleb128 0
+ 1905              	.LLST15:
+ 1906 0105 00000000 		.4byte	.LVL12
+ 1907 0109 06000000 		.4byte	.LVL13
+ 1908 010d 0100     		.2byte	0x1
+ 1909 010f 52       		.byte	0x52
+ 1910 0110 06000000 		.4byte	.LVL13
+ 1911 0114 10000000 		.4byte	.LFE129
+ 1912 0118 0400     		.2byte	0x4
+ 1913 011a F3       		.byte	0xf3
+ 1914 011b 01       		.uleb128 0x1
+ 1915 011c 52       		.byte	0x52
+ 1916 011d 9F       		.byte	0x9f
+ 1917 011e 00000000 		.4byte	0
+ 1918 0122 00000000 		.4byte	0
+ 1919              	.LLST8:
+ 1920 0126 00000000 		.4byte	.LFB128
+ 1921 012a 02000000 		.4byte	.LCFI2
+ 1922 012e 0200     		.2byte	0x2
+ 1923 0130 7D       		.byte	0x7d
+ 1924 0131 00       		.sleb128 0
+ 1925 0132 02000000 		.4byte	.LCFI2
+ 1926 0136 1A000000 		.4byte	.LFE128
+ 1927 013a 0200     		.2byte	0x2
+ 1928 013c 7D       		.byte	0x7d
+ 1929 013d 08       		.sleb128 8
+ 1930 013e 00000000 		.4byte	0
+ 1931 0142 00000000 		.4byte	0
+ 1932              	.LVUS9:
+ 1933 0146 00       		.uleb128 0
+ 1934 0147 00       		.uleb128 .LVU29
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 38
+
+
+ 1935 0148 00       		.uleb128 .LVU29
+ 1936 0149 00       		.uleb128 0
+ 1937              	.LLST9:
+ 1938 014a 00000000 		.4byte	.LVL8
+ 1939 014e 15000000 		.4byte	.LVL11-1
+ 1940 0152 0100     		.2byte	0x1
+ 1941 0154 50       		.byte	0x50
+ 1942 0155 15000000 		.4byte	.LVL11-1
+ 1943 0159 1A000000 		.4byte	.LFE128
+ 1944 015d 0400     		.2byte	0x4
+ 1945 015f F3       		.byte	0xf3
+ 1946 0160 01       		.uleb128 0x1
+ 1947 0161 50       		.byte	0x50
+ 1948 0162 9F       		.byte	0x9f
+ 1949 0163 00000000 		.4byte	0
+ 1950 0167 00000000 		.4byte	0
+ 1951              	.LVUS10:
+ 1952 016b 00       		.uleb128 0
+ 1953 016c 00       		.uleb128 .LVU25
+ 1954 016d 00       		.uleb128 .LVU25
+ 1955 016e 00       		.uleb128 .LVU29
+ 1956 016f 00       		.uleb128 .LVU29
+ 1957 0170 00       		.uleb128 0
+ 1958              	.LLST10:
+ 1959 0171 00000000 		.4byte	.LVL8
+ 1960 0175 08000000 		.4byte	.LVL10
+ 1961 0179 0100     		.2byte	0x1
+ 1962 017b 51       		.byte	0x51
+ 1963 017c 08000000 		.4byte	.LVL10
+ 1964 0180 15000000 		.4byte	.LVL11-1
+ 1965 0184 0100     		.2byte	0x1
+ 1966 0186 52       		.byte	0x52
+ 1967 0187 15000000 		.4byte	.LVL11-1
+ 1968 018b 1A000000 		.4byte	.LFE128
+ 1969 018f 0400     		.2byte	0x4
+ 1970 0191 F3       		.byte	0xf3
+ 1971 0192 01       		.uleb128 0x1
+ 1972 0193 51       		.byte	0x51
+ 1973 0194 9F       		.byte	0x9f
+ 1974 0195 00000000 		.4byte	0
+ 1975 0199 00000000 		.4byte	0
+ 1976              	.LVUS11:
+ 1977 019d 00       		.uleb128 0
+ 1978 019e 00       		.uleb128 .LVU24
+ 1979 019f 00       		.uleb128 .LVU24
+ 1980 01a0 00       		.uleb128 0
+ 1981              	.LLST11:
+ 1982 01a1 00000000 		.4byte	.LVL8
+ 1983 01a5 06000000 		.4byte	.LVL9
+ 1984 01a9 0100     		.2byte	0x1
+ 1985 01ab 52       		.byte	0x52
+ 1986 01ac 06000000 		.4byte	.LVL9
+ 1987 01b0 1A000000 		.4byte	.LFE128
+ 1988 01b4 0400     		.2byte	0x4
+ 1989 01b6 F3       		.byte	0xf3
+ 1990 01b7 01       		.uleb128 0x1
+ 1991 01b8 52       		.byte	0x52
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 39
+
+
+ 1992 01b9 9F       		.byte	0x9f
+ 1993 01ba 00000000 		.4byte	0
+ 1994 01be 00000000 		.4byte	0
+ 1995              	.LLST4:
+ 1996 01c2 00000000 		.4byte	.LFB127
+ 1997 01c6 02000000 		.4byte	.LCFI1
+ 1998 01ca 0200     		.2byte	0x2
+ 1999 01cc 7D       		.byte	0x7d
+ 2000 01cd 00       		.sleb128 0
+ 2001 01ce 02000000 		.4byte	.LCFI1
+ 2002 01d2 10000000 		.4byte	.LFE127
+ 2003 01d6 0200     		.2byte	0x2
+ 2004 01d8 7D       		.byte	0x7d
+ 2005 01d9 08       		.sleb128 8
+ 2006 01da 00000000 		.4byte	0
+ 2007 01de 00000000 		.4byte	0
+ 2008              	.LVUS5:
+ 2009 01e2 00       		.uleb128 0
+ 2010 01e3 00       		.uleb128 .LVU18
+ 2011 01e4 00       		.uleb128 .LVU18
+ 2012 01e5 00       		.uleb128 0
+ 2013              	.LLST5:
+ 2014 01e6 00000000 		.4byte	.LVL4
+ 2015 01ea 0B000000 		.4byte	.LVL7-1
+ 2016 01ee 0100     		.2byte	0x1
+ 2017 01f0 50       		.byte	0x50
+ 2018 01f1 0B000000 		.4byte	.LVL7-1
+ 2019 01f5 10000000 		.4byte	.LFE127
+ 2020 01f9 0400     		.2byte	0x4
+ 2021 01fb F3       		.byte	0xf3
+ 2022 01fc 01       		.uleb128 0x1
+ 2023 01fd 50       		.byte	0x50
+ 2024 01fe 9F       		.byte	0x9f
+ 2025 01ff 00000000 		.4byte	0
+ 2026 0203 00000000 		.4byte	0
+ 2027              	.LVUS6:
+ 2028 0207 00       		.uleb128 0
+ 2029 0208 00       		.uleb128 .LVU17
+ 2030 0209 00       		.uleb128 .LVU17
+ 2031 020a 00       		.uleb128 .LVU18
+ 2032 020b 00       		.uleb128 .LVU18
+ 2033 020c 00       		.uleb128 0
+ 2034              	.LLST6:
+ 2035 020d 00000000 		.4byte	.LVL4
+ 2036 0211 08000000 		.4byte	.LVL6
+ 2037 0215 0100     		.2byte	0x1
+ 2038 0217 51       		.byte	0x51
+ 2039 0218 08000000 		.4byte	.LVL6
+ 2040 021c 0B000000 		.4byte	.LVL7-1
+ 2041 0220 0100     		.2byte	0x1
+ 2042 0222 52       		.byte	0x52
+ 2043 0223 0B000000 		.4byte	.LVL7-1
+ 2044 0227 10000000 		.4byte	.LFE127
+ 2045 022b 0400     		.2byte	0x4
+ 2046 022d F3       		.byte	0xf3
+ 2047 022e 01       		.uleb128 0x1
+ 2048 022f 51       		.byte	0x51
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 40
+
+
+ 2049 0230 9F       		.byte	0x9f
+ 2050 0231 00000000 		.4byte	0
+ 2051 0235 00000000 		.4byte	0
+ 2052              	.LVUS7:
+ 2053 0239 00       		.uleb128 0
+ 2054 023a 00       		.uleb128 .LVU16
+ 2055 023b 00       		.uleb128 .LVU16
+ 2056 023c 00       		.uleb128 0
+ 2057              	.LLST7:
+ 2058 023d 00000000 		.4byte	.LVL4
+ 2059 0241 06000000 		.4byte	.LVL5
+ 2060 0245 0100     		.2byte	0x1
+ 2061 0247 52       		.byte	0x52
+ 2062 0248 06000000 		.4byte	.LVL5
+ 2063 024c 10000000 		.4byte	.LFE127
+ 2064 0250 0400     		.2byte	0x4
+ 2065 0252 F3       		.byte	0xf3
+ 2066 0253 01       		.uleb128 0x1
+ 2067 0254 52       		.byte	0x52
+ 2068 0255 9F       		.byte	0x9f
+ 2069 0256 00000000 		.4byte	0
+ 2070 025a 00000000 		.4byte	0
+ 2071              	.LLST0:
+ 2072 025e 00000000 		.4byte	.LFB126
+ 2073 0262 02000000 		.4byte	.LCFI0
+ 2074 0266 0200     		.2byte	0x2
+ 2075 0268 7D       		.byte	0x7d
+ 2076 0269 00       		.sleb128 0
+ 2077 026a 02000000 		.4byte	.LCFI0
+ 2078 026e 1A000000 		.4byte	.LFE126
+ 2079 0272 0200     		.2byte	0x2
+ 2080 0274 7D       		.byte	0x7d
+ 2081 0275 08       		.sleb128 8
+ 2082 0276 00000000 		.4byte	0
+ 2083 027a 00000000 		.4byte	0
+ 2084              	.LVUS1:
+ 2085 027e 00       		.uleb128 0
+ 2086 027f 00       		.uleb128 .LVU9
+ 2087 0280 00       		.uleb128 .LVU9
+ 2088 0281 00       		.uleb128 0
+ 2089              	.LLST1:
+ 2090 0282 00000000 		.4byte	.LVL0
+ 2091 0286 15000000 		.4byte	.LVL3-1
+ 2092 028a 0100     		.2byte	0x1
+ 2093 028c 50       		.byte	0x50
+ 2094 028d 15000000 		.4byte	.LVL3-1
+ 2095 0291 1A000000 		.4byte	.LFE126
+ 2096 0295 0400     		.2byte	0x4
+ 2097 0297 F3       		.byte	0xf3
+ 2098 0298 01       		.uleb128 0x1
+ 2099 0299 50       		.byte	0x50
+ 2100 029a 9F       		.byte	0x9f
+ 2101 029b 00000000 		.4byte	0
+ 2102 029f 00000000 		.4byte	0
+ 2103              	.LVUS2:
+ 2104 02a3 00       		.uleb128 0
+ 2105 02a4 00       		.uleb128 .LVU5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 41
+
+
+ 2106 02a5 00       		.uleb128 .LVU5
+ 2107 02a6 00       		.uleb128 .LVU9
+ 2108 02a7 00       		.uleb128 .LVU9
+ 2109 02a8 00       		.uleb128 0
+ 2110              	.LLST2:
+ 2111 02a9 00000000 		.4byte	.LVL0
+ 2112 02ad 08000000 		.4byte	.LVL2
+ 2113 02b1 0100     		.2byte	0x1
+ 2114 02b3 51       		.byte	0x51
+ 2115 02b4 08000000 		.4byte	.LVL2
+ 2116 02b8 15000000 		.4byte	.LVL3-1
+ 2117 02bc 0100     		.2byte	0x1
+ 2118 02be 52       		.byte	0x52
+ 2119 02bf 15000000 		.4byte	.LVL3-1
+ 2120 02c3 1A000000 		.4byte	.LFE126
+ 2121 02c7 0400     		.2byte	0x4
+ 2122 02c9 F3       		.byte	0xf3
+ 2123 02ca 01       		.uleb128 0x1
+ 2124 02cb 51       		.byte	0x51
+ 2125 02cc 9F       		.byte	0x9f
+ 2126 02cd 00000000 		.4byte	0
+ 2127 02d1 00000000 		.4byte	0
+ 2128              	.LVUS3:
+ 2129 02d5 00       		.uleb128 0
+ 2130 02d6 00       		.uleb128 .LVU4
+ 2131 02d7 00       		.uleb128 .LVU4
+ 2132 02d8 00       		.uleb128 0
+ 2133              	.LLST3:
+ 2134 02d9 00000000 		.4byte	.LVL0
+ 2135 02dd 06000000 		.4byte	.LVL1
+ 2136 02e1 0100     		.2byte	0x1
+ 2137 02e3 52       		.byte	0x52
+ 2138 02e4 06000000 		.4byte	.LVL1
+ 2139 02e8 1A000000 		.4byte	.LFE126
+ 2140 02ec 0400     		.2byte	0x4
+ 2141 02ee F3       		.byte	0xf3
+ 2142 02ef 01       		.uleb128 0x1
+ 2143 02f0 52       		.byte	0x52
+ 2144 02f1 9F       		.byte	0x9f
+ 2145 02f2 00000000 		.4byte	0
+ 2146 02f6 00000000 		.4byte	0
+ 2147              		.section	.debug_aranges,"",%progbits
+ 2148 0000 44000000 		.4byte	0x44
+ 2149 0004 0200     		.2byte	0x2
+ 2150 0006 00000000 		.4byte	.Ldebug_info0
+ 2151 000a 04       		.byte	0x4
+ 2152 000b 00       		.byte	0
+ 2153 000c 0000     		.2byte	0
+ 2154 000e 0000     		.2byte	0
+ 2155 0010 00000000 		.4byte	.LFB126
+ 2156 0014 1A000000 		.4byte	.LFE126-.LFB126
+ 2157 0018 00000000 		.4byte	.LFB127
+ 2158 001c 10000000 		.4byte	.LFE127-.LFB127
+ 2159 0020 00000000 		.4byte	.LFB128
+ 2160 0024 1A000000 		.4byte	.LFE128-.LFB128
+ 2161 0028 00000000 		.4byte	.LFB129
+ 2162 002c 10000000 		.4byte	.LFE129-.LFB129
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 42
+
+
+ 2163 0030 00000000 		.4byte	.LFB130
+ 2164 0034 16000000 		.4byte	.LFE130-.LFB130
+ 2165 0038 00000000 		.4byte	.LFB131
+ 2166 003c 16000000 		.4byte	.LFE131-.LFB131
+ 2167 0040 00000000 		.4byte	0
+ 2168 0044 00000000 		.4byte	0
+ 2169              		.section	.debug_ranges,"",%progbits
+ 2170              	.Ldebug_ranges0:
+ 2171 0000 00000000 		.4byte	.LFB126
+ 2172 0004 1A000000 		.4byte	.LFE126
+ 2173 0008 00000000 		.4byte	.LFB127
+ 2174 000c 10000000 		.4byte	.LFE127
+ 2175 0010 00000000 		.4byte	.LFB128
+ 2176 0014 1A000000 		.4byte	.LFE128
+ 2177 0018 00000000 		.4byte	.LFB129
+ 2178 001c 10000000 		.4byte	.LFE129
+ 2179 0020 00000000 		.4byte	.LFB130
+ 2180 0024 16000000 		.4byte	.LFE130
+ 2181 0028 00000000 		.4byte	.LFB131
+ 2182 002c 16000000 		.4byte	.LFE131
+ 2183 0030 00000000 		.4byte	0
+ 2184 0034 00000000 		.4byte	0
+ 2185              		.section	.debug_line,"",%progbits
+ 2186              	.Ldebug_line0:
+ 2187 0000 13020000 		.section	.debug_str,"MS",%progbits,1
+ 2187      03001401 
+ 2187      00000201 
+ 2187      FB0E0D00 
+ 2187      01010101 
+ 2188              	.LASF69:
+ 2189 0000 4765744C 		.ascii	"GetLangIDStrDescriptor\000"
+ 2189      616E6749 
+ 2189      44537472 
+ 2189      44657363 
+ 2189      72697074 
+ 2190              	.LASF39:
+ 2191 0017 6465765F 		.ascii	"dev_config\000"
+ 2191      636F6E66 
+ 2191      696700
+ 2192              	.LASF36:
+ 2193 0022 4765744F 		.ascii	"GetOtherSpeedConfigDescriptor\000"
+ 2193      74686572 
+ 2193      53706565 
+ 2193      64436F6E 
+ 2193      66696744 
+ 2194              	.LASF29:
+ 2195 0040 4550305F 		.ascii	"EP0_RxReady\000"
+ 2195      52785265 
+ 2195      61647900 
+ 2196              	.LASF58:
+ 2197 004c 70446174 		.ascii	"pData\000"
+ 2197      6100
+ 2198              	.LASF23:
+ 2199 0052 7573625F 		.ascii	"usb_setup_req\000"
+ 2199      73657475 
+ 2199      705F7265 
+ 2199      7100
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 43
+
+
+ 2200              	.LASF18:
+ 2201 0060 62526571 		.ascii	"bRequest\000"
+ 2201      75657374 
+ 2201      00
+ 2202              	.LASF2:
+ 2203 0069 73686F72 		.ascii	"short int\000"
+ 2203      7420696E 
+ 2203      7400
+ 2204              	.LASF94:
+ 2205 0073 73746D33 		.ascii	"stm32l432/lib/usbd/usbd_ioreq.c\000"
+ 2205      326C3433 
+ 2205      322F6C69 
+ 2205      622F7573 
+ 2205      62642F75 
+ 2206              	.LASF84:
+ 2207 0093 55534244 		.ascii	"USBD_CtlSendStatus\000"
+ 2207      5F43746C 
+ 2207      53656E64 
+ 2207      53746174 
+ 2207      757300
+ 2208              	.LASF92:
+ 2209 00a6 55534244 		.ascii	"USBD_LL_Transmit\000"
+ 2209      5F4C4C5F 
+ 2209      5472616E 
+ 2209      736D6974 
+ 2209      00
+ 2210              	.LASF66:
+ 2211 00b7 55534244 		.ascii	"USBD_FAIL\000"
+ 2211      5F464149 
+ 2211      4C00
+ 2212              	.LASF75:
+ 2213 00c1 55534244 		.ascii	"USBD_DescriptorsTypeDef\000"
+ 2213      5F446573 
+ 2213      63726970 
+ 2213      746F7273 
+ 2213      54797065 
+ 2214              	.LASF41:
+ 2215 00d9 6465765F 		.ascii	"dev_config_status\000"
+ 2215      636F6E66 
+ 2215      69675F73 
+ 2215      74617475 
+ 2215      7300
+ 2216              	.LASF65:
+ 2217 00eb 55534244 		.ascii	"USBD_BUSY\000"
+ 2217      5F425553 
+ 2217      5900
+ 2218              	.LASF52:
+ 2219 00f5 6465765F 		.ascii	"dev_remote_wakeup\000"
+ 2219      72656D6F 
+ 2219      74655F77 
+ 2219      616B6575 
+ 2219      7000
+ 2220              	.LASF83:
+ 2221 0107 55534244 		.ascii	"USBD_CtlReceiveStatus\000"
+ 2221      5F43746C 
+ 2221      52656365 
+ 2221      69766553 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 44
+
+
+ 2221      74617475 
+ 2222              	.LASF7:
+ 2223 011d 5F5F7569 		.ascii	"__uint32_t\000"
+ 2223      6E743332 
+ 2223      5F7400
+ 2224              	.LASF45:
+ 2225 0128 6570305F 		.ascii	"ep0_state\000"
+ 2225      73746174 
+ 2225      6500
+ 2226              	.LASF4:
+ 2227 0132 5F5F7569 		.ascii	"__uint16_t\000"
+ 2227      6E743136 
+ 2227      5F7400
+ 2228              	.LASF33:
+ 2229 013d 49736F4F 		.ascii	"IsoOUTIncomplete\000"
+ 2229      5554496E 
+ 2229      636F6D70 
+ 2229      6C657465 
+ 2229      00
+ 2230              	.LASF71:
+ 2231 014e 47657450 		.ascii	"GetProductStrDescriptor\000"
+ 2231      726F6475 
+ 2231      63745374 
+ 2231      72446573 
+ 2231      63726970 
+ 2232              	.LASF12:
+ 2233 0166 75696E74 		.ascii	"uint8_t\000"
+ 2233      385F7400 
+ 2234              	.LASF74:
+ 2235 016e 47657449 		.ascii	"GetInterfaceStrDescriptor\000"
+ 2235      6E746572 
+ 2235      66616365 
+ 2235      53747244 
+ 2235      65736372 
+ 2236              	.LASF86:
+ 2237 0188 55534244 		.ascii	"USBD_CtlContinueRx\000"
+ 2237      5F43746C 
+ 2237      436F6E74 
+ 2237      696E7565 
+ 2237      527800
+ 2238              	.LASF40:
+ 2239 019b 6465765F 		.ascii	"dev_default_config\000"
+ 2239      64656661 
+ 2239      756C745F 
+ 2239      636F6E66 
+ 2239      696700
+ 2240              	.LASF48:
+ 2241 01ae 6465765F 		.ascii	"dev_old_state\000"
+ 2241      6F6C645F 
+ 2241      73746174 
+ 2241      6500
+ 2242              	.LASF57:
+ 2243 01bc 70557365 		.ascii	"pUserData\000"
+ 2243      72446174 
+ 2243      6100
+ 2244              	.LASF79:
+ 2245 01c6 72656D5F 		.ascii	"rem_length\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 45
+
+
+ 2245      6C656E67 
+ 2245      746800
+ 2246              	.LASF60:
+ 2247 01d1 55534244 		.ascii	"USBD_SPEED_HIGH\000"
+ 2247      5F535045 
+ 2247      45445F48 
+ 2247      49474800 
+ 2248              	.LASF42:
+ 2249 01e1 6465765F 		.ascii	"dev_speed\000"
+ 2249      73706565 
+ 2249      6400
+ 2250              	.LASF11:
+ 2251 01eb 756E7369 		.ascii	"unsigned int\000"
+ 2251      676E6564 
+ 2251      20696E74 
+ 2251      00
+ 2252              	.LASF51:
+ 2253 01f8 6465765F 		.ascii	"dev_test_mode\000"
+ 2253      74657374 
+ 2253      5F6D6F64 
+ 2253      6500
+ 2254              	.LASF9:
+ 2255 0206 6C6F6E67 		.ascii	"long long int\000"
+ 2255      206C6F6E 
+ 2255      6720696E 
+ 2255      7400
+ 2256              	.LASF93:
+ 2257 0214 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
+ 2257      43313720 
+ 2257      31302E33 
+ 2257      2E312032 
+ 2257      30323130 
+ 2258 0247 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
+ 2258      696E7465 
+ 2258      72776F72 
+ 2258      6B202D6D 
+ 2258      6370753D 
+ 2259 027a 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
+ 2259      202D6D66 
+ 2259      6C6F6174 
+ 2259      2D616269 
+ 2259      3D736F66 
+ 2260 02ad 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
+ 2260      6174612D 
+ 2260      73656374 
+ 2260      696F6E73 
+ 2260      202D6666 
+ 2261              	.LASF26:
+ 2262 02d2 4465496E 		.ascii	"DeInit\000"
+ 2262      697400
+ 2263              	.LASF6:
+ 2264 02d9 6C6F6E67 		.ascii	"long int\000"
+ 2264      20696E74 
+ 2264      00
+ 2265              	.LASF44:
+ 2266 02e2 65705F6F 		.ascii	"ep_out\000"
+ 2266      757400
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 46
+
+
+ 2267              	.LASF67:
+ 2268 02e9 55534244 		.ascii	"USBD_StatusTypeDef\000"
+ 2268      5F537461 
+ 2268      74757354 
+ 2268      79706544 
+ 2268      656600
+ 2269              	.LASF73:
+ 2270 02fc 47657443 		.ascii	"GetConfigurationStrDescriptor\000"
+ 2270      6F6E6669 
+ 2270      67757261 
+ 2270      74696F6E 
+ 2270      53747244 
+ 2271              	.LASF3:
+ 2272 031a 5F5F7569 		.ascii	"__uint8_t\000"
+ 2272      6E74385F 
+ 2272      7400
+ 2273              	.LASF78:
+ 2274 0324 746F7461 		.ascii	"total_length\000"
+ 2274      6C5F6C65 
+ 2274      6E677468 
+ 2274      00
+ 2275              	.LASF68:
+ 2276 0331 47657444 		.ascii	"GetDeviceDescriptor\000"
+ 2276      65766963 
+ 2276      65446573 
+ 2276      63726970 
+ 2276      746F7200 
+ 2277              	.LASF25:
+ 2278 0345 496E6974 		.ascii	"Init\000"
+ 2278      00
+ 2279              	.LASF19:
+ 2280 034a 7756616C 		.ascii	"wValue\000"
+ 2280      756500
+ 2281              	.LASF32:
+ 2282 0351 49736F49 		.ascii	"IsoINIncomplete\000"
+ 2282      4E496E63 
+ 2282      6F6D706C 
+ 2282      65746500 
+ 2283              	.LASF49:
+ 2284 0361 6465765F 		.ascii	"dev_address\000"
+ 2284      61646472 
+ 2284      65737300 
+ 2285              	.LASF70:
+ 2286 036d 4765744D 		.ascii	"GetManufacturerStrDescriptor\000"
+ 2286      616E7566 
+ 2286      61637475 
+ 2286      72657253 
+ 2286      74724465 
+ 2287              	.LASF15:
+ 2288 038a 6C6F6E67 		.ascii	"long double\000"
+ 2288      20646F75 
+ 2288      626C6500 
+ 2289              	.LASF1:
+ 2290 0396 756E7369 		.ascii	"unsigned char\000"
+ 2290      676E6564 
+ 2290      20636861 
+ 2290      7200
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 47
+
+
+ 2291              	.LASF82:
+ 2292 03a4 55534244 		.ascii	"USBD_HandleTypeDef\000"
+ 2292      5F48616E 
+ 2292      646C6554 
+ 2292      79706544 
+ 2292      656600
+ 2293              	.LASF37:
+ 2294 03b7 47657444 		.ascii	"GetDeviceQualifierDescriptor\000"
+ 2294      65766963 
+ 2294      65517561 
+ 2294      6C696669 
+ 2294      65724465 
+ 2295              	.LASF38:
+ 2296 03d4 5F555342 		.ascii	"_USBD_HandleTypeDef\000"
+ 2296      445F4861 
+ 2296      6E646C65 
+ 2296      54797065 
+ 2296      44656600 
+ 2297              	.LASF28:
+ 2298 03e8 4550305F 		.ascii	"EP0_TxSent\000"
+ 2298      54785365 
+ 2298      6E7400
+ 2299              	.LASF0:
+ 2300 03f3 7369676E 		.ascii	"signed char\000"
+ 2300      65642063 
+ 2300      68617200 
+ 2301              	.LASF10:
+ 2302 03ff 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 2302      206C6F6E 
+ 2302      6720756E 
+ 2302      7369676E 
+ 2302      65642069 
+ 2303              	.LASF14:
+ 2304 0416 75696E74 		.ascii	"uint32_t\000"
+ 2304      33325F74 
+ 2304      00
+ 2305              	.LASF85:
+ 2306 041f 70646576 		.ascii	"pdev\000"
+ 2306      00
+ 2307              	.LASF24:
+ 2308 0424 5F446576 		.ascii	"_Device_cb\000"
+ 2308      6963655F 
+ 2308      636200
+ 2309              	.LASF53:
+ 2310 042f 72657175 		.ascii	"request\000"
+ 2310      65737400 
+ 2311              	.LASF27:
+ 2312 0437 53657475 		.ascii	"Setup\000"
+ 2312      7000
+ 2313              	.LASF90:
+ 2314 043d 55534244 		.ascii	"USBD_CtlSendData\000"
+ 2314      5F43746C 
+ 2314      53656E64 
+ 2314      44617461 
+ 2314      00
+ 2315              	.LASF5:
+ 2316 044e 73686F72 		.ascii	"short unsigned int\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 48
+
+
+ 2316      7420756E 
+ 2316      7369676E 
+ 2316      65642069 
+ 2316      6E7400
+ 2317              	.LASF31:
+ 2318 0461 44617461 		.ascii	"DataOut\000"
+ 2318      4F757400 
+ 2319              	.LASF76:
+ 2320 0469 73746174 		.ascii	"status\000"
+ 2320      757300
+ 2321              	.LASF30:
+ 2322 0470 44617461 		.ascii	"DataIn\000"
+ 2322      496E00
+ 2323              	.LASF16:
+ 2324 0477 63686172 		.ascii	"char\000"
+ 2324      00
+ 2325              	.LASF13:
+ 2326 047c 75696E74 		.ascii	"uint16_t\000"
+ 2326      31365F74 
+ 2326      00
+ 2327              	.LASF54:
+ 2328 0485 70446573 		.ascii	"pDesc\000"
+ 2328      6300
+ 2329              	.LASF56:
+ 2330 048b 70436C61 		.ascii	"pClassData\000"
+ 2330      73734461 
+ 2330      746100
+ 2331              	.LASF89:
+ 2332 0496 55534244 		.ascii	"USBD_CtlContinueSendData\000"
+ 2332      5F43746C 
+ 2332      436F6E74 
+ 2332      696E7565 
+ 2332      53656E64 
+ 2333              	.LASF95:
+ 2334 04af 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\NFC-SPI\\Ukey-stm32l432k"
+ 2334      73657273 
+ 2334      5C797077 
+ 2334      616E5C44 
+ 2334      65736B74 
+ 2335 04dd 622D6E66 		.ascii	"b-nfc-spi\000"
+ 2335      632D7370 
+ 2335      6900
+ 2336              	.LASF64:
+ 2337 04e7 55534244 		.ascii	"USBD_OK\000"
+ 2337      5F4F4B00 
+ 2338              	.LASF61:
+ 2339 04ef 55534244 		.ascii	"USBD_SPEED_FULL\000"
+ 2339      5F535045 
+ 2339      45445F46 
+ 2339      554C4C00 
+ 2340              	.LASF8:
+ 2341 04ff 6C6F6E67 		.ascii	"long unsigned int\000"
+ 2341      20756E73 
+ 2341      69676E65 
+ 2341      6420696E 
+ 2341      7400
+ 2342              	.LASF62:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 49
+
+
+ 2343 0511 55534244 		.ascii	"USBD_SPEED_LOW\000"
+ 2343      5F535045 
+ 2343      45445F4C 
+ 2343      4F5700
+ 2344              	.LASF46:
+ 2345 0520 6570305F 		.ascii	"ep0_data_len\000"
+ 2345      64617461 
+ 2345      5F6C656E 
+ 2345      00
+ 2346              	.LASF59:
+ 2347 052d 55534244 		.ascii	"USBD_ClassTypeDef\000"
+ 2347      5F436C61 
+ 2347      73735479 
+ 2347      70654465 
+ 2347      6600
+ 2348              	.LASF22:
+ 2349 053f 55534244 		.ascii	"USBD_SetupReqTypedef\000"
+ 2349      5F536574 
+ 2349      75705265 
+ 2349      71547970 
+ 2349      65646566 
+ 2350              	.LASF72:
+ 2351 0554 47657453 		.ascii	"GetSerialStrDescriptor\000"
+ 2351      65726961 
+ 2351      6C537472 
+ 2351      44657363 
+ 2351      72697074 
+ 2352              	.LASF17:
+ 2353 056b 626D5265 		.ascii	"bmRequest\000"
+ 2353      71756573 
+ 2353      7400
+ 2354              	.LASF47:
+ 2355 0575 6465765F 		.ascii	"dev_state\000"
+ 2355      73746174 
+ 2355      6500
+ 2356              	.LASF35:
+ 2357 057f 47657446 		.ascii	"GetFSConfigDescriptor\000"
+ 2357      53436F6E 
+ 2357      66696744 
+ 2357      65736372 
+ 2357      6970746F 
+ 2358              	.LASF81:
+ 2359 0595 55534244 		.ascii	"USBD_EndpointTypeDef\000"
+ 2359      5F456E64 
+ 2359      706F696E 
+ 2359      74547970 
+ 2359      65446566 
+ 2360              	.LASF50:
+ 2361 05aa 6465765F 		.ascii	"dev_connection_status\000"
+ 2361      636F6E6E 
+ 2361      65637469 
+ 2361      6F6E5F73 
+ 2361      74617475 
+ 2362              	.LASF77:
+ 2363 05c0 69735F75 		.ascii	"is_used\000"
+ 2363      73656400 
+ 2364              	.LASF63:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 50
+
+
+ 2365 05c8 55534244 		.ascii	"USBD_SpeedTypeDef\000"
+ 2365      5F537065 
+ 2365      65645479 
+ 2365      70654465 
+ 2365      6600
+ 2366              	.LASF88:
+ 2367 05da 55534244 		.ascii	"USBD_CtlPrepareRx\000"
+ 2367      5F43746C 
+ 2367      50726570 
+ 2367      61726552 
+ 2367      7800
+ 2368              	.LASF80:
+ 2369 05ec 6D617870 		.ascii	"maxpacket\000"
+ 2369      61636B65 
+ 2369      7400
+ 2370              	.LASF91:
+ 2371 05f6 55534244 		.ascii	"USBD_LL_PrepareReceive\000"
+ 2371      5F4C4C5F 
+ 2371      50726570 
+ 2371      61726552 
+ 2371      65636569 
+ 2372              	.LASF21:
+ 2373 060d 774C656E 		.ascii	"wLength\000"
+ 2373      67746800 
+ 2374              	.LASF43:
+ 2375 0615 65705F69 		.ascii	"ep_in\000"
+ 2375      6E00
+ 2376              	.LASF55:
+ 2377 061b 70436C61 		.ascii	"pClass\000"
+ 2377      737300
+ 2378              	.LASF20:
+ 2379 0622 77496E64 		.ascii	"wIndex\000"
+ 2379      657800
+ 2380              	.LASF34:
+ 2381 0629 47657448 		.ascii	"GetHSConfigDescriptor\000"
+ 2381      53436F6E 
+ 2381      66696744 
+ 2381      65736372 
+ 2381      6970746F 
+ 2382              	.LASF87:
+ 2383 063f 70627566 		.ascii	"pbuf\000"
+ 2383      00
+ 2384              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s 			page 51
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 usbd_ioreq.c
+C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s:18     .text.USBD_CtlSendData:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s:25     .text.USBD_CtlSendData:00000000 USBD_CtlSendData
+C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s:64     .text.USBD_CtlContinueSendData:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s:71     .text.USBD_CtlContinueSendData:00000000 USBD_CtlContinueSendData
+C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s:104    .text.USBD_CtlPrepareRx:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s:111    .text.USBD_CtlPrepareRx:00000000 USBD_CtlPrepareRx
+C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s:149    .text.USBD_CtlContinueRx:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s:156    .text.USBD_CtlContinueRx:00000000 USBD_CtlContinueRx
+C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s:189    .text.USBD_CtlSendStatus:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s:196    .text.USBD_CtlSendStatus:00000000 USBD_CtlSendStatus
+C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s:229    .text.USBD_CtlReceiveStatus:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccumbHQq.s:236    .text.USBD_CtlReceiveStatus:00000000 USBD_CtlReceiveStatus
+
+UNDEFINED SYMBOLS
+USBD_LL_Transmit
+USBD_LL_PrepareReceive

@@ -1,0 +1,3279 @@
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1
+   5              		.eabi_attribute 21, 1
+   6              		.eabi_attribute 23, 3
+   7              		.eabi_attribute 24, 1
+   8              		.eabi_attribute 25, 1
+   9              		.eabi_attribute 26, 1
+  10              		.eabi_attribute 30, 2
+  11              		.eabi_attribute 34, 1
+  12              		.eabi_attribute 18, 4
+  13              		.file	"sha256.c"
+  14              		.text
+  15              	.Ltext0:
+  16              		.cfi_sections	.debug_frame
+  17              		.section	.text.sha256_transform,"ax",%progbits
+  18              		.align	1
+  19              		.p2align 2,,3
+  20              		.global	sha256_transform
+  21              		.syntax unified
+  22              		.thumb
+  23              		.thumb_func
+  24              		.type	sha256_transform, %function
+  25              	sha256_transform:
+  26              	.LVL0:
+  27              	.LFB0:
+  28              		.file 1 "crypto/sha256/sha256.c"
+   1:crypto/sha256/sha256.c **** /*********************************************************************
+   2:crypto/sha256/sha256.c **** * Filename:   sha256.c
+   3:crypto/sha256/sha256.c **** * Author:     Brad Conte (brad AT bradconte.com)
+   4:crypto/sha256/sha256.c **** * Copyright:
+   5:crypto/sha256/sha256.c **** * Disclaimer: This code is presented "as is" without any guarantees.
+   6:crypto/sha256/sha256.c **** * Details:    Implementation of the SHA-256 hashing algorithm.
+   7:crypto/sha256/sha256.c ****               SHA-256 is one of the three algorithms in the SHA2
+   8:crypto/sha256/sha256.c ****               specification. The others, SHA-384 and SHA-512, are not
+   9:crypto/sha256/sha256.c ****               offered in this implementation.
+  10:crypto/sha256/sha256.c ****               Algorithm specification can be found here:
+  11:crypto/sha256/sha256.c ****                * http://csrc.nist.gov/publications/fips/fips180-2/fips180-2withchangenotice.pdf
+  12:crypto/sha256/sha256.c ****               This implementation uses little endian byte order.
+  13:crypto/sha256/sha256.c **** *********************************************************************/
+  14:crypto/sha256/sha256.c **** 
+  15:crypto/sha256/sha256.c **** /*************************** HEADER FILES ***************************/
+  16:crypto/sha256/sha256.c **** #include <stdlib.h>
+  17:crypto/sha256/sha256.c **** #include <memory.h>
+  18:crypto/sha256/sha256.c **** #include "sha256.h"
+  19:crypto/sha256/sha256.c **** 
+  20:crypto/sha256/sha256.c **** /****************************** MACROS ******************************/
+  21:crypto/sha256/sha256.c **** #define ROTLEFT(a,b) (((a) << (b)) | ((a) >> (32-(b))))
+  22:crypto/sha256/sha256.c **** #define ROTRIGHT(a,b) (((a) >> (b)) | ((a) << (32-(b))))
+  23:crypto/sha256/sha256.c **** 
+  24:crypto/sha256/sha256.c **** #define CH(x,y,z) (((x) & (y)) ^ (~(x) & (z)))
+  25:crypto/sha256/sha256.c **** #define MAJ(x,y,z) (((x) & (y)) ^ ((x) & (z)) ^ ((y) & (z)))
+  26:crypto/sha256/sha256.c **** #define EP0(x) (ROTRIGHT(x,2) ^ ROTRIGHT(x,13) ^ ROTRIGHT(x,22))
+  27:crypto/sha256/sha256.c **** #define EP1(x) (ROTRIGHT(x,6) ^ ROTRIGHT(x,11) ^ ROTRIGHT(x,25))
+  28:crypto/sha256/sha256.c **** #define SIG0(x) (ROTRIGHT(x,7) ^ ROTRIGHT(x,18) ^ ((x) >> 3))
+  29:crypto/sha256/sha256.c **** #define SIG1(x) (ROTRIGHT(x,17) ^ ROTRIGHT(x,19) ^ ((x) >> 10))
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 2
+
+
+  30:crypto/sha256/sha256.c **** 
+  31:crypto/sha256/sha256.c **** /**************************** VARIABLES *****************************/
+  32:crypto/sha256/sha256.c **** static const WORD k[64] = {
+  33:crypto/sha256/sha256.c **** 	0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  34:crypto/sha256/sha256.c **** 	0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  35:crypto/sha256/sha256.c **** 	0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  36:crypto/sha256/sha256.c **** 	0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  37:crypto/sha256/sha256.c **** 	0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  38:crypto/sha256/sha256.c **** 	0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  39:crypto/sha256/sha256.c **** 	0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  40:crypto/sha256/sha256.c **** 	0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  41:crypto/sha256/sha256.c **** };
+  42:crypto/sha256/sha256.c **** 
+  43:crypto/sha256/sha256.c **** /*********************** FUNCTION DEFINITIONS ***********************/
+  44:crypto/sha256/sha256.c **** void sha256_transform(SHA256_CTX *ctx, const BYTE data[])
+  45:crypto/sha256/sha256.c **** {
+  29              		.loc 1 45 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 304
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		.loc 1 45 1 is_stmt 0 view .LVU1
+  34 0000 2DE9F04F 		push	{r4, r5, r6, r7, r8, r9, r10, fp, lr}
+  35              	.LCFI0:
+  36              		.cfi_def_cfa_offset 36
+  37              		.cfi_offset 4, -36
+  38              		.cfi_offset 5, -32
+  39              		.cfi_offset 6, -28
+  40              		.cfi_offset 7, -24
+  41              		.cfi_offset 8, -20
+  42              		.cfi_offset 9, -16
+  43              		.cfi_offset 10, -12
+  44              		.cfi_offset 11, -8
+  45              		.cfi_offset 14, -4
+  46 0004 CDB0     		sub	sp, sp, #308
+  47              	.LCFI1:
+  48              		.cfi_def_cfa_offset 344
+  49 0006 0BAE     		add	r6, sp, #44
+  50              		.loc 1 45 1 view .LVU2
+  51 0008 0390     		str	r0, [sp, #12]
+  46:crypto/sha256/sha256.c **** 	WORD a, b, c, d, e, f, g, h, i, j, t1, t2, m[64];
+  52              		.loc 1 46 2 is_stmt 1 view .LVU3
+  47:crypto/sha256/sha256.c **** 
+  48:crypto/sha256/sha256.c **** 	for (i = 0, j = 0; i < 16; ++i, j += 4)
+  53              		.loc 1 48 2 view .LVU4
+  54              	.LVL1:
+  55              		.loc 1 48 21 view .LVU5
+  56 000a 1BAF     		add	r7, sp, #108
+  45:crypto/sha256/sha256.c **** 	WORD a, b, c, d, e, f, g, h, i, j, t1, t2, m[64];
+  57              		.loc 1 45 1 is_stmt 0 view .LVU6
+  58 000c 3246     		mov	r2, r6
+  59              	.LVL2:
+  60              	.L2:
+  49:crypto/sha256/sha256.c **** 		m[i] = (data[j] << 24) | (data[j + 1] << 16) | (data[j + 2] << 8) | (data[j + 3]);
+  61              		.loc 1 49 3 is_stmt 1 discriminator 3 view .LVU7
+  62              		.loc 1 49 33 is_stmt 0 discriminator 3 view .LVU8
+  63 000e 4B78     		ldrb	r3, [r1, #1]	@ zero_extendqisi2
+  64              		.loc 1 49 15 discriminator 3 view .LVU9
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 3
+
+
+  65 0010 0D78     		ldrb	r5, [r1]	@ zero_extendqisi2
+  66              		.loc 1 49 76 discriminator 3 view .LVU10
+  67 0012 CC78     		ldrb	r4, [r1, #3]	@ zero_extendqisi2
+  68              		.loc 1 49 55 discriminator 3 view .LVU11
+  69 0014 8878     		ldrb	r0, [r1, #2]	@ zero_extendqisi2
+  70              		.loc 1 49 41 discriminator 3 view .LVU12
+  71 0016 1B04     		lsls	r3, r3, #16
+  72              		.loc 1 49 69 discriminator 3 view .LVU13
+  73 0018 43EA0563 		orr	r3, r3, r5, lsl #24
+  74 001c 2343     		orrs	r3, r3, r4
+  75 001e 43EA0023 		orr	r3, r3, r0, lsl #8
+  76              		.loc 1 49 8 discriminator 3 view .LVU14
+  77 0022 42F8043F 		str	r3, [r2, #4]!
+  48:crypto/sha256/sha256.c **** 		m[i] = (data[j] << 24) | (data[j + 1] << 16) | (data[j + 2] << 8) | (data[j + 3]);
+  78              		.loc 1 48 29 is_stmt 1 discriminator 3 view .LVU15
+  79              	.LVL3:
+  48:crypto/sha256/sha256.c **** 		m[i] = (data[j] << 24) | (data[j + 1] << 16) | (data[j + 2] << 8) | (data[j + 3]);
+  80              		.loc 1 48 21 discriminator 3 view .LVU16
+  48:crypto/sha256/sha256.c **** 		m[i] = (data[j] << 24) | (data[j + 1] << 16) | (data[j + 2] << 8) | (data[j + 3]);
+  81              		.loc 1 48 2 is_stmt 0 discriminator 3 view .LVU17
+  82 0026 9742     		cmp	r7, r2
+  83 0028 01F10401 		add	r1, r1, #4
+  84              	.LVL4:
+  48:crypto/sha256/sha256.c **** 		m[i] = (data[j] << 24) | (data[j + 1] << 16) | (data[j + 2] << 8) | (data[j + 3]);
+  85              		.loc 1 48 2 discriminator 3 view .LVU18
+  86 002c EFD1     		bne	.L2
+  87 002e 3CAD     		add	r5, sp, #240
+  48:crypto/sha256/sha256.c **** 		m[i] = (data[j] << 24) | (data[j + 1] << 16) | (data[j + 2] << 8) | (data[j + 3]);
+  88              		.loc 1 48 2 view .LVU19
+  89 0030 0CAA     		add	r2, sp, #48
+  90 0032 B446     		mov	ip, r6
+  91              	.LVL5:
+  92              	.L3:
+  50:crypto/sha256/sha256.c **** 	for ( ; i < 64; ++i)
+  51:crypto/sha256/sha256.c **** 		m[i] = SIG1(m[i - 2]) + m[i - 7] + SIG0(m[i - 15]) + m[i - 16];
+  93              		.loc 1 51 3 is_stmt 1 discriminator 2 view .LVU20
+  94              		.loc 1 51 10 is_stmt 0 discriminator 2 view .LVU21
+  95 0034 976B     		ldr	r7, [r2, #56]
+  96 0036 1346     		mov	r3, r2
+  97              		.loc 1 51 38 discriminator 2 view .LVU22
+  98 0038 52F8040F 		ldr	r0, [r2, #4]!
+  99              		.loc 1 51 54 discriminator 2 view .LVU23
+ 100 003c 5C6A     		ldr	r4, [r3, #36]
+ 101 003e 1E68     		ldr	r6, [r3]
+ 102              		.loc 1 51 10 discriminator 2 view .LVU24
+ 103 0040 4FEAF743 		ror	r3, r7, #19
+ 104 0044 83EA7743 		eor	r3, r3, r7, ror #17
+ 105              		.loc 1 51 38 discriminator 2 view .LVU25
+ 106 0048 4FEAB041 		ror	r1, r0, #18
+ 107              		.loc 1 51 10 discriminator 2 view .LVU26
+ 108 004c 83EA9723 		eor	r3, r3, r7, lsr #10
+ 109              		.loc 1 51 54 discriminator 2 view .LVU27
+ 110 0050 3444     		add	r4, r4, r6
+ 111              		.loc 1 51 38 discriminator 2 view .LVU28
+ 112 0052 81EAF011 		eor	r1, r1, r0, ror #7
+ 113              		.loc 1 51 54 discriminator 2 view .LVU29
+ 114 0056 2344     		add	r3, r3, r4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 4
+
+
+ 115              		.loc 1 51 38 discriminator 2 view .LVU30
+ 116 0058 81EAD001 		eor	r1, r1, r0, lsr #3
+ 117              		.loc 1 51 54 discriminator 2 view .LVU31
+ 118 005c 0B44     		add	r3, r3, r1
+  50:crypto/sha256/sha256.c **** 	for ( ; i < 64; ++i)
+ 119              		.loc 1 50 2 discriminator 2 view .LVU32
+ 120 005e 9542     		cmp	r5, r2
+ 121              		.loc 1 51 8 discriminator 2 view .LVU33
+ 122 0060 D363     		str	r3, [r2, #60]
+  50:crypto/sha256/sha256.c **** 	for ( ; i < 64; ++i)
+ 123              		.loc 1 50 18 is_stmt 1 discriminator 2 view .LVU34
+  50:crypto/sha256/sha256.c **** 	for ( ; i < 64; ++i)
+ 124              		.loc 1 50 10 discriminator 2 view .LVU35
+  50:crypto/sha256/sha256.c **** 	for ( ; i < 64; ++i)
+ 125              		.loc 1 50 2 is_stmt 0 discriminator 2 view .LVU36
+ 126 0062 E7D1     		bne	.L3
+  52:crypto/sha256/sha256.c **** 
+  53:crypto/sha256/sha256.c **** 	a = ctx->state[0];
+ 127              		.loc 1 53 4 view .LVU37
+ 128 0064 039B     		ldr	r3, [sp, #12]
+ 129 0066 4BAA     		add	r2, sp, #300
+ 130 0068 D3F850E0 		ldr	lr, [r3, #80]
+  54:crypto/sha256/sha256.c **** 	b = ctx->state[1];
+ 131              		.loc 1 54 4 view .LVU38
+ 132 006c 5D6D     		ldr	r5, [r3, #84]
+  55:crypto/sha256/sha256.c **** 	c = ctx->state[2];
+ 133              		.loc 1 55 4 view .LVU39
+ 134 006e 9C6D     		ldr	r4, [r3, #88]
+  56:crypto/sha256/sha256.c **** 	d = ctx->state[3];
+ 135              		.loc 1 56 4 view .LVU40
+ 136 0070 D3F85CA0 		ldr	r10, [r3, #92]
+  57:crypto/sha256/sha256.c **** 	e = ctx->state[4];
+  58:crypto/sha256/sha256.c **** 	f = ctx->state[5];
+ 137              		.loc 1 58 4 view .LVU41
+ 138 0074 D3F86480 		ldr	r8, [r3, #100]
+  59:crypto/sha256/sha256.c **** 	g = ctx->state[6];
+ 139              		.loc 1 59 4 view .LVU42
+ 140 0078 9F6E     		ldr	r7, [r3, #104]
+ 141 007a 0292     		str	r2, [sp, #8]
+  53:crypto/sha256/sha256.c **** 	b = ctx->state[1];
+ 142              		.loc 1 53 4 view .LVU43
+ 143 007c 6646     		mov	r6, ip
+  53:crypto/sha256/sha256.c **** 	b = ctx->state[1];
+ 144              		.loc 1 53 2 is_stmt 1 view .LVU44
+  60:crypto/sha256/sha256.c **** 	h = ctx->state[7];
+ 145              		.loc 1 60 4 is_stmt 0 view .LVU45
+ 146 007e DA6E     		ldr	r2, [r3, #108]
+  57:crypto/sha256/sha256.c **** 	f = ctx->state[5];
+ 147              		.loc 1 57 4 view .LVU46
+ 148 0080 D3F860C0 		ldr	ip, [r3, #96]
+ 149 0084 314B     		ldr	r3, .L11
+ 150 0086 0193     		str	r3, [sp, #4]
+  53:crypto/sha256/sha256.c **** 	b = ctx->state[1];
+ 151              		.loc 1 53 4 view .LVU47
+ 152 0088 CDF810E0 		str	lr, [sp, #16]
+ 153              	.LVL6:
+  54:crypto/sha256/sha256.c **** 	c = ctx->state[2];
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 5
+
+
+ 154              		.loc 1 54 2 is_stmt 1 view .LVU48
+ 155              		.loc 1 60 4 is_stmt 0 view .LVU49
+ 156 008c 304B     		ldr	r3, .L11+4
+  54:crypto/sha256/sha256.c **** 	c = ctx->state[2];
+ 157              		.loc 1 54 4 view .LVU50
+ 158 008e 0595     		str	r5, [sp, #20]
+ 159              	.LVL7:
+  55:crypto/sha256/sha256.c **** 	d = ctx->state[3];
+ 160              		.loc 1 55 2 is_stmt 1 view .LVU51
+  55:crypto/sha256/sha256.c **** 	d = ctx->state[3];
+ 161              		.loc 1 55 4 is_stmt 0 view .LVU52
+ 162 0090 0694     		str	r4, [sp, #24]
+ 163              	.LVL8:
+  56:crypto/sha256/sha256.c **** 	e = ctx->state[4];
+ 164              		.loc 1 56 2 is_stmt 1 view .LVU53
+  56:crypto/sha256/sha256.c **** 	e = ctx->state[4];
+ 165              		.loc 1 56 4 is_stmt 0 view .LVU54
+ 166 0092 CDF81CA0 		str	r10, [sp, #28]
+ 167              	.LVL9:
+  57:crypto/sha256/sha256.c **** 	f = ctx->state[5];
+ 168              		.loc 1 57 2 is_stmt 1 view .LVU55
+  57:crypto/sha256/sha256.c **** 	f = ctx->state[5];
+ 169              		.loc 1 57 4 is_stmt 0 view .LVU56
+ 170 0096 CDF820C0 		str	ip, [sp, #32]
+ 171              	.LVL10:
+  58:crypto/sha256/sha256.c **** 	g = ctx->state[6];
+ 172              		.loc 1 58 2 is_stmt 1 view .LVU57
+  58:crypto/sha256/sha256.c **** 	g = ctx->state[6];
+ 173              		.loc 1 58 4 is_stmt 0 view .LVU58
+ 174 009a CDF82480 		str	r8, [sp, #36]
+ 175              	.LVL11:
+  59:crypto/sha256/sha256.c **** 	h = ctx->state[7];
+ 176              		.loc 1 59 2 is_stmt 1 view .LVU59
+  59:crypto/sha256/sha256.c **** 	h = ctx->state[7];
+ 177              		.loc 1 59 4 is_stmt 0 view .LVU60
+ 178 009e 0A97     		str	r7, [sp, #40]
+ 179              	.LVL12:
+ 180              		.loc 1 60 2 is_stmt 1 view .LVU61
+ 181              		.loc 1 60 4 is_stmt 0 view .LVU62
+ 182 00a0 0B92     		str	r2, [sp, #44]
+ 183              	.LVL13:
+  61:crypto/sha256/sha256.c **** 
+  62:crypto/sha256/sha256.c **** 	for (i = 0; i < 64; ++i) {
+ 184              		.loc 1 62 2 is_stmt 1 view .LVU63
+ 185              		.loc 1 62 14 view .LVU64
+ 186 00a2 09E0     		b	.L5
+ 187              	.LVL14:
+ 188              	.L10:
+  63:crypto/sha256/sha256.c **** 		t1 = h + EP1(e) + CH(e,f,g) + k[i] + m[i];
+ 189              		.loc 1 63 34 is_stmt 0 view .LVU65
+ 190 00a4 0199     		ldr	r1, [sp, #4]
+ 191              	.LVL15:
+ 192              		.loc 1 63 34 view .LVU66
+ 193 00a6 51F8043F 		ldr	r3, [r1, #4]!
+ 194 00aa 0191     		str	r1, [sp, #4]
+ 195 00ac 4746     		mov	r7, r8
+ 196 00ae 2C46     		mov	r4, r5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 6
+
+
+ 197              	.LVL16:
+ 198              		.loc 1 63 34 view .LVU67
+ 199 00b0 E046     		mov	r8, ip
+ 200              	.LVL17:
+ 201              		.loc 1 63 34 view .LVU68
+ 202 00b2 7546     		mov	r5, lr
+ 203              	.LVL18:
+  64:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+  65:crypto/sha256/sha256.c **** 		h = g;
+  66:crypto/sha256/sha256.c **** 		g = f;
+  67:crypto/sha256/sha256.c **** 		f = e;
+  68:crypto/sha256/sha256.c **** 		e = d + t1;
+ 204              		.loc 1 68 5 view .LVU69
+ 205 00b4 CC46     		mov	ip, r9
+ 206              	.LVL19:
+  69:crypto/sha256/sha256.c **** 		d = c;
+  70:crypto/sha256/sha256.c **** 		c = b;
+  71:crypto/sha256/sha256.c **** 		b = a;
+  72:crypto/sha256/sha256.c **** 		a = t1 + t2;
+ 207              		.loc 1 72 5 view .LVU70
+ 208 00b6 8646     		mov	lr, r0
+ 209              	.LVL20:
+ 210              	.L5:
+  63:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+ 211              		.loc 1 63 3 is_stmt 1 discriminator 3 view .LVU71
+  63:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+ 212              		.loc 1 63 12 is_stmt 0 discriminator 3 view .LVU72
+ 213 00b8 4FEAFC21 		ror	r1, ip, #11
+  63:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+ 214              		.loc 1 63 21 discriminator 3 view .LVU73
+ 215 00bc 27EA0C09 		bic	r9, r7, ip
+ 216 00c0 0CEA0800 		and	r0, ip, r8
+  63:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+ 217              		.loc 1 63 12 discriminator 3 view .LVU74
+ 218 00c4 81EABC11 		eor	r1, r1, ip, ror #6
+ 219 00c8 81EA7C61 		eor	r1, r1, ip, ror #25
+  63:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+ 220              		.loc 1 63 21 discriminator 3 view .LVU75
+ 221 00cc 89EA0000 		eor	r0, r9, r0
+  63:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+ 222              		.loc 1 63 6 discriminator 3 view .LVU76
+ 223 00d0 56F8049F 		ldr	r9, [r6, #4]!
+ 224 00d4 0844     		add	r0, r0, r1
+ 225 00d6 8144     		add	r9, r9, r0
+  64:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+ 226              		.loc 1 64 8 discriminator 3 view .LVU77
+ 227 00d8 4FEA7E31 		ror	r1, lr, #13
+  64:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+ 228              		.loc 1 64 17 discriminator 3 view .LVU78
+ 229 00dc 85EA0400 		eor	r0, r5, r4
+  64:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+ 230              		.loc 1 64 8 discriminator 3 view .LVU79
+ 231 00e0 81EABE01 		eor	r1, r1, lr, ror #2
+  64:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+ 232              		.loc 1 64 17 discriminator 3 view .LVU80
+ 233 00e4 00EA0E00 		and	r0, r0, lr
+ 234 00e8 05EA040B 		and	fp, r5, r4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 7
+
+
+  63:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+ 235              		.loc 1 63 6 discriminator 3 view .LVU81
+ 236 00ec 4A44     		add	r2, r2, r9
+ 237              	.LVL21:
+  64:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+ 238              		.loc 1 64 8 discriminator 3 view .LVU82
+ 239 00ee 81EABE51 		eor	r1, r1, lr, ror #22
+  64:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+ 240              		.loc 1 64 17 discriminator 3 view .LVU83
+ 241 00f2 80EA0B00 		eor	r0, r0, fp
+  63:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+ 242              		.loc 1 63 6 discriminator 3 view .LVU84
+ 243 00f6 1344     		add	r3, r3, r2
+ 244              	.LVL22:
+  64:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+ 245              		.loc 1 64 3 is_stmt 1 discriminator 3 view .LVU85
+  64:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+ 246              		.loc 1 64 6 is_stmt 0 discriminator 3 view .LVU86
+ 247 00f8 0844     		add	r0, r0, r1
+ 248              	.LVL23:
+  65:crypto/sha256/sha256.c **** 		g = f;
+ 249              		.loc 1 65 3 is_stmt 1 discriminator 3 view .LVU87
+  66:crypto/sha256/sha256.c **** 		f = e;
+ 250              		.loc 1 66 3 discriminator 3 view .LVU88
+  67:crypto/sha256/sha256.c **** 		e = d + t1;
+ 251              		.loc 1 67 3 discriminator 3 view .LVU89
+  68:crypto/sha256/sha256.c **** 		d = c;
+ 252              		.loc 1 68 3 discriminator 3 view .LVU90
+  68:crypto/sha256/sha256.c **** 		d = c;
+ 253              		.loc 1 68 5 is_stmt 0 discriminator 3 view .LVU91
+ 254 00fa 03EB0A09 		add	r9, r3, r10
+ 255              	.LVL24:
+  69:crypto/sha256/sha256.c **** 		c = b;
+ 256              		.loc 1 69 3 is_stmt 1 discriminator 3 view .LVU92
+  70:crypto/sha256/sha256.c **** 		b = a;
+ 257              		.loc 1 70 3 discriminator 3 view .LVU93
+  71:crypto/sha256/sha256.c **** 		a = t1 + t2;
+ 258              		.loc 1 71 3 discriminator 3 view .LVU94
+ 259              		.loc 1 72 3 discriminator 3 view .LVU95
+ 260              		.loc 1 72 5 is_stmt 0 discriminator 3 view .LVU96
+ 261 00fe 1844     		add	r0, r0, r3
+ 262              	.LVL25:
+  62:crypto/sha256/sha256.c **** 		t1 = h + EP1(e) + CH(e,f,g) + k[i] + m[i];
+ 263              		.loc 1 62 22 is_stmt 1 discriminator 3 view .LVU97
+  62:crypto/sha256/sha256.c **** 		t1 = h + EP1(e) + CH(e,f,g) + k[i] + m[i];
+ 264              		.loc 1 62 14 discriminator 3 view .LVU98
+  62:crypto/sha256/sha256.c **** 		t1 = h + EP1(e) + CH(e,f,g) + k[i] + m[i];
+ 265              		.loc 1 62 2 is_stmt 0 discriminator 3 view .LVU99
+ 266 0100 029B     		ldr	r3, [sp, #8]
+ 267              	.LVL26:
+  62:crypto/sha256/sha256.c **** 		t1 = h + EP1(e) + CH(e,f,g) + k[i] + m[i];
+ 268              		.loc 1 62 2 discriminator 3 view .LVU100
+ 269 0102 B342     		cmp	r3, r6
+  63:crypto/sha256/sha256.c **** 		t2 = EP0(a) + MAJ(a,b,c);
+ 270              		.loc 1 63 34 discriminator 3 view .LVU101
+ 271 0104 3A46     		mov	r2, r7
+ 272 0106 A246     		mov	r10, r4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 8
+
+
+  62:crypto/sha256/sha256.c **** 		t1 = h + EP1(e) + CH(e,f,g) + k[i] + m[i];
+ 273              		.loc 1 62 2 discriminator 3 view .LVU102
+ 274 0108 CCD1     		bne	.L10
+ 275              	.LVL27:
+  73:crypto/sha256/sha256.c **** 	}
+  74:crypto/sha256/sha256.c **** 
+  75:crypto/sha256/sha256.c **** 	ctx->state[0] += a;
+ 276              		.loc 1 75 2 is_stmt 1 view .LVU103
+  76:crypto/sha256/sha256.c **** 	ctx->state[1] += b;
+  77:crypto/sha256/sha256.c **** 	ctx->state[2] += c;
+ 277              		.loc 1 77 16 is_stmt 0 view .LVU104
+ 278 010a 0699     		ldr	r1, [sp, #24]
+ 279              	.LVL28:
+  78:crypto/sha256/sha256.c **** 	ctx->state[3] += d;
+  79:crypto/sha256/sha256.c **** 	ctx->state[4] += e;
+  80:crypto/sha256/sha256.c **** 	ctx->state[5] += f;
+ 280              		.loc 1 80 16 view .LVU105
+ 281 010c 099E     		ldr	r6, [sp, #36]
+  75:crypto/sha256/sha256.c **** 	ctx->state[1] += b;
+ 282              		.loc 1 75 16 view .LVU106
+ 283 010e 049B     		ldr	r3, [sp, #16]
+  76:crypto/sha256/sha256.c **** 	ctx->state[1] += b;
+ 284              		.loc 1 76 16 view .LVU107
+ 285 0110 059A     		ldr	r2, [sp, #20]
+ 286              	.LVL29:
+  77:crypto/sha256/sha256.c **** 	ctx->state[3] += d;
+ 287              		.loc 1 77 16 view .LVU108
+ 288 0112 2944     		add	r1, r1, r5
+ 289 0114 0D46     		mov	r5, r1
+ 290              	.LVL30:
+  78:crypto/sha256/sha256.c **** 	ctx->state[3] += d;
+ 291              		.loc 1 78 16 view .LVU109
+ 292 0116 0799     		ldr	r1, [sp, #28]
+ 293              		.loc 1 80 16 view .LVU110
+ 294 0118 6644     		add	r6, r6, ip
+  81:crypto/sha256/sha256.c **** 	ctx->state[6] += g;
+  82:crypto/sha256/sha256.c **** 	ctx->state[7] += h;
+ 295              		.loc 1 82 16 view .LVU111
+ 296 011a DDF82CC0 		ldr	ip, [sp, #44]
+ 297              	.LVL31:
+  78:crypto/sha256/sha256.c **** 	ctx->state[4] += e;
+ 298              		.loc 1 78 16 view .LVU112
+ 299 011e 2144     		add	r1, r1, r4
+  75:crypto/sha256/sha256.c **** 	ctx->state[1] += b;
+ 300              		.loc 1 75 16 view .LVU113
+ 301 0120 0344     		add	r3, r3, r0
+  78:crypto/sha256/sha256.c **** 	ctx->state[4] += e;
+ 302              		.loc 1 78 16 view .LVU114
+ 303 0122 0C46     		mov	r4, r1
+ 304              	.LVL32:
+  79:crypto/sha256/sha256.c **** 	ctx->state[5] += f;
+ 305              		.loc 1 79 16 view .LVU115
+ 306 0124 0898     		ldr	r0, [sp, #32]
+ 307              	.LVL33:
+  81:crypto/sha256/sha256.c **** 	ctx->state[7] += h;
+ 308              		.loc 1 81 16 view .LVU116
+ 309 0126 0A99     		ldr	r1, [sp, #40]
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 9
+
+
+ 310              		.loc 1 82 16 view .LVU117
+ 311 0128 BC44     		add	ip, ip, r7
+ 312 012a 6746     		mov	r7, ip
+ 313              	.LVL34:
+  75:crypto/sha256/sha256.c **** 	ctx->state[1] += b;
+ 314              		.loc 1 75 16 view .LVU118
+ 315 012c DDF80CC0 		ldr	ip, [sp, #12]
+  76:crypto/sha256/sha256.c **** 	ctx->state[2] += c;
+ 316              		.loc 1 76 16 view .LVU119
+ 317 0130 7244     		add	r2, r2, lr
+  79:crypto/sha256/sha256.c **** 	ctx->state[5] += f;
+ 318              		.loc 1 79 16 view .LVU120
+ 319 0132 4844     		add	r0, r0, r9
+  81:crypto/sha256/sha256.c **** 	ctx->state[7] += h;
+ 320              		.loc 1 81 16 view .LVU121
+ 321 0134 4144     		add	r1, r1, r8
+  76:crypto/sha256/sha256.c **** 	ctx->state[2] += c;
+ 322              		.loc 1 76 16 view .LVU122
+ 323 0136 CCE91432 		strd	r3, r2, [ip, #80]
+  77:crypto/sha256/sha256.c **** 	ctx->state[3] += d;
+ 324              		.loc 1 77 2 is_stmt 1 view .LVU123
+  78:crypto/sha256/sha256.c **** 	ctx->state[4] += e;
+ 325              		.loc 1 78 16 is_stmt 0 view .LVU124
+ 326 013a CCE91654 		strd	r5, r4, [ip, #88]
+  79:crypto/sha256/sha256.c **** 	ctx->state[5] += f;
+ 327              		.loc 1 79 2 is_stmt 1 view .LVU125
+  80:crypto/sha256/sha256.c **** 	ctx->state[6] += g;
+ 328              		.loc 1 80 16 is_stmt 0 view .LVU126
+ 329 013e CCE91806 		strd	r0, r6, [ip, #96]
+  81:crypto/sha256/sha256.c **** 	ctx->state[7] += h;
+ 330              		.loc 1 81 2 is_stmt 1 view .LVU127
+ 331              		.loc 1 82 16 is_stmt 0 view .LVU128
+ 332 0142 CCE91A17 		strd	r1, r7, [ip, #104]
+  83:crypto/sha256/sha256.c **** }
+ 333              		.loc 1 83 1 view .LVU129
+ 334 0146 4DB0     		add	sp, sp, #308
+ 335              	.LCFI2:
+ 336              		.cfi_def_cfa_offset 36
+ 337              		@ sp needed
+ 338 0148 BDE8F08F 		pop	{r4, r5, r6, r7, r8, r9, r10, fp, pc}
+ 339              	.LVL35:
+ 340              	.L12:
+ 341              		.loc 1 83 1 view .LVU130
+ 342              		.align	2
+ 343              	.L11:
+ 344 014c 00000000 		.word	.LANCHOR0
+ 345 0150 982F8A42 		.word	1116352408
+ 346              		.cfi_endproc
+ 347              	.LFE0:
+ 348              		.size	sha256_transform, .-sha256_transform
+ 349              		.section	.text.sha256_init,"ax",%progbits
+ 350              		.align	1
+ 351              		.p2align 2,,3
+ 352              		.global	sha256_init
+ 353              		.syntax unified
+ 354              		.thumb
+ 355              		.thumb_func
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 10
+
+
+ 356              		.type	sha256_init, %function
+ 357              	sha256_init:
+ 358              	.LVL36:
+ 359              	.LFB1:
+  84:crypto/sha256/sha256.c **** 
+  85:crypto/sha256/sha256.c **** void sha256_init(SHA256_CTX *ctx)
+  86:crypto/sha256/sha256.c **** {
+ 360              		.loc 1 86 1 is_stmt 1 view -0
+ 361              		.cfi_startproc
+ 362              		@ args = 0, pretend = 0, frame = 0
+ 363              		@ frame_needed = 0, uses_anonymous_args = 0
+ 364              		@ link register save eliminated.
+  87:crypto/sha256/sha256.c **** 	ctx->datalen = 0;
+ 365              		.loc 1 87 2 view .LVU132
+  88:crypto/sha256/sha256.c **** 	ctx->bitlen = 0;
+ 366              		.loc 1 88 14 is_stmt 0 view .LVU133
+ 367 0000 0022     		movs	r2, #0
+ 368 0002 0023     		movs	r3, #0
+ 369 0004 C0E91223 		strd	r2, [r0, #72]
+  89:crypto/sha256/sha256.c **** 	ctx->state[0] = 0x6a09e667;
+ 370              		.loc 1 89 16 view .LVU134
+ 371 0008 0C4B     		ldr	r3, .L14
+ 372 000a 0365     		str	r3, [r0, #80]
+  86:crypto/sha256/sha256.c **** 	ctx->datalen = 0;
+ 373              		.loc 1 86 1 view .LVU135
+ 374 000c 30B4     		push	{r4, r5}
+ 375              	.LCFI3:
+ 376              		.cfi_def_cfa_offset 8
+ 377              		.cfi_offset 4, -8
+ 378              		.cfi_offset 5, -4
+  90:crypto/sha256/sha256.c **** 	ctx->state[1] = 0xbb67ae85;
+  91:crypto/sha256/sha256.c **** 	ctx->state[2] = 0x3c6ef372;
+  92:crypto/sha256/sha256.c **** 	ctx->state[3] = 0xa54ff53a;
+  93:crypto/sha256/sha256.c **** 	ctx->state[4] = 0x510e527f;
+ 379              		.loc 1 93 16 view .LVU136
+ 380 000e 0C4B     		ldr	r3, .L14+4
+  92:crypto/sha256/sha256.c **** 	ctx->state[4] = 0x510e527f;
+ 381              		.loc 1 92 16 view .LVU137
+ 382 0010 0C4C     		ldr	r4, .L14+8
+  90:crypto/sha256/sha256.c **** 	ctx->state[1] = 0xbb67ae85;
+ 383              		.loc 1 90 16 view .LVU138
+ 384 0012 0D49     		ldr	r1, .L14+12
+  91:crypto/sha256/sha256.c **** 	ctx->state[3] = 0xa54ff53a;
+ 385              		.loc 1 91 16 view .LVU139
+ 386 0014 0D4A     		ldr	r2, .L14+16
+ 387              		.loc 1 93 16 view .LVU140
+ 388 0016 C0E91743 		strd	r4, r3, [r0, #92]
+  94:crypto/sha256/sha256.c **** 	ctx->state[5] = 0x9b05688c;
+  95:crypto/sha256/sha256.c **** 	ctx->state[6] = 0x1f83d9ab;
+  96:crypto/sha256/sha256.c **** 	ctx->state[7] = 0x5be0cd19;
+ 389              		.loc 1 96 16 view .LVU141
+ 390 001a 03F12D63 		add	r3, r3, #181403648
+  91:crypto/sha256/sha256.c **** 	ctx->state[3] = 0xa54ff53a;
+ 391              		.loc 1 91 16 view .LVU142
+ 392 001e C0E91512 		strd	r1, r2, [r0, #84]
+ 393              		.loc 1 96 16 view .LVU143
+ 394 0022 03F51E33 		add	r3, r3, #161792
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 11
+
+
+  94:crypto/sha256/sha256.c **** 	ctx->state[5] = 0x9b05688c;
+ 395              		.loc 1 94 16 view .LVU144
+ 396 0026 0A49     		ldr	r1, .L14+20
+  95:crypto/sha256/sha256.c **** 	ctx->state[7] = 0x5be0cd19;
+ 397              		.loc 1 95 16 view .LVU145
+ 398 0028 0A4A     		ldr	r2, .L14+24
+  87:crypto/sha256/sha256.c **** 	ctx->bitlen = 0;
+ 399              		.loc 1 87 15 view .LVU146
+ 400 002a 0025     		movs	r5, #0
+ 401              		.loc 1 96 16 view .LVU147
+ 402 002c 03F29A23 		addw	r3, r3, #666
+  87:crypto/sha256/sha256.c **** 	ctx->bitlen = 0;
+ 403              		.loc 1 87 15 view .LVU148
+ 404 0030 0564     		str	r5, [r0, #64]
+  88:crypto/sha256/sha256.c **** 	ctx->state[0] = 0x6a09e667;
+ 405              		.loc 1 88 2 is_stmt 1 view .LVU149
+  89:crypto/sha256/sha256.c **** 	ctx->state[1] = 0xbb67ae85;
+ 406              		.loc 1 89 2 view .LVU150
+  90:crypto/sha256/sha256.c **** 	ctx->state[2] = 0x3c6ef372;
+ 407              		.loc 1 90 2 view .LVU151
+  92:crypto/sha256/sha256.c **** 	ctx->state[4] = 0x510e527f;
+ 408              		.loc 1 92 2 view .LVU152
+  94:crypto/sha256/sha256.c **** 	ctx->state[6] = 0x1f83d9ab;
+ 409              		.loc 1 94 2 view .LVU153
+  95:crypto/sha256/sha256.c **** 	ctx->state[7] = 0x5be0cd19;
+ 410              		.loc 1 95 16 is_stmt 0 view .LVU154
+ 411 0032 C0E91912 		strd	r1, r2, [r0, #100]
+ 412              		.loc 1 96 2 is_stmt 1 view .LVU155
+  97:crypto/sha256/sha256.c **** }
+ 413              		.loc 1 97 1 is_stmt 0 view .LVU156
+ 414 0036 30BC     		pop	{r4, r5}
+ 415              	.LCFI4:
+ 416              		.cfi_restore 5
+ 417              		.cfi_restore 4
+ 418              		.cfi_def_cfa_offset 0
+  96:crypto/sha256/sha256.c **** }
+ 419              		.loc 1 96 16 view .LVU157
+ 420 0038 C366     		str	r3, [r0, #108]
+ 421              		.loc 1 97 1 view .LVU158
+ 422 003a 7047     		bx	lr
+ 423              	.L15:
+ 424              		.align	2
+ 425              	.L14:
+ 426 003c 67E6096A 		.word	1779033703
+ 427 0040 7F520E51 		.word	1359893119
+ 428 0044 3AF54FA5 		.word	-1521486534
+ 429 0048 85AE67BB 		.word	-1150833019
+ 430 004c 72F36E3C 		.word	1013904242
+ 431 0050 8C68059B 		.word	-1694144372
+ 432 0054 ABD9831F 		.word	528734635
+ 433              		.cfi_endproc
+ 434              	.LFE1:
+ 435              		.size	sha256_init, .-sha256_init
+ 436              		.section	.text.sha256_update,"ax",%progbits
+ 437              		.align	1
+ 438              		.p2align 2,,3
+ 439              		.global	sha256_update
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 12
+
+
+ 440              		.syntax unified
+ 441              		.thumb
+ 442              		.thumb_func
+ 443              		.type	sha256_update, %function
+ 444              	sha256_update:
+ 445              	.LVL37:
+ 446              	.LFB2:
+  98:crypto/sha256/sha256.c **** 
+  99:crypto/sha256/sha256.c **** void sha256_update(SHA256_CTX *ctx, const BYTE data[], size_t len)
+ 100:crypto/sha256/sha256.c **** {
+ 447              		.loc 1 100 1 is_stmt 1 view -0
+ 448              		.cfi_startproc
+ 449              		@ args = 0, pretend = 0, frame = 0
+ 450              		@ frame_needed = 0, uses_anonymous_args = 0
+ 451              		.loc 1 100 1 is_stmt 0 view .LVU160
+ 452 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 453              	.LCFI5:
+ 454              		.cfi_def_cfa_offset 24
+ 455              		.cfi_offset 3, -24
+ 456              		.cfi_offset 4, -20
+ 457              		.cfi_offset 5, -16
+ 458              		.cfi_offset 6, -12
+ 459              		.cfi_offset 7, -8
+ 460              		.cfi_offset 14, -4
+ 461              		.loc 1 100 1 view .LVU161
+ 462 0002 0446     		mov	r4, r0
+ 101:crypto/sha256/sha256.c **** 	WORD i;
+ 463              		.loc 1 101 2 is_stmt 1 view .LVU162
+ 102:crypto/sha256/sha256.c **** 
+ 103:crypto/sha256/sha256.c **** 	for (i = 0; i < len; ++i) {
+ 464              		.loc 1 103 2 view .LVU163
+ 465              	.LVL38:
+ 466              		.loc 1 103 14 view .LVU164
+ 467              		.loc 1 103 2 is_stmt 0 view .LVU165
+ 468 0004 EAB1     		cbz	r2, .L16
+ 469 0006 0A44     		add	r2, r2, r1
+ 470              	.LVL39:
+ 471              		.loc 1 103 2 view .LVU166
+ 472 0008 4D1E     		subs	r5, r1, #1
+ 473 000a 561E     		subs	r6, r2, #1
+ 104:crypto/sha256/sha256.c **** 		ctx->data[ctx->datalen] = data[i];
+ 105:crypto/sha256/sha256.c **** 		ctx->datalen++;
+ 106:crypto/sha256/sha256.c **** 		if (ctx->datalen == 64) {
+ 107:crypto/sha256/sha256.c **** 			sha256_transform(ctx, ctx->data);
+ 108:crypto/sha256/sha256.c **** 			ctx->bitlen += 512;
+ 109:crypto/sha256/sha256.c **** 			ctx->datalen = 0;
+ 474              		.loc 1 109 17 view .LVU167
+ 475 000c 0027     		movs	r7, #0
+ 476 000e 01E0     		b	.L19
+ 477              	.LVL40:
+ 478              	.L18:
+ 103:crypto/sha256/sha256.c **** 		ctx->data[ctx->datalen] = data[i];
+ 479              		.loc 1 103 23 is_stmt 1 discriminator 2 view .LVU168
+ 103:crypto/sha256/sha256.c **** 		ctx->data[ctx->datalen] = data[i];
+ 480              		.loc 1 103 14 discriminator 2 view .LVU169
+ 103:crypto/sha256/sha256.c **** 		ctx->data[ctx->datalen] = data[i];
+ 481              		.loc 1 103 2 is_stmt 0 discriminator 2 view .LVU170
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 13
+
+
+ 482 0010 B542     		cmp	r5, r6
+ 483 0012 16D0     		beq	.L16
+ 484              	.LVL41:
+ 485              	.L19:
+ 104:crypto/sha256/sha256.c **** 		ctx->data[ctx->datalen] = data[i];
+ 486              		.loc 1 104 3 is_stmt 1 view .LVU171
+ 104:crypto/sha256/sha256.c **** 		ctx->data[ctx->datalen] = data[i];
+ 487              		.loc 1 104 16 is_stmt 0 view .LVU172
+ 488 0014 226C     		ldr	r2, [r4, #64]
+ 104:crypto/sha256/sha256.c **** 		ctx->data[ctx->datalen] = data[i];
+ 489              		.loc 1 104 33 view .LVU173
+ 490 0016 15F8011F 		ldrb	r1, [r5, #1]!	@ zero_extendqisi2
+ 491              	.LVL42:
+ 104:crypto/sha256/sha256.c **** 		ctx->data[ctx->datalen] = data[i];
+ 492              		.loc 1 104 27 view .LVU174
+ 493 001a A154     		strb	r1, [r4, r2]
+ 105:crypto/sha256/sha256.c **** 		if (ctx->datalen == 64) {
+ 494              		.loc 1 105 3 is_stmt 1 view .LVU175
+ 105:crypto/sha256/sha256.c **** 		if (ctx->datalen == 64) {
+ 495              		.loc 1 105 15 is_stmt 0 view .LVU176
+ 496 001c 531C     		adds	r3, r2, #1
+ 106:crypto/sha256/sha256.c **** 			sha256_transform(ctx, ctx->data);
+ 497              		.loc 1 106 6 view .LVU177
+ 498 001e 402B     		cmp	r3, #64
+ 105:crypto/sha256/sha256.c **** 		if (ctx->datalen == 64) {
+ 499              		.loc 1 105 15 view .LVU178
+ 500 0020 2364     		str	r3, [r4, #64]
+ 106:crypto/sha256/sha256.c **** 			sha256_transform(ctx, ctx->data);
+ 501              		.loc 1 106 3 is_stmt 1 view .LVU179
+ 106:crypto/sha256/sha256.c **** 			sha256_transform(ctx, ctx->data);
+ 502              		.loc 1 106 6 is_stmt 0 view .LVU180
+ 503 0022 F5D1     		bne	.L18
+ 107:crypto/sha256/sha256.c **** 			ctx->bitlen += 512;
+ 504              		.loc 1 107 4 is_stmt 1 view .LVU181
+ 505 0024 2146     		mov	r1, r4
+ 506 0026 2046     		mov	r0, r4
+ 507 0028 FFF7FEFF 		bl	sha256_transform
+ 508              	.LVL43:
+ 108:crypto/sha256/sha256.c **** 			ctx->datalen = 0;
+ 509              		.loc 1 108 4 view .LVU182
+ 108:crypto/sha256/sha256.c **** 			ctx->datalen = 0;
+ 510              		.loc 1 108 16 is_stmt 0 view .LVU183
+ 511 002c D4E91232 		ldrd	r3, r2, [r4, #72]
+ 512 0030 13F50073 		adds	r3, r3, #512
+ 513 0034 42F10002 		adc	r2, r2, #0
+ 103:crypto/sha256/sha256.c **** 		ctx->data[ctx->datalen] = data[i];
+ 514              		.loc 1 103 2 view .LVU184
+ 515 0038 B542     		cmp	r5, r6
+ 108:crypto/sha256/sha256.c **** 			ctx->datalen = 0;
+ 516              		.loc 1 108 16 view .LVU185
+ 517 003a C4E91232 		strd	r3, r2, [r4, #72]
+ 518              		.loc 1 109 4 is_stmt 1 view .LVU186
+ 519              		.loc 1 109 17 is_stmt 0 view .LVU187
+ 520 003e 2764     		str	r7, [r4, #64]
+ 103:crypto/sha256/sha256.c **** 		ctx->data[ctx->datalen] = data[i];
+ 521              		.loc 1 103 23 is_stmt 1 view .LVU188
+ 522              	.LVL44:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 14
+
+
+ 103:crypto/sha256/sha256.c **** 		ctx->data[ctx->datalen] = data[i];
+ 523              		.loc 1 103 14 view .LVU189
+ 103:crypto/sha256/sha256.c **** 		ctx->data[ctx->datalen] = data[i];
+ 524              		.loc 1 103 2 is_stmt 0 view .LVU190
+ 525 0040 E8D1     		bne	.L19
+ 526              	.LVL45:
+ 527              	.L16:
+ 110:crypto/sha256/sha256.c **** 		}
+ 111:crypto/sha256/sha256.c **** 	}
+ 112:crypto/sha256/sha256.c **** }
+ 528              		.loc 1 112 1 view .LVU191
+ 529 0042 F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 530              		.loc 1 112 1 view .LVU192
+ 531              		.cfi_endproc
+ 532              	.LFE2:
+ 533              		.size	sha256_update, .-sha256_update
+ 534              		.section	.text.sha256_final,"ax",%progbits
+ 535              		.align	1
+ 536              		.p2align 2,,3
+ 537              		.global	sha256_final
+ 538              		.syntax unified
+ 539              		.thumb
+ 540              		.thumb_func
+ 541              		.type	sha256_final, %function
+ 542              	sha256_final:
+ 543              	.LVL46:
+ 544              	.LFB3:
+ 113:crypto/sha256/sha256.c **** 
+ 114:crypto/sha256/sha256.c **** void sha256_final(SHA256_CTX *ctx, BYTE hash[])
+ 115:crypto/sha256/sha256.c **** {
+ 545              		.loc 1 115 1 is_stmt 1 view -0
+ 546              		.cfi_startproc
+ 547              		@ args = 0, pretend = 0, frame = 0
+ 548              		@ frame_needed = 0, uses_anonymous_args = 0
+ 549              		.loc 1 115 1 is_stmt 0 view .LVU194
+ 550 0000 70B5     		push	{r4, r5, r6, lr}
+ 551              	.LCFI6:
+ 552              		.cfi_def_cfa_offset 16
+ 553              		.cfi_offset 4, -16
+ 554              		.cfi_offset 5, -12
+ 555              		.cfi_offset 6, -8
+ 556              		.cfi_offset 14, -4
+ 116:crypto/sha256/sha256.c **** 	WORD i;
+ 117:crypto/sha256/sha256.c **** 
+ 118:crypto/sha256/sha256.c **** 	i = ctx->datalen;
+ 557              		.loc 1 118 4 view .LVU195
+ 558 0002 056C     		ldr	r5, [r0, #64]
+ 119:crypto/sha256/sha256.c **** 
+ 120:crypto/sha256/sha256.c **** 	// Pad whatever data is left in the buffer.
+ 121:crypto/sha256/sha256.c **** 	if (ctx->datalen < 56) {
+ 559              		.loc 1 121 5 view .LVU196
+ 560 0004 372D     		cmp	r5, #55
+ 115:crypto/sha256/sha256.c **** 	WORD i;
+ 561              		.loc 1 115 1 view .LVU197
+ 562 0006 0446     		mov	r4, r0
+ 116:crypto/sha256/sha256.c **** 	WORD i;
+ 563              		.loc 1 116 2 is_stmt 1 view .LVU198
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 15
+
+
+ 118:crypto/sha256/sha256.c **** 
+ 564              		.loc 1 118 2 view .LVU199
+ 565              	.LVL47:
+ 566              		.loc 1 121 2 view .LVU200
+ 115:crypto/sha256/sha256.c **** 	WORD i;
+ 567              		.loc 1 115 1 is_stmt 0 view .LVU201
+ 568 0008 0E46     		mov	r6, r1
+ 122:crypto/sha256/sha256.c **** 		ctx->data[i++] = 0x80;
+ 569              		.loc 1 122 18 view .LVU202
+ 570 000a 4FF08003 		mov	r3, #128
+ 121:crypto/sha256/sha256.c **** 		ctx->data[i++] = 0x80;
+ 571              		.loc 1 121 5 view .LVU203
+ 572 000e 44D8     		bhi	.L25
+ 573              		.loc 1 122 3 is_stmt 1 view .LVU204
+ 574              		.loc 1 122 18 is_stmt 0 view .LVU205
+ 575 0010 4355     		strb	r3, [r0, r5]
+ 576              		.loc 1 122 14 view .LVU206
+ 577 0012 05F10100 		add	r0, r5, #1
+ 578              	.LVL48:
+ 123:crypto/sha256/sha256.c **** 		while (i < 56)
+ 579              		.loc 1 123 3 is_stmt 1 view .LVU207
+ 580              		.loc 1 123 9 view .LVU208
+ 124:crypto/sha256/sha256.c **** 			ctx->data[i++] = 0x00;
+ 125:crypto/sha256/sha256.c **** 	}
+ 126:crypto/sha256/sha256.c **** 	else {
+ 127:crypto/sha256/sha256.c **** 		ctx->data[i++] = 0x80;
+ 128:crypto/sha256/sha256.c **** 		while (i < 64)
+ 129:crypto/sha256/sha256.c **** 			ctx->data[i++] = 0x00;
+ 130:crypto/sha256/sha256.c **** 		sha256_transform(ctx, ctx->data);
+ 581              		.loc 1 130 28 is_stmt 0 view .LVU209
+ 582 0016 08BF     		it	eq
+ 583 0018 3725     		moveq	r5, #55
+ 123:crypto/sha256/sha256.c **** 		while (i < 56)
+ 584              		.loc 1 123 9 view .LVU210
+ 585 001a 05D0     		beq	.L27
+ 124:crypto/sha256/sha256.c **** 			ctx->data[i++] = 0x00;
+ 586              		.loc 1 124 19 view .LVU211
+ 587 001c C5F13702 		rsb	r2, r5, #55
+ 588 0020 2044     		add	r0, r0, r4
+ 589              	.LVL49:
+ 124:crypto/sha256/sha256.c **** 			ctx->data[i++] = 0x00;
+ 590              		.loc 1 124 19 view .LVU212
+ 591 0022 0021     		movs	r1, #0
+ 592              	.LVL50:
+ 124:crypto/sha256/sha256.c **** 			ctx->data[i++] = 0x00;
+ 593              		.loc 1 124 19 view .LVU213
+ 594 0024 FFF7FEFF 		bl	memset
+ 595              	.LVL51:
+ 596              	.L27:
+ 131:crypto/sha256/sha256.c **** 		memset(ctx->data, 0, 56);
+ 132:crypto/sha256/sha256.c **** 	}
+ 133:crypto/sha256/sha256.c **** 
+ 134:crypto/sha256/sha256.c **** 	// Append to the padding the total message's length in bits and transform.
+ 135:crypto/sha256/sha256.c **** 	ctx->bitlen += ctx->datalen * 8;
+ 597              		.loc 1 135 2 is_stmt 1 view .LVU214
+ 598              		.loc 1 135 14 is_stmt 0 view .LVU215
+ 599 0028 D4E91223 		ldrd	r2, r3, [r4, #72]
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 16
+
+
+ 600              		.loc 1 135 30 view .LVU216
+ 601 002c ED00     		lsls	r5, r5, #3
+ 602              		.loc 1 135 14 view .LVU217
+ 603 002e AD18     		adds	r5, r5, r2
+ 604 0030 43F10003 		adc	r3, r3, #0
+ 605 0034 2ABA     		rev	r2, r5
+ 136:crypto/sha256/sha256.c **** 	ctx->data[63] = ctx->bitlen;
+ 137:crypto/sha256/sha256.c **** 	ctx->data[62] = ctx->bitlen >> 8;
+ 138:crypto/sha256/sha256.c **** 	ctx->data[61] = ctx->bitlen >> 16;
+ 139:crypto/sha256/sha256.c **** 	ctx->data[60] = ctx->bitlen >> 24;
+ 140:crypto/sha256/sha256.c **** 	ctx->data[59] = ctx->bitlen >> 32;
+ 141:crypto/sha256/sha256.c **** 	ctx->data[58] = ctx->bitlen >> 40;
+ 606              		.loc 1 141 30 view .LVU218
+ 607 0036 190A     		lsrs	r1, r3, #8
+ 135:crypto/sha256/sha256.c **** 	ctx->data[63] = ctx->bitlen;
+ 608              		.loc 1 135 14 view .LVU219
+ 609 0038 C4E91253 		strd	r5, r3, [r4, #72]
+ 136:crypto/sha256/sha256.c **** 	ctx->data[63] = ctx->bitlen;
+ 610              		.loc 1 136 2 is_stmt 1 view .LVU220
+ 137:crypto/sha256/sha256.c **** 	ctx->data[61] = ctx->bitlen >> 16;
+ 611              		.loc 1 137 2 view .LVU221
+ 138:crypto/sha256/sha256.c **** 	ctx->data[60] = ctx->bitlen >> 24;
+ 612              		.loc 1 138 2 view .LVU222
+ 139:crypto/sha256/sha256.c **** 	ctx->data[59] = ctx->bitlen >> 32;
+ 613              		.loc 1 139 2 view .LVU223
+ 139:crypto/sha256/sha256.c **** 	ctx->data[59] = ctx->bitlen >> 32;
+ 614              		.loc 1 139 16 is_stmt 0 view .LVU224
+ 615 003c E263     		str	r2, [r4, #60]
+ 140:crypto/sha256/sha256.c **** 	ctx->data[58] = ctx->bitlen >> 40;
+ 616              		.loc 1 140 2 is_stmt 1 view .LVU225
+ 140:crypto/sha256/sha256.c **** 	ctx->data[58] = ctx->bitlen >> 40;
+ 617              		.loc 1 140 16 is_stmt 0 view .LVU226
+ 618 003e 84F83B30 		strb	r3, [r4, #59]
+ 619              		.loc 1 141 2 is_stmt 1 view .LVU227
+ 142:crypto/sha256/sha256.c **** 	ctx->data[57] = ctx->bitlen >> 48;
+ 620              		.loc 1 142 30 is_stmt 0 view .LVU228
+ 621 0042 1A0C     		lsrs	r2, r3, #16
+ 143:crypto/sha256/sha256.c **** 	ctx->data[56] = ctx->bitlen >> 56;
+ 622              		.loc 1 143 30 view .LVU229
+ 623 0044 1B0E     		lsrs	r3, r3, #24
+ 141:crypto/sha256/sha256.c **** 	ctx->data[57] = ctx->bitlen >> 48;
+ 624              		.loc 1 141 16 view .LVU230
+ 625 0046 84F83A10 		strb	r1, [r4, #58]
+ 142:crypto/sha256/sha256.c **** 	ctx->data[57] = ctx->bitlen >> 48;
+ 626              		.loc 1 142 2 is_stmt 1 view .LVU231
+ 627              		.loc 1 143 16 is_stmt 0 view .LVU232
+ 628 004a 84F83830 		strb	r3, [r4, #56]
+ 144:crypto/sha256/sha256.c **** 	sha256_transform(ctx, ctx->data);
+ 629              		.loc 1 144 2 view .LVU233
+ 630 004e 2146     		mov	r1, r4
+ 142:crypto/sha256/sha256.c **** 	ctx->data[56] = ctx->bitlen >> 56;
+ 631              		.loc 1 142 16 view .LVU234
+ 632 0050 84F83920 		strb	r2, [r4, #57]
+ 143:crypto/sha256/sha256.c **** 	sha256_transform(ctx, ctx->data);
+ 633              		.loc 1 143 2 is_stmt 1 view .LVU235
+ 634              		.loc 1 144 2 view .LVU236
+ 635 0054 2046     		mov	r0, r4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 17
+
+
+ 636 0056 FFF7FEFF 		bl	sha256_transform
+ 637              	.LVL52:
+ 145:crypto/sha256/sha256.c **** 
+ 146:crypto/sha256/sha256.c **** 	// Since this implementation uses little endian byte ordering and SHA uses big endian,
+ 147:crypto/sha256/sha256.c **** 	// reverse all the bytes when copying the final state to the output hash.
+ 148:crypto/sha256/sha256.c **** 	for (i = 0; i < 4; ++i) {
+ 638              		.loc 1 148 2 view .LVU237
+ 639              		.loc 1 148 14 view .LVU238
+ 640 005a 711E     		subs	r1, r6, #1
+ 144:crypto/sha256/sha256.c **** 
+ 641              		.loc 1 144 2 is_stmt 0 view .LVU239
+ 642 005c 1823     		movs	r3, #24
+ 643              	.LVL53:
+ 644              	.L30:
+ 149:crypto/sha256/sha256.c **** 		hash[i]      = (ctx->state[0] >> (24 - i * 8)) & 0x000000ff;
+ 645              		.loc 1 149 3 is_stmt 1 discriminator 3 view .LVU240
+ 646              		.loc 1 149 33 is_stmt 0 discriminator 3 view .LVU241
+ 647 005e 226D     		ldr	r2, [r4, #80]
+ 648 0060 DA40     		lsrs	r2, r2, r3
+ 649              		.loc 1 149 16 discriminator 3 view .LVU242
+ 650 0062 01F8012F 		strb	r2, [r1, #1]!
+ 651              	.LVL54:
+ 150:crypto/sha256/sha256.c **** 		hash[i + 4]  = (ctx->state[1] >> (24 - i * 8)) & 0x000000ff;
+ 652              		.loc 1 150 3 is_stmt 1 discriminator 3 view .LVU243
+ 653              		.loc 1 150 33 is_stmt 0 discriminator 3 view .LVU244
+ 654 0066 626D     		ldr	r2, [r4, #84]
+ 655 0068 DA40     		lsrs	r2, r2, r3
+ 656              		.loc 1 150 16 discriminator 3 view .LVU245
+ 657 006a 0A71     		strb	r2, [r1, #4]
+ 151:crypto/sha256/sha256.c **** 		hash[i + 8]  = (ctx->state[2] >> (24 - i * 8)) & 0x000000ff;
+ 658              		.loc 1 151 3 is_stmt 1 discriminator 3 view .LVU246
+ 659              		.loc 1 151 33 is_stmt 0 discriminator 3 view .LVU247
+ 660 006c A26D     		ldr	r2, [r4, #88]
+ 661 006e DA40     		lsrs	r2, r2, r3
+ 662              		.loc 1 151 16 discriminator 3 view .LVU248
+ 663 0070 0A72     		strb	r2, [r1, #8]
+ 152:crypto/sha256/sha256.c **** 		hash[i + 12] = (ctx->state[3] >> (24 - i * 8)) & 0x000000ff;
+ 664              		.loc 1 152 3 is_stmt 1 discriminator 3 view .LVU249
+ 665              		.loc 1 152 33 is_stmt 0 discriminator 3 view .LVU250
+ 666 0072 E26D     		ldr	r2, [r4, #92]
+ 667 0074 DA40     		lsrs	r2, r2, r3
+ 668              		.loc 1 152 16 discriminator 3 view .LVU251
+ 669 0076 0A73     		strb	r2, [r1, #12]
+ 153:crypto/sha256/sha256.c **** 		hash[i + 16] = (ctx->state[4] >> (24 - i * 8)) & 0x000000ff;
+ 670              		.loc 1 153 3 is_stmt 1 discriminator 3 view .LVU252
+ 671              		.loc 1 153 33 is_stmt 0 discriminator 3 view .LVU253
+ 672 0078 226E     		ldr	r2, [r4, #96]
+ 673 007a DA40     		lsrs	r2, r2, r3
+ 674              		.loc 1 153 16 discriminator 3 view .LVU254
+ 675 007c 0A74     		strb	r2, [r1, #16]
+ 154:crypto/sha256/sha256.c **** 		hash[i + 20] = (ctx->state[5] >> (24 - i * 8)) & 0x000000ff;
+ 676              		.loc 1 154 3 is_stmt 1 discriminator 3 view .LVU255
+ 677              		.loc 1 154 33 is_stmt 0 discriminator 3 view .LVU256
+ 678 007e 626E     		ldr	r2, [r4, #100]
+ 679 0080 DA40     		lsrs	r2, r2, r3
+ 680              		.loc 1 154 16 discriminator 3 view .LVU257
+ 681 0082 0A75     		strb	r2, [r1, #20]
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 18
+
+
+ 155:crypto/sha256/sha256.c **** 		hash[i + 24] = (ctx->state[6] >> (24 - i * 8)) & 0x000000ff;
+ 682              		.loc 1 155 3 is_stmt 1 discriminator 3 view .LVU258
+ 683              		.loc 1 155 33 is_stmt 0 discriminator 3 view .LVU259
+ 684 0084 A26E     		ldr	r2, [r4, #104]
+ 685 0086 DA40     		lsrs	r2, r2, r3
+ 686              		.loc 1 155 16 discriminator 3 view .LVU260
+ 687 0088 0A76     		strb	r2, [r1, #24]
+ 156:crypto/sha256/sha256.c **** 		hash[i + 28] = (ctx->state[7] >> (24 - i * 8)) & 0x000000ff;
+ 688              		.loc 1 156 3 is_stmt 1 discriminator 3 view .LVU261
+ 689              		.loc 1 156 33 is_stmt 0 discriminator 3 view .LVU262
+ 690 008a E26E     		ldr	r2, [r4, #108]
+ 691 008c DA40     		lsrs	r2, r2, r3
+ 148:crypto/sha256/sha256.c **** 		hash[i]      = (ctx->state[0] >> (24 - i * 8)) & 0x000000ff;
+ 692              		.loc 1 148 2 discriminator 3 view .LVU263
+ 693 008e 083B     		subs	r3, r3, #8
+ 694 0090 13F1080F 		cmn	r3, #8
+ 695              		.loc 1 156 16 discriminator 3 view .LVU264
+ 696 0094 0A77     		strb	r2, [r1, #28]
+ 148:crypto/sha256/sha256.c **** 		hash[i]      = (ctx->state[0] >> (24 - i * 8)) & 0x000000ff;
+ 697              		.loc 1 148 21 is_stmt 1 discriminator 3 view .LVU265
+ 698              	.LVL55:
+ 148:crypto/sha256/sha256.c **** 		hash[i]      = (ctx->state[0] >> (24 - i * 8)) & 0x000000ff;
+ 699              		.loc 1 148 14 discriminator 3 view .LVU266
+ 148:crypto/sha256/sha256.c **** 		hash[i]      = (ctx->state[0] >> (24 - i * 8)) & 0x000000ff;
+ 700              		.loc 1 148 2 is_stmt 0 discriminator 3 view .LVU267
+ 701 0096 E2D1     		bne	.L30
+ 157:crypto/sha256/sha256.c **** 	}
+ 158:crypto/sha256/sha256.c **** }
+ 702              		.loc 1 158 1 view .LVU268
+ 703 0098 70BD     		pop	{r4, r5, r6, pc}
+ 704              	.LVL56:
+ 705              	.L25:
+ 127:crypto/sha256/sha256.c **** 		while (i < 64)
+ 706              		.loc 1 127 3 is_stmt 1 view .LVU269
+ 127:crypto/sha256/sha256.c **** 		while (i < 64)
+ 707              		.loc 1 127 14 is_stmt 0 view .LVU270
+ 708 009a 681C     		adds	r0, r5, #1
+ 709              	.LVL57:
+ 128:crypto/sha256/sha256.c **** 			ctx->data[i++] = 0x00;
+ 710              		.loc 1 128 9 view .LVU271
+ 711 009c 3F28     		cmp	r0, #63
+ 127:crypto/sha256/sha256.c **** 		while (i < 64)
+ 712              		.loc 1 127 18 view .LVU272
+ 713 009e 6355     		strb	r3, [r4, r5]
+ 128:crypto/sha256/sha256.c **** 			ctx->data[i++] = 0x00;
+ 714              		.loc 1 128 3 is_stmt 1 view .LVU273
+ 128:crypto/sha256/sha256.c **** 			ctx->data[i++] = 0x00;
+ 715              		.loc 1 128 9 view .LVU274
+ 716 00a0 05D8     		bhi	.L29
+ 129:crypto/sha256/sha256.c **** 		sha256_transform(ctx, ctx->data);
+ 717              		.loc 1 129 19 is_stmt 0 view .LVU275
+ 718 00a2 C5F13F02 		rsb	r2, r5, #63
+ 719 00a6 0021     		movs	r1, #0
+ 720              	.LVL58:
+ 129:crypto/sha256/sha256.c **** 		sha256_transform(ctx, ctx->data);
+ 721              		.loc 1 129 19 view .LVU276
+ 722 00a8 2044     		add	r0, r0, r4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 19
+
+
+ 723              	.LVL59:
+ 129:crypto/sha256/sha256.c **** 		sha256_transform(ctx, ctx->data);
+ 724              		.loc 1 129 19 view .LVU277
+ 725 00aa FFF7FEFF 		bl	memset
+ 726              	.LVL60:
+ 727              	.L29:
+ 130:crypto/sha256/sha256.c **** 		memset(ctx->data, 0, 56);
+ 728              		.loc 1 130 3 is_stmt 1 view .LVU278
+ 729 00ae 2146     		mov	r1, r4
+ 730 00b0 2046     		mov	r0, r4
+ 731 00b2 FFF7FEFF 		bl	sha256_transform
+ 732              	.LVL61:
+ 131:crypto/sha256/sha256.c **** 	}
+ 733              		.loc 1 131 3 view .LVU279
+ 734 00b6 3822     		movs	r2, #56
+ 735 00b8 0021     		movs	r1, #0
+ 736 00ba 2046     		mov	r0, r4
+ 737 00bc FFF7FEFF 		bl	memset
+ 738              	.LVL62:
+ 135:crypto/sha256/sha256.c **** 	ctx->data[63] = ctx->bitlen;
+ 739              		.loc 1 135 20 is_stmt 0 view .LVU280
+ 740 00c0 256C     		ldr	r5, [r4, #64]
+ 741 00c2 B1E7     		b	.L27
+ 742              		.cfi_endproc
+ 743              	.LFE3:
+ 744              		.size	sha256_final, .-sha256_final
+ 745              		.section	.rodata.k,"a"
+ 746              		.align	2
+ 747              		.set	.LANCHOR0,. + 0
+ 748              		.type	k, %object
+ 749              		.size	k, 256
+ 750              	k:
+ 751 0000 982F8A42 		.word	1116352408
+ 752 0004 91443771 		.word	1899447441
+ 753 0008 CFFBC0B5 		.word	-1245643825
+ 754 000c A5DBB5E9 		.word	-373957723
+ 755 0010 5BC25639 		.word	961987163
+ 756 0014 F111F159 		.word	1508970993
+ 757 0018 A4823F92 		.word	-1841331548
+ 758 001c D55E1CAB 		.word	-1424204075
+ 759 0020 98AA07D8 		.word	-670586216
+ 760 0024 015B8312 		.word	310598401
+ 761 0028 BE853124 		.word	607225278
+ 762 002c C37D0C55 		.word	1426881987
+ 763 0030 745DBE72 		.word	1925078388
+ 764 0034 FEB1DE80 		.word	-2132889090
+ 765 0038 A706DC9B 		.word	-1680079193
+ 766 003c 74F19BC1 		.word	-1046744716
+ 767 0040 C1699BE4 		.word	-459576895
+ 768 0044 8647BEEF 		.word	-272742522
+ 769 0048 C69DC10F 		.word	264347078
+ 770 004c CCA10C24 		.word	604807628
+ 771 0050 6F2CE92D 		.word	770255983
+ 772 0054 AA84744A 		.word	1249150122
+ 773 0058 DCA9B05C 		.word	1555081692
+ 774 005c DA88F976 		.word	1996064986
+ 775 0060 52513E98 		.word	-1740746414
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 20
+
+
+ 776 0064 6DC631A8 		.word	-1473132947
+ 777 0068 C82703B0 		.word	-1341970488
+ 778 006c C77F59BF 		.word	-1084653625
+ 779 0070 F30BE0C6 		.word	-958395405
+ 780 0074 4791A7D5 		.word	-710438585
+ 781 0078 5163CA06 		.word	113926993
+ 782 007c 67292914 		.word	338241895
+ 783 0080 850AB727 		.word	666307205
+ 784 0084 38211B2E 		.word	773529912
+ 785 0088 FC6D2C4D 		.word	1294757372
+ 786 008c 130D3853 		.word	1396182291
+ 787 0090 54730A65 		.word	1695183700
+ 788 0094 BB0A6A76 		.word	1986661051
+ 789 0098 2EC9C281 		.word	-2117940946
+ 790 009c 852C7292 		.word	-1838011259
+ 791 00a0 A1E8BFA2 		.word	-1564481375
+ 792 00a4 4B661AA8 		.word	-1474664885
+ 793 00a8 708B4BC2 		.word	-1035236496
+ 794 00ac A3516CC7 		.word	-949202525
+ 795 00b0 19E892D1 		.word	-778901479
+ 796 00b4 240699D6 		.word	-694614492
+ 797 00b8 85350EF4 		.word	-200395387
+ 798 00bc 70A06A10 		.word	275423344
+ 799 00c0 16C1A419 		.word	430227734
+ 800 00c4 086C371E 		.word	506948616
+ 801 00c8 4C774827 		.word	659060556
+ 802 00cc B5BCB034 		.word	883997877
+ 803 00d0 B30C1C39 		.word	958139571
+ 804 00d4 4AAAD84E 		.word	1322822218
+ 805 00d8 4FCA9C5B 		.word	1537002063
+ 806 00dc F36F2E68 		.word	1747873779
+ 807 00e0 EE828F74 		.word	1955562222
+ 808 00e4 6F63A578 		.word	2024104815
+ 809 00e8 1478C884 		.word	-2067236844
+ 810 00ec 0802C78C 		.word	-1933114872
+ 811 00f0 FAFFBE90 		.word	-1866530822
+ 812 00f4 EB6C50A4 		.word	-1538233109
+ 813 00f8 F7A3F9BE 		.word	-1090935817
+ 814 00fc F27871C6 		.word	-965641998
+ 815              		.text
+ 816              	.Letext0:
+ 817              		.file 2 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\lib\\gcc\\arm-none-eabi\\10.3.1\\
+ 818              		.file 3 "crypto/sha256/sha256.h"
+ 819              		.file 4 "<built-in>"
+ 820              		.section	.debug_info,"",%progbits
+ 821              	.Ldebug_info0:
+ 822 0000 2C040000 		.4byte	0x42c
+ 823 0004 0200     		.2byte	0x2
+ 824 0006 00000000 		.4byte	.Ldebug_abbrev0
+ 825 000a 04       		.byte	0x4
+ 826 000b 01       		.uleb128 0x1
+ 827 000c 13010000 		.4byte	.LASF24
+ 828 0010 0C       		.byte	0xc
+ 829 0011 FC000000 		.4byte	.LASF25
+ 830 0015 9A000000 		.4byte	.LASF26
+ 831 0019 00000000 		.4byte	.Ldebug_ranges0+0
+ 832 001d 00000000 		.4byte	0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 21
+
+
+ 833 0021 00000000 		.4byte	0
+ 834 0025 00000000 		.4byte	.Ldebug_line0
+ 835 0029 02       		.uleb128 0x2
+ 836 002a 7A000000 		.4byte	.LASF11
+ 837 002e 02       		.byte	0x2
+ 838 002f D1       		.byte	0xd1
+ 839 0030 17       		.byte	0x17
+ 840 0031 35000000 		.4byte	0x35
+ 841 0035 03       		.uleb128 0x3
+ 842 0036 04       		.byte	0x4
+ 843 0037 07       		.byte	0x7
+ 844 0038 F5010000 		.4byte	.LASF0
+ 845 003c 04       		.uleb128 0x4
+ 846 003d 04       		.byte	0x4
+ 847 003e 05       		.byte	0x5
+ 848 003f 696E7400 		.ascii	"int\000"
+ 849 0043 03       		.uleb128 0x3
+ 850 0044 08       		.byte	0x8
+ 851 0045 05       		.byte	0x5
+ 852 0046 D1010000 		.4byte	.LASF1
+ 853 004a 03       		.uleb128 0x3
+ 854 004b 08       		.byte	0x8
+ 855 004c 04       		.byte	0x4
+ 856 004d 15020000 		.4byte	.LASF2
+ 857 0051 03       		.uleb128 0x3
+ 858 0052 01       		.byte	0x1
+ 859 0053 06       		.byte	0x6
+ 860 0054 21020000 		.4byte	.LASF3
+ 861 0058 03       		.uleb128 0x3
+ 862 0059 01       		.byte	0x1
+ 863 005a 08       		.byte	0x8
+ 864 005b 36000000 		.4byte	.LASF4
+ 865 005f 03       		.uleb128 0x3
+ 866 0060 02       		.byte	0x2
+ 867 0061 05       		.byte	0x5
+ 868 0062 02020000 		.4byte	.LASF5
+ 869 0066 03       		.uleb128 0x3
+ 870 0067 02       		.byte	0x2
+ 871 0068 07       		.byte	0x7
+ 872 0069 67000000 		.4byte	.LASF6
+ 873 006d 03       		.uleb128 0x3
+ 874 006e 04       		.byte	0x4
+ 875 006f 05       		.byte	0x5
+ 876 0070 0C020000 		.4byte	.LASF7
+ 877 0074 03       		.uleb128 0x3
+ 878 0075 04       		.byte	0x4
+ 879 0076 07       		.byte	0x7
+ 880 0077 55000000 		.4byte	.LASF8
+ 881 007b 03       		.uleb128 0x3
+ 882 007c 08       		.byte	0x8
+ 883 007d 07       		.byte	0x7
+ 884 007e D2000000 		.4byte	.LASF9
+ 885 0082 03       		.uleb128 0x3
+ 886 0083 01       		.byte	0x1
+ 887 0084 08       		.byte	0x8
+ 888 0085 F0010000 		.4byte	.LASF10
+ 889 0089 02       		.uleb128 0x2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 22
+
+
+ 890 008a 13000000 		.4byte	.LASF12
+ 891 008e 03       		.byte	0x3
+ 892 008f 13       		.byte	0x13
+ 893 0090 17       		.byte	0x17
+ 894 0091 58000000 		.4byte	0x58
+ 895 0095 05       		.uleb128 0x5
+ 896 0096 89000000 		.4byte	0x89
+ 897 009a 02       		.uleb128 0x2
+ 898 009b 0E000000 		.4byte	.LASF13
+ 899 009f 03       		.byte	0x3
+ 900 00a0 14       		.byte	0x14
+ 901 00a1 17       		.byte	0x17
+ 902 00a2 35000000 		.4byte	0x35
+ 903 00a6 05       		.uleb128 0x5
+ 904 00a7 9A000000 		.4byte	0x9a
+ 905 00ab 06       		.uleb128 0x6
+ 906 00ac 70       		.byte	0x70
+ 907 00ad 03       		.byte	0x3
+ 908 00ae 16       		.byte	0x16
+ 909 00af 09       		.byte	0x9
+ 910 00b0 F1000000 		.4byte	0xf1
+ 911 00b4 07       		.uleb128 0x7
+ 912 00b5 25000000 		.4byte	.LASF14
+ 913 00b9 03       		.byte	0x3
+ 914 00ba 17       		.byte	0x17
+ 915 00bb 07       		.byte	0x7
+ 916 00bc F1000000 		.4byte	0xf1
+ 917 00c0 02       		.byte	0x2
+ 918 00c1 23       		.byte	0x23
+ 919 00c2 00       		.uleb128 0
+ 920 00c3 07       		.uleb128 0x7
+ 921 00c4 06000000 		.4byte	.LASF15
+ 922 00c8 03       		.byte	0x3
+ 923 00c9 18       		.byte	0x18
+ 924 00ca 07       		.byte	0x7
+ 925 00cb 9A000000 		.4byte	0x9a
+ 926 00cf 02       		.byte	0x2
+ 927 00d0 23       		.byte	0x23
+ 928 00d1 40       		.uleb128 0x40
+ 929 00d2 07       		.uleb128 0x7
+ 930 00d3 88000000 		.4byte	.LASF16
+ 931 00d7 03       		.byte	0x3
+ 932 00d8 19       		.byte	0x19
+ 933 00d9 15       		.byte	0x15
+ 934 00da 7B000000 		.4byte	0x7b
+ 935 00de 02       		.byte	0x2
+ 936 00df 23       		.byte	0x23
+ 937 00e0 48       		.uleb128 0x48
+ 938 00e1 07       		.uleb128 0x7
+ 939 00e2 00000000 		.4byte	.LASF17
+ 940 00e6 03       		.byte	0x3
+ 941 00e7 1A       		.byte	0x1a
+ 942 00e8 07       		.byte	0x7
+ 943 00e9 01010000 		.4byte	0x101
+ 944 00ed 02       		.byte	0x2
+ 945 00ee 23       		.byte	0x23
+ 946 00ef 50       		.uleb128 0x50
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 23
+
+
+ 947 00f0 00       		.byte	0
+ 948 00f1 08       		.uleb128 0x8
+ 949 00f2 89000000 		.4byte	0x89
+ 950 00f6 01010000 		.4byte	0x101
+ 951 00fa 09       		.uleb128 0x9
+ 952 00fb 35000000 		.4byte	0x35
+ 953 00ff 3F       		.byte	0x3f
+ 954 0100 00       		.byte	0
+ 955 0101 08       		.uleb128 0x8
+ 956 0102 9A000000 		.4byte	0x9a
+ 957 0106 11010000 		.4byte	0x111
+ 958 010a 09       		.uleb128 0x9
+ 959 010b 35000000 		.4byte	0x35
+ 960 010f 07       		.byte	0x7
+ 961 0110 00       		.byte	0
+ 962 0111 02       		.uleb128 0x2
+ 963 0112 8F000000 		.4byte	.LASF18
+ 964 0116 03       		.byte	0x3
+ 965 0117 1B       		.byte	0x1b
+ 966 0118 03       		.byte	0x3
+ 967 0119 AB000000 		.4byte	0xab
+ 968 011d 08       		.uleb128 0x8
+ 969 011e A6000000 		.4byte	0xa6
+ 970 0122 2D010000 		.4byte	0x12d
+ 971 0126 09       		.uleb128 0x9
+ 972 0127 35000000 		.4byte	0x35
+ 973 012b 3F       		.byte	0x3f
+ 974 012c 00       		.byte	0
+ 975 012d 05       		.uleb128 0x5
+ 976 012e 1D010000 		.4byte	0x11d
+ 977 0132 0A       		.uleb128 0xa
+ 978 0133 6B00     		.ascii	"k\000"
+ 979 0135 01       		.byte	0x1
+ 980 0136 20       		.byte	0x20
+ 981 0137 13       		.byte	0x13
+ 982 0138 2D010000 		.4byte	0x12d
+ 983 013c 05       		.byte	0x5
+ 984 013d 03       		.byte	0x3
+ 985 013e 00000000 		.4byte	k
+ 986 0142 0B       		.uleb128 0xb
+ 987 0143 01       		.byte	0x1
+ 988 0144 18000000 		.4byte	.LASF20
+ 989 0148 01       		.byte	0x1
+ 990 0149 72       		.byte	0x72
+ 991 014a 06       		.byte	0x6
+ 992 014b 01       		.byte	0x1
+ 993 014c 00000000 		.4byte	.LFB3
+ 994 0150 C4000000 		.4byte	.LFE3
+ 995 0154 00000000 		.4byte	.LLST21
+ 996 0158 01       		.byte	0x1
+ 997 0159 2A020000 		.4byte	0x22a
+ 998 015d 0C       		.uleb128 0xc
+ 999 015e 63747800 		.ascii	"ctx\000"
+ 1000 0162 01       		.byte	0x1
+ 1001 0163 72       		.byte	0x72
+ 1002 0164 1F       		.byte	0x1f
+ 1003 0165 2A020000 		.4byte	0x22a
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 24
+
+
+ 1004 0169 28000000 		.4byte	.LLST22
+ 1005 016d 20000000 		.4byte	.LVUS22
+ 1006 0171 0D       		.uleb128 0xd
+ 1007 0172 F7000000 		.4byte	.LASF19
+ 1008 0176 01       		.byte	0x1
+ 1009 0177 72       		.byte	0x72
+ 1010 0178 29       		.byte	0x29
+ 1011 0179 30020000 		.4byte	0x230
+ 1012 017d 64000000 		.4byte	.LLST23
+ 1013 0181 5C000000 		.4byte	.LVUS23
+ 1014 0185 0E       		.uleb128 0xe
+ 1015 0186 6900     		.ascii	"i\000"
+ 1016 0188 01       		.byte	0x1
+ 1017 0189 74       		.byte	0x74
+ 1018 018a 07       		.byte	0x7
+ 1019 018b 9A000000 		.4byte	0x9a
+ 1020 018f AA000000 		.4byte	.LLST24
+ 1021 0193 98000000 		.4byte	.LVUS24
+ 1022 0197 0F       		.uleb128 0xf
+ 1023 0198 28000000 		.4byte	.LVL51
+ 1024 019c 22040000 		.4byte	0x422
+ 1025 01a0 B3010000 		.4byte	0x1b3
+ 1026 01a4 10       		.uleb128 0x10
+ 1027 01a5 01       		.byte	0x1
+ 1028 01a6 51       		.byte	0x51
+ 1029 01a7 01       		.byte	0x1
+ 1030 01a8 30       		.byte	0x30
+ 1031 01a9 10       		.uleb128 0x10
+ 1032 01aa 01       		.byte	0x1
+ 1033 01ab 52       		.byte	0x52
+ 1034 01ac 05       		.byte	0x5
+ 1035 01ad 08       		.byte	0x8
+ 1036 01ae 37       		.byte	0x37
+ 1037 01af 75       		.byte	0x75
+ 1038 01b0 00       		.sleb128 0
+ 1039 01b1 1C       		.byte	0x1c
+ 1040 01b2 00       		.byte	0
+ 1041 01b3 0F       		.uleb128 0xf
+ 1042 01b4 5A000000 		.4byte	.LVL52
+ 1043 01b8 E6020000 		.4byte	0x2e6
+ 1044 01bc CD010000 		.4byte	0x1cd
+ 1045 01c0 10       		.uleb128 0x10
+ 1046 01c1 01       		.byte	0x1
+ 1047 01c2 50       		.byte	0x50
+ 1048 01c3 02       		.byte	0x2
+ 1049 01c4 74       		.byte	0x74
+ 1050 01c5 00       		.sleb128 0
+ 1051 01c6 10       		.uleb128 0x10
+ 1052 01c7 01       		.byte	0x1
+ 1053 01c8 51       		.byte	0x51
+ 1054 01c9 02       		.byte	0x2
+ 1055 01ca 74       		.byte	0x74
+ 1056 01cb 00       		.sleb128 0
+ 1057 01cc 00       		.byte	0
+ 1058 01cd 0F       		.uleb128 0xf
+ 1059 01ce AE000000 		.4byte	.LVL60
+ 1060 01d2 22040000 		.4byte	0x422
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 25
+
+
+ 1061 01d6 F4010000 		.4byte	0x1f4
+ 1062 01da 10       		.uleb128 0x10
+ 1063 01db 01       		.byte	0x1
+ 1064 01dc 50       		.byte	0x50
+ 1065 01dd 07       		.byte	0x7
+ 1066 01de 74       		.byte	0x74
+ 1067 01df 00       		.sleb128 0
+ 1068 01e0 75       		.byte	0x75
+ 1069 01e1 00       		.sleb128 0
+ 1070 01e2 22       		.byte	0x22
+ 1071 01e3 23       		.byte	0x23
+ 1072 01e4 01       		.uleb128 0x1
+ 1073 01e5 10       		.uleb128 0x10
+ 1074 01e6 01       		.byte	0x1
+ 1075 01e7 51       		.byte	0x51
+ 1076 01e8 01       		.byte	0x1
+ 1077 01e9 30       		.byte	0x30
+ 1078 01ea 10       		.uleb128 0x10
+ 1079 01eb 01       		.byte	0x1
+ 1080 01ec 52       		.byte	0x52
+ 1081 01ed 05       		.byte	0x5
+ 1082 01ee 08       		.byte	0x8
+ 1083 01ef 3F       		.byte	0x3f
+ 1084 01f0 75       		.byte	0x75
+ 1085 01f1 00       		.sleb128 0
+ 1086 01f2 1C       		.byte	0x1c
+ 1087 01f3 00       		.byte	0
+ 1088 01f4 0F       		.uleb128 0xf
+ 1089 01f5 B6000000 		.4byte	.LVL61
+ 1090 01f9 E6020000 		.4byte	0x2e6
+ 1091 01fd 0E020000 		.4byte	0x20e
+ 1092 0201 10       		.uleb128 0x10
+ 1093 0202 01       		.byte	0x1
+ 1094 0203 50       		.byte	0x50
+ 1095 0204 02       		.byte	0x2
+ 1096 0205 74       		.byte	0x74
+ 1097 0206 00       		.sleb128 0
+ 1098 0207 10       		.uleb128 0x10
+ 1099 0208 01       		.byte	0x1
+ 1100 0209 51       		.byte	0x51
+ 1101 020a 02       		.byte	0x2
+ 1102 020b 74       		.byte	0x74
+ 1103 020c 00       		.sleb128 0
+ 1104 020d 00       		.byte	0
+ 1105 020e 11       		.uleb128 0x11
+ 1106 020f C0000000 		.4byte	.LVL62
+ 1107 0213 22040000 		.4byte	0x422
+ 1108 0217 10       		.uleb128 0x10
+ 1109 0218 01       		.byte	0x1
+ 1110 0219 50       		.byte	0x50
+ 1111 021a 02       		.byte	0x2
+ 1112 021b 74       		.byte	0x74
+ 1113 021c 00       		.sleb128 0
+ 1114 021d 10       		.uleb128 0x10
+ 1115 021e 01       		.byte	0x1
+ 1116 021f 51       		.byte	0x51
+ 1117 0220 01       		.byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 26
+
+
+ 1118 0221 30       		.byte	0x30
+ 1119 0222 10       		.uleb128 0x10
+ 1120 0223 01       		.byte	0x1
+ 1121 0224 52       		.byte	0x52
+ 1122 0225 02       		.byte	0x2
+ 1123 0226 08       		.byte	0x8
+ 1124 0227 38       		.byte	0x38
+ 1125 0228 00       		.byte	0
+ 1126 0229 00       		.byte	0
+ 1127 022a 12       		.uleb128 0x12
+ 1128 022b 04       		.byte	0x4
+ 1129 022c 11010000 		.4byte	0x111
+ 1130 0230 12       		.uleb128 0x12
+ 1131 0231 04       		.byte	0x4
+ 1132 0232 89000000 		.4byte	0x89
+ 1133 0236 0B       		.uleb128 0xb
+ 1134 0237 01       		.byte	0x1
+ 1135 0238 E9000000 		.4byte	.LASF21
+ 1136 023c 01       		.byte	0x1
+ 1137 023d 63       		.byte	0x63
+ 1138 023e 06       		.byte	0x6
+ 1139 023f 01       		.byte	0x1
+ 1140 0240 00000000 		.4byte	.LFB2
+ 1141 0244 44000000 		.4byte	.LFE2
+ 1142 0248 2B010000 		.4byte	.LLST16
+ 1143 024c 01       		.byte	0x1
+ 1144 024d B6020000 		.4byte	0x2b6
+ 1145 0251 0C       		.uleb128 0xc
+ 1146 0252 63747800 		.ascii	"ctx\000"
+ 1147 0256 01       		.byte	0x1
+ 1148 0257 63       		.byte	0x63
+ 1149 0258 20       		.byte	0x20
+ 1150 0259 2A020000 		.4byte	0x22a
+ 1151 025d 4F010000 		.4byte	.LLST17
+ 1152 0261 4B010000 		.4byte	.LVUS17
+ 1153 0265 0D       		.uleb128 0xd
+ 1154 0266 25000000 		.4byte	.LASF14
+ 1155 026a 01       		.byte	0x1
+ 1156 026b 63       		.byte	0x63
+ 1157 026c 30       		.byte	0x30
+ 1158 026d B6020000 		.4byte	0x2b6
+ 1159 0271 71010000 		.4byte	.LLST18
+ 1160 0275 6D010000 		.4byte	.LVUS18
+ 1161 0279 0C       		.uleb128 0xc
+ 1162 027a 6C656E00 		.ascii	"len\000"
+ 1163 027e 01       		.byte	0x1
+ 1164 027f 63       		.byte	0x63
+ 1165 0280 3F       		.byte	0x3f
+ 1166 0281 29000000 		.4byte	0x29
+ 1167 0285 96010000 		.4byte	.LLST19
+ 1168 0289 92010000 		.4byte	.LVUS19
+ 1169 028d 0E       		.uleb128 0xe
+ 1170 028e 6900     		.ascii	"i\000"
+ 1171 0290 01       		.byte	0x1
+ 1172 0291 65       		.byte	0x65
+ 1173 0292 07       		.byte	0x7
+ 1174 0293 9A000000 		.4byte	0x9a
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 27
+
+
+ 1175 0297 C1010000 		.4byte	.LLST20
+ 1176 029b B7010000 		.4byte	.LVUS20
+ 1177 029f 11       		.uleb128 0x11
+ 1178 02a0 2C000000 		.4byte	.LVL43
+ 1179 02a4 E6020000 		.4byte	0x2e6
+ 1180 02a8 10       		.uleb128 0x10
+ 1181 02a9 01       		.byte	0x1
+ 1182 02aa 50       		.byte	0x50
+ 1183 02ab 02       		.byte	0x2
+ 1184 02ac 74       		.byte	0x74
+ 1185 02ad 00       		.sleb128 0
+ 1186 02ae 10       		.uleb128 0x10
+ 1187 02af 01       		.byte	0x1
+ 1188 02b0 51       		.byte	0x51
+ 1189 02b1 02       		.byte	0x2
+ 1190 02b2 74       		.byte	0x74
+ 1191 02b3 00       		.sleb128 0
+ 1192 02b4 00       		.byte	0
+ 1193 02b5 00       		.byte	0
+ 1194 02b6 12       		.uleb128 0x12
+ 1195 02b7 04       		.byte	0x4
+ 1196 02b8 95000000 		.4byte	0x95
+ 1197 02bc 0B       		.uleb128 0xb
+ 1198 02bd 01       		.byte	0x1
+ 1199 02be 2A000000 		.4byte	.LASF22
+ 1200 02c2 01       		.byte	0x1
+ 1201 02c3 55       		.byte	0x55
+ 1202 02c4 06       		.byte	0x6
+ 1203 02c5 01       		.byte	0x1
+ 1204 02c6 00000000 		.4byte	.LFB1
+ 1205 02ca 58000000 		.4byte	.LFE1
+ 1206 02ce 1D020000 		.4byte	.LLST15
+ 1207 02d2 01       		.byte	0x1
+ 1208 02d3 E6020000 		.4byte	0x2e6
+ 1209 02d7 13       		.uleb128 0x13
+ 1210 02d8 63747800 		.ascii	"ctx\000"
+ 1211 02dc 01       		.byte	0x1
+ 1212 02dd 55       		.byte	0x55
+ 1213 02de 1E       		.byte	0x1e
+ 1214 02df 2A020000 		.4byte	0x22a
+ 1215 02e3 01       		.byte	0x1
+ 1216 02e4 50       		.byte	0x50
+ 1217 02e5 00       		.byte	0
+ 1218 02e6 0B       		.uleb128 0xb
+ 1219 02e7 01       		.byte	0x1
+ 1220 02e8 DF010000 		.4byte	.LASF23
+ 1221 02ec 01       		.byte	0x1
+ 1222 02ed 2C       		.byte	0x2c
+ 1223 02ee 06       		.byte	0x6
+ 1224 02ef 01       		.byte	0x1
+ 1225 02f0 00000000 		.4byte	.LFB0
+ 1226 02f4 54010000 		.4byte	.LFE0
+ 1227 02f8 49020000 		.4byte	.LLST0
+ 1228 02fc 01       		.byte	0x1
+ 1229 02fd 12040000 		.4byte	0x412
+ 1230 0301 0C       		.uleb128 0xc
+ 1231 0302 63747800 		.ascii	"ctx\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 28
+
+
+ 1232 0306 01       		.byte	0x1
+ 1233 0307 2C       		.byte	0x2c
+ 1234 0308 23       		.byte	0x23
+ 1235 0309 2A020000 		.4byte	0x22a
+ 1236 030d 88020000 		.4byte	.LLST1
+ 1237 0311 82020000 		.4byte	.LVUS1
+ 1238 0315 0D       		.uleb128 0xd
+ 1239 0316 25000000 		.4byte	.LASF14
+ 1240 031a 01       		.byte	0x1
+ 1241 031b 2C       		.byte	0x2c
+ 1242 031c 33       		.byte	0x33
+ 1243 031d B6020000 		.4byte	0x2b6
+ 1244 0321 B9020000 		.4byte	.LLST2
+ 1245 0325 B5020000 		.4byte	.LVUS2
+ 1246 0329 0E       		.uleb128 0xe
+ 1247 032a 6100     		.ascii	"a\000"
+ 1248 032c 01       		.byte	0x1
+ 1249 032d 2E       		.byte	0x2e
+ 1250 032e 07       		.byte	0x7
+ 1251 032f 9A000000 		.4byte	0x9a
+ 1252 0333 E2020000 		.4byte	.LLST3
+ 1253 0337 DA020000 		.4byte	.LVUS3
+ 1254 033b 0E       		.uleb128 0xe
+ 1255 033c 6200     		.ascii	"b\000"
+ 1256 033e 01       		.byte	0x1
+ 1257 033f 2E       		.byte	0x2e
+ 1258 0340 0A       		.byte	0xa
+ 1259 0341 9A000000 		.4byte	0x9a
+ 1260 0345 1E030000 		.4byte	.LLST4
+ 1261 0349 16030000 		.4byte	.LVUS4
+ 1262 034d 0E       		.uleb128 0xe
+ 1263 034e 6300     		.ascii	"c\000"
+ 1264 0350 01       		.byte	0x1
+ 1265 0351 2E       		.byte	0x2e
+ 1266 0352 0D       		.byte	0xd
+ 1267 0353 9A000000 		.4byte	0x9a
+ 1268 0357 5A030000 		.4byte	.LLST5
+ 1269 035b 52030000 		.4byte	.LVUS5
+ 1270 035f 0E       		.uleb128 0xe
+ 1271 0360 6400     		.ascii	"d\000"
+ 1272 0362 01       		.byte	0x1
+ 1273 0363 2E       		.byte	0x2e
+ 1274 0364 10       		.byte	0x10
+ 1275 0365 9A000000 		.4byte	0x9a
+ 1276 0369 98030000 		.4byte	.LLST6
+ 1277 036d 8E030000 		.4byte	.LVUS6
+ 1278 0371 0E       		.uleb128 0xe
+ 1279 0372 6500     		.ascii	"e\000"
+ 1280 0374 01       		.byte	0x1
+ 1281 0375 2E       		.byte	0x2e
+ 1282 0376 13       		.byte	0x13
+ 1283 0377 9A000000 		.4byte	0x9a
+ 1284 037b DF030000 		.4byte	.LLST7
+ 1285 037f D7030000 		.4byte	.LVUS7
+ 1286 0383 0E       		.uleb128 0xe
+ 1287 0384 6600     		.ascii	"f\000"
+ 1288 0386 01       		.byte	0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 29
+
+
+ 1289 0387 2E       		.byte	0x2e
+ 1290 0388 16       		.byte	0x16
+ 1291 0389 9A000000 		.4byte	0x9a
+ 1292 038d 1B040000 		.4byte	.LLST8
+ 1293 0391 13040000 		.4byte	.LVUS8
+ 1294 0395 0E       		.uleb128 0xe
+ 1295 0396 6700     		.ascii	"g\000"
+ 1296 0398 01       		.byte	0x1
+ 1297 0399 2E       		.byte	0x2e
+ 1298 039a 19       		.byte	0x19
+ 1299 039b 9A000000 		.4byte	0x9a
+ 1300 039f 57040000 		.4byte	.LLST9
+ 1301 03a3 4F040000 		.4byte	.LVUS9
+ 1302 03a7 0E       		.uleb128 0xe
+ 1303 03a8 6800     		.ascii	"h\000"
+ 1304 03aa 01       		.byte	0x1
+ 1305 03ab 2E       		.byte	0x2e
+ 1306 03ac 1C       		.byte	0x1c
+ 1307 03ad 9A000000 		.4byte	0x9a
+ 1308 03b1 93040000 		.4byte	.LLST10
+ 1309 03b5 8B040000 		.4byte	.LVUS10
+ 1310 03b9 0E       		.uleb128 0xe
+ 1311 03ba 6900     		.ascii	"i\000"
+ 1312 03bc 01       		.byte	0x1
+ 1313 03bd 2E       		.byte	0x2e
+ 1314 03be 1F       		.byte	0x1f
+ 1315 03bf 9A000000 		.4byte	0x9a
+ 1316 03c3 CB040000 		.4byte	.LLST11
+ 1317 03c7 C7040000 		.4byte	.LVUS11
+ 1318 03cb 0E       		.uleb128 0xe
+ 1319 03cc 6A00     		.ascii	"j\000"
+ 1320 03ce 01       		.byte	0x1
+ 1321 03cf 2E       		.byte	0x2e
+ 1322 03d0 22       		.byte	0x22
+ 1323 03d1 9A000000 		.4byte	0x9a
+ 1324 03d5 F3040000 		.4byte	.LLST12
+ 1325 03d9 EB040000 		.4byte	.LVUS12
+ 1326 03dd 0E       		.uleb128 0xe
+ 1327 03de 743100   		.ascii	"t1\000"
+ 1328 03e1 01       		.byte	0x1
+ 1329 03e2 2E       		.byte	0x2e
+ 1330 03e3 25       		.byte	0x25
+ 1331 03e4 9A000000 		.4byte	0x9a
+ 1332 03e8 3E050000 		.4byte	.LLST13
+ 1333 03ec 3C050000 		.4byte	.LVUS13
+ 1334 03f0 0E       		.uleb128 0xe
+ 1335 03f1 743200   		.ascii	"t2\000"
+ 1336 03f4 01       		.byte	0x1
+ 1337 03f5 2E       		.byte	0x2e
+ 1338 03f6 29       		.byte	0x29
+ 1339 03f7 9A000000 		.4byte	0x9a
+ 1340 03fb 5F050000 		.4byte	.LLST14
+ 1341 03ff 51050000 		.4byte	.LVUS14
+ 1342 0403 0A       		.uleb128 0xa
+ 1343 0404 6D00     		.ascii	"m\000"
+ 1344 0406 01       		.byte	0x1
+ 1345 0407 2E       		.byte	0x2e
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 30
+
+
+ 1346 0408 2D       		.byte	0x2d
+ 1347 0409 12040000 		.4byte	0x412
+ 1348 040d 03       		.byte	0x3
+ 1349 040e 91       		.byte	0x91
+ 1350 040f D87D     		.sleb128 -296
+ 1351 0411 00       		.byte	0
+ 1352 0412 08       		.uleb128 0x8
+ 1353 0413 9A000000 		.4byte	0x9a
+ 1354 0417 22040000 		.4byte	0x422
+ 1355 041b 09       		.uleb128 0x9
+ 1356 041c 35000000 		.4byte	0x35
+ 1357 0420 3F       		.byte	0x3f
+ 1358 0421 00       		.byte	0
+ 1359 0422 14       		.uleb128 0x14
+ 1360 0423 01       		.byte	0x1
+ 1361 0424 01       		.byte	0x1
+ 1362 0425 81000000 		.4byte	.LASF27
+ 1363 0429 44000000 		.4byte	.LASF28
+ 1364 042d 04       		.byte	0x4
+ 1365 042e 00       		.byte	0
+ 1366 042f 00       		.byte	0
+ 1367              		.section	.debug_abbrev,"",%progbits
+ 1368              	.Ldebug_abbrev0:
+ 1369 0000 01       		.uleb128 0x1
+ 1370 0001 11       		.uleb128 0x11
+ 1371 0002 01       		.byte	0x1
+ 1372 0003 25       		.uleb128 0x25
+ 1373 0004 0E       		.uleb128 0xe
+ 1374 0005 13       		.uleb128 0x13
+ 1375 0006 0B       		.uleb128 0xb
+ 1376 0007 03       		.uleb128 0x3
+ 1377 0008 0E       		.uleb128 0xe
+ 1378 0009 1B       		.uleb128 0x1b
+ 1379 000a 0E       		.uleb128 0xe
+ 1380 000b 55       		.uleb128 0x55
+ 1381 000c 06       		.uleb128 0x6
+ 1382 000d 11       		.uleb128 0x11
+ 1383 000e 01       		.uleb128 0x1
+ 1384 000f 52       		.uleb128 0x52
+ 1385 0010 01       		.uleb128 0x1
+ 1386 0011 10       		.uleb128 0x10
+ 1387 0012 06       		.uleb128 0x6
+ 1388 0013 00       		.byte	0
+ 1389 0014 00       		.byte	0
+ 1390 0015 02       		.uleb128 0x2
+ 1391 0016 16       		.uleb128 0x16
+ 1392 0017 00       		.byte	0
+ 1393 0018 03       		.uleb128 0x3
+ 1394 0019 0E       		.uleb128 0xe
+ 1395 001a 3A       		.uleb128 0x3a
+ 1396 001b 0B       		.uleb128 0xb
+ 1397 001c 3B       		.uleb128 0x3b
+ 1398 001d 0B       		.uleb128 0xb
+ 1399 001e 39       		.uleb128 0x39
+ 1400 001f 0B       		.uleb128 0xb
+ 1401 0020 49       		.uleb128 0x49
+ 1402 0021 13       		.uleb128 0x13
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 31
+
+
+ 1403 0022 00       		.byte	0
+ 1404 0023 00       		.byte	0
+ 1405 0024 03       		.uleb128 0x3
+ 1406 0025 24       		.uleb128 0x24
+ 1407 0026 00       		.byte	0
+ 1408 0027 0B       		.uleb128 0xb
+ 1409 0028 0B       		.uleb128 0xb
+ 1410 0029 3E       		.uleb128 0x3e
+ 1411 002a 0B       		.uleb128 0xb
+ 1412 002b 03       		.uleb128 0x3
+ 1413 002c 0E       		.uleb128 0xe
+ 1414 002d 00       		.byte	0
+ 1415 002e 00       		.byte	0
+ 1416 002f 04       		.uleb128 0x4
+ 1417 0030 24       		.uleb128 0x24
+ 1418 0031 00       		.byte	0
+ 1419 0032 0B       		.uleb128 0xb
+ 1420 0033 0B       		.uleb128 0xb
+ 1421 0034 3E       		.uleb128 0x3e
+ 1422 0035 0B       		.uleb128 0xb
+ 1423 0036 03       		.uleb128 0x3
+ 1424 0037 08       		.uleb128 0x8
+ 1425 0038 00       		.byte	0
+ 1426 0039 00       		.byte	0
+ 1427 003a 05       		.uleb128 0x5
+ 1428 003b 26       		.uleb128 0x26
+ 1429 003c 00       		.byte	0
+ 1430 003d 49       		.uleb128 0x49
+ 1431 003e 13       		.uleb128 0x13
+ 1432 003f 00       		.byte	0
+ 1433 0040 00       		.byte	0
+ 1434 0041 06       		.uleb128 0x6
+ 1435 0042 13       		.uleb128 0x13
+ 1436 0043 01       		.byte	0x1
+ 1437 0044 0B       		.uleb128 0xb
+ 1438 0045 0B       		.uleb128 0xb
+ 1439 0046 3A       		.uleb128 0x3a
+ 1440 0047 0B       		.uleb128 0xb
+ 1441 0048 3B       		.uleb128 0x3b
+ 1442 0049 0B       		.uleb128 0xb
+ 1443 004a 39       		.uleb128 0x39
+ 1444 004b 0B       		.uleb128 0xb
+ 1445 004c 01       		.uleb128 0x1
+ 1446 004d 13       		.uleb128 0x13
+ 1447 004e 00       		.byte	0
+ 1448 004f 00       		.byte	0
+ 1449 0050 07       		.uleb128 0x7
+ 1450 0051 0D       		.uleb128 0xd
+ 1451 0052 00       		.byte	0
+ 1452 0053 03       		.uleb128 0x3
+ 1453 0054 0E       		.uleb128 0xe
+ 1454 0055 3A       		.uleb128 0x3a
+ 1455 0056 0B       		.uleb128 0xb
+ 1456 0057 3B       		.uleb128 0x3b
+ 1457 0058 0B       		.uleb128 0xb
+ 1458 0059 39       		.uleb128 0x39
+ 1459 005a 0B       		.uleb128 0xb
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 32
+
+
+ 1460 005b 49       		.uleb128 0x49
+ 1461 005c 13       		.uleb128 0x13
+ 1462 005d 38       		.uleb128 0x38
+ 1463 005e 0A       		.uleb128 0xa
+ 1464 005f 00       		.byte	0
+ 1465 0060 00       		.byte	0
+ 1466 0061 08       		.uleb128 0x8
+ 1467 0062 01       		.uleb128 0x1
+ 1468 0063 01       		.byte	0x1
+ 1469 0064 49       		.uleb128 0x49
+ 1470 0065 13       		.uleb128 0x13
+ 1471 0066 01       		.uleb128 0x1
+ 1472 0067 13       		.uleb128 0x13
+ 1473 0068 00       		.byte	0
+ 1474 0069 00       		.byte	0
+ 1475 006a 09       		.uleb128 0x9
+ 1476 006b 21       		.uleb128 0x21
+ 1477 006c 00       		.byte	0
+ 1478 006d 49       		.uleb128 0x49
+ 1479 006e 13       		.uleb128 0x13
+ 1480 006f 2F       		.uleb128 0x2f
+ 1481 0070 0B       		.uleb128 0xb
+ 1482 0071 00       		.byte	0
+ 1483 0072 00       		.byte	0
+ 1484 0073 0A       		.uleb128 0xa
+ 1485 0074 34       		.uleb128 0x34
+ 1486 0075 00       		.byte	0
+ 1487 0076 03       		.uleb128 0x3
+ 1488 0077 08       		.uleb128 0x8
+ 1489 0078 3A       		.uleb128 0x3a
+ 1490 0079 0B       		.uleb128 0xb
+ 1491 007a 3B       		.uleb128 0x3b
+ 1492 007b 0B       		.uleb128 0xb
+ 1493 007c 39       		.uleb128 0x39
+ 1494 007d 0B       		.uleb128 0xb
+ 1495 007e 49       		.uleb128 0x49
+ 1496 007f 13       		.uleb128 0x13
+ 1497 0080 02       		.uleb128 0x2
+ 1498 0081 0A       		.uleb128 0xa
+ 1499 0082 00       		.byte	0
+ 1500 0083 00       		.byte	0
+ 1501 0084 0B       		.uleb128 0xb
+ 1502 0085 2E       		.uleb128 0x2e
+ 1503 0086 01       		.byte	0x1
+ 1504 0087 3F       		.uleb128 0x3f
+ 1505 0088 0C       		.uleb128 0xc
+ 1506 0089 03       		.uleb128 0x3
+ 1507 008a 0E       		.uleb128 0xe
+ 1508 008b 3A       		.uleb128 0x3a
+ 1509 008c 0B       		.uleb128 0xb
+ 1510 008d 3B       		.uleb128 0x3b
+ 1511 008e 0B       		.uleb128 0xb
+ 1512 008f 39       		.uleb128 0x39
+ 1513 0090 0B       		.uleb128 0xb
+ 1514 0091 27       		.uleb128 0x27
+ 1515 0092 0C       		.uleb128 0xc
+ 1516 0093 11       		.uleb128 0x11
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 33
+
+
+ 1517 0094 01       		.uleb128 0x1
+ 1518 0095 12       		.uleb128 0x12
+ 1519 0096 01       		.uleb128 0x1
+ 1520 0097 40       		.uleb128 0x40
+ 1521 0098 06       		.uleb128 0x6
+ 1522 0099 9742     		.uleb128 0x2117
+ 1523 009b 0C       		.uleb128 0xc
+ 1524 009c 01       		.uleb128 0x1
+ 1525 009d 13       		.uleb128 0x13
+ 1526 009e 00       		.byte	0
+ 1527 009f 00       		.byte	0
+ 1528 00a0 0C       		.uleb128 0xc
+ 1529 00a1 05       		.uleb128 0x5
+ 1530 00a2 00       		.byte	0
+ 1531 00a3 03       		.uleb128 0x3
+ 1532 00a4 08       		.uleb128 0x8
+ 1533 00a5 3A       		.uleb128 0x3a
+ 1534 00a6 0B       		.uleb128 0xb
+ 1535 00a7 3B       		.uleb128 0x3b
+ 1536 00a8 0B       		.uleb128 0xb
+ 1537 00a9 39       		.uleb128 0x39
+ 1538 00aa 0B       		.uleb128 0xb
+ 1539 00ab 49       		.uleb128 0x49
+ 1540 00ac 13       		.uleb128 0x13
+ 1541 00ad 02       		.uleb128 0x2
+ 1542 00ae 06       		.uleb128 0x6
+ 1543 00af B742     		.uleb128 0x2137
+ 1544 00b1 06       		.uleb128 0x6
+ 1545 00b2 00       		.byte	0
+ 1546 00b3 00       		.byte	0
+ 1547 00b4 0D       		.uleb128 0xd
+ 1548 00b5 05       		.uleb128 0x5
+ 1549 00b6 00       		.byte	0
+ 1550 00b7 03       		.uleb128 0x3
+ 1551 00b8 0E       		.uleb128 0xe
+ 1552 00b9 3A       		.uleb128 0x3a
+ 1553 00ba 0B       		.uleb128 0xb
+ 1554 00bb 3B       		.uleb128 0x3b
+ 1555 00bc 0B       		.uleb128 0xb
+ 1556 00bd 39       		.uleb128 0x39
+ 1557 00be 0B       		.uleb128 0xb
+ 1558 00bf 49       		.uleb128 0x49
+ 1559 00c0 13       		.uleb128 0x13
+ 1560 00c1 02       		.uleb128 0x2
+ 1561 00c2 06       		.uleb128 0x6
+ 1562 00c3 B742     		.uleb128 0x2137
+ 1563 00c5 06       		.uleb128 0x6
+ 1564 00c6 00       		.byte	0
+ 1565 00c7 00       		.byte	0
+ 1566 00c8 0E       		.uleb128 0xe
+ 1567 00c9 34       		.uleb128 0x34
+ 1568 00ca 00       		.byte	0
+ 1569 00cb 03       		.uleb128 0x3
+ 1570 00cc 08       		.uleb128 0x8
+ 1571 00cd 3A       		.uleb128 0x3a
+ 1572 00ce 0B       		.uleb128 0xb
+ 1573 00cf 3B       		.uleb128 0x3b
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 34
+
+
+ 1574 00d0 0B       		.uleb128 0xb
+ 1575 00d1 39       		.uleb128 0x39
+ 1576 00d2 0B       		.uleb128 0xb
+ 1577 00d3 49       		.uleb128 0x49
+ 1578 00d4 13       		.uleb128 0x13
+ 1579 00d5 02       		.uleb128 0x2
+ 1580 00d6 06       		.uleb128 0x6
+ 1581 00d7 B742     		.uleb128 0x2137
+ 1582 00d9 06       		.uleb128 0x6
+ 1583 00da 00       		.byte	0
+ 1584 00db 00       		.byte	0
+ 1585 00dc 0F       		.uleb128 0xf
+ 1586 00dd 898201   		.uleb128 0x4109
+ 1587 00e0 01       		.byte	0x1
+ 1588 00e1 11       		.uleb128 0x11
+ 1589 00e2 01       		.uleb128 0x1
+ 1590 00e3 31       		.uleb128 0x31
+ 1591 00e4 13       		.uleb128 0x13
+ 1592 00e5 01       		.uleb128 0x1
+ 1593 00e6 13       		.uleb128 0x13
+ 1594 00e7 00       		.byte	0
+ 1595 00e8 00       		.byte	0
+ 1596 00e9 10       		.uleb128 0x10
+ 1597 00ea 8A8201   		.uleb128 0x410a
+ 1598 00ed 00       		.byte	0
+ 1599 00ee 02       		.uleb128 0x2
+ 1600 00ef 0A       		.uleb128 0xa
+ 1601 00f0 9142     		.uleb128 0x2111
+ 1602 00f2 0A       		.uleb128 0xa
+ 1603 00f3 00       		.byte	0
+ 1604 00f4 00       		.byte	0
+ 1605 00f5 11       		.uleb128 0x11
+ 1606 00f6 898201   		.uleb128 0x4109
+ 1607 00f9 01       		.byte	0x1
+ 1608 00fa 11       		.uleb128 0x11
+ 1609 00fb 01       		.uleb128 0x1
+ 1610 00fc 31       		.uleb128 0x31
+ 1611 00fd 13       		.uleb128 0x13
+ 1612 00fe 00       		.byte	0
+ 1613 00ff 00       		.byte	0
+ 1614 0100 12       		.uleb128 0x12
+ 1615 0101 0F       		.uleb128 0xf
+ 1616 0102 00       		.byte	0
+ 1617 0103 0B       		.uleb128 0xb
+ 1618 0104 0B       		.uleb128 0xb
+ 1619 0105 49       		.uleb128 0x49
+ 1620 0106 13       		.uleb128 0x13
+ 1621 0107 00       		.byte	0
+ 1622 0108 00       		.byte	0
+ 1623 0109 13       		.uleb128 0x13
+ 1624 010a 05       		.uleb128 0x5
+ 1625 010b 00       		.byte	0
+ 1626 010c 03       		.uleb128 0x3
+ 1627 010d 08       		.uleb128 0x8
+ 1628 010e 3A       		.uleb128 0x3a
+ 1629 010f 0B       		.uleb128 0xb
+ 1630 0110 3B       		.uleb128 0x3b
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 35
+
+
+ 1631 0111 0B       		.uleb128 0xb
+ 1632 0112 39       		.uleb128 0x39
+ 1633 0113 0B       		.uleb128 0xb
+ 1634 0114 49       		.uleb128 0x49
+ 1635 0115 13       		.uleb128 0x13
+ 1636 0116 02       		.uleb128 0x2
+ 1637 0117 0A       		.uleb128 0xa
+ 1638 0118 00       		.byte	0
+ 1639 0119 00       		.byte	0
+ 1640 011a 14       		.uleb128 0x14
+ 1641 011b 2E       		.uleb128 0x2e
+ 1642 011c 00       		.byte	0
+ 1643 011d 3F       		.uleb128 0x3f
+ 1644 011e 0C       		.uleb128 0xc
+ 1645 011f 3C       		.uleb128 0x3c
+ 1646 0120 0C       		.uleb128 0xc
+ 1647 0121 8740     		.uleb128 0x2007
+ 1648 0123 0E       		.uleb128 0xe
+ 1649 0124 03       		.uleb128 0x3
+ 1650 0125 0E       		.uleb128 0xe
+ 1651 0126 3A       		.uleb128 0x3a
+ 1652 0127 0B       		.uleb128 0xb
+ 1653 0128 3B       		.uleb128 0x3b
+ 1654 0129 0B       		.uleb128 0xb
+ 1655 012a 00       		.byte	0
+ 1656 012b 00       		.byte	0
+ 1657 012c 00       		.byte	0
+ 1658              		.section	.debug_loc,"",%progbits
+ 1659              	.Ldebug_loc0:
+ 1660              	.LLST21:
+ 1661 0000 00000000 		.4byte	.LFB3
+ 1662 0004 02000000 		.4byte	.LCFI6
+ 1663 0008 0200     		.2byte	0x2
+ 1664 000a 7D       		.byte	0x7d
+ 1665 000b 00       		.sleb128 0
+ 1666 000c 02000000 		.4byte	.LCFI6
+ 1667 0010 C4000000 		.4byte	.LFE3
+ 1668 0014 0200     		.2byte	0x2
+ 1669 0016 7D       		.byte	0x7d
+ 1670 0017 10       		.sleb128 16
+ 1671 0018 00000000 		.4byte	0
+ 1672 001c 00000000 		.4byte	0
+ 1673              	.LVUS22:
+ 1674 0020 00       		.uleb128 0
+ 1675 0021 00       		.uleb128 .LVU207
+ 1676 0022 00       		.uleb128 .LVU207
+ 1677 0023 00       		.uleb128 .LVU269
+ 1678 0024 00       		.uleb128 .LVU269
+ 1679 0025 00       		.uleb128 .LVU271
+ 1680 0026 00       		.uleb128 .LVU271
+ 1681 0027 00       		.uleb128 0
+ 1682              	.LLST22:
+ 1683 0028 00000000 		.4byte	.LVL46
+ 1684 002c 16000000 		.4byte	.LVL48
+ 1685 0030 0100     		.2byte	0x1
+ 1686 0032 50       		.byte	0x50
+ 1687 0033 16000000 		.4byte	.LVL48
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 36
+
+
+ 1688 0037 9A000000 		.4byte	.LVL56
+ 1689 003b 0100     		.2byte	0x1
+ 1690 003d 54       		.byte	0x54
+ 1691 003e 9A000000 		.4byte	.LVL56
+ 1692 0042 9C000000 		.4byte	.LVL57
+ 1693 0046 0100     		.2byte	0x1
+ 1694 0048 50       		.byte	0x50
+ 1695 0049 9C000000 		.4byte	.LVL57
+ 1696 004d C4000000 		.4byte	.LFE3
+ 1697 0051 0100     		.2byte	0x1
+ 1698 0053 54       		.byte	0x54
+ 1699 0054 00000000 		.4byte	0
+ 1700 0058 00000000 		.4byte	0
+ 1701              	.LVUS23:
+ 1702 005c 00       		.uleb128 0
+ 1703 005d 00       		.uleb128 .LVU213
+ 1704 005e 00       		.uleb128 .LVU213
+ 1705 005f 00       		.uleb128 .LVU269
+ 1706 0060 00       		.uleb128 .LVU269
+ 1707 0061 00       		.uleb128 .LVU276
+ 1708 0062 00       		.uleb128 .LVU276
+ 1709 0063 00       		.uleb128 0
+ 1710              	.LLST23:
+ 1711 0064 00000000 		.4byte	.LVL46
+ 1712 0068 24000000 		.4byte	.LVL50
+ 1713 006c 0100     		.2byte	0x1
+ 1714 006e 51       		.byte	0x51
+ 1715 006f 24000000 		.4byte	.LVL50
+ 1716 0073 9A000000 		.4byte	.LVL56
+ 1717 0077 0100     		.2byte	0x1
+ 1718 0079 56       		.byte	0x56
+ 1719 007a 9A000000 		.4byte	.LVL56
+ 1720 007e A8000000 		.4byte	.LVL58
+ 1721 0082 0100     		.2byte	0x1
+ 1722 0084 51       		.byte	0x51
+ 1723 0085 A8000000 		.4byte	.LVL58
+ 1724 0089 C4000000 		.4byte	.LFE3
+ 1725 008d 0100     		.2byte	0x1
+ 1726 008f 56       		.byte	0x56
+ 1727 0090 00000000 		.4byte	0
+ 1728 0094 00000000 		.4byte	0
+ 1729              	.LVUS24:
+ 1730 0098 02       		.uleb128 .LVU200
+ 1731 0099 00       		.uleb128 .LVU207
+ 1732 009a 00       		.uleb128 .LVU207
+ 1733 009b 00       		.uleb128 .LVU212
+ 1734 009c 01       		.uleb128 .LVU238
+ 1735 009d 00       		.uleb128 .LVU240
+ 1736 009e 00       		.uleb128 .LVU240
+ 1737 009f 00       		.uleb128 .LVU243
+ 1738 00a0 00       		.uleb128 .LVU243
+ 1739 00a1 01       		.uleb128 .LVU266
+ 1740 00a2 01       		.uleb128 .LVU266
+ 1741 00a3 00       		.uleb128 .LVU269
+ 1742 00a4 00       		.uleb128 .LVU269
+ 1743 00a5 00       		.uleb128 .LVU271
+ 1744 00a6 00       		.uleb128 .LVU271
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 37
+
+
+ 1745 00a7 00       		.uleb128 .LVU277
+ 1746 00a8 00       		.uleb128 .LVU277
+ 1747 00a9 00       		.uleb128 .LVU278
+ 1748              	.LLST24:
+ 1749 00aa 08000000 		.4byte	.LVL47
+ 1750 00ae 16000000 		.4byte	.LVL48
+ 1751 00b2 0100     		.2byte	0x1
+ 1752 00b4 55       		.byte	0x55
+ 1753 00b5 16000000 		.4byte	.LVL48
+ 1754 00b9 22000000 		.4byte	.LVL49
+ 1755 00bd 0100     		.2byte	0x1
+ 1756 00bf 50       		.byte	0x50
+ 1757 00c0 5A000000 		.4byte	.LVL52
+ 1758 00c4 5E000000 		.4byte	.LVL53
+ 1759 00c8 0200     		.2byte	0x2
+ 1760 00ca 30       		.byte	0x30
+ 1761 00cb 9F       		.byte	0x9f
+ 1762 00cc 5E000000 		.4byte	.LVL53
+ 1763 00d0 66000000 		.4byte	.LVL54
+ 1764 00d4 0800     		.2byte	0x8
+ 1765 00d6 71       		.byte	0x71
+ 1766 00d7 00       		.sleb128 0
+ 1767 00d8 76       		.byte	0x76
+ 1768 00d9 00       		.sleb128 0
+ 1769 00da 1C       		.byte	0x1c
+ 1770 00db 23       		.byte	0x23
+ 1771 00dc 01       		.uleb128 0x1
+ 1772 00dd 9F       		.byte	0x9f
+ 1773 00de 66000000 		.4byte	.LVL54
+ 1774 00e2 96000000 		.4byte	.LVL55
+ 1775 00e6 0600     		.2byte	0x6
+ 1776 00e8 71       		.byte	0x71
+ 1777 00e9 00       		.sleb128 0
+ 1778 00ea 76       		.byte	0x76
+ 1779 00eb 00       		.sleb128 0
+ 1780 00ec 1C       		.byte	0x1c
+ 1781 00ed 9F       		.byte	0x9f
+ 1782 00ee 96000000 		.4byte	.LVL55
+ 1783 00f2 9A000000 		.4byte	.LVL56
+ 1784 00f6 0800     		.2byte	0x8
+ 1785 00f8 71       		.byte	0x71
+ 1786 00f9 00       		.sleb128 0
+ 1787 00fa 76       		.byte	0x76
+ 1788 00fb 00       		.sleb128 0
+ 1789 00fc 1C       		.byte	0x1c
+ 1790 00fd 23       		.byte	0x23
+ 1791 00fe 01       		.uleb128 0x1
+ 1792 00ff 9F       		.byte	0x9f
+ 1793 0100 9A000000 		.4byte	.LVL56
+ 1794 0104 9C000000 		.4byte	.LVL57
+ 1795 0108 0100     		.2byte	0x1
+ 1796 010a 55       		.byte	0x55
+ 1797 010b 9C000000 		.4byte	.LVL57
+ 1798 010f AA000000 		.4byte	.LVL59
+ 1799 0113 0100     		.2byte	0x1
+ 1800 0115 50       		.byte	0x50
+ 1801 0116 AA000000 		.4byte	.LVL59
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 38
+
+
+ 1802 011a AE000000 		.4byte	.LVL60
+ 1803 011e 0300     		.2byte	0x3
+ 1804 0120 75       		.byte	0x75
+ 1805 0121 01       		.sleb128 1
+ 1806 0122 9F       		.byte	0x9f
+ 1807 0123 00000000 		.4byte	0
+ 1808 0127 00000000 		.4byte	0
+ 1809              	.LLST16:
+ 1810 012b 00000000 		.4byte	.LFB2
+ 1811 012f 02000000 		.4byte	.LCFI5
+ 1812 0133 0200     		.2byte	0x2
+ 1813 0135 7D       		.byte	0x7d
+ 1814 0136 00       		.sleb128 0
+ 1815 0137 02000000 		.4byte	.LCFI5
+ 1816 013b 44000000 		.4byte	.LFE2
+ 1817 013f 0200     		.2byte	0x2
+ 1818 0141 7D       		.byte	0x7d
+ 1819 0142 18       		.sleb128 24
+ 1820 0143 00000000 		.4byte	0
+ 1821 0147 00000000 		.4byte	0
+ 1822              	.LVUS17:
+ 1823 014b 00       		.uleb128 0
+ 1824 014c 00       		.uleb128 .LVU168
+ 1825 014d 00       		.uleb128 .LVU168
+ 1826 014e 00       		.uleb128 0
+ 1827              	.LLST17:
+ 1828 014f 00000000 		.4byte	.LVL37
+ 1829 0153 10000000 		.4byte	.LVL40
+ 1830 0157 0100     		.2byte	0x1
+ 1831 0159 50       		.byte	0x50
+ 1832 015a 10000000 		.4byte	.LVL40
+ 1833 015e 44000000 		.4byte	.LFE2
+ 1834 0162 0100     		.2byte	0x1
+ 1835 0164 54       		.byte	0x54
+ 1836 0165 00000000 		.4byte	0
+ 1837 0169 00000000 		.4byte	0
+ 1838              	.LVUS18:
+ 1839 016d 00       		.uleb128 0
+ 1840 016e 00       		.uleb128 .LVU168
+ 1841 016f 00       		.uleb128 .LVU168
+ 1842 0170 00       		.uleb128 0
+ 1843              	.LLST18:
+ 1844 0171 00000000 		.4byte	.LVL37
+ 1845 0175 10000000 		.4byte	.LVL40
+ 1846 0179 0100     		.2byte	0x1
+ 1847 017b 51       		.byte	0x51
+ 1848 017c 10000000 		.4byte	.LVL40
+ 1849 0180 44000000 		.4byte	.LFE2
+ 1850 0184 0400     		.2byte	0x4
+ 1851 0186 F3       		.byte	0xf3
+ 1852 0187 01       		.uleb128 0x1
+ 1853 0188 51       		.byte	0x51
+ 1854 0189 9F       		.byte	0x9f
+ 1855 018a 00000000 		.4byte	0
+ 1856 018e 00000000 		.4byte	0
+ 1857              	.LVUS19:
+ 1858 0192 00       		.uleb128 0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 39
+
+
+ 1859 0193 00       		.uleb128 .LVU166
+ 1860 0194 00       		.uleb128 .LVU166
+ 1861 0195 00       		.uleb128 0
+ 1862              	.LLST19:
+ 1863 0196 00000000 		.4byte	.LVL37
+ 1864 019a 08000000 		.4byte	.LVL39
+ 1865 019e 0100     		.2byte	0x1
+ 1866 01a0 52       		.byte	0x52
+ 1867 01a1 08000000 		.4byte	.LVL39
+ 1868 01a5 44000000 		.4byte	.LFE2
+ 1869 01a9 0400     		.2byte	0x4
+ 1870 01ab F3       		.byte	0xf3
+ 1871 01ac 01       		.uleb128 0x1
+ 1872 01ad 52       		.byte	0x52
+ 1873 01ae 9F       		.byte	0x9f
+ 1874 01af 00000000 		.4byte	0
+ 1875 01b3 00000000 		.4byte	0
+ 1876              	.LVUS20:
+ 1877 01b7 02       		.uleb128 .LVU164
+ 1878 01b8 00       		.uleb128 .LVU168
+ 1879 01b9 00       		.uleb128 .LVU168
+ 1880 01ba 01       		.uleb128 .LVU169
+ 1881 01bb 01       		.uleb128 .LVU169
+ 1882 01bc 00       		.uleb128 .LVU174
+ 1883 01bd 00       		.uleb128 .LVU174
+ 1884 01be 01       		.uleb128 .LVU189
+ 1885 01bf 01       		.uleb128 .LVU189
+ 1886 01c0 00       		.uleb128 .LVU191
+ 1887              	.LLST20:
+ 1888 01c1 04000000 		.4byte	.LVL38
+ 1889 01c5 10000000 		.4byte	.LVL40
+ 1890 01c9 0200     		.2byte	0x2
+ 1891 01cb 30       		.byte	0x30
+ 1892 01cc 9F       		.byte	0x9f
+ 1893 01cd 10000000 		.4byte	.LVL40
+ 1894 01d1 10000000 		.4byte	.LVL40
+ 1895 01d5 0700     		.2byte	0x7
+ 1896 01d7 75       		.byte	0x75
+ 1897 01d8 00       		.sleb128 0
+ 1898 01d9 F3       		.byte	0xf3
+ 1899 01da 01       		.uleb128 0x1
+ 1900 01db 51       		.byte	0x51
+ 1901 01dc 1C       		.byte	0x1c
+ 1902 01dd 9F       		.byte	0x9f
+ 1903 01de 10000000 		.4byte	.LVL40
+ 1904 01e2 1A000000 		.4byte	.LVL42
+ 1905 01e6 0900     		.2byte	0x9
+ 1906 01e8 75       		.byte	0x75
+ 1907 01e9 00       		.sleb128 0
+ 1908 01ea F3       		.byte	0xf3
+ 1909 01eb 01       		.uleb128 0x1
+ 1910 01ec 51       		.byte	0x51
+ 1911 01ed 1C       		.byte	0x1c
+ 1912 01ee 23       		.byte	0x23
+ 1913 01ef 01       		.uleb128 0x1
+ 1914 01f0 9F       		.byte	0x9f
+ 1915 01f1 1A000000 		.4byte	.LVL42
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 40
+
+
+ 1916 01f5 40000000 		.4byte	.LVL44
+ 1917 01f9 0700     		.2byte	0x7
+ 1918 01fb 75       		.byte	0x75
+ 1919 01fc 00       		.sleb128 0
+ 1920 01fd F3       		.byte	0xf3
+ 1921 01fe 01       		.uleb128 0x1
+ 1922 01ff 51       		.byte	0x51
+ 1923 0200 1C       		.byte	0x1c
+ 1924 0201 9F       		.byte	0x9f
+ 1925 0202 40000000 		.4byte	.LVL44
+ 1926 0206 42000000 		.4byte	.LVL45
+ 1927 020a 0900     		.2byte	0x9
+ 1928 020c 75       		.byte	0x75
+ 1929 020d 00       		.sleb128 0
+ 1930 020e F3       		.byte	0xf3
+ 1931 020f 01       		.uleb128 0x1
+ 1932 0210 51       		.byte	0x51
+ 1933 0211 1C       		.byte	0x1c
+ 1934 0212 23       		.byte	0x23
+ 1935 0213 01       		.uleb128 0x1
+ 1936 0214 9F       		.byte	0x9f
+ 1937 0215 00000000 		.4byte	0
+ 1938 0219 00000000 		.4byte	0
+ 1939              	.LLST15:
+ 1940 021d 00000000 		.4byte	.LFB1
+ 1941 0221 0E000000 		.4byte	.LCFI3
+ 1942 0225 0200     		.2byte	0x2
+ 1943 0227 7D       		.byte	0x7d
+ 1944 0228 00       		.sleb128 0
+ 1945 0229 0E000000 		.4byte	.LCFI3
+ 1946 022d 38000000 		.4byte	.LCFI4
+ 1947 0231 0200     		.2byte	0x2
+ 1948 0233 7D       		.byte	0x7d
+ 1949 0234 08       		.sleb128 8
+ 1950 0235 38000000 		.4byte	.LCFI4
+ 1951 0239 58000000 		.4byte	.LFE1
+ 1952 023d 0200     		.2byte	0x2
+ 1953 023f 7D       		.byte	0x7d
+ 1954 0240 00       		.sleb128 0
+ 1955 0241 00000000 		.4byte	0
+ 1956 0245 00000000 		.4byte	0
+ 1957              	.LLST0:
+ 1958 0249 00000000 		.4byte	.LFB0
+ 1959 024d 04000000 		.4byte	.LCFI0
+ 1960 0251 0200     		.2byte	0x2
+ 1961 0253 7D       		.byte	0x7d
+ 1962 0254 00       		.sleb128 0
+ 1963 0255 04000000 		.4byte	.LCFI0
+ 1964 0259 06000000 		.4byte	.LCFI1
+ 1965 025d 0200     		.2byte	0x2
+ 1966 025f 7D       		.byte	0x7d
+ 1967 0260 24       		.sleb128 36
+ 1968 0261 06000000 		.4byte	.LCFI1
+ 1969 0265 48010000 		.4byte	.LCFI2
+ 1970 0269 0300     		.2byte	0x3
+ 1971 026b 7D       		.byte	0x7d
+ 1972 026c D802     		.sleb128 344
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 41
+
+
+ 1973 026e 48010000 		.4byte	.LCFI2
+ 1974 0272 54010000 		.4byte	.LFE0
+ 1975 0276 0200     		.2byte	0x2
+ 1976 0278 7D       		.byte	0x7d
+ 1977 0279 24       		.sleb128 36
+ 1978 027a 00000000 		.4byte	0
+ 1979 027e 00000000 		.4byte	0
+ 1980              	.LVUS1:
+ 1981 0282 00       		.uleb128 0
+ 1982 0283 00       		.uleb128 .LVU7
+ 1983 0284 00       		.uleb128 .LVU7
+ 1984 0285 00       		.uleb128 .LVU130
+ 1985 0286 00       		.uleb128 .LVU130
+ 1986 0287 00       		.uleb128 0
+ 1987              	.LLST1:
+ 1988 0288 00000000 		.4byte	.LVL0
+ 1989 028c 0E000000 		.4byte	.LVL2
+ 1990 0290 0100     		.2byte	0x1
+ 1991 0292 50       		.byte	0x50
+ 1992 0293 0E000000 		.4byte	.LVL2
+ 1993 0297 4C010000 		.4byte	.LVL35
+ 1994 029b 0300     		.2byte	0x3
+ 1995 029d 91       		.byte	0x91
+ 1996 029e B47D     		.sleb128 -332
+ 1997 02a0 4C010000 		.4byte	.LVL35
+ 1998 02a4 54010000 		.4byte	.LFE0
+ 1999 02a8 0300     		.2byte	0x3
+ 2000 02aa 7D       		.byte	0x7d
+ 2001 02ab B47D     		.sleb128 -332
+ 2002 02ad 00000000 		.4byte	0
+ 2003 02b1 00000000 		.4byte	0
+ 2004              	.LVUS2:
+ 2005 02b5 00       		.uleb128 0
+ 2006 02b6 00       		.uleb128 .LVU7
+ 2007 02b7 00       		.uleb128 .LVU7
+ 2008 02b8 00       		.uleb128 0
+ 2009              	.LLST2:
+ 2010 02b9 00000000 		.4byte	.LVL0
+ 2011 02bd 0E000000 		.4byte	.LVL2
+ 2012 02c1 0100     		.2byte	0x1
+ 2013 02c3 51       		.byte	0x51
+ 2014 02c4 0E000000 		.4byte	.LVL2
+ 2015 02c8 54010000 		.4byte	.LFE0
+ 2016 02cc 0400     		.2byte	0x4
+ 2017 02ce F3       		.byte	0xf3
+ 2018 02cf 01       		.uleb128 0x1
+ 2019 02d0 51       		.byte	0x51
+ 2020 02d1 9F       		.byte	0x9f
+ 2021 02d2 00000000 		.4byte	0
+ 2022 02d6 00000000 		.4byte	0
+ 2023              	.LVUS3:
+ 2024 02da 00       		.uleb128 .LVU48
+ 2025 02db 00       		.uleb128 .LVU65
+ 2026 02dc 00       		.uleb128 .LVU65
+ 2027 02dd 00       		.uleb128 .LVU71
+ 2028 02de 00       		.uleb128 .LVU71
+ 2029 02df 00       		.uleb128 .LVU97
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 42
+
+
+ 2030 02e0 00       		.uleb128 .LVU97
+ 2031 02e1 00       		.uleb128 .LVU116
+ 2032              	.LLST3:
+ 2033 02e2 8C000000 		.4byte	.LVL6
+ 2034 02e6 A4000000 		.4byte	.LVL14
+ 2035 02ea 0100     		.2byte	0x1
+ 2036 02ec 5E       		.byte	0x5e
+ 2037 02ed A4000000 		.4byte	.LVL14
+ 2038 02f1 B8000000 		.4byte	.LVL20
+ 2039 02f5 0100     		.2byte	0x1
+ 2040 02f7 50       		.byte	0x50
+ 2041 02f8 B8000000 		.4byte	.LVL20
+ 2042 02fc 00010000 		.4byte	.LVL25
+ 2043 0300 0100     		.2byte	0x1
+ 2044 0302 5E       		.byte	0x5e
+ 2045 0303 00010000 		.4byte	.LVL25
+ 2046 0307 26010000 		.4byte	.LVL33
+ 2047 030b 0100     		.2byte	0x1
+ 2048 030d 50       		.byte	0x50
+ 2049 030e 00000000 		.4byte	0
+ 2050 0312 00000000 		.4byte	0
+ 2051              	.LVUS4:
+ 2052 0316 00       		.uleb128 .LVU51
+ 2053 0317 00       		.uleb128 .LVU65
+ 2054 0318 00       		.uleb128 .LVU65
+ 2055 0319 00       		.uleb128 .LVU71
+ 2056 031a 00       		.uleb128 .LVU71
+ 2057 031b 03       		.uleb128 .LVU95
+ 2058 031c 03       		.uleb128 .LVU95
+ 2059 031d 00       		.uleb128 0
+ 2060              	.LLST4:
+ 2061 031e 90000000 		.4byte	.LVL7
+ 2062 0322 A4000000 		.4byte	.LVL14
+ 2063 0326 0100     		.2byte	0x1
+ 2064 0328 55       		.byte	0x55
+ 2065 0329 A4000000 		.4byte	.LVL14
+ 2066 032d B8000000 		.4byte	.LVL20
+ 2067 0331 0100     		.2byte	0x1
+ 2068 0333 5E       		.byte	0x5e
+ 2069 0334 B8000000 		.4byte	.LVL20
+ 2070 0338 FE000000 		.4byte	.LVL24
+ 2071 033c 0100     		.2byte	0x1
+ 2072 033e 55       		.byte	0x55
+ 2073 033f FE000000 		.4byte	.LVL24
+ 2074 0343 54010000 		.4byte	.LFE0
+ 2075 0347 0100     		.2byte	0x1
+ 2076 0349 5E       		.byte	0x5e
+ 2077 034a 00000000 		.4byte	0
+ 2078 034e 00000000 		.4byte	0
+ 2079              	.LVUS5:
+ 2080 0352 00       		.uleb128 .LVU53
+ 2081 0353 00       		.uleb128 .LVU65
+ 2082 0354 00       		.uleb128 .LVU65
+ 2083 0355 00       		.uleb128 .LVU69
+ 2084 0356 00       		.uleb128 .LVU69
+ 2085 0357 02       		.uleb128 .LVU94
+ 2086 0358 02       		.uleb128 .LVU94
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 43
+
+
+ 2087 0359 00       		.uleb128 .LVU109
+ 2088              	.LLST5:
+ 2089 035a 92000000 		.4byte	.LVL8
+ 2090 035e A4000000 		.4byte	.LVL14
+ 2091 0362 0100     		.2byte	0x1
+ 2092 0364 54       		.byte	0x54
+ 2093 0365 A4000000 		.4byte	.LVL14
+ 2094 0369 B4000000 		.4byte	.LVL18
+ 2095 036d 0100     		.2byte	0x1
+ 2096 036f 55       		.byte	0x55
+ 2097 0370 B4000000 		.4byte	.LVL18
+ 2098 0374 FE000000 		.4byte	.LVL24
+ 2099 0378 0100     		.2byte	0x1
+ 2100 037a 54       		.byte	0x54
+ 2101 037b FE000000 		.4byte	.LVL24
+ 2102 037f 16010000 		.4byte	.LVL30
+ 2103 0383 0100     		.2byte	0x1
+ 2104 0385 55       		.byte	0x55
+ 2105 0386 00000000 		.4byte	0
+ 2106 038a 00000000 		.4byte	0
+ 2107              	.LVUS6:
+ 2108 038e 00       		.uleb128 .LVU55
+ 2109 038f 00       		.uleb128 .LVU65
+ 2110 0390 00       		.uleb128 .LVU65
+ 2111 0391 00       		.uleb128 .LVU67
+ 2112 0392 00       		.uleb128 .LVU67
+ 2113 0393 01       		.uleb128 .LVU93
+ 2114 0394 01       		.uleb128 .LVU93
+ 2115 0395 00       		.uleb128 .LVU115
+ 2116 0396 00       		.uleb128 .LVU115
+ 2117 0397 00       		.uleb128 .LVU130
+ 2118              	.LLST6:
+ 2119 0398 96000000 		.4byte	.LVL9
+ 2120 039c A4000000 		.4byte	.LVL14
+ 2121 03a0 0100     		.2byte	0x1
+ 2122 03a2 5A       		.byte	0x5a
+ 2123 03a3 A4000000 		.4byte	.LVL14
+ 2124 03a7 B0000000 		.4byte	.LVL16
+ 2125 03ab 0100     		.2byte	0x1
+ 2126 03ad 54       		.byte	0x54
+ 2127 03ae B0000000 		.4byte	.LVL16
+ 2128 03b2 FE000000 		.4byte	.LVL24
+ 2129 03b6 0100     		.2byte	0x1
+ 2130 03b8 5A       		.byte	0x5a
+ 2131 03b9 FE000000 		.4byte	.LVL24
+ 2132 03bd 24010000 		.4byte	.LVL32
+ 2133 03c1 0100     		.2byte	0x1
+ 2134 03c3 54       		.byte	0x54
+ 2135 03c4 24010000 		.4byte	.LVL32
+ 2136 03c8 4C010000 		.4byte	.LVL35
+ 2137 03cc 0100     		.2byte	0x1
+ 2138 03ce 5A       		.byte	0x5a
+ 2139 03cf 00000000 		.4byte	0
+ 2140 03d3 00000000 		.4byte	0
+ 2141              	.LVUS7:
+ 2142 03d7 00       		.uleb128 .LVU57
+ 2143 03d8 00       		.uleb128 .LVU65
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 44
+
+
+ 2144 03d9 00       		.uleb128 .LVU65
+ 2145 03da 00       		.uleb128 .LVU71
+ 2146 03db 00       		.uleb128 .LVU71
+ 2147 03dc 00       		.uleb128 .LVU92
+ 2148 03dd 00       		.uleb128 .LVU92
+ 2149 03de 00       		.uleb128 .LVU130
+ 2150              	.LLST7:
+ 2151 03df 9A000000 		.4byte	.LVL10
+ 2152 03e3 A4000000 		.4byte	.LVL14
+ 2153 03e7 0100     		.2byte	0x1
+ 2154 03e9 5C       		.byte	0x5c
+ 2155 03ea A4000000 		.4byte	.LVL14
+ 2156 03ee B8000000 		.4byte	.LVL20
+ 2157 03f2 0100     		.2byte	0x1
+ 2158 03f4 59       		.byte	0x59
+ 2159 03f5 B8000000 		.4byte	.LVL20
+ 2160 03f9 FE000000 		.4byte	.LVL24
+ 2161 03fd 0100     		.2byte	0x1
+ 2162 03ff 5C       		.byte	0x5c
+ 2163 0400 FE000000 		.4byte	.LVL24
+ 2164 0404 4C010000 		.4byte	.LVL35
+ 2165 0408 0100     		.2byte	0x1
+ 2166 040a 59       		.byte	0x59
+ 2167 040b 00000000 		.4byte	0
+ 2168 040f 00000000 		.4byte	0
+ 2169              	.LVUS8:
+ 2170 0413 00       		.uleb128 .LVU59
+ 2171 0414 00       		.uleb128 .LVU65
+ 2172 0415 00       		.uleb128 .LVU65
+ 2173 0416 00       		.uleb128 .LVU70
+ 2174 0417 00       		.uleb128 .LVU70
+ 2175 0418 03       		.uleb128 .LVU90
+ 2176 0419 03       		.uleb128 .LVU90
+ 2177 041a 00       		.uleb128 .LVU112
+ 2178              	.LLST8:
+ 2179 041b 9E000000 		.4byte	.LVL11
+ 2180 041f A4000000 		.4byte	.LVL14
+ 2181 0423 0100     		.2byte	0x1
+ 2182 0425 58       		.byte	0x58
+ 2183 0426 A4000000 		.4byte	.LVL14
+ 2184 042a B6000000 		.4byte	.LVL19
+ 2185 042e 0100     		.2byte	0x1
+ 2186 0430 5C       		.byte	0x5c
+ 2187 0431 B6000000 		.4byte	.LVL19
+ 2188 0435 FA000000 		.4byte	.LVL23
+ 2189 0439 0100     		.2byte	0x1
+ 2190 043b 58       		.byte	0x58
+ 2191 043c FA000000 		.4byte	.LVL23
+ 2192 0440 1E010000 		.4byte	.LVL31
+ 2193 0444 0100     		.2byte	0x1
+ 2194 0446 5C       		.byte	0x5c
+ 2195 0447 00000000 		.4byte	0
+ 2196 044b 00000000 		.4byte	0
+ 2197              	.LVUS9:
+ 2198 044f 00       		.uleb128 .LVU61
+ 2199 0450 00       		.uleb128 .LVU65
+ 2200 0451 00       		.uleb128 .LVU65
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 45
+
+
+ 2201 0452 00       		.uleb128 .LVU68
+ 2202 0453 00       		.uleb128 .LVU68
+ 2203 0454 02       		.uleb128 .LVU89
+ 2204 0455 02       		.uleb128 .LVU89
+ 2205 0456 00       		.uleb128 .LVU130
+ 2206              	.LLST9:
+ 2207 0457 A0000000 		.4byte	.LVL12
+ 2208 045b A4000000 		.4byte	.LVL14
+ 2209 045f 0100     		.2byte	0x1
+ 2210 0461 57       		.byte	0x57
+ 2211 0462 A4000000 		.4byte	.LVL14
+ 2212 0466 B2000000 		.4byte	.LVL17
+ 2213 046a 0100     		.2byte	0x1
+ 2214 046c 58       		.byte	0x58
+ 2215 046d B2000000 		.4byte	.LVL17
+ 2216 0471 FA000000 		.4byte	.LVL23
+ 2217 0475 0100     		.2byte	0x1
+ 2218 0477 57       		.byte	0x57
+ 2219 0478 FA000000 		.4byte	.LVL23
+ 2220 047c 4C010000 		.4byte	.LVL35
+ 2221 0480 0100     		.2byte	0x1
+ 2222 0482 58       		.byte	0x58
+ 2223 0483 00000000 		.4byte	0
+ 2224 0487 00000000 		.4byte	0
+ 2225              	.LVUS10:
+ 2226 048b 00       		.uleb128 .LVU63
+ 2227 048c 00       		.uleb128 .LVU82
+ 2228 048d 01       		.uleb128 .LVU88
+ 2229 048e 00       		.uleb128 .LVU103
+ 2230 048f 00       		.uleb128 .LVU103
+ 2231 0490 00       		.uleb128 .LVU108
+ 2232 0491 00       		.uleb128 .LVU108
+ 2233 0492 00       		.uleb128 .LVU118
+ 2234              	.LLST10:
+ 2235 0493 A2000000 		.4byte	.LVL13
+ 2236 0497 EE000000 		.4byte	.LVL21
+ 2237 049b 0100     		.2byte	0x1
+ 2238 049d 52       		.byte	0x52
+ 2239 049e FA000000 		.4byte	.LVL23
+ 2240 04a2 0A010000 		.4byte	.LVL27
+ 2241 04a6 0100     		.2byte	0x1
+ 2242 04a8 57       		.byte	0x57
+ 2243 04a9 0A010000 		.4byte	.LVL27
+ 2244 04ad 12010000 		.4byte	.LVL29
+ 2245 04b1 0100     		.2byte	0x1
+ 2246 04b3 52       		.byte	0x52
+ 2247 04b4 12010000 		.4byte	.LVL29
+ 2248 04b8 2C010000 		.4byte	.LVL34
+ 2249 04bc 0100     		.2byte	0x1
+ 2250 04be 57       		.byte	0x57
+ 2251 04bf 00000000 		.4byte	0
+ 2252 04c3 00000000 		.4byte	0
+ 2253              	.LVUS11:
+ 2254 04c7 02       		.uleb128 .LVU5
+ 2255 04c8 00       		.uleb128 .LVU7
+ 2256 04c9 01       		.uleb128 .LVU64
+ 2257 04ca 00       		.uleb128 .LVU65
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 46
+
+
+ 2258              	.LLST11:
+ 2259 04cb 0A000000 		.4byte	.LVL1
+ 2260 04cf 0E000000 		.4byte	.LVL2
+ 2261 04d3 0200     		.2byte	0x2
+ 2262 04d5 30       		.byte	0x30
+ 2263 04d6 9F       		.byte	0x9f
+ 2264 04d7 A2000000 		.4byte	.LVL13
+ 2265 04db A4000000 		.4byte	.LVL14
+ 2266 04df 0200     		.2byte	0x2
+ 2267 04e1 30       		.byte	0x30
+ 2268 04e2 9F       		.byte	0x9f
+ 2269 04e3 00000000 		.4byte	0
+ 2270 04e7 00000000 		.4byte	0
+ 2271              	.LVUS12:
+ 2272 04eb 02       		.uleb128 .LVU5
+ 2273 04ec 00       		.uleb128 .LVU7
+ 2274 04ed 00       		.uleb128 .LVU7
+ 2275 04ee 01       		.uleb128 .LVU16
+ 2276 04ef 01       		.uleb128 .LVU16
+ 2277 04f0 00       		.uleb128 .LVU18
+ 2278 04f1 00       		.uleb128 .LVU18
+ 2279 04f2 00       		.uleb128 .LVU20
+ 2280              	.LLST12:
+ 2281 04f3 0A000000 		.4byte	.LVL1
+ 2282 04f7 0E000000 		.4byte	.LVL2
+ 2283 04fb 0200     		.2byte	0x2
+ 2284 04fd 30       		.byte	0x30
+ 2285 04fe 9F       		.byte	0x9f
+ 2286 04ff 0E000000 		.4byte	.LVL2
+ 2287 0503 26000000 		.4byte	.LVL3
+ 2288 0507 0700     		.2byte	0x7
+ 2289 0509 71       		.byte	0x71
+ 2290 050a 00       		.sleb128 0
+ 2291 050b F3       		.byte	0xf3
+ 2292 050c 01       		.uleb128 0x1
+ 2293 050d 51       		.byte	0x51
+ 2294 050e 1C       		.byte	0x1c
+ 2295 050f 9F       		.byte	0x9f
+ 2296 0510 26000000 		.4byte	.LVL3
+ 2297 0514 2C000000 		.4byte	.LVL4
+ 2298 0518 0900     		.2byte	0x9
+ 2299 051a 71       		.byte	0x71
+ 2300 051b 00       		.sleb128 0
+ 2301 051c F3       		.byte	0xf3
+ 2302 051d 01       		.uleb128 0x1
+ 2303 051e 51       		.byte	0x51
+ 2304 051f 1C       		.byte	0x1c
+ 2305 0520 23       		.byte	0x23
+ 2306 0521 04       		.uleb128 0x4
+ 2307 0522 9F       		.byte	0x9f
+ 2308 0523 2C000000 		.4byte	.LVL4
+ 2309 0527 34000000 		.4byte	.LVL5
+ 2310 052b 0700     		.2byte	0x7
+ 2311 052d 71       		.byte	0x71
+ 2312 052e 00       		.sleb128 0
+ 2313 052f F3       		.byte	0xf3
+ 2314 0530 01       		.uleb128 0x1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 47
+
+
+ 2315 0531 51       		.byte	0x51
+ 2316 0532 1C       		.byte	0x1c
+ 2317 0533 9F       		.byte	0x9f
+ 2318 0534 00000000 		.4byte	0
+ 2319 0538 00000000 		.4byte	0
+ 2320              	.LVUS13:
+ 2321 053c 00       		.uleb128 .LVU85
+ 2322 053d 00       		.uleb128 .LVU100
+ 2323              	.LLST13:
+ 2324 053e F8000000 		.4byte	.LVL22
+ 2325 0542 02010000 		.4byte	.LVL26
+ 2326 0546 0100     		.2byte	0x1
+ 2327 0548 53       		.byte	0x53
+ 2328 0549 00000000 		.4byte	0
+ 2329 054d 00000000 		.4byte	0
+ 2330              	.LVUS14:
+ 2331 0551 00       		.uleb128 .LVU65
+ 2332 0552 00       		.uleb128 .LVU66
+ 2333 0553 00       		.uleb128 .LVU66
+ 2334 0554 00       		.uleb128 .LVU67
+ 2335 0555 00       		.uleb128 .LVU67
+ 2336 0556 00       		.uleb128 .LVU69
+ 2337 0557 00       		.uleb128 .LVU69
+ 2338 0558 00       		.uleb128 .LVU71
+ 2339 0559 00       		.uleb128 .LVU87
+ 2340 055a 00       		.uleb128 .LVU97
+ 2341 055b 00       		.uleb128 .LVU97
+ 2342 055c 00       		.uleb128 .LVU105
+ 2343 055d 00       		.uleb128 .LVU105
+ 2344 055e 00       		.uleb128 .LVU109
+ 2345              	.LLST14:
+ 2346 055f A4000000 		.4byte	.LVL14
+ 2347 0563 A6000000 		.4byte	.LVL15
+ 2348 0567 0F00     		.2byte	0xf
+ 2349 0569 75       		.byte	0x75
+ 2350 056a 00       		.sleb128 0
+ 2351 056b 74       		.byte	0x74
+ 2352 056c 00       		.sleb128 0
+ 2353 056d 27       		.byte	0x27
+ 2354 056e 7E       		.byte	0x7e
+ 2355 056f 00       		.sleb128 0
+ 2356 0570 1A       		.byte	0x1a
+ 2357 0571 7B       		.byte	0x7b
+ 2358 0572 00       		.sleb128 0
+ 2359 0573 27       		.byte	0x27
+ 2360 0574 71       		.byte	0x71
+ 2361 0575 00       		.sleb128 0
+ 2362 0576 22       		.byte	0x22
+ 2363 0577 9F       		.byte	0x9f
+ 2364 0578 A6000000 		.4byte	.LVL15
+ 2365 057c B0000000 		.4byte	.LVL16
+ 2366 0580 3300     		.2byte	0x33
+ 2367 0582 75       		.byte	0x75
+ 2368 0583 00       		.sleb128 0
+ 2369 0584 74       		.byte	0x74
+ 2370 0585 00       		.sleb128 0
+ 2371 0586 27       		.byte	0x27
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 48
+
+
+ 2372 0587 7E       		.byte	0x7e
+ 2373 0588 00       		.sleb128 0
+ 2374 0589 1A       		.byte	0x1a
+ 2375 058a 7B       		.byte	0x7b
+ 2376 058b 00       		.sleb128 0
+ 2377 058c 27       		.byte	0x27
+ 2378 058d 7E       		.byte	0x7e
+ 2379 058e 00       		.sleb128 0
+ 2380 058f 4E       		.byte	0x4e
+ 2381 0590 14       		.byte	0x14
+ 2382 0591 14       		.byte	0x14
+ 2383 0592 24       		.byte	0x24
+ 2384 0593 17       		.byte	0x17
+ 2385 0594 1F       		.byte	0x1f
+ 2386 0595 23       		.byte	0x23
+ 2387 0596 20       		.uleb128 0x20
+ 2388 0597 25       		.byte	0x25
+ 2389 0598 21       		.byte	0x21
+ 2390 0599 7E       		.byte	0x7e
+ 2391 059a 00       		.sleb128 0
+ 2392 059b 3D       		.byte	0x3d
+ 2393 059c 14       		.byte	0x14
+ 2394 059d 14       		.byte	0x14
+ 2395 059e 1F       		.byte	0x1f
+ 2396 059f 23       		.byte	0x23
+ 2397 05a0 20       		.uleb128 0x20
+ 2398 05a1 24       		.byte	0x24
+ 2399 05a2 17       		.byte	0x17
+ 2400 05a3 25       		.byte	0x25
+ 2401 05a4 21       		.byte	0x21
+ 2402 05a5 27       		.byte	0x27
+ 2403 05a6 7E       		.byte	0x7e
+ 2404 05a7 00       		.sleb128 0
+ 2405 05a8 3A       		.byte	0x3a
+ 2406 05a9 14       		.byte	0x14
+ 2407 05aa 14       		.byte	0x14
+ 2408 05ab 24       		.byte	0x24
+ 2409 05ac 17       		.byte	0x17
+ 2410 05ad 1F       		.byte	0x1f
+ 2411 05ae 23       		.byte	0x23
+ 2412 05af 20       		.uleb128 0x20
+ 2413 05b0 25       		.byte	0x25
+ 2414 05b1 21       		.byte	0x21
+ 2415 05b2 27       		.byte	0x27
+ 2416 05b3 22       		.byte	0x22
+ 2417 05b4 9F       		.byte	0x9f
+ 2418 05b5 B0000000 		.4byte	.LVL16
+ 2419 05b9 B4000000 		.4byte	.LVL18
+ 2420 05bd 3300     		.2byte	0x33
+ 2421 05bf 75       		.byte	0x75
+ 2422 05c0 00       		.sleb128 0
+ 2423 05c1 7A       		.byte	0x7a
+ 2424 05c2 00       		.sleb128 0
+ 2425 05c3 27       		.byte	0x27
+ 2426 05c4 7E       		.byte	0x7e
+ 2427 05c5 00       		.sleb128 0
+ 2428 05c6 1A       		.byte	0x1a
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 49
+
+
+ 2429 05c7 7B       		.byte	0x7b
+ 2430 05c8 00       		.sleb128 0
+ 2431 05c9 27       		.byte	0x27
+ 2432 05ca 7E       		.byte	0x7e
+ 2433 05cb 00       		.sleb128 0
+ 2434 05cc 4E       		.byte	0x4e
+ 2435 05cd 14       		.byte	0x14
+ 2436 05ce 14       		.byte	0x14
+ 2437 05cf 24       		.byte	0x24
+ 2438 05d0 17       		.byte	0x17
+ 2439 05d1 1F       		.byte	0x1f
+ 2440 05d2 23       		.byte	0x23
+ 2441 05d3 20       		.uleb128 0x20
+ 2442 05d4 25       		.byte	0x25
+ 2443 05d5 21       		.byte	0x21
+ 2444 05d6 7E       		.byte	0x7e
+ 2445 05d7 00       		.sleb128 0
+ 2446 05d8 3D       		.byte	0x3d
+ 2447 05d9 14       		.byte	0x14
+ 2448 05da 14       		.byte	0x14
+ 2449 05db 1F       		.byte	0x1f
+ 2450 05dc 23       		.byte	0x23
+ 2451 05dd 20       		.uleb128 0x20
+ 2452 05de 24       		.byte	0x24
+ 2453 05df 17       		.byte	0x17
+ 2454 05e0 25       		.byte	0x25
+ 2455 05e1 21       		.byte	0x21
+ 2456 05e2 27       		.byte	0x27
+ 2457 05e3 7E       		.byte	0x7e
+ 2458 05e4 00       		.sleb128 0
+ 2459 05e5 3A       		.byte	0x3a
+ 2460 05e6 14       		.byte	0x14
+ 2461 05e7 14       		.byte	0x14
+ 2462 05e8 24       		.byte	0x24
+ 2463 05e9 17       		.byte	0x17
+ 2464 05ea 1F       		.byte	0x1f
+ 2465 05eb 23       		.byte	0x23
+ 2466 05ec 20       		.uleb128 0x20
+ 2467 05ed 25       		.byte	0x25
+ 2468 05ee 21       		.byte	0x21
+ 2469 05ef 27       		.byte	0x27
+ 2470 05f0 22       		.byte	0x22
+ 2471 05f1 9F       		.byte	0x9f
+ 2472 05f2 B4000000 		.4byte	.LVL18
+ 2473 05f6 B8000000 		.4byte	.LVL20
+ 2474 05fa 3300     		.2byte	0x33
+ 2475 05fc 74       		.byte	0x74
+ 2476 05fd 00       		.sleb128 0
+ 2477 05fe 7A       		.byte	0x7a
+ 2478 05ff 00       		.sleb128 0
+ 2479 0600 27       		.byte	0x27
+ 2480 0601 7E       		.byte	0x7e
+ 2481 0602 00       		.sleb128 0
+ 2482 0603 1A       		.byte	0x1a
+ 2483 0604 7B       		.byte	0x7b
+ 2484 0605 00       		.sleb128 0
+ 2485 0606 27       		.byte	0x27
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 50
+
+
+ 2486 0607 7E       		.byte	0x7e
+ 2487 0608 00       		.sleb128 0
+ 2488 0609 4E       		.byte	0x4e
+ 2489 060a 14       		.byte	0x14
+ 2490 060b 14       		.byte	0x14
+ 2491 060c 24       		.byte	0x24
+ 2492 060d 17       		.byte	0x17
+ 2493 060e 1F       		.byte	0x1f
+ 2494 060f 23       		.byte	0x23
+ 2495 0610 20       		.uleb128 0x20
+ 2496 0611 25       		.byte	0x25
+ 2497 0612 21       		.byte	0x21
+ 2498 0613 7E       		.byte	0x7e
+ 2499 0614 00       		.sleb128 0
+ 2500 0615 3D       		.byte	0x3d
+ 2501 0616 14       		.byte	0x14
+ 2502 0617 14       		.byte	0x14
+ 2503 0618 1F       		.byte	0x1f
+ 2504 0619 23       		.byte	0x23
+ 2505 061a 20       		.uleb128 0x20
+ 2506 061b 24       		.byte	0x24
+ 2507 061c 17       		.byte	0x17
+ 2508 061d 25       		.byte	0x25
+ 2509 061e 21       		.byte	0x21
+ 2510 061f 27       		.byte	0x27
+ 2511 0620 7E       		.byte	0x7e
+ 2512 0621 00       		.sleb128 0
+ 2513 0622 3A       		.byte	0x3a
+ 2514 0623 14       		.byte	0x14
+ 2515 0624 14       		.byte	0x14
+ 2516 0625 24       		.byte	0x24
+ 2517 0626 17       		.byte	0x17
+ 2518 0627 1F       		.byte	0x1f
+ 2519 0628 23       		.byte	0x23
+ 2520 0629 20       		.uleb128 0x20
+ 2521 062a 25       		.byte	0x25
+ 2522 062b 21       		.byte	0x21
+ 2523 062c 27       		.byte	0x27
+ 2524 062d 22       		.byte	0x22
+ 2525 062e 9F       		.byte	0x9f
+ 2526 062f FA000000 		.4byte	.LVL23
+ 2527 0633 00010000 		.4byte	.LVL25
+ 2528 0637 0100     		.2byte	0x1
+ 2529 0639 50       		.byte	0x50
+ 2530 063a 00010000 		.4byte	.LVL25
+ 2531 063e 0C010000 		.4byte	.LVL28
+ 2532 0642 0F00     		.2byte	0xf
+ 2533 0644 75       		.byte	0x75
+ 2534 0645 00       		.sleb128 0
+ 2535 0646 74       		.byte	0x74
+ 2536 0647 00       		.sleb128 0
+ 2537 0648 27       		.byte	0x27
+ 2538 0649 7E       		.byte	0x7e
+ 2539 064a 00       		.sleb128 0
+ 2540 064b 1A       		.byte	0x1a
+ 2541 064c 7B       		.byte	0x7b
+ 2542 064d 00       		.sleb128 0
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 51
+
+
+ 2543 064e 27       		.byte	0x27
+ 2544 064f 71       		.byte	0x71
+ 2545 0650 00       		.sleb128 0
+ 2546 0651 22       		.byte	0x22
+ 2547 0652 9F       		.byte	0x9f
+ 2548 0653 0C010000 		.4byte	.LVL28
+ 2549 0657 16010000 		.4byte	.LVL30
+ 2550 065b 3300     		.2byte	0x33
+ 2551 065d 75       		.byte	0x75
+ 2552 065e 00       		.sleb128 0
+ 2553 065f 74       		.byte	0x74
+ 2554 0660 00       		.sleb128 0
+ 2555 0661 27       		.byte	0x27
+ 2556 0662 7E       		.byte	0x7e
+ 2557 0663 00       		.sleb128 0
+ 2558 0664 1A       		.byte	0x1a
+ 2559 0665 7B       		.byte	0x7b
+ 2560 0666 00       		.sleb128 0
+ 2561 0667 27       		.byte	0x27
+ 2562 0668 7E       		.byte	0x7e
+ 2563 0669 00       		.sleb128 0
+ 2564 066a 4E       		.byte	0x4e
+ 2565 066b 14       		.byte	0x14
+ 2566 066c 14       		.byte	0x14
+ 2567 066d 24       		.byte	0x24
+ 2568 066e 17       		.byte	0x17
+ 2569 066f 1F       		.byte	0x1f
+ 2570 0670 23       		.byte	0x23
+ 2571 0671 20       		.uleb128 0x20
+ 2572 0672 25       		.byte	0x25
+ 2573 0673 21       		.byte	0x21
+ 2574 0674 7E       		.byte	0x7e
+ 2575 0675 00       		.sleb128 0
+ 2576 0676 3D       		.byte	0x3d
+ 2577 0677 14       		.byte	0x14
+ 2578 0678 14       		.byte	0x14
+ 2579 0679 1F       		.byte	0x1f
+ 2580 067a 23       		.byte	0x23
+ 2581 067b 20       		.uleb128 0x20
+ 2582 067c 24       		.byte	0x24
+ 2583 067d 17       		.byte	0x17
+ 2584 067e 25       		.byte	0x25
+ 2585 067f 21       		.byte	0x21
+ 2586 0680 27       		.byte	0x27
+ 2587 0681 7E       		.byte	0x7e
+ 2588 0682 00       		.sleb128 0
+ 2589 0683 3A       		.byte	0x3a
+ 2590 0684 14       		.byte	0x14
+ 2591 0685 14       		.byte	0x14
+ 2592 0686 24       		.byte	0x24
+ 2593 0687 17       		.byte	0x17
+ 2594 0688 1F       		.byte	0x1f
+ 2595 0689 23       		.byte	0x23
+ 2596 068a 20       		.uleb128 0x20
+ 2597 068b 25       		.byte	0x25
+ 2598 068c 21       		.byte	0x21
+ 2599 068d 27       		.byte	0x27
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 52
+
+
+ 2600 068e 22       		.byte	0x22
+ 2601 068f 9F       		.byte	0x9f
+ 2602 0690 00000000 		.4byte	0
+ 2603 0694 00000000 		.4byte	0
+ 2604              		.section	.debug_aranges,"",%progbits
+ 2605 0000 34000000 		.4byte	0x34
+ 2606 0004 0200     		.2byte	0x2
+ 2607 0006 00000000 		.4byte	.Ldebug_info0
+ 2608 000a 04       		.byte	0x4
+ 2609 000b 00       		.byte	0
+ 2610 000c 0000     		.2byte	0
+ 2611 000e 0000     		.2byte	0
+ 2612 0010 00000000 		.4byte	.LFB0
+ 2613 0014 54010000 		.4byte	.LFE0-.LFB0
+ 2614 0018 00000000 		.4byte	.LFB1
+ 2615 001c 58000000 		.4byte	.LFE1-.LFB1
+ 2616 0020 00000000 		.4byte	.LFB2
+ 2617 0024 44000000 		.4byte	.LFE2-.LFB2
+ 2618 0028 00000000 		.4byte	.LFB3
+ 2619 002c C4000000 		.4byte	.LFE3-.LFB3
+ 2620 0030 00000000 		.4byte	0
+ 2621 0034 00000000 		.4byte	0
+ 2622              		.section	.debug_ranges,"",%progbits
+ 2623              	.Ldebug_ranges0:
+ 2624 0000 00000000 		.4byte	.LFB0
+ 2625 0004 54010000 		.4byte	.LFE0
+ 2626 0008 00000000 		.4byte	.LFB1
+ 2627 000c 58000000 		.4byte	.LFE1
+ 2628 0010 00000000 		.4byte	.LFB2
+ 2629 0014 44000000 		.4byte	.LFE2
+ 2630 0018 00000000 		.4byte	.LFB3
+ 2631 001c C4000000 		.4byte	.LFE3
+ 2632 0020 00000000 		.4byte	0
+ 2633 0024 00000000 		.4byte	0
+ 2634              		.section	.debug_line,"",%progbits
+ 2635              	.Ldebug_line0:
+ 2636 0000 A4050000 		.section	.debug_str,"MS",%progbits,1
+ 2636      0300AC00 
+ 2636      00000201 
+ 2636      FB0E0D00 
+ 2636      01010101 
+ 2637              	.LASF17:
+ 2638 0000 73746174 		.ascii	"state\000"
+ 2638      6500
+ 2639              	.LASF15:
+ 2640 0006 64617461 		.ascii	"datalen\000"
+ 2640      6C656E00 
+ 2641              	.LASF13:
+ 2642 000e 574F5244 		.ascii	"WORD\000"
+ 2642      00
+ 2643              	.LASF12:
+ 2644 0013 42595445 		.ascii	"BYTE\000"
+ 2644      00
+ 2645              	.LASF20:
+ 2646 0018 73686132 		.ascii	"sha256_final\000"
+ 2646      35365F66 
+ 2646      696E616C 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 53
+
+
+ 2646      00
+ 2647              	.LASF14:
+ 2648 0025 64617461 		.ascii	"data\000"
+ 2648      00
+ 2649              	.LASF22:
+ 2650 002a 73686132 		.ascii	"sha256_init\000"
+ 2650      35365F69 
+ 2650      6E697400 
+ 2651              	.LASF4:
+ 2652 0036 756E7369 		.ascii	"unsigned char\000"
+ 2652      676E6564 
+ 2652      20636861 
+ 2652      7200
+ 2653              	.LASF28:
+ 2654 0044 5F5F6275 		.ascii	"__builtin_memset\000"
+ 2654      696C7469 
+ 2654      6E5F6D65 
+ 2654      6D736574 
+ 2654      00
+ 2655              	.LASF8:
+ 2656 0055 6C6F6E67 		.ascii	"long unsigned int\000"
+ 2656      20756E73 
+ 2656      69676E65 
+ 2656      6420696E 
+ 2656      7400
+ 2657              	.LASF6:
+ 2658 0067 73686F72 		.ascii	"short unsigned int\000"
+ 2658      7420756E 
+ 2658      7369676E 
+ 2658      65642069 
+ 2658      6E7400
+ 2659              	.LASF11:
+ 2660 007a 73697A65 		.ascii	"size_t\000"
+ 2660      5F7400
+ 2661              	.LASF27:
+ 2662 0081 6D656D73 		.ascii	"memset\000"
+ 2662      657400
+ 2663              	.LASF16:
+ 2664 0088 6269746C 		.ascii	"bitlen\000"
+ 2664      656E00
+ 2665              	.LASF18:
+ 2666 008f 53484132 		.ascii	"SHA256_CTX\000"
+ 2666      35365F43 
+ 2666      545800
+ 2667              	.LASF26:
+ 2668 009a 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\NFC-SPI\\Ukey-stm32l432k"
+ 2668      73657273 
+ 2668      5C797077 
+ 2668      616E5C44 
+ 2668      65736B74 
+ 2669 00c8 622D6E66 		.ascii	"b-nfc-spi\000"
+ 2669      632D7370 
+ 2669      6900
+ 2670              	.LASF9:
+ 2671 00d2 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 2671      206C6F6E 
+ 2671      6720756E 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 54
+
+
+ 2671      7369676E 
+ 2671      65642069 
+ 2672              	.LASF21:
+ 2673 00e9 73686132 		.ascii	"sha256_update\000"
+ 2673      35365F75 
+ 2673      70646174 
+ 2673      6500
+ 2674              	.LASF19:
+ 2675 00f7 68617368 		.ascii	"hash\000"
+ 2675      00
+ 2676              	.LASF25:
+ 2677 00fc 63727970 		.ascii	"crypto/sha256/sha256.c\000"
+ 2677      746F2F73 
+ 2677      68613235 
+ 2677      362F7368 
+ 2677      61323536 
+ 2678              	.LASF24:
+ 2679 0113 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
+ 2679      43313720 
+ 2679      31302E33 
+ 2679      2E312032 
+ 2679      30323130 
+ 2680 0146 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
+ 2680      696E7465 
+ 2680      72776F72 
+ 2680      6B202D6D 
+ 2680      6370753D 
+ 2681 0179 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
+ 2681      202D6D66 
+ 2681      6C6F6174 
+ 2681      2D616269 
+ 2681      3D736F66 
+ 2682 01ac 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
+ 2682      6174612D 
+ 2682      73656374 
+ 2682      696F6E73 
+ 2682      202D6666 
+ 2683              	.LASF1:
+ 2684 01d1 6C6F6E67 		.ascii	"long long int\000"
+ 2684      206C6F6E 
+ 2684      6720696E 
+ 2684      7400
+ 2685              	.LASF23:
+ 2686 01df 73686132 		.ascii	"sha256_transform\000"
+ 2686      35365F74 
+ 2686      72616E73 
+ 2686      666F726D 
+ 2686      00
+ 2687              	.LASF10:
+ 2688 01f0 63686172 		.ascii	"char\000"
+ 2688      00
+ 2689              	.LASF0:
+ 2690 01f5 756E7369 		.ascii	"unsigned int\000"
+ 2690      676E6564 
+ 2690      20696E74 
+ 2690      00
+ 2691              	.LASF5:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 55
+
+
+ 2692 0202 73686F72 		.ascii	"short int\000"
+ 2692      7420696E 
+ 2692      7400
+ 2693              	.LASF7:
+ 2694 020c 6C6F6E67 		.ascii	"long int\000"
+ 2694      20696E74 
+ 2694      00
+ 2695              	.LASF2:
+ 2696 0215 6C6F6E67 		.ascii	"long double\000"
+ 2696      20646F75 
+ 2696      626C6500 
+ 2697              	.LASF3:
+ 2698 0221 7369676E 		.ascii	"signed char\000"
+ 2698      65642063 
+ 2698      68617200 
+ 2699              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s 			page 56
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 sha256.c
+C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s:18     .text.sha256_transform:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s:25     .text.sha256_transform:00000000 sha256_transform
+C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s:344    .text.sha256_transform:0000014c $d
+C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s:350    .text.sha256_init:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s:357    .text.sha256_init:00000000 sha256_init
+C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s:426    .text.sha256_init:0000003c $d
+C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s:437    .text.sha256_update:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s:444    .text.sha256_update:00000000 sha256_update
+C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s:535    .text.sha256_final:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s:542    .text.sha256_final:00000000 sha256_final
+C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s:746    .rodata.k:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\ccugLCnV.s:750    .rodata.k:00000000 k
+
+UNDEFINED SYMBOLS
+memset
