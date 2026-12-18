@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
   27:stm32l432/user/flash.c **** {
   29              		.loc 1 27 1 view -0
   30              		.cfi_startproc
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 2
 
 
   31              		@ args = 0, pretend = 0, frame = 0
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
    2:./stm32l432/lib/cmsis/cmsis_gcc.h ****  * @file     cmsis_gcc.h
    3:./stm32l432/lib/cmsis/cmsis_gcc.h ****  * @brief    CMSIS Cortex-M Core Function/Instruction Header File
    4:./stm32l432/lib/cmsis/cmsis_gcc.h ****  * @version  V4.30
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 3
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 3
 
 
    5:./stm32l432/lib/cmsis/cmsis_gcc.h ****  * @date     20. October 2015
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
   59:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
   60:./stm32l432/lib/cmsis/cmsis_gcc.h ****   __ASM volatile ("cpsie i" : : : "memory");
   61:./stm32l432/lib/cmsis/cmsis_gcc.h **** }
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 4
 
 
   62:./stm32l432/lib/cmsis/cmsis_gcc.h **** 
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
   94              		.loc 1 53 14 is_stmt 0 view .LVU24
   95 001e 154B     		ldr	r3, .L19+4
   96 0020 5A69     		ldr	r2, [r3, #20]
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 5
 
 
   97              		.loc 1 53 8 view .LVU25
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  131              		.loc 1 67 5 is_stmt 1 view .LVU39
  132              	.LBB41:
  133              	.LBI41:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 6
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 6
 
 
   58:./stm32l432/lib/cmsis/cmsis_gcc.h **** {
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
   53:stm32l432/user/flash.c ****     {
  174              		.loc 1 53 5 is_stmt 1 view .LVU54
   53:stm32l432/user/flash.c ****     {
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 7
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 7
 
 
  175              		.loc 1 53 14 is_stmt 0 view .LVU55
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  222              		@ args = 0, pretend = 0, frame = 0
  223              		@ frame_needed = 0, uses_anonymous_args = 0
  224              		@ link register save eliminated.
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 8
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 8
 
 
   72:stm32l432/user/flash.c ****     __disable_irq();
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
   21:stm32l432/user/flash.c ****     }
  263              		.loc 1 21 21 view .LVU76
  264 0012 114B     		ldr	r3, .L27+8
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 9
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 9
 
 
   20:stm32l432/user/flash.c ****         FLASH->KEYR = 0xCDEF89AB;
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  302              		.loc 1 87 11 discriminator 1 view .LVU93
  303 0040 D203     		lsls	r2, r2, #15
  304 0042 FCD4     		bmi	.L24
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 10
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 10
 
 
   89:stm32l432/user/flash.c **** 
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  350              		@ link register save eliminated.
   96:stm32l432/user/flash.c ****     __disable_irq();
  351              		.loc 1 96 5 view .LVU101
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 11
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 11
 
 
  352              	.LBB50:
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  103:stm32l432/user/flash.c **** 
  104:stm32l432/user/flash.c ****     *(volatile uint32_t*)addr = data;
  395              		.loc 1 104 5 is_stmt 1 view .LVU116
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 12
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 12
 
 
  105:stm32l432/user/flash.c ****     *(volatile uint32_t*)(addr+4) = data>>32;
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  434              	.LBE54:
  113:stm32l432/user/flash.c **** }
  435              		.loc 1 113 1 is_stmt 0 view .LVU133
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 13
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 13
 
 
  436 0032 10BC     		pop	{r4}
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  116:stm32l432/user/flash.c ****     unsigned int i;
  482              		.loc 1 116 1 view .LVU141
  483 0008 1546     		mov	r5, r2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 14
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 14
 
 
  484              	.L37:
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  520              		.loc 1 126 5 is_stmt 0 view .LVU159
  521 0024 15B3     		cbz	r5, .L36
  522 0026 2C46     		mov	r4, r5
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 15
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 15
 
 
  523 0028 4719     		adds	r7, r0, r5
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  560 005a E9D8     		bhi	.L40
  131:stm32l432/user/flash.c ****         }
  561              		.loc 1 131 13 is_stmt 1 view .LVU172
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 16
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 16
 
 
  562 005c C4F10802 		rsb	r2, r4, #8
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  607              		.loc 2 71 3 view .LVU178
  608              	.LBE59:
  609              	.LBE58:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 17
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 17
 
 
  141:stm32l432/user/flash.c ****     __disable_irq();
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  651 001a 01F58071 		add	r1, r1, #256
  652              	.LVL17:
  653              		.loc 1 151 16 is_stmt 0 view .LVU194
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 18
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 18
 
 
  654 001e C01A     		subs	r0, r0, r3
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  691 0038 23F48023 		bic	r3, r3, #262144
  692 003c 5361     		str	r3, [r2, #20]
  163:stm32l432/user/flash.c ****     __enable_irq();
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 19
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 19
 
 
  693              		.loc 1 163 5 is_stmt 1 view .LVU213
@@ -1128,25 +1128,25 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  733 0006 00000000 		.4byte	.Ldebug_abbrev0
  734 000a 04       		.byte	0x4
  735 000b 01       		.uleb128 0x1
- 736 000c 86010000 		.4byte	.LASF35
+ 736 000c 6E010000 		.4byte	.LASF35
  737 0010 0C       		.byte	0xc
- 738 0011 63000000 		.4byte	.LASF36
- 739 0015 2A010000 		.4byte	.LASF37
+ 738 0011 56000000 		.4byte	.LASF36
+ 739 0015 7E000000 		.4byte	.LASF37
  740 0019 48000000 		.4byte	.Ldebug_ranges0+0x48
  741 001d 00000000 		.4byte	0
  742 0021 00000000 		.4byte	0
  743 0025 00000000 		.4byte	.Ldebug_line0
  744 0029 02       		.uleb128 0x2
  745 002a 08       		.byte	0x8
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 20
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 20
 
 
  746 002b 07       		.byte	0x7
- 747 002c EA020000 		.4byte	.LASF0
+ 747 002c DB020000 		.4byte	.LASF0
  748 0030 02       		.uleb128 0x2
  749 0031 01       		.byte	0x1
  750 0032 06       		.byte	0x6
- 751 0033 BE020000 		.4byte	.LASF1
+ 751 0033 AF020000 		.4byte	.LASF1
  752 0037 03       		.uleb128 0x3
  753 0038 0D000000 		.4byte	.LASF6
  754 003c 03       		.byte	0x3
@@ -1156,21 +1156,21 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  758 0043 02       		.uleb128 0x2
  759 0044 01       		.byte	0x1
  760 0045 08       		.byte	0x8
- 761 0046 BF000000 		.4byte	.LASF2
+ 761 0046 D2000000 		.4byte	.LASF2
  762 004a 02       		.uleb128 0x2
  763 004b 02       		.byte	0x2
  764 004c 05       		.byte	0x5
- 765 004d 7D020000 		.4byte	.LASF3
+ 765 004d 65020000 		.4byte	.LASF3
  766 0051 02       		.uleb128 0x2
  767 0052 02       		.byte	0x2
  768 0053 07       		.byte	0x7
- 769 0054 44020000 		.4byte	.LASF4
+ 769 0054 2C020000 		.4byte	.LASF4
  770 0058 02       		.uleb128 0x2
  771 0059 04       		.byte	0x4
  772 005a 05       		.byte	0x5
- 773 005b A9020000 		.4byte	.LASF5
+ 773 005b 9A020000 		.4byte	.LASF5
  774 005f 03       		.uleb128 0x3
- 775 0060 1F010000 		.4byte	.LASF7
+ 775 0060 32010000 		.4byte	.LASF7
  776 0064 03       		.byte	0x3
  777 0065 4F       		.byte	0x4f
  778 0066 19       		.byte	0x19
@@ -1178,13 +1178,13 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  780 006b 02       		.uleb128 0x2
  781 006c 04       		.byte	0x4
  782 006d 07       		.byte	0x7
- 783 006e D2000000 		.4byte	.LASF8
+ 783 006e E5000000 		.4byte	.LASF8
  784 0072 02       		.uleb128 0x2
  785 0073 08       		.byte	0x8
  786 0074 05       		.byte	0x5
- 787 0075 57020000 		.4byte	.LASF9
+ 787 0075 3F020000 		.4byte	.LASF9
  788 0079 03       		.uleb128 0x3
- 789 007a 87020000 		.4byte	.LASF10
+ 789 007a 6F020000 		.4byte	.LASF10
  790 007e 03       		.byte	0x3
  791 007f 69       		.byte	0x69
  792 0080 19       		.byte	0x19
@@ -1196,18 +1196,18 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  798 008c 02       		.uleb128 0x2
  799 008d 04       		.byte	0x4
  800 008e 07       		.byte	0x7
- 801 008f 56000000 		.4byte	.LASF11
+ 801 008f 3D010000 		.4byte	.LASF11
  802 0093 03       		.uleb128 0x3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 21
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 21
 
 
- 803 0094 70010000 		.4byte	.LASF12
+ 803 0094 58010000 		.4byte	.LASF12
  804 0098 04       		.byte	0x4
  805 0099 18       		.byte	0x18
  806 009a 13       		.byte	0x13
  807 009b 37000000 		.4byte	0x37
  808 009f 03       		.uleb128 0x3
- 809 00a0 E9000000 		.4byte	.LASF13
+ 809 00a0 FC000000 		.4byte	.LASF13
  810 00a4 04       		.byte	0x4
  811 00a5 30       		.byte	0x30
  812 00a6 14       		.byte	0x14
@@ -1215,7 +1215,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  814 00ab 05       		.uleb128 0x5
  815 00ac 9F000000 		.4byte	0x9f
  816 00b0 03       		.uleb128 0x3
- 817 00b1 8B000000 		.4byte	.LASF14
+ 817 00b1 83020000 		.4byte	.LASF14
  818 00b5 04       		.byte	0x4
  819 00b6 3C       		.byte	0x3c
  820 00b7 14       		.byte	0x14
@@ -1231,11 +1231,11 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  830 00cd 02       		.uleb128 0x2
  831 00ce 08       		.byte	0x8
  832 00cf 04       		.byte	0x4
- 833 00d0 B2020000 		.4byte	.LASF16
+ 833 00d0 A3020000 		.4byte	.LASF16
  834 00d4 02       		.uleb128 0x2
  835 00d5 01       		.byte	0x1
  836 00d6 08       		.byte	0x8
- 837 00d7 6B010000 		.4byte	.LASF17
+ 837 00d7 53010000 		.4byte	.LASF17
  838 00db 07       		.uleb128 0x7
  839 00dc 34       		.byte	0x34
  840 00dd 06       		.byte	0x6
@@ -1252,13 +1252,13 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  851 00f3 23       		.byte	0x23
  852 00f4 00       		.uleb128 0
  853 00f5 09       		.uleb128 0x9
- 854 00f6 18010000 		.4byte	.LASF18
+ 854 00f6 2B010000 		.4byte	.LASF18
  855 00fa 06       		.byte	0x6
  856 00fb C001     		.2byte	0x1c0
  857 00fd 11       		.byte	0x11
  858 00fe AB000000 		.4byte	0xab
  859 0102 02       		.byte	0x2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 22
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 22
 
 
  860 0103 23       		.byte	0x23
@@ -1273,7 +1273,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  869 0113 23       		.byte	0x23
  870 0114 08       		.uleb128 0x8
  871 0115 09       		.uleb128 0x9
- 872 0116 FD000000 		.4byte	.LASF20
+ 872 0116 10010000 		.4byte	.LASF20
  873 011a 06       		.byte	0x6
  874 011b C201     		.2byte	0x1c2
  875 011d 11       		.byte	0x11
@@ -1300,7 +1300,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  896 0141 23       		.byte	0x23
  897 0142 14       		.uleb128 0x14
  898 0143 09       		.uleb128 0x9
- 899 0144 CD000000 		.4byte	.LASF21
+ 899 0144 E0000000 		.4byte	.LASF21
  900 0148 06       		.byte	0x6
  901 0149 C501     		.2byte	0x1c5
  902 014b 11       		.byte	0x11
@@ -1309,7 +1309,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  905 0151 23       		.byte	0x23
  906 0152 18       		.uleb128 0x18
  907 0153 09       		.uleb128 0x9
- 908 0154 94000000 		.4byte	.LASF22
+ 908 0154 A7000000 		.4byte	.LASF22
  909 0158 06       		.byte	0x6
  910 0159 C601     		.2byte	0x1c6
  911 015b 11       		.byte	0x11
@@ -1318,10 +1318,10 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  914 0161 23       		.byte	0x23
  915 0162 1C       		.uleb128 0x1c
  916 0163 09       		.uleb128 0x9
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 23
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 23
 
 
- 917 0164 CA020000 		.4byte	.LASF23
+ 917 0164 BB020000 		.4byte	.LASF23
  918 0168 06       		.byte	0x6
  919 0169 C701     		.2byte	0x1c7
  920 016b 11       		.byte	0x11
@@ -1330,7 +1330,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  923 0171 23       		.byte	0x23
  924 0172 20       		.uleb128 0x20
  925 0173 09       		.uleb128 0x9
- 926 0174 92020000 		.4byte	.LASF24
+ 926 0174 7A020000 		.4byte	.LASF24
  927 0178 06       		.byte	0x6
  928 0179 C801     		.2byte	0x1c8
  929 017b 11       		.byte	0x11
@@ -1339,7 +1339,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  932 0181 23       		.byte	0x23
  933 0182 24       		.uleb128 0x24
  934 0183 09       		.uleb128 0x9
- 935 0184 62010000 		.4byte	.LASF25
+ 935 0184 4A010000 		.4byte	.LASF25
  936 0188 06       		.byte	0x6
  937 0189 C901     		.2byte	0x1c9
  938 018b 11       		.byte	0x11
@@ -1348,7 +1348,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  941 0191 23       		.byte	0x23
  942 0192 28       		.uleb128 0x28
  943 0193 09       		.uleb128 0x9
- 944 0194 01030000 		.4byte	.LASF26
+ 944 0194 F2020000 		.4byte	.LASF26
  945 0198 06       		.byte	0x6
  946 0199 CA01     		.2byte	0x1ca
  947 019b 11       		.byte	0x11
@@ -1357,7 +1357,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  950 01a1 23       		.byte	0x23
  951 01a2 2C       		.uleb128 0x2c
  952 01a3 09       		.uleb128 0x9
- 953 01a4 76020000 		.4byte	.LASF27
+ 953 01a4 5E020000 		.4byte	.LASF27
  954 01a8 06       		.byte	0x6
  955 01a9 CB01     		.2byte	0x1cb
  956 01ab 11       		.byte	0x11
@@ -1376,9 +1376,9 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  969 01c2 04       		.byte	0x4
  970 01c3 93000000 		.4byte	0x93
  971 01c7 0C       		.uleb128 0xc
- 972 01c8 CF020000 		.4byte	.LASF34
+ 972 01c8 C0020000 		.4byte	.LASF34
  973 01cc 09       		.byte	0x9
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 24
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 24
 
 
  974 01cd D9       		.byte	0xd9
@@ -1388,10 +1388,10 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  978 01d7 02       		.uleb128 0x2
  979 01d8 01       		.byte	0x1
  980 01d9 02       		.byte	0x2
- 981 01da E4020000 		.4byte	.LASF29
+ 981 01da D5020000 		.4byte	.LASF29
  982 01de 0D       		.uleb128 0xd
  983 01df 01       		.byte	0x1
- 984 01e0 7A000000 		.4byte	.LASF32
+ 984 01e0 6D000000 		.4byte	.LASF32
  985 01e4 01       		.byte	0x1
  986 01e5 8C       		.byte	0x8c
  987 01e6 06       		.byte	0x6
@@ -1402,7 +1402,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  992 01f4 01       		.byte	0x1
  993 01f5 5A020000 		.4byte	0x25a
  994 01f9 0E       		.uleb128 0xe
- 995 01fa E4000000 		.4byte	.LASF30
+ 995 01fa F7000000 		.4byte	.LASF30
  996 01fe 01       		.byte	0x1
  997 01ff 8C       		.byte	0x8c
  998 0200 20       		.byte	0x20
@@ -1410,7 +1410,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1000 0205 34000000 		.4byte	.LLST10
  1001 0209 2C000000 		.4byte	.LVUS10
  1002 020d 0E       		.uleb128 0xe
- 1003 020e AD000000 		.4byte	.LASF31
+ 1003 020e C0000000 		.4byte	.LASF31
  1004 0212 01       		.byte	0x1
  1005 0213 8C       		.byte	0x8c
  1006 0214 31       		.byte	0x31
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1028 0249 3E000000 		.4byte	.LBI62
  1029 024d 01       		.byte	.LVU214
  1030 024e 3E000000 		.4byte	.LBB62
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 25
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 25
 
 
  1031 0252 40000000 		.4byte	.LBE62
@@ -1451,7 +1451,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1038 025c 9F000000 		.4byte	0x9f
  1039 0260 0D       		.uleb128 0xd
  1040 0261 01       		.byte	0x1
- 1041 0262 0C010000 		.4byte	.LASF33
+ 1041 0262 1F010000 		.4byte	.LASF33
  1042 0266 01       		.byte	0x1
  1043 0267 73       		.byte	0x73
  1044 0268 06       		.byte	0x6
@@ -1462,7 +1462,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1049 0276 01       		.byte	0x1
  1050 0277 66030000 		.4byte	0x366
  1051 027b 0E       		.uleb128 0xe
- 1052 027c E4000000 		.4byte	.LASF30
+ 1052 027c F7000000 		.4byte	.LASF30
  1053 0280 01       		.byte	0x1
  1054 0281 73       		.byte	0x73
  1055 0282 1B       		.byte	0x1b
@@ -1470,7 +1470,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1057 0287 04010000 		.4byte	.LLST5
  1058 028b FC000000 		.4byte	.LVUS5
  1059 028f 0E       		.uleb128 0xe
- 1060 0290 AD000000 		.4byte	.LASF31
+ 1060 0290 C0000000 		.4byte	.LASF31
  1061 0294 01       		.byte	0x1
  1062 0295 73       		.byte	0x73
  1063 0296 2B       		.byte	0x2b
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1085 02cd 01       		.byte	0x1
  1086 02ce 76       		.byte	0x76
  1087 02cf 0D       		.byte	0xd
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 26
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 26
 
 
  1088 02d0 66030000 		.4byte	0x366
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1142 0327 1C       		.byte	0x1c
  1143 0328 15       		.uleb128 0x15
  1144 0329 01       		.byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 27
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 27
 
 
  1145 032a 52       		.byte	0x52
@@ -1618,12 +1618,12 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1199 0370 8C000000 		.4byte	0x8c
  1200 0374 07       		.byte	0x7
  1201 0375 00       		.byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 28
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 28
 
 
  1202 0376 0D       		.uleb128 0xd
  1203 0377 01       		.byte	0x1
- 1204 0378 08030000 		.4byte	.LASF38
+ 1204 0378 F9020000 		.4byte	.LASF38
  1205 037c 01       		.byte	0x1
  1206 037d 5E       		.byte	0x5e
  1207 037e 06       		.byte	0x6
@@ -1634,7 +1634,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1212 038c 01       		.byte	0x1
  1213 038d D9030000 		.4byte	0x3d9
  1214 0391 19       		.uleb128 0x19
- 1215 0392 E4000000 		.4byte	.LASF30
+ 1215 0392 F7000000 		.4byte	.LASF30
  1216 0396 01       		.byte	0x1
  1217 0397 5E       		.byte	0x5e
  1218 0398 21       		.byte	0x21
@@ -1642,7 +1642,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1220 039d 01       		.byte	0x1
  1221 039e 50       		.byte	0x50
  1222 039f 19       		.uleb128 0x19
- 1223 03a0 AD000000 		.4byte	.LASF31
+ 1223 03a0 C0000000 		.4byte	.LASF31
  1224 03a4 01       		.byte	0x1
  1225 03a5 5E       		.byte	0x5e
  1226 03a6 30       		.byte	0x30
@@ -1674,11 +1674,11 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1252 03d8 00       		.byte	0
  1253 03d9 1A       		.uleb128 0x1a
  1254 03da 01       		.byte	0x1
- 1255 03db 65020000 		.4byte	.LASF39
+ 1255 03db 4D020000 		.4byte	.LASF39
  1256 03df 01       		.byte	0x1
  1257 03e0 46       		.byte	0x46
  1258 03e1 06       		.byte	0x6
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 29
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 29
 
 
  1259 03e2 01       		.byte	0x1
@@ -1738,10 +1738,10 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1313 0457 01       		.byte	0x1
  1314 0458 DE040000 		.4byte	0x4de
  1315 045c 0E       		.uleb128 0xe
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 30
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 30
 
 
- 1316 045d 78010000 		.4byte	.LASF42
+ 1316 045d 60010000 		.4byte	.LASF42
  1317 0461 01       		.byte	0x1
  1318 0462 1A       		.byte	0x1a
  1319 0463 22       		.byte	0x22
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1370 04de 1C       		.uleb128 0x1c
  1371 04df 31000000 		.4byte	.LASF43
  1372 04e3 01       		.byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 31
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 31
 
 
  1373 04e4 10       		.byte	0x10
@@ -1806,21 +1806,21 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1375 04e6 01       		.byte	0x1
  1376 04e7 01       		.byte	0x1
  1377 04e8 1C       		.uleb128 0x1c
- 1378 04e9 F2000000 		.4byte	.LASF44
+ 1378 04e9 05010000 		.4byte	.LASF44
  1379 04ed 01       		.byte	0x1
  1380 04ee 0B       		.byte	0xb
  1381 04ef 0D       		.byte	0xd
  1382 04f0 01       		.byte	0x1
  1383 04f1 01       		.byte	0x1
  1384 04f2 1C       		.uleb128 0x1c
- 1385 04f3 9B020000 		.4byte	.LASF45
+ 1385 04f3 8C020000 		.4byte	.LASF45
  1386 04f7 02       		.byte	0x2
  1387 04f8 45       		.byte	0x45
  1388 04f9 39       		.byte	0x39
  1389 04fa 01       		.byte	0x1
  1390 04fb 03       		.byte	0x3
  1391 04fc 1C       		.uleb128 0x1c
- 1392 04fd B2000000 		.4byte	.LASF46
+ 1392 04fd C5000000 		.4byte	.LASF46
  1393 0501 02       		.byte	0x2
  1394 0502 3A       		.byte	0x3a
  1395 0503 39       		.byte	0x39
@@ -1837,16 +1837,16 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1406 0514 1D       		.uleb128 0x1d
  1407 0515 01       		.byte	0x1
  1408 0516 01       		.byte	0x1
- 1409 0517 05010000 		.4byte	.LASF48
- 1410 051b 05010000 		.4byte	.LASF48
+ 1409 0517 18010000 		.4byte	.LASF48
+ 1410 051b 18010000 		.4byte	.LASF48
  1411 051f 07       		.byte	0x7
  1412 0520 21       		.byte	0x21
  1413 0521 09       		.byte	0x9
  1414 0522 1D       		.uleb128 0x1d
  1415 0523 01       		.byte	0x1
  1416 0524 01       		.byte	0x1
- 1417 0525 9E000000 		.4byte	.LASF49
- 1418 0529 9E000000 		.4byte	.LASF49
+ 1417 0525 B1000000 		.4byte	.LASF49
+ 1418 0529 B1000000 		.4byte	.LASF49
  1419 052d 08       		.byte	0x8
  1420 052e 18       		.byte	0x18
  1421 052f 05       		.byte	0x5
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1427 0002 01       		.byte	0x1
  1428 0003 25       		.uleb128 0x25
  1429 0004 0E       		.uleb128 0xe
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 32
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 32
 
 
  1430 0005 13       		.uleb128 0x13
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1484 003b 35       		.uleb128 0x35
  1485 003c 00       		.byte	0
  1486 003d 49       		.uleb128 0x49
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 33
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 33
 
 
  1487 003e 13       		.uleb128 0x13
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1541 0074 13       		.uleb128 0x13
  1542 0075 38       		.uleb128 0x38
  1543 0076 0A       		.uleb128 0xa
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 34
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 34
 
 
  1544 0077 00       		.byte	0
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1598 00ad 39       		.uleb128 0x39
  1599 00ae 0B       		.uleb128 0xb
  1600 00af 27       		.uleb128 0x27
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 35
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 35
 
 
  1601 00b0 0C       		.uleb128 0xc
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1655 00e9 31       		.uleb128 0x31
  1656 00ea 13       		.uleb128 0x13
  1657 00eb 52       		.uleb128 0x52
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 36
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 36
 
 
  1658 00ec 01       		.uleb128 0x1
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1712 0125 34       		.uleb128 0x34
  1713 0126 00       		.byte	0
  1714 0127 03       		.uleb128 0x3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 37
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 37
 
 
  1715 0128 08       		.uleb128 0x8
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1769 0165 49       		.uleb128 0x49
  1770 0166 13       		.uleb128 0x13
  1771 0167 2F       		.uleb128 0x2f
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 38
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 38
 
 
  1772 0168 0B       		.uleb128 0xb
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1826 01a1 00       		.byte	0
  1827 01a2 00       		.byte	0
  1828 01a3 1C       		.uleb128 0x1c
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 39
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 39
 
 
  1829 01a4 2E       		.uleb128 0x2e
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1883 0024 00000000 		.4byte	0
  1884 0028 00000000 		.4byte	0
  1885              	.LVUS10:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 40
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 40
 
 
  1886 002c 00       		.uleb128 0
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1940 007f 22       		.byte	0x22
  1941 0080 23       		.byte	0x23
  1942 0081 8002     		.uleb128 0x100
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 41
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 41
 
 
  1943 0083 9F       		.byte	0x9f
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  1997 00fc 00       		.uleb128 0
  1998 00fd 00       		.uleb128 .LVU157
  1999 00fe 00       		.uleb128 .LVU157
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 42
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 42
 
 
  2000 00ff 00       		.uleb128 .LVU160
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  2054 016d 52       		.byte	0x52
  2055 016e 30000000 		.4byte	.LVL8
  2056 0172 72000000 		.4byte	.LVL14
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 43
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 43
 
 
  2057 0176 0100     		.2byte	0x1
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  2111 01f1 00       		.uleb128 0
  2112 01f2 00       		.uleb128 .LVU5
  2113 01f3 00       		.uleb128 .LVU5
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 44
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 44
 
 
  2114 01f4 00       		.uleb128 .LVU57
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  2168 000a 04       		.byte	0x4
  2169 000b 00       		.byte	0
  2170 000c 0000     		.2byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 45
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 45
 
 
  2171 000e 0000     		.2byte	0
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  2220      00
  2221              	.LASF47:
  2222 0005 6D656D6D 		.ascii	"memmove\000"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 46
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 46
 
 
  2222      6F766500 
@@ -2728,240 +2728,234 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 1
  2234      74696F6E 
  2234      5F627974 
  2234      65735F69 
- 2235              	.LASF11:
- 2236 0056 756E7369 		.ascii	"unsigned int\000"
- 2236      676E6564 
- 2236      20696E74 
- 2236      00
- 2237              	.LASF36:
- 2238 0063 73746D33 		.ascii	"stm32l432/user/flash.c\000"
- 2238      326C3433 
- 2238      322F7573 
- 2238      65722F66 
- 2238      6C617368 
- 2239              	.LASF32:
- 2240 007a 666C6173 		.ascii	"flash_write_fast\000"
- 2240      685F7772 
- 2240      6974655F 
- 2240      66617374 
- 2240      00
- 2241              	.LASF14:
- 2242 008b 75696E74 		.ascii	"uint64_t\000"
- 2242      36345F74 
- 2242      00
- 2243              	.LASF22:
- 2244 0094 52455345 		.ascii	"RESERVED1\000"
- 2244      52564544 
- 2244      3100
- 2245              	.LASF49:
- 2246 009e 756B6579 		.ascii	"ukey_is_locked\000"
- 2246      5F69735F 
- 2246      6C6F636B 
- 2246      656400
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 47
+ 2235              	.LASF36:
+ 2236 0056 73746D33 		.ascii	"stm32l432/user/flash.c\000"
+ 2236      326C3433 
+ 2236      322F7573 
+ 2236      65722F66 
+ 2236      6C617368 
+ 2237              	.LASF32:
+ 2238 006d 666C6173 		.ascii	"flash_write_fast\000"
+ 2238      685F7772 
+ 2238      6974655F 
+ 2238      66617374 
+ 2238      00
+ 2239              	.LASF37:
+ 2240 007e 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\1218\\UKEY_STM32L4\000"
+ 2240      73657273 
+ 2240      5C797077 
+ 2240      616E5C44 
+ 2240      65736B74 
+ 2241              	.LASF22:
+ 2242 00a7 52455345 		.ascii	"RESERVED1\000"
+ 2242      52564544 
+ 2242      3100
+ 2243              	.LASF49:
+ 2244 00b1 756B6579 		.ascii	"ukey_is_locked\000"
+ 2244      5F69735F 
+ 2244      6C6F636B 
+ 2244      656400
+ 2245              	.LASF31:
+ 2246 00c0 64617461 		.ascii	"data\000"
+ 2246      00
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 47
 
 
- 2247              	.LASF31:
- 2248 00ad 64617461 		.ascii	"data\000"
+ 2247              	.LASF46:
+ 2248 00c5 5F5F656E 		.ascii	"__enable_irq\000"
+ 2248      61626C65 
+ 2248      5F697271 
  2248      00
- 2249              	.LASF46:
- 2250 00b2 5F5F656E 		.ascii	"__enable_irq\000"
- 2250      61626C65 
- 2250      5F697271 
- 2250      00
- 2251              	.LASF2:
- 2252 00bf 756E7369 		.ascii	"unsigned char\000"
- 2252      676E6564 
- 2252      20636861 
- 2252      7200
- 2253              	.LASF21:
- 2254 00cd 45434352 		.ascii	"ECCR\000"
- 2254      00
- 2255              	.LASF8:
- 2256 00d2 6C6F6E67 		.ascii	"long unsigned int\000"
- 2256      20756E73 
- 2256      69676E65 
- 2256      6420696E 
- 2256      7400
- 2257              	.LASF30:
- 2258 00e4 61646472 		.ascii	"addr\000"
+ 2249              	.LASF2:
+ 2250 00d2 756E7369 		.ascii	"unsigned char\000"
+ 2250      676E6564 
+ 2250      20636861 
+ 2250      7200
+ 2251              	.LASF21:
+ 2252 00e0 45434352 		.ascii	"ECCR\000"
+ 2252      00
+ 2253              	.LASF8:
+ 2254 00e5 6C6F6E67 		.ascii	"long unsigned int\000"
+ 2254      20756E73 
+ 2254      69676E65 
+ 2254      6420696E 
+ 2254      7400
+ 2255              	.LASF30:
+ 2256 00f7 61646472 		.ascii	"addr\000"
+ 2256      00
+ 2257              	.LASF13:
+ 2258 00fc 75696E74 		.ascii	"uint32_t\000"
+ 2258      33325F74 
  2258      00
- 2259              	.LASF13:
- 2260 00e9 75696E74 		.ascii	"uint32_t\000"
- 2260      33325F74 
- 2260      00
- 2261              	.LASF44:
- 2262 00f2 666C6173 		.ascii	"flash_lock\000"
- 2262      685F6C6F 
- 2262      636B00
- 2263              	.LASF20:
- 2264 00fd 4F50544B 		.ascii	"OPTKEYR\000"
- 2264      45595200 
- 2265              	.LASF48:
- 2266 0105 6D656D73 		.ascii	"memset\000"
- 2266      657400
- 2267              	.LASF33:
- 2268 010c 666C6173 		.ascii	"flash_write\000"
- 2268      685F7772 
- 2268      69746500 
- 2269              	.LASF18:
- 2270 0118 50444B45 		.ascii	"PDKEYR\000"
- 2270      595200
- 2271              	.LASF7:
- 2272 011f 5F5F7569 		.ascii	"__uint32_t\000"
- 2272      6E743332 
- 2272      5F7400
- 2273              	.LASF37:
- 2274 012a 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\NFC-SPI\\Ukey-stm32l432k"
- 2274      73657273 
- 2274      5C797077 
- 2274      616E5C44 
- 2274      65736B74 
- 2275 0158 622D6E66 		.ascii	"b-nfc-spi\000"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 48
+ 2259              	.LASF44:
+ 2260 0105 666C6173 		.ascii	"flash_lock\000"
+ 2260      685F6C6F 
+ 2260      636B00
+ 2261              	.LASF20:
+ 2262 0110 4F50544B 		.ascii	"OPTKEYR\000"
+ 2262      45595200 
+ 2263              	.LASF48:
+ 2264 0118 6D656D73 		.ascii	"memset\000"
+ 2264      657400
+ 2265              	.LASF33:
+ 2266 011f 666C6173 		.ascii	"flash_write\000"
+ 2266      685F7772 
+ 2266      69746500 
+ 2267              	.LASF18:
+ 2268 012b 50444B45 		.ascii	"PDKEYR\000"
+ 2268      595200
+ 2269              	.LASF7:
+ 2270 0132 5F5F7569 		.ascii	"__uint32_t\000"
+ 2270      6E743332 
+ 2270      5F7400
+ 2271              	.LASF11:
+ 2272 013d 756E7369 		.ascii	"unsigned int\000"
+ 2272      676E6564 
+ 2272      20696E74 
+ 2272      00
+ 2273              	.LASF25:
+ 2274 014a 5043524F 		.ascii	"PCROP1ER\000"
+ 2274      50314552 
+ 2274      00
+ 2275              	.LASF17:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 48
 
 
- 2275      632D7370 
- 2275      6900
- 2276              	.LASF25:
- 2277 0162 5043524F 		.ascii	"PCROP1ER\000"
- 2277      50314552 
- 2277      00
- 2278              	.LASF17:
- 2279 016b 63686172 		.ascii	"char\000"
- 2279      00
- 2280              	.LASF12:
- 2281 0170 75696E74 		.ascii	"uint8_t\000"
- 2281      385F7400 
- 2282              	.LASF42:
- 2283 0178 626F6F74 		.ascii	"boot_from_dfu\000"
- 2283      5F66726F 
- 2283      6D5F6466 
- 2283      7500
- 2284              	.LASF35:
- 2285 0186 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
- 2285      43313720 
- 2285      31302E33 
- 2285      2E312032 
- 2285      30323130 
- 2286 01b9 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
- 2286      696E7465 
- 2286      72776F72 
- 2286      6B202D6D 
- 2286      6370753D 
- 2287 01ec 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
- 2287      202D6D66 
- 2287      6C6F6174 
- 2287      2D616269 
- 2287      3D736F66 
- 2288 021f 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
- 2288      6174612D 
- 2288      73656374 
- 2288      696F6E73 
- 2288      202D6666 
- 2289              	.LASF4:
- 2290 0244 73686F72 		.ascii	"short unsigned int\000"
- 2290      7420756E 
- 2290      7369676E 
- 2290      65642069 
- 2290      6E7400
- 2291              	.LASF9:
- 2292 0257 6C6F6E67 		.ascii	"long long int\000"
- 2292      206C6F6E 
- 2292      6720696E 
- 2292      7400
- 2293              	.LASF39:
- 2294 0265 666C6173 		.ascii	"flash_erase_page\000"
- 2294      685F6572 
- 2294      6173655F 
- 2294      70616765 
- 2294      00
- 2295              	.LASF27:
- 2296 0276 57525031 		.ascii	"WRP1BR\000"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 49
+ 2276 0153 63686172 		.ascii	"char\000"
+ 2276      00
+ 2277              	.LASF12:
+ 2278 0158 75696E74 		.ascii	"uint8_t\000"
+ 2278      385F7400 
+ 2279              	.LASF42:
+ 2280 0160 626F6F74 		.ascii	"boot_from_dfu\000"
+ 2280      5F66726F 
+ 2280      6D5F6466 
+ 2280      7500
+ 2281              	.LASF35:
+ 2282 016e 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
+ 2282      43313720 
+ 2282      31302E33 
+ 2282      2E312032 
+ 2282      30323130 
+ 2283 01a1 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
+ 2283      696E7465 
+ 2283      72776F72 
+ 2283      6B202D6D 
+ 2283      6370753D 
+ 2284 01d4 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
+ 2284      202D6D66 
+ 2284      6C6F6174 
+ 2284      2D616269 
+ 2284      3D736F66 
+ 2285 0207 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
+ 2285      6174612D 
+ 2285      73656374 
+ 2285      696F6E73 
+ 2285      202D6666 
+ 2286              	.LASF4:
+ 2287 022c 73686F72 		.ascii	"short unsigned int\000"
+ 2287      7420756E 
+ 2287      7369676E 
+ 2287      65642069 
+ 2287      6E7400
+ 2288              	.LASF9:
+ 2289 023f 6C6F6E67 		.ascii	"long long int\000"
+ 2289      206C6F6E 
+ 2289      6720696E 
+ 2289      7400
+ 2290              	.LASF39:
+ 2291 024d 666C6173 		.ascii	"flash_erase_page\000"
+ 2291      685F6572 
+ 2291      6173655F 
+ 2291      70616765 
+ 2291      00
+ 2292              	.LASF27:
+ 2293 025e 57525031 		.ascii	"WRP1BR\000"
+ 2293      425200
+ 2294              	.LASF3:
+ 2295 0265 73686F72 		.ascii	"short int\000"
+ 2295      7420696E 
+ 2295      7400
+ 2296              	.LASF10:
+ 2297 026f 5F5F7569 		.ascii	"__uint64_t\000"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 49
 
 
- 2296      425200
- 2297              	.LASF3:
- 2298 027d 73686F72 		.ascii	"short int\000"
- 2298      7420696E 
- 2298      7400
- 2299              	.LASF10:
- 2300 0287 5F5F7569 		.ascii	"__uint64_t\000"
- 2300      6E743634 
- 2300      5F7400
- 2301              	.LASF24:
- 2302 0292 5043524F 		.ascii	"PCROP1SR\000"
- 2302      50315352 
- 2302      00
- 2303              	.LASF45:
- 2304 029b 5F5F6469 		.ascii	"__disable_irq\000"
- 2304      7361626C 
- 2304      655F6972 
- 2304      7100
- 2305              	.LASF5:
- 2306 02a9 6C6F6E67 		.ascii	"long int\000"
- 2306      20696E74 
- 2306      00
- 2307              	.LASF16:
- 2308 02b2 6C6F6E67 		.ascii	"long double\000"
- 2308      20646F75 
- 2308      626C6500 
- 2309              	.LASF1:
- 2310 02be 7369676E 		.ascii	"signed char\000"
- 2310      65642063 
- 2310      68617200 
- 2311              	.LASF23:
- 2312 02ca 4F505452 		.ascii	"OPTR\000"
- 2312      00
- 2313              	.LASF34:
- 2314 02cf 43626F72 		.ascii	"CborIndefiniteLength\000"
- 2314      496E6465 
- 2314      66696E69 
- 2314      74654C65 
- 2314      6E677468 
- 2315              	.LASF29:
- 2316 02e4 5F426F6F 		.ascii	"_Bool\000"
- 2316      6C00
- 2317              	.LASF0:
- 2318 02ea 6C6F6E67 		.ascii	"long long unsigned int\000"
- 2318      206C6F6E 
- 2318      6720756E 
- 2318      7369676E 
- 2318      65642069 
- 2319              	.LASF26:
- 2320 0301 57525031 		.ascii	"WRP1AR\000"
- 2320      415200
- 2321              	.LASF38:
- 2322 0308 666C6173 		.ascii	"flash_write_dword\000"
- 2322      685F7772 
- 2322      6974655F 
- 2322      64776F72 
- 2322      6400
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 50
-
-
- 2323              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s 			page 51
+ 2297      6E743634 
+ 2297      5F7400
+ 2298              	.LASF24:
+ 2299 027a 5043524F 		.ascii	"PCROP1SR\000"
+ 2299      50315352 
+ 2299      00
+ 2300              	.LASF14:
+ 2301 0283 75696E74 		.ascii	"uint64_t\000"
+ 2301      36345F74 
+ 2301      00
+ 2302              	.LASF45:
+ 2303 028c 5F5F6469 		.ascii	"__disable_irq\000"
+ 2303      7361626C 
+ 2303      655F6972 
+ 2303      7100
+ 2304              	.LASF5:
+ 2305 029a 6C6F6E67 		.ascii	"long int\000"
+ 2305      20696E74 
+ 2305      00
+ 2306              	.LASF16:
+ 2307 02a3 6C6F6E67 		.ascii	"long double\000"
+ 2307      20646F75 
+ 2307      626C6500 
+ 2308              	.LASF1:
+ 2309 02af 7369676E 		.ascii	"signed char\000"
+ 2309      65642063 
+ 2309      68617200 
+ 2310              	.LASF23:
+ 2311 02bb 4F505452 		.ascii	"OPTR\000"
+ 2311      00
+ 2312              	.LASF34:
+ 2313 02c0 43626F72 		.ascii	"CborIndefiniteLength\000"
+ 2313      496E6465 
+ 2313      66696E69 
+ 2313      74654C65 
+ 2313      6E677468 
+ 2314              	.LASF29:
+ 2315 02d5 5F426F6F 		.ascii	"_Bool\000"
+ 2315      6C00
+ 2316              	.LASF0:
+ 2317 02db 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 2317      206C6F6E 
+ 2317      6720756E 
+ 2317      7369676E 
+ 2317      65642069 
+ 2318              	.LASF26:
+ 2319 02f2 57525031 		.ascii	"WRP1AR\000"
+ 2319      415200
+ 2320              	.LASF38:
+ 2321 02f9 666C6173 		.ascii	"flash_write_dword\000"
+ 2321      685F7772 
+ 2321      6974655F 
+ 2321      64776F72 
+ 2321      6400
+ 2322              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s 			page 50
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 flash.c
-C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s:18     .text.flash_option_bytes_init:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s:25     .text.flash_option_bytes_init:00000000 flash_option_bytes_init
-C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s:198    .text.flash_option_bytes_init:00000070 $d
-C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s:210    .text.flash_erase_page:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s:217    .text.flash_erase_page:00000000 flash_erase_page
-C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s:329    .text.flash_erase_page:00000050 $d
-C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s:336    .text.flash_write_dword:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s:343    .text.flash_write_dword:00000000 flash_write_dword
-C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s:444    .text.flash_write_dword:00000038 $d
-C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s:449    .text.flash_write:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s:456    .text.flash_write:00000000 flash_write
-C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s:581    .text.flash_write:00000074 $d
-C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s:587    .text.flash_write_fast:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s:594    .text.flash_write_fast:00000000 flash_write_fast
-C:\Users\ypwan\AppData\Local\Temp\ccyndy6b.s:716    .text.flash_write_fast:00000044 $d
+C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s:18     .text.flash_option_bytes_init:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s:25     .text.flash_option_bytes_init:00000000 flash_option_bytes_init
+C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s:198    .text.flash_option_bytes_init:00000070 $d
+C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s:210    .text.flash_erase_page:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s:217    .text.flash_erase_page:00000000 flash_erase_page
+C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s:329    .text.flash_erase_page:00000050 $d
+C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s:336    .text.flash_write_dword:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s:343    .text.flash_write_dword:00000000 flash_write_dword
+C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s:444    .text.flash_write_dword:00000038 $d
+C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s:449    .text.flash_write:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s:456    .text.flash_write:00000000 flash_write
+C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s:581    .text.flash_write:00000074 $d
+C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s:587    .text.flash_write_fast:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s:594    .text.flash_write_fast:00000000 flash_write_fast
+C:\Users\ypwan\AppData\Local\Temp\ccojvnhV.s:716    .text.flash_write_fast:00000044 $d
 
 UNDEFINED SYMBOLS
 ukey_is_locked

@@ -257,7 +257,7 @@ Discarded input sections
                 0x00000000      0x100 ./objects/stm32l4xx_hal.o
  .debug_ranges  0x00000000       0xf0 ./objects/stm32l4xx_hal.o
  .debug_line    0x00000000      0x5c4 ./objects/stm32l4xx_hal.o
- .debug_str     0x00000000      0xa58 ./objects/stm32l4xx_hal.o
+ .debug_str     0x00000000      0xa49 ./objects/stm32l4xx_hal.o
  .comment       0x00000000       0x4a ./objects/stm32l4xx_hal.o
  .debug_frame   0x00000000      0x230 ./objects/stm32l4xx_hal.o
  .ARM.attributes
@@ -296,7 +296,7 @@ Discarded input sections
                 0x00000000       0x78 ./objects/stm32l4xx_hal_dma.o
  .debug_ranges  0x00000000       0xa8 ./objects/stm32l4xx_hal_dma.o
  .debug_line    0x00000000      0xb3c ./objects/stm32l4xx_hal_dma.o
- .debug_str     0x00000000      0x63b ./objects/stm32l4xx_hal_dma.o
+ .debug_str     0x00000000      0x62c ./objects/stm32l4xx_hal_dma.o
  .comment       0x00000000       0x4a ./objects/stm32l4xx_hal_dma.o
  .debug_frame   0x00000000      0x150 ./objects/stm32l4xx_hal_dma.o
  .ARM.attributes
@@ -670,7 +670,7 @@ Discarded input sections
                 0x00000000      0x100 ./objects/stm32l4xx_hal_tim_ex.o
  .debug_ranges  0x00000000      0x150 ./objects/stm32l4xx_hal_tim_ex.o
  .debug_line    0x00000000     0x1215 ./objects/stm32l4xx_hal_tim_ex.o
- .debug_str     0x00000000      0xddd ./objects/stm32l4xx_hal_tim_ex.o
+ .debug_str     0x00000000      0xdce ./objects/stm32l4xx_hal_tim_ex.o
  .comment       0x00000000       0x4a ./objects/stm32l4xx_hal_tim_ex.o
  .debug_frame   0x00000000      0x390 ./objects/stm32l4xx_hal_tim_ex.o
  .ARM.attributes
@@ -691,7 +691,7 @@ Discarded input sections
                 0x00000000       0x30 ./objects/stm32l4xx_ll_exti.o
  .debug_ranges  0x00000000       0x68 ./objects/stm32l4xx_ll_exti.o
  .debug_line    0x00000000      0x502 ./objects/stm32l4xx_ll_exti.o
- .debug_str     0x00000000      0x4a7 ./objects/stm32l4xx_ll_exti.o
+ .debug_str     0x00000000      0x498 ./objects/stm32l4xx_ll_exti.o
  .comment       0x00000000       0x4a ./objects/stm32l4xx_ll_exti.o
  .debug_frame   0x00000000       0x64 ./objects/stm32l4xx_ll_exti.o
  .ARM.attributes
@@ -715,7 +715,7 @@ Discarded input sections
                 0x00000000       0x20 ./objects/stm32l4xx_ll_pwr.o
  .debug_ranges  0x00000000       0x28 ./objects/stm32l4xx_ll_pwr.o
  .debug_line    0x00000000      0x19f ./objects/stm32l4xx_ll_pwr.o
- .debug_str     0x00000000      0x369 ./objects/stm32l4xx_ll_pwr.o
+ .debug_str     0x00000000      0x35a ./objects/stm32l4xx_ll_pwr.o
  .comment       0x00000000       0x4a ./objects/stm32l4xx_ll_pwr.o
  .debug_frame   0x00000000       0x20 ./objects/stm32l4xx_ll_pwr.o
  .ARM.attributes
@@ -772,7 +772,7 @@ Discarded input sections
                 0x00000000       0xb8 ./objects/stm32l4xx_ll_rcc.o
  .debug_ranges  0x00000000      0x5a8 ./objects/stm32l4xx_ll_rcc.o
  .debug_line    0x00000000     0x15a0 ./objects/stm32l4xx_ll_rcc.o
- .debug_str     0x00000000      0xa90 ./objects/stm32l4xx_ll_rcc.o
+ .debug_str     0x00000000      0xa81 ./objects/stm32l4xx_ll_rcc.o
  .comment       0x00000000       0x4a ./objects/stm32l4xx_ll_rcc.o
  .debug_frame   0x00000000      0x1b8 ./objects/stm32l4xx_ll_rcc.o
  .ARM.attributes
@@ -789,7 +789,7 @@ Discarded input sections
                 0x00000000       0x20 ./objects/stm32l4xx_ll_rng.o
  .debug_ranges  0x00000000       0x28 ./objects/stm32l4xx_ll_rng.o
  .debug_line    0x00000000      0x1a0 ./objects/stm32l4xx_ll_rng.o
- .debug_str     0x00000000      0x37a ./objects/stm32l4xx_ll_rng.o
+ .debug_str     0x00000000      0x36b ./objects/stm32l4xx_ll_rng.o
  .comment       0x00000000       0x4a ./objects/stm32l4xx_ll_rng.o
  .debug_frame   0x00000000       0x20 ./objects/stm32l4xx_ll_rng.o
  .ARM.attributes
@@ -848,7 +848,7 @@ Discarded input sections
                 0x00000000       0x40 ./objects/stm32l4xx_ll_usart.o
  .debug_ranges  0x00000000      0x100 ./objects/stm32l4xx_ll_usart.o
  .debug_line    0x00000000      0x4ba ./objects/stm32l4xx_ll_usart.o
- .debug_str     0x00000000      0x5bd ./objects/stm32l4xx_ll_usart.o
+ .debug_str     0x00000000      0x5ae ./objects/stm32l4xx_ll_usart.o
  .comment       0x00000000       0x4a ./objects/stm32l4xx_ll_usart.o
  .debug_frame   0x00000000       0x88 ./objects/stm32l4xx_ll_usart.o
  .ARM.attributes
@@ -1217,7 +1217,7 @@ Discarded input sections
  .debug_aranges
                 0x00000000       0x18 ./objects/log.o
  .debug_line    0x00000000       0x9b ./objects/log.o
- .debug_str     0x00000000      0x1b9 ./objects/log.o
+ .debug_str     0x00000000      0x1aa ./objects/log.o
  .comment       0x00000000       0x4a ./objects/log.o
  .ARM.attributes
                 0x00000000       0x2e ./objects/log.o
@@ -1305,7 +1305,7 @@ Discarded input sections
                 0x00000000       0x60 ./objects/sha512.o
  .debug_ranges  0x00000000      0x330 ./objects/sha512.o
  .debug_line    0x00000000      0xf1f ./objects/sha512.o
- .debug_str     0x00000000      0x3f0 ./objects/sha512.o
+ .debug_str     0x00000000      0x3e1 ./objects/sha512.o
  .comment       0x00000000       0x4a ./objects/sha512.o
  .debug_frame   0x00000000      0x144 ./objects/sha512.o
  .ARM.attributes
@@ -1330,7 +1330,7 @@ Discarded input sections
                 0x00000000       0x40 ./objects/blockwise.o
  .debug_ranges  0x00000000      0x120 ./objects/blockwise.o
  .debug_line    0x00000000      0x603 ./objects/blockwise.o
- .debug_str     0x00000000      0x308 ./objects/blockwise.o
+ .debug_str     0x00000000      0x2f9 ./objects/blockwise.o
  .comment       0x00000000       0x4a ./objects/blockwise.o
  .debug_frame   0x00000000       0xf4 ./objects/blockwise.o
  .ARM.attributes
@@ -1375,7 +1375,7 @@ Discarded input sections
                 0x00000000       0x20 ./objects/cborerrorstrings.o
  .debug_ranges  0x00000000       0x10 ./objects/cborerrorstrings.o
  .debug_line    0x00000000      0x207 ./objects/cborerrorstrings.o
- .debug_str     0x00000000      0x512 ./objects/cborerrorstrings.o
+ .debug_str     0x00000000      0x503 ./objects/cborerrorstrings.o
  .comment       0x00000000       0x4a ./objects/cborerrorstrings.o
  .debug_frame   0x00000000       0x20 ./objects/cborerrorstrings.o
  .ARM.attributes
@@ -1429,7 +1429,7 @@ Discarded input sections
                 0x00000000       0x20 ./objects/cborparser_dup_string.o
  .debug_ranges  0x00000000       0x10 ./objects/cborparser_dup_string.o
  .debug_line    0x00000000      0x286 ./objects/cborparser_dup_string.o
- .debug_str     0x00000000      0x5db ./objects/cborparser_dup_string.o
+ .debug_str     0x00000000      0x5cc ./objects/cborparser_dup_string.o
  .comment       0x00000000       0x4a ./objects/cborparser_dup_string.o
  .debug_frame   0x00000000       0x30 ./objects/cborparser_dup_string.o
  .ARM.attributes
@@ -1458,7 +1458,7 @@ Discarded input sections
                 0x00000000       0x30 ./objects/cborpretty.o
  .debug_ranges  0x00000000      0x440 ./objects/cborpretty.o
  .debug_line    0x00000000      0xd1f ./objects/cborpretty.o
- .debug_str     0x00000000      0xe0b ./objects/cborpretty.o
+ .debug_str     0x00000000      0xdfc ./objects/cborpretty.o
  .comment       0x00000000       0x4a ./objects/cborpretty.o
  .debug_frame   0x00000000       0xcc ./objects/cborpretty.o
  .ARM.attributes
@@ -1479,7 +1479,7 @@ Discarded input sections
                 0x00000000       0x30 ./objects/cborpretty_stdio.o
  .debug_ranges  0x00000000       0x20 ./objects/cborpretty_stdio.o
  .debug_line    0x00000000      0x26e ./objects/cborpretty_stdio.o
- .debug_str     0x00000000      0xae8 ./objects/cborpretty_stdio.o
+ .debug_str     0x00000000      0xad9 ./objects/cborpretty_stdio.o
  .comment       0x00000000       0x4a ./objects/cborpretty_stdio.o
  .debug_frame   0x00000000       0x60 ./objects/cborpretty_stdio.o
  .ARM.attributes
@@ -1538,7 +1538,7 @@ Discarded input sections
                 0x00000000       0x40 ./objects/cbortojson.o
  .debug_ranges  0x00000000      0x5e8 ./objects/cbortojson.o
  .debug_line    0x00000000      0xfe1 ./objects/cbortojson.o
- .debug_str     0x00000000     0x13be ./objects/cbortojson.o
+ .debug_str     0x00000000     0x13af ./objects/cbortojson.o
  .comment       0x00000000       0x4a ./objects/cbortojson.o
  .debug_frame   0x00000000      0x108 ./objects/cbortojson.o
  .ARM.attributes
@@ -1573,7 +1573,7 @@ Discarded input sections
                 0x00000000       0x28 ./objects/cborvalidation.o
  .debug_ranges  0x00000000      0x588 ./objects/cborvalidation.o
  .debug_line    0x00000000      0xd53 ./objects/cborvalidation.o
- .debug_str     0x00000000     0x1005 ./objects/cborvalidation.o
+ .debug_str     0x00000000      0xff6 ./objects/cborvalidation.o
  .comment       0x00000000       0x4a ./objects/cborvalidation.o
  .debug_frame   0x00000000       0x80 ./objects/cborvalidation.o
  .ARM.attributes
@@ -1590,7 +1590,7 @@ Discarded input sections
                 0x00000000       0x20 ./objects/open_memstream.o
  .debug_ranges  0x00000000       0x10 ./objects/open_memstream.o
  .debug_line    0x00000000      0x1bf ./objects/open_memstream.o
- .debug_str     0x00000000      0x5b8 ./objects/open_memstream.o
+ .debug_str     0x00000000      0x5a9 ./objects/open_memstream.o
  .comment       0x00000000       0x4a ./objects/open_memstream.o
  .debug_frame   0x00000000       0x2c ./objects/open_memstream.o
  .ARM.attributes
@@ -1607,7 +1607,7 @@ Discarded input sections
                 0x00000000       0x20 ./objects/cborencoder_close_container_checked.o
  .debug_ranges  0x00000000       0x10 ./objects/cborencoder_close_container_checked.o
  .debug_line    0x00000000      0x19a ./objects/cborencoder_close_container_checked.o
- .debug_str     0x00000000      0x5b2 ./objects/cborencoder_close_container_checked.o
+ .debug_str     0x00000000      0x5a3 ./objects/cborencoder_close_container_checked.o
  .comment       0x00000000       0x4a ./objects/cborencoder_close_container_checked.o
  .debug_frame   0x00000000       0x20 ./objects/cborencoder_close_container_checked.o
  .ARM.attributes
@@ -2124,7 +2124,7 @@ LOAD d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none
                 0x08000190                . = ALIGN (0x8)
  *fill*         0x0800018c        0x4 
 
-.text           0x08000190    0x110c0
+.text           0x08000190    0x110e0
                 0x08000190                . = ALIGN (0x8)
  *(.text*)
  .text.Reset_Handler
@@ -2793,759 +2793,758 @@ LOAD d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none
                 0x08006a44      0x17c ./objects/ctap.o
                 0x08006a44                ctap_cred_rk
  .text.ctap_get_assertion
-                0x08006bc0      0x360 ./objects/ctap.o
+                0x08006bc0      0x384 ./objects/ctap.o
                 0x08006bc0                ctap_get_assertion
  .text.ctap_response_init
-                0x08006f20       0x1c ./objects/ctap.o
-                0x08006f20                ctap_response_init
+                0x08006f44       0x1c ./objects/ctap.o
+                0x08006f44                ctap_response_init
  .text.ctap_init
-                0x08006f3c       0x5c ./objects/ctap.o
-                0x08006f3c                ctap_init
+                0x08006f60       0x5c ./objects/ctap.o
+                0x08006f60                ctap_init
  .text.ctap_update_pin
-                0x08006f98       0x60 ./objects/ctap.o
-                0x08006f98                ctap_update_pin
+                0x08006fbc       0x60 ./objects/ctap.o
+                0x08006fbc                ctap_update_pin
  .text.ctap_decrement_pin_attempts
-                0x08006ff8       0x64 ./objects/ctap.o
-                0x08006ff8                ctap_decrement_pin_attempts
+                0x0800701c       0x64 ./objects/ctap.o
+                0x0800701c                ctap_decrement_pin_attempts
  .text.ctap_cred_mgmt_pinauth
-                0x0800705c       0x8c ./objects/ctap.o
-                0x0800705c                ctap_cred_mgmt_pinauth
+                0x08007080       0x8c ./objects/ctap.o
+                0x08007080                ctap_cred_mgmt_pinauth
  .text.ctap_cred_mgmt
-                0x080070e8      0x278 ./objects/ctap.o
-                0x080070e8                ctap_cred_mgmt
+                0x0800710c      0x278 ./objects/ctap.o
+                0x0800710c                ctap_cred_mgmt
  .text.ctap_update_pin_if_verified.part.0
-                0x08007360      0x164 ./objects/ctap.o
+                0x08007384      0x164 ./objects/ctap.o
  .text.ctap_add_pin_if_verified
-                0x080074c4       0xc0 ./objects/ctap.o
-                0x080074c4                ctap_add_pin_if_verified
+                0x080074e8       0xc0 ./objects/ctap.o
+                0x080074e8                ctap_add_pin_if_verified
  .text.ctap_client_pin
-                0x08007584      0x330 ./objects/ctap.o
-                0x08007584                ctap_client_pin
+                0x080075a8      0x330 ./objects/ctap.o
+                0x080075a8                ctap_client_pin
  .text.ctap_reset
-                0x080078b4       0x50 ./objects/ctap.o
-                0x080078b4                ctap_reset
+                0x080078d8       0x50 ./objects/ctap.o
+                0x080078d8                ctap_reset
  .text.ctap_request
-                0x08007904      0x1fc ./objects/ctap.o
-                0x08007904                ctap_request
+                0x08007928      0x1fc ./objects/ctap.o
+                0x08007928                ctap_request
  .text.ctaphid_write
-                0x08007b00       0xc8 ./objects/ctaphid.o
+                0x08007b24       0xc8 ./objects/ctaphid.o
  .text.ctaphid_vendor_write
-                0x08007bc8       0xc8 ./objects/ctaphid.o
+                0x08007bec       0xc8 ./objects/ctaphid.o
  .text.ctaphid_send_error
-                0x08007c90       0x50 ./objects/ctaphid.o
+                0x08007cb4       0x50 ./objects/ctaphid.o
  .text.ctaphid_init
-                0x08007ce0       0x28 ./objects/ctaphid.o
-                0x08007ce0                ctaphid_init
+                0x08007d04       0x28 ./objects/ctaphid.o
+                0x08007d04                ctaphid_init
  .text.ctaphid_check_timeouts
-                0x08007d08       0xc8 ./objects/ctaphid.o
-                0x08007d08                ctaphid_check_timeouts
+                0x08007d2c       0xc8 ./objects/ctaphid.o
+                0x08007d2c                ctaphid_check_timeouts
  .text.ctaphid_update_status
-                0x08007dd0       0x54 ./objects/ctaphid.o
-                0x08007dd0                ctaphid_update_status
+                0x08007df4       0x54 ./objects/ctaphid.o
+                0x08007df4                ctaphid_update_status
  .text.ctaphid_custom_command
-                0x08007e24      0x664 ./objects/ctaphid.o
-                0x08007e24                ctaphid_custom_command
+                0x08007e48      0x664 ./objects/ctaphid.o
+                0x08007e48                ctaphid_custom_command
  .text.ctaphid_handle_packet
-                0x08008488      0x6b8 ./objects/ctaphid.o
-                0x08008488                ctaphid_handle_packet
+                0x080084ac      0x6b8 ./objects/ctaphid.o
+                0x080084ac                ctaphid_handle_packet
  .text.cbor_value_get_map_length.part.0
-                0x08008b40       0x1c ./objects/ctap_parse.o
+                0x08008b64       0x1c ./objects/ctap_parse.o
  .text.cbor_value_get_array_length.part.0
-                0x08008b5c       0x1c ./objects/ctap_parse.o
+                0x08008b80       0x1c ./objects/ctap_parse.o
  .text.cbor_value_copy_byte_string.part.0
-                0x08008b78       0x1c ./objects/ctap_parse.o
+                0x08008b9c       0x1c ./objects/ctap_parse.o
  .text.parse_credential_descriptor.part.0
-                0x08008b94      0x12c ./objects/ctap_parse.o
+                0x08008bb8      0x12c ./objects/ctap_parse.o
  .text.parse_verify_exclude_list.part.0
-                0x08008cc0       0x74 ./objects/ctap_parse.o
+                0x08008ce4       0x74 ./objects/ctap_parse.o
  .text.parse_allow_list.part.0
-                0x08008d34       0xb4 ./objects/ctap_parse.o
+                0x08008d58       0xb4 ./objects/ctap_parse.o
  .text.parse_options.part.0
-                0x08008de8       0xf0 ./objects/ctap_parse.o
+                0x08008e0c       0xf0 ./objects/ctap_parse.o
  .text.parse_user.part.0
-                0x08008ed8      0x1b0 ./objects/ctap_parse.o
+                0x08008efc      0x1b0 ./objects/ctap_parse.o
  .text.parse_cose_key.part.0
-                0x08009088      0x134 ./objects/ctap_parse.o
+                0x080090ac      0x134 ./objects/ctap_parse.o
  .text.ctap_parse_hmac_secret.part.0
-                0x080091bc      0x138 ./objects/ctap_parse.o
+                0x080091e0      0x138 ./objects/ctap_parse.o
  .text.ctap_parse_extensions.part.0
-                0x080092f4      0x170 ./objects/ctap_parse.o
+                0x08009318      0x170 ./objects/ctap_parse.o
  .text._check_ret
-                0x08009464        0x4 ./objects/ctap_parse.o
-                0x08009464                _check_ret
+                0x08009488        0x4 ./objects/ctap_parse.o
+                0x08009488                _check_ret
  .text.parse_pub_key_cred_param
-                0x08009468       0xb0 ./objects/ctap_parse.o
-                0x08009468                parse_pub_key_cred_param
+                0x0800948c       0xb0 ./objects/ctap_parse.o
+                0x0800948c                parse_pub_key_cred_param
  .text.parse_pub_key_cred_params.part.0
-                0x08009518       0xc0 ./objects/ctap_parse.o
+                0x0800953c       0xc0 ./objects/ctap_parse.o
  .text.parse_rp_id
-                0x080095d8       0x44 ./objects/ctap_parse.o
-                0x080095d8                parse_rp_id
+                0x080095fc       0x44 ./objects/ctap_parse.o
+                0x080095fc                parse_rp_id
  .text.parse_rp.part.0
-                0x0800961c      0x114 ./objects/ctap_parse.o
+                0x08009640      0x114 ./objects/ctap_parse.o
  .text.ctap_parse_make_credential
-                0x08009730      0x278 ./objects/ctap_parse.o
-                0x08009730                ctap_parse_make_credential
+                0x08009754      0x278 ./objects/ctap_parse.o
+                0x08009754                ctap_parse_make_credential
  .text.parse_credential_descriptor
-                0x080099a8       0x14 ./objects/ctap_parse.o
-                0x080099a8                parse_credential_descriptor
+                0x080099cc       0x14 ./objects/ctap_parse.o
+                0x080099cc                parse_credential_descriptor
  .text.ctap_parse_cred_mgmt
-                0x080099bc      0x240 ./objects/ctap_parse.o
-                0x080099bc                ctap_parse_cred_mgmt
+                0x080099e0      0x240 ./objects/ctap_parse.o
+                0x080099e0                ctap_parse_cred_mgmt
  .text.ctap_parse_get_assertion
-                0x08009bfc      0x1f8 ./objects/ctap_parse.o
-                0x08009bfc                ctap_parse_get_assertion
+                0x08009c20      0x1f8 ./objects/ctap_parse.o
+                0x08009c20                ctap_parse_get_assertion
  .text.ctap_parse_client_pin
-                0x08009df4      0x1fc ./objects/ctap_parse.o
-                0x08009df4                ctap_parse_client_pin
+                0x08009e18      0x1fc ./objects/ctap_parse.o
+                0x08009e18                ctap_parse_client_pin
  .text.crypto_sha256_init
-                0x08009ff0        0xc ./objects/crypto.o
-                0x08009ff0                crypto_sha256_init
+                0x0800a014        0xc ./objects/crypto.o
+                0x0800a014                crypto_sha256_init
  .text.crypto_load_master_secret
-                0x08009ffc       0x30 ./objects/crypto.o
-                0x08009ffc                crypto_load_master_secret
+                0x0800a020       0x30 ./objects/crypto.o
+                0x0800a020                crypto_load_master_secret
  .text.crypto_sha256_update
-                0x0800a02c       0x10 ./objects/crypto.o
-                0x0800a02c                crypto_sha256_update
+                0x0800a050       0x10 ./objects/crypto.o
+                0x0800a050                crypto_sha256_update
  .text.crypto_sha256_final
-                0x0800a03c        0xc ./objects/crypto.o
-                0x0800a03c                crypto_sha256_final
+                0x0800a060        0xc ./objects/crypto.o
+                0x0800a060                crypto_sha256_final
  .text.crypto_sha256_hmac_init
-                0x0800a048       0x70 ./objects/crypto.o
-                0x0800a048                crypto_sha256_hmac_init
+                0x0800a06c       0x70 ./objects/crypto.o
+                0x0800a06c                crypto_sha256_hmac_init
  .text.crypto_sha256_hmac_final
-                0x0800a0b8       0x8c ./objects/crypto.o
-                0x0800a0b8                crypto_sha256_hmac_final
+                0x0800a0dc       0x8c ./objects/crypto.o
+                0x0800a0dc                crypto_sha256_hmac_final
  .text.crypto_ecc256_init
-                0x0800a144       0x1c ./objects/crypto.o
-                0x0800a144                crypto_ecc256_init
+                0x0800a168       0x1c ./objects/crypto.o
+                0x0800a168                crypto_ecc256_init
  .text.crypto_ecc256_load_attestation_key
-                0x0800a160       0x1c ./objects/crypto.o
-                0x0800a160                crypto_ecc256_load_attestation_key
+                0x0800a184       0x1c ./objects/crypto.o
+                0x0800a184                crypto_ecc256_load_attestation_key
  .text.crypto_ecc256_sign
-                0x0800a17c       0x30 ./objects/crypto.o
-                0x0800a17c                crypto_ecc256_sign
+                0x0800a1a0       0x30 ./objects/crypto.o
+                0x0800a1a0                crypto_ecc256_sign
  .text.crypto_ecdsa_verify
-                0x0800a1ac       0x28 ./objects/crypto.o
-                0x0800a1ac                crypto_ecdsa_verify
+                0x0800a1d0       0x28 ./objects/crypto.o
+                0x0800a1d0                crypto_ecdsa_verify
  .text.generate_private_key
-                0x0800a1d4       0x7c ./objects/crypto.o
-                0x0800a1d4                generate_private_key
+                0x0800a1f8       0x7c ./objects/crypto.o
+                0x0800a1f8                generate_private_key
  .text.crypto_ecc256_load_key
-                0x0800a250       0x28 ./objects/crypto.o
-                0x0800a250                crypto_ecc256_load_key
+                0x0800a274       0x28 ./objects/crypto.o
+                0x0800a274                crypto_ecc256_load_key
  .text.crypto_ecc256_derive_public_key
-                0x0800a278       0x6c ./objects/crypto.o
-                0x0800a278                crypto_ecc256_derive_public_key
+                0x0800a29c       0x6c ./objects/crypto.o
+                0x0800a29c                crypto_ecc256_derive_public_key
  .text.crypto_ecc256_compute_public_key
-                0x0800a2e4        0xc ./objects/crypto.o
-                0x0800a2e4                crypto_ecc256_compute_public_key
+                0x0800a308        0xc ./objects/crypto.o
+                0x0800a308                crypto_ecc256_compute_public_key
  .text.crypto_ecc256_shared_secret
-                0x0800a2f0       0x1c ./objects/crypto.o
-                0x0800a2f0                crypto_ecc256_shared_secret
+                0x0800a314       0x1c ./objects/crypto.o
+                0x0800a314                crypto_ecc256_shared_secret
  .text.crypto_aes256_init
-                0x0800a30c       0x3c ./objects/crypto.o
-                0x0800a30c                crypto_aes256_init
+                0x0800a330       0x3c ./objects/crypto.o
+                0x0800a330                crypto_aes256_init
  .text.crypto_aes256_reset_iv
-                0x0800a348       0x20 ./objects/crypto.o
-                0x0800a348                crypto_aes256_reset_iv
+                0x0800a36c       0x20 ./objects/crypto.o
+                0x0800a36c                crypto_aes256_reset_iv
  .text.crypto_aes256_decrypt
-                0x0800a368       0x10 ./objects/crypto.o
-                0x0800a368                crypto_aes256_decrypt
+                0x0800a38c       0x10 ./objects/crypto.o
+                0x0800a38c                crypto_aes256_decrypt
  .text.crypto_aes256_encrypt
-                0x0800a378       0x10 ./objects/crypto.o
-                0x0800a378                crypto_aes256_encrypt
+                0x0800a39c       0x10 ./objects/crypto.o
+                0x0800a39c                crypto_aes256_encrypt
  .text.u2f_new_keypair
-                0x0800a388       0x5c ./objects/u2f.o
-                0x0800a388                u2f_new_keypair
+                0x0800a3ac       0x5c ./objects/u2f.o
+                0x0800a3ac                u2f_new_keypair
  .text.u2f_register
-                0x0800a3e4      0x184 ./objects/u2f.o
+                0x0800a408      0x184 ./objects/u2f.o
  .text.u2f_authenticate_credential
-                0x0800a568       0x90 ./objects/u2f.o
-                0x0800a568                u2f_authenticate_credential
+                0x0800a58c       0x90 ./objects/u2f.o
+                0x0800a58c                u2f_authenticate_credential
  .text.u2f_request_ex
-                0x0800a5f8      0x2b8 ./objects/u2f.o
-                0x0800a5f8                u2f_request_ex
+                0x0800a61c      0x2b8 ./objects/u2f.o
+                0x0800a61c                u2f_request_ex
  .text.u2f_request_nfc
-                0x0800a8b0       0x2c ./objects/u2f.o
-                0x0800a8b0                u2f_request_nfc
+                0x0800a8d4       0x2c ./objects/u2f.o
+                0x0800a8d4                u2f_request_nfc
  .text.u2f_request
-                0x0800a8dc       0x20 ./objects/u2f.o
-                0x0800a8dc                u2f_request
+                0x0800a900       0x20 ./objects/u2f.o
+                0x0800a900                u2f_request
  .text.apdu_decode
-                0x0800a8fc      0x1dc ./objects/apdu.o
-                0x0800a8fc                apdu_decode
+                0x0800a920      0x1dc ./objects/apdu.o
+                0x0800a920                apdu_decode
  .text.migrate_from_FF_to_01.part.0
-                0x0800aad8      0x144 ./objects/data_migration.o
+                0x0800aafc      0x144 ./objects/data_migration.o
  .text.do_migration_if_required
-                0x0800ac1c       0x6c ./objects/data_migration.o
-                0x0800ac1c                do_migration_if_required
+                0x0800ac40       0x6c ./objects/data_migration.o
+                0x0800ac40                do_migration_if_required
  .text.sha256_transform
-                0x0800ac88      0x154 ./objects/sha256.o
-                0x0800ac88                sha256_transform
+                0x0800acac      0x154 ./objects/sha256.o
+                0x0800acac                sha256_transform
  .text.sha256_init
-                0x0800addc       0x58 ./objects/sha256.o
-                0x0800addc                sha256_init
+                0x0800ae00       0x58 ./objects/sha256.o
+                0x0800ae00                sha256_init
  .text.sha256_update
-                0x0800ae34       0x44 ./objects/sha256.o
-                0x0800ae34                sha256_update
+                0x0800ae58       0x44 ./objects/sha256.o
+                0x0800ae58                sha256_update
  .text.sha256_final
-                0x0800ae78       0xc4 ./objects/sha256.o
-                0x0800ae78                sha256_final
- *fill*         0x0800af3c        0x4 
+                0x0800ae9c       0xc4 ./objects/sha256.o
+                0x0800ae9c                sha256_final
  .text.uECC_vli_add
-                0x0800af40       0x5c ./objects/uecc.o
- *fill*         0x0800af9c        0x4 
+                0x0800af60       0x5c ./objects/uecc.o
+ *fill*         0x0800afbc        0x4 
  .text.uECC_vli_sub
-                0x0800afa0       0x60 ./objects/uecc.o
+                0x0800afc0       0x60 ./objects/uecc.o
  .text.uECC_vli_mult
-                0x0800b000      0x5f4 ./objects/uecc.o
+                0x0800b020      0x5f4 ./objects/uecc.o
  .text.uECC_vli_square
-                0x0800b5f4      0x474 ./objects/uecc.o
+                0x0800b614      0x474 ./objects/uecc.o
  .text.uECC_vli_numBits
-                0x0800ba68       0x5c ./objects/uecc.o
+                0x0800ba88       0x5c ./objects/uecc.o
  .text.omega_mult_secp256k1
-                0x0800bac4       0x40 ./objects/uecc.o
+                0x0800bae4       0x40 ./objects/uecc.o
  .text.regularize_k
-                0x0800bb04       0x68 ./objects/uecc.o
+                0x0800bb24       0x68 ./objects/uecc.o
  .text.uECC_vli_bytesToNative
-                0x0800bb6c       0x60 ./objects/uecc.o
+                0x0800bb8c       0x60 ./objects/uecc.o
  .text.uECC_generate_random_int
-                0x0800bbcc       0xd4 ./objects/uecc.o
+                0x0800bbec       0xd4 ./objects/uecc.o
  .text.uECC_vli_mmod
-                0x0800bca0      0x1d4 ./objects/uecc.o
+                0x0800bcc0      0x1d4 ./objects/uecc.o
  .text.vli_modInv_update
-                0x0800be74       0x64 ./objects/uecc.o
+                0x0800be94       0x64 ./objects/uecc.o
  .text.vli_mmod_fast_secp256r1
-                0x0800bed8      0x1d0 ./objects/uecc.o
+                0x0800bef8      0x1d0 ./objects/uecc.o
  .text.vli_mmod_fast_secp256k1
-                0x0800c0a8       0xac ./objects/uecc.o
+                0x0800c0c8       0xac ./objects/uecc.o
  .text.uECC_vli_modAdd
-                0x0800c154       0x58 ./objects/uecc.o
+                0x0800c174       0x58 ./objects/uecc.o
  .text.x_side_secp256k1
-                0x0800c1ac       0x4c ./objects/uecc.o
- .text.apply_z  0x0800c1f8       0x70 ./objects/uecc.o
+                0x0800c1cc       0x4c ./objects/uecc.o
+ .text.apply_z  0x0800c218       0x70 ./objects/uecc.o
  .text.bits2int
-                0x0800c268       0xc0 ./objects/uecc.o
+                0x0800c288       0xc0 ./objects/uecc.o
  .text.uECC_vli_modInv
-                0x0800c328      0x244 ./objects/uecc.o
+                0x0800c348      0x244 ./objects/uecc.o
  .text.x_side_default
-                0x0800c56c       0x84 ./objects/uecc.o
+                0x0800c58c       0x84 ./objects/uecc.o
  .text.XYcZ_add
-                0x0800c5f0      0x184 ./objects/uecc.o
+                0x0800c610      0x184 ./objects/uecc.o
  .text.double_jacobian_secp256k1
-                0x0800c774      0x1c4 ./objects/uecc.o
+                0x0800c794      0x1c4 ./objects/uecc.o
  .text.XYcZ_addC
-                0x0800c938      0x210 ./objects/uecc.o
+                0x0800c958      0x210 ./objects/uecc.o
  .text.EccPoint_mult
-                0x0800cb48      0x254 ./objects/uecc.o
+                0x0800cb68      0x254 ./objects/uecc.o
  .text.EccPoint_compute_public_key
-                0x0800cd9c       0x74 ./objects/uecc.o
+                0x0800cdbc       0x74 ./objects/uecc.o
  .text.uECC_sign_with_k
-                0x0800ce10      0x26c ./objects/uecc.o
+                0x0800ce30      0x26c ./objects/uecc.o
  .text.double_jacobian_default
-                0x0800d07c      0x26c ./objects/uecc.o
+                0x0800d09c      0x26c ./objects/uecc.o
  .text.uECC_set_rng
-                0x0800d2e8        0xc ./objects/uecc.o
-                0x0800d2e8                uECC_set_rng
+                0x0800d308        0xc ./objects/uecc.o
+                0x0800d308                uECC_set_rng
  .text.uECC_secp256r1
-                0x0800d2f4        0x8 ./objects/uecc.o
-                0x0800d2f4                uECC_secp256r1
+                0x0800d314        0x8 ./objects/uecc.o
+                0x0800d314                uECC_secp256r1
  .text.uECC_secp256k1
-                0x0800d2fc        0x8 ./objects/uecc.o
-                0x0800d2fc                uECC_secp256k1
+                0x0800d31c        0x8 ./objects/uecc.o
+                0x0800d31c                uECC_secp256k1
  .text.uECC_shared_secret
-                0x0800d304      0x114 ./objects/uecc.o
-                0x0800d304                uECC_shared_secret
+                0x0800d324      0x114 ./objects/uecc.o
+                0x0800d324                uECC_shared_secret
  .text.uECC_compute_public_key
-                0x0800d418      0x124 ./objects/uecc.o
-                0x0800d418                uECC_compute_public_key
+                0x0800d438      0x124 ./objects/uecc.o
+                0x0800d438                uECC_compute_public_key
  .text.uECC_sign
-                0x0800d53c       0x60 ./objects/uecc.o
-                0x0800d53c                uECC_sign
+                0x0800d55c       0x60 ./objects/uecc.o
+                0x0800d55c                uECC_sign
  .text.uECC_verify
-                0x0800d59c      0x3f0 ./objects/uecc.o
-                0x0800d59c                uECC_verify
+                0x0800d5bc      0x3f0 ./objects/uecc.o
+                0x0800d5bc                uECC_verify
  .text.KeyExpansion
-                0x0800d98c       0xa8 ./objects/aes.o
+                0x0800d9ac       0xa8 ./objects/aes.o
  .text.InvCipher
-                0x0800da34      0x280 ./objects/aes.o
- .text.Cipher   0x0800dcb4      0x1cc ./objects/aes.o
+                0x0800da54      0x280 ./objects/aes.o
+ .text.Cipher   0x0800dcd4      0x1cc ./objects/aes.o
  .text.AES_init_ctx
-                0x0800de80        0x4 ./objects/aes.o
-                0x0800de80                AES_init_ctx
+                0x0800dea0        0x4 ./objects/aes.o
+                0x0800dea0                AES_init_ctx
  .text.AES_CBC_encrypt_buffer
-                0x0800de84       0x70 ./objects/aes.o
-                0x0800de84                AES_CBC_encrypt_buffer
+                0x0800dea4       0x70 ./objects/aes.o
+                0x0800dea4                AES_CBC_encrypt_buffer
  .text.AES_CBC_decrypt_buffer
-                0x0800def4       0x78 ./objects/aes.o
-                0x0800def4                AES_CBC_decrypt_buffer
+                0x0800df14       0x78 ./objects/aes.o
+                0x0800df14                AES_CBC_decrypt_buffer
  .text.create_container
-                0x0800df6c       0xf8 ./objects/cborencoder.o
+                0x0800df8c       0xf8 ./objects/cborencoder.o
  .text.cbor_encoder_init
-                0x0800e064       0x14 ./objects/cborencoder.o
-                0x0800e064                cbor_encoder_init
+                0x0800e084       0x14 ./objects/cborencoder.o
+                0x0800e084                cbor_encoder_init
  .text.cbor_encode_uint
-                0x0800e078       0xa8 ./objects/cborencoder.o
-                0x0800e078                cbor_encode_uint
+                0x0800e098       0xa8 ./objects/cborencoder.o
+                0x0800e098                cbor_encode_uint
  .text.cbor_encode_int
-                0x0800e120       0xbc ./objects/cborencoder.o
-                0x0800e120                cbor_encode_int
+                0x0800e140       0xbc ./objects/cborencoder.o
+                0x0800e140                cbor_encode_int
  .text.cbor_encode_simple_value
-                0x0800e1dc       0x94 ./objects/cborencoder.o
-                0x0800e1dc                cbor_encode_simple_value
+                0x0800e1fc       0x94 ./objects/cborencoder.o
+                0x0800e1fc                cbor_encode_simple_value
  .text.cbor_encode_byte_string
-                0x0800e270       0xdc ./objects/cborencoder.o
-                0x0800e270                cbor_encode_byte_string
+                0x0800e290       0xdc ./objects/cborencoder.o
+                0x0800e290                cbor_encode_byte_string
  .text.cbor_encode_text_string
-                0x0800e34c       0xdc ./objects/cborencoder.o
-                0x0800e34c                cbor_encode_text_string
+                0x0800e36c       0xdc ./objects/cborencoder.o
+                0x0800e36c                cbor_encode_text_string
  .text.cbor_encoder_create_array
-                0x0800e428        0x8 ./objects/cborencoder.o
-                0x0800e428                cbor_encoder_create_array
+                0x0800e448        0x8 ./objects/cborencoder.o
+                0x0800e448                cbor_encoder_create_array
  .text.cbor_encoder_create_map
-                0x0800e430       0x18 ./objects/cborencoder.o
-                0x0800e430                cbor_encoder_create_map
+                0x0800e450       0x18 ./objects/cborencoder.o
+                0x0800e450                cbor_encoder_create_map
  .text.cbor_encoder_close_container
-                0x0800e448       0x68 ./objects/cborencoder.o
-                0x0800e448                cbor_encoder_close_container
+                0x0800e468       0x68 ./objects/cborencoder.o
+                0x0800e468                cbor_encoder_close_container
  .text.iterate_noop
-                0x0800e4b0        0x4 ./objects/cborparser.o
+                0x0800e4d0        0x4 ./objects/cborparser.o
  .text.preparse_value
-                0x0800e4b4      0x120 ./objects/cborparser.o
+                0x0800e4d4      0x120 ./objects/cborparser.o
  .text.iterate_memcpy
-                0x0800e5d4        0x4 ./objects/cborparser.o
+                0x0800e5f4        0x4 ./objects/cborparser.o
  .text.iterate_memcmp
-                0x0800e5d8       0x10 ./objects/cborparser.o
+                0x0800e5f8       0x10 ./objects/cborparser.o
  .text.cbor_value_advance.part.0
-                0x0800e5e8       0x1c ./objects/cborparser.o
+                0x0800e608       0x1c ./objects/cborparser.o
  .text.preparse_next_value
-                0x0800e604       0x70 ./objects/cborparser.o
+                0x0800e624       0x70 ./objects/cborparser.o
  .text._cbor_value_extract_number
-                0x0800e674       0x9c ./objects/cborparser.o
-                0x0800e674                _cbor_value_extract_number
+                0x0800e694       0x9c ./objects/cborparser.o
+                0x0800e694                _cbor_value_extract_number
  .text.advance_internal
-                0x0800e710       0x84 ./objects/cborparser.o
+                0x0800e730       0x84 ./objects/cborparser.o
  .text.get_string_chunk
-                0x0800e794       0xa4 ./objects/cborparser.o
+                0x0800e7b4       0xa4 ./objects/cborparser.o
  .text.iterate_string_chunks
-                0x0800e838       0xd4 ./objects/cborparser.o
+                0x0800e858       0xd4 ./objects/cborparser.o
  .text._cbor_value_decode_int64_internal
-                0x0800e90c       0x94 ./objects/cborparser.o
-                0x0800e90c                _cbor_value_decode_int64_internal
+                0x0800e92c       0x94 ./objects/cborparser.o
+                0x0800e92c                _cbor_value_decode_int64_internal
  .text.cbor_parser_init
-                0x0800e9a0       0x20 ./objects/cborparser.o
-                0x0800e9a0                cbor_parser_init
+                0x0800e9c0       0x20 ./objects/cborparser.o
+                0x0800e9c0                cbor_parser_init
  .text.cbor_value_enter_container
-                0x0800e9c0       0xe0 ./objects/cborparser.o
-                0x0800e9c0                cbor_value_enter_container
+                0x0800e9e0       0xe0 ./objects/cborparser.o
+                0x0800e9e0                cbor_value_enter_container
  .text.cbor_value_leave_container
-                0x0800eaa0       0x4c ./objects/cborparser.o
-                0x0800eaa0                cbor_value_leave_container
+                0x0800eac0       0x4c ./objects/cborparser.o
+                0x0800eac0                cbor_value_leave_container
  .text.advance_recursive
-                0x0800eaec       0x88 ./objects/cborparser.o
+                0x0800eb0c       0x88 ./objects/cborparser.o
  .text.cbor_value_advance
-                0x0800eb74       0x20 ./objects/cborparser.o
-                0x0800eb74                cbor_value_advance
+                0x0800eb94       0x20 ./objects/cborparser.o
+                0x0800eb94                cbor_value_advance
  .text.cbor_value_get_int_checked
-                0x0800eb94       0x64 ./objects/cborparser.o
-                0x0800eb94                cbor_value_get_int_checked
+                0x0800ebb4       0x64 ./objects/cborparser.o
+                0x0800ebb4                cbor_value_get_int_checked
  .text.cbor_value_calculate_string_length
-                0x0800ebf8       0x34 ./objects/cborparser.o
-                0x0800ebf8                cbor_value_calculate_string_length
+                0x0800ec18       0x34 ./objects/cborparser.o
+                0x0800ec18                cbor_value_calculate_string_length
  .text._cbor_value_copy_string
-                0x0800ec2c       0x34 ./objects/cborparser.o
-                0x0800ec2c                _cbor_value_copy_string
+                0x0800ec4c       0x34 ./objects/cborparser.o
+                0x0800ec4c                _cbor_value_copy_string
  .text.cbor_value_map_find_value
-                0x0800ec60       0xf8 ./objects/cborparser.o
-                0x0800ec60                cbor_value_map_find_value
- .text.abort    0x0800ed58        0xe d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-abort.o)
-                0x0800ed58                abort
- *fill*         0x0800ed66        0x2 
+                0x0800ec80       0xf8 ./objects/cborparser.o
+                0x0800ec80                cbor_value_map_find_value
+ .text.abort    0x0800ed78        0xe d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-abort.o)
+                0x0800ed78                abort
+ *fill*         0x0800ed86        0x2 
  .text.__assert_func
-                0x0800ed68       0x3c d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-assert.o)
-                0x0800ed68                __assert_func
- .text.exit     0x0800eda4       0x28 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-exit.o)
-                0x0800eda4                exit
+                0x0800ed88       0x3c d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-assert.o)
+                0x0800ed88                __assert_func
+ .text.exit     0x0800edc4       0x28 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-exit.o)
+                0x0800edc4                exit
  .text.__sflush_r
-                0x0800edcc      0x104 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-fflush.o)
-                0x0800edcc                __sflush_r
+                0x0800edec      0x104 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-fflush.o)
+                0x0800edec                __sflush_r
  .text._fflush_r
-                0x0800eed0       0x78 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-fflush.o)
-                0x0800eed0                _fflush_r
- .text.std      0x0800ef48       0x48 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
+                0x0800eef0       0x78 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-fflush.o)
+                0x0800eef0                _fflush_r
+ .text.std      0x0800ef68       0x48 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
  .text._cleanup_r
-                0x0800ef90        0xc d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
-                0x0800ef90                _cleanup_r
+                0x0800efb0        0xc d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
+                0x0800efb0                _cleanup_r
  .text.__sfmoreglue
-                0x0800ef9c       0x2c d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
-                0x0800ef9c                __sfmoreglue
+                0x0800efbc       0x2c d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
+                0x0800efbc                __sfmoreglue
  .text.__sfp_lock_acquire
-                0x0800efc8        0xc d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
-                0x0800efc8                __sfp_lock_acquire
+                0x0800efe8        0xc d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
+                0x0800efe8                __sfp_lock_acquire
  .text.__sfp_lock_release
-                0x0800efd4        0xc d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
-                0x0800efd4                __sfp_lock_release
+                0x0800eff4        0xc d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
+                0x0800eff4                __sfp_lock_release
  .text.__sinit_lock_acquire
-                0x0800efe0        0xc d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
-                0x0800efe0                __sinit_lock_acquire
+                0x0800f000        0xc d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
+                0x0800f000                __sinit_lock_acquire
  .text.__sinit_lock_release
-                0x0800efec        0xc d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
-                0x0800efec                __sinit_lock_release
- .text.__sinit  0x0800eff8       0x70 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
-                0x0800eff8                __sinit
- .text.__sfp    0x0800f068       0x8c d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
-                0x0800f068                __sfp
- .text.fprintf  0x0800f0f4       0x24 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-fprintf.o)
-                0x0800f0f4                fiprintf
-                0x0800f0f4                fprintf
+                0x0800f00c        0xc d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
+                0x0800f00c                __sinit_lock_release
+ .text.__sinit  0x0800f018       0x70 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
+                0x0800f018                __sinit
+ .text.__sfp    0x0800f088       0x8c d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
+                0x0800f088                __sfp
+ .text.fprintf  0x0800f114       0x24 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-fprintf.o)
+                0x0800f114                fiprintf
+                0x0800f114                fprintf
  .text._fwalk_reent
-                0x0800f118       0x3e d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-fwalk.o)
-                0x0800f118                _fwalk_reent
- *fill*         0x0800f156        0x2 
+                0x0800f138       0x3e d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-fwalk.o)
+                0x0800f138                _fwalk_reent
+ *fill*         0x0800f176        0x2 
  .text.__libc_init_array
-                0x0800f158       0x48 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-init.o)
-                0x0800f158                __libc_init_array
+                0x0800f178       0x48 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-init.o)
+                0x0800f178                __libc_init_array
  .text.__retarget_lock_init_recursive
-                0x0800f1a0        0x2 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-lock.o)
-                0x0800f1a0                __retarget_lock_init_recursive
+                0x0800f1c0        0x2 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-lock.o)
+                0x0800f1c0                __retarget_lock_init_recursive
  .text.__retarget_lock_acquire_recursive
-                0x0800f1a2        0x2 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-lock.o)
-                0x0800f1a2                __retarget_lock_acquire_recursive
+                0x0800f1c2        0x2 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-lock.o)
+                0x0800f1c2                __retarget_lock_acquire_recursive
  .text.__retarget_lock_release_recursive
-                0x0800f1a4        0x2 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-lock.o)
-                0x0800f1a4                __retarget_lock_release_recursive
- .text.memcmp   0x0800f1a6       0x20 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-memcmp.o)
-                0x0800f1a6                memcmp
- .text.memcpy   0x0800f1c6       0x1c d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-memcpy-stub.o)
-                0x0800f1c6                memcpy
- .text.memmove  0x0800f1e2       0x34 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-memmove.o)
-                0x0800f1e2                memmove
- .text.memset   0x0800f216       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-memset.o)
-                0x0800f216                memset
- *fill*         0x0800f226        0x2 
- .text._free_r  0x0800f228       0x94 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-freer.o)
-                0x0800f228                _free_r
+                0x0800f1c4        0x2 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-lock.o)
+                0x0800f1c4                __retarget_lock_release_recursive
+ .text.memcmp   0x0800f1c6       0x20 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-memcmp.o)
+                0x0800f1c6                memcmp
+ .text.memcpy   0x0800f1e6       0x1c d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-memcpy-stub.o)
+                0x0800f1e6                memcpy
+ .text.memmove  0x0800f202       0x34 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-memmove.o)
+                0x0800f202                memmove
+ .text.memset   0x0800f236       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-memset.o)
+                0x0800f236                memset
+ *fill*         0x0800f246        0x2 
+ .text._free_r  0x0800f248       0x94 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-freer.o)
+                0x0800f248                _free_r
  .text.sbrk_aligned
-                0x0800f2bc       0x40 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-mallocr.o)
+                0x0800f2dc       0x40 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-mallocr.o)
  .text._malloc_r
-                0x0800f2fc       0xe8 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-mallocr.o)
-                0x0800f2fc                _malloc_r
+                0x0800f31c       0xe8 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-mallocr.o)
+                0x0800f31c                _malloc_r
  .text.__sfputc_r
-                0x0800f3e4       0x2a d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-vfprintf.o)
+                0x0800f404       0x2a d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-vfprintf.o)
  .text.__sfputs_r
-                0x0800f40e       0x24 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-vfprintf.o)
-                0x0800f40e                __sfputs_r
- *fill*         0x0800f432        0x2 
+                0x0800f42e       0x24 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-vfprintf.o)
+                0x0800f42e                __sfputs_r
+ *fill*         0x0800f452        0x2 
  .text._vfprintf_r
-                0x0800f434      0x260 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-vfprintf.o)
-                0x0800f434                _vfprintf_r
-                0x0800f434                _vfiprintf_r
+                0x0800f454      0x260 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-vfprintf.o)
+                0x0800f454                _vfprintf_r
+                0x0800f454                _vfiprintf_r
  .text._printf_common
-                0x0800f694       0xda d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-vfprintf_i.o)
-                0x0800f694                _printf_common
- *fill*         0x0800f76e        0x2 
+                0x0800f6b4       0xda d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-vfprintf_i.o)
+                0x0800f6b4                _printf_common
+ *fill*         0x0800f78e        0x2 
  .text._printf_i
-                0x0800f770      0x24c d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-vfprintf_i.o)
-                0x0800f770                _printf_i
+                0x0800f790      0x24c d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-vfprintf_i.o)
+                0x0800f790                _printf_i
  .text.swapfunc
-                0x0800f9bc       0x32 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-qsort.o)
+                0x0800f9dc       0x32 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-qsort.o)
  .text.med3.constprop.0
-                0x0800f9ee       0x3e d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-qsort.o)
- .text.qsort    0x0800fa2c      0x2a4 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-qsort.o)
-                0x0800fa2c                qsort
- .text._sbrk_r  0x0800fcd0       0x20 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-sbrkr.o)
-                0x0800fcd0                _sbrk_r
+                0x0800fa0e       0x3e d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-qsort.o)
+ .text.qsort    0x0800fa4c      0x2a4 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-qsort.o)
+                0x0800fa4c                qsort
+ .text._sbrk_r  0x0800fcf0       0x20 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-sbrkr.o)
+                0x0800fcf0                _sbrk_r
  .text._raise_r
-                0x0800fcf0       0x50 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-signal.o)
-                0x0800fcf0                _raise_r
- .text.raise    0x0800fd40       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-signal.o)
-                0x0800fd40                raise
- .text._kill_r  0x0800fd50       0x24 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-signalr.o)
-                0x0800fd50                _kill_r
+                0x0800fd10       0x50 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-signal.o)
+                0x0800fd10                _raise_r
+ .text.raise    0x0800fd60       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-signal.o)
+                0x0800fd60                raise
+ .text._kill_r  0x0800fd70       0x24 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-signalr.o)
+                0x0800fd70                _kill_r
  .text._getpid_r
-                0x0800fd74        0x4 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-signalr.o)
-                0x0800fd74                _getpid_r
- .text.__sread  0x0800fd78       0x22 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-stdio.o)
-                0x0800fd78                __sread
+                0x0800fd94        0x4 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-signalr.o)
+                0x0800fd94                _getpid_r
+ .text.__sread  0x0800fd98       0x22 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-stdio.o)
+                0x0800fd98                __sread
  .text.__swrite
-                0x0800fd9a       0x38 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-stdio.o)
-                0x0800fd9a                __swrite
- .text.__sseek  0x0800fdd2       0x24 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-stdio.o)
-                0x0800fdd2                __sseek
+                0x0800fdba       0x38 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-stdio.o)
+                0x0800fdba                __swrite
+ .text.__sseek  0x0800fdf2       0x24 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-stdio.o)
+                0x0800fdf2                __sseek
  .text.__sclose
-                0x0800fdf6        0x8 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-stdio.o)
-                0x0800fdf6                __sclose
- .text          0x0800fdfe       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-strlen.o)
-                0x0800fdfe                strlen
- *fill*         0x0800fe0e        0x2 
+                0x0800fe16        0x8 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-stdio.o)
+                0x0800fe16                __sclose
+ .text          0x0800fe1e       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-strlen.o)
+                0x0800fe1e                strlen
+ *fill*         0x0800fe2e        0x2 
  .text.__swbuf_r
-                0x0800fe10       0xa4 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-wbuf.o)
-                0x0800fe10                __swbuf_r
+                0x0800fe30       0xa4 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-wbuf.o)
+                0x0800fe30                __swbuf_r
  .text._write_r
-                0x0800feb4       0x24 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-writer.o)
-                0x0800feb4                _write_r
+                0x0800fed4       0x24 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-writer.o)
+                0x0800fed4                _write_r
  .text.__swsetup_r
-                0x0800fed8       0xdc d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-wsetup.o)
-                0x0800fed8                __swsetup_r
+                0x0800fef8       0xdc d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-wsetup.o)
+                0x0800fef8                __swsetup_r
  .text._close_r
-                0x0800ffb4       0x20 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-closer.o)
-                0x0800ffb4                _close_r
+                0x0800ffd4       0x20 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-closer.o)
+                0x0800ffd4                _close_r
  .text._lseek_r
-                0x0800ffd4       0x24 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-lseekr.o)
-                0x0800ffd4                _lseek_r
+                0x0800fff4       0x24 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-lseekr.o)
+                0x0800fff4                _lseek_r
  .text.__swhatbuf_r
-                0x0800fff8       0x4a d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-makebuf.o)
-                0x0800fff8                __swhatbuf_r
- *fill*         0x08010042        0x2 
+                0x08010018       0x4a d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-makebuf.o)
+                0x08010018                __swhatbuf_r
+ *fill*         0x08010062        0x2 
  .text.__smakebuf_r
-                0x08010044       0x80 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-makebuf.o)
-                0x08010044                __smakebuf_r
- *fill*         0x080100c4        0xc 
- .text          0x080100d0       0xa0 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-memchr.o)
-                0x080100d0                memchr
+                0x08010064       0x80 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-makebuf.o)
+                0x08010064                __smakebuf_r
+ *fill*         0x080100e4        0xc 
+ .text          0x080100f0       0xa0 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-memchr.o)
+                0x080100f0                memchr
  .text.__malloc_lock
-                0x08010170        0xc d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-mlock.o)
-                0x08010170                __malloc_lock
+                0x08010190        0xc d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-mlock.o)
+                0x08010190                __malloc_lock
  .text.__malloc_unlock
-                0x0801017c        0xc d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-mlock.o)
-                0x0801017c                __malloc_unlock
- .text._read_r  0x08010188       0x24 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-readr.o)
-                0x08010188                _read_r
+                0x0801019c        0xc d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-mlock.o)
+                0x0801019c                __malloc_unlock
+ .text._read_r  0x080101a8       0x24 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-readr.o)
+                0x080101a8                _read_r
  .text._fstat_r
-                0x080101ac       0x24 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-fstatr.o)
-                0x080101ac                _fstat_r
+                0x080101cc       0x24 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-fstatr.o)
+                0x080101cc                _fstat_r
  .text._isatty_r
-                0x080101d0       0x20 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-isattyr.o)
-                0x080101d0                _isatty_r
- .text._close   0x080101f0       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(close.o)
-                0x080101f0                _close
- .text._fstat   0x08010200       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(fstat.o)
-                0x08010200                _fstat
- .text._getpid  0x08010210       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(getpid.o)
-                0x08010210                _getpid
- .text._isatty  0x08010220       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(isatty.o)
-                0x08010220                _isatty
- .text._kill    0x08010230       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(kill.o)
-                0x08010230                _kill
- .text._lseek   0x08010240       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(lseek.o)
-                0x08010240                _lseek
- .text._read    0x08010250       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(read.o)
-                0x08010250                _read
- .text._sbrk    0x08010260       0x1c d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(sbrk.o)
-                0x08010260                _sbrk
- .text._write   0x0801027c       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(write.o)
-                0x0801027c                _write
- .text._exit    0x0801028c        0x4 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(_exit.o)
-                0x0801028c                _exit
+                0x080101f0       0x20 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-isattyr.o)
+                0x080101f0                _isatty_r
+ .text._close   0x08010210       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(close.o)
+                0x08010210                _close
+ .text._fstat   0x08010220       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(fstat.o)
+                0x08010220                _fstat
+ .text._getpid  0x08010230       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(getpid.o)
+                0x08010230                _getpid
+ .text._isatty  0x08010240       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(isatty.o)
+                0x08010240                _isatty
+ .text._kill    0x08010250       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(kill.o)
+                0x08010250                _kill
+ .text._lseek   0x08010260       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(lseek.o)
+                0x08010260                _lseek
+ .text._read    0x08010270       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(read.o)
+                0x08010270                _read
+ .text._sbrk    0x08010280       0x1c d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(sbrk.o)
+                0x08010280                _sbrk
+ .text._write   0x0801029c       0x10 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(write.o)
+                0x0801029c                _write
+ .text._exit    0x080102ac        0x4 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libnosys.a(_exit.o)
+                0x080102ac                _exit
  *(.rodata*)
  .rodata.USBD_LL_Init.str1.4
-                0x08010290       0x1f ./objects/usbd_conf.o
- *fill*         0x080102af        0x1 
+                0x080102b0       0x1f ./objects/usbd_conf.o
+ *fill*         0x080102cf        0x1 
  .rodata.USBD_HID_SerialStrDescriptor.str1.4
-                0x080102b0       0x11 ./objects/usbd_desc.o
- *fill*         0x080102c1        0x3 
+                0x080102d0       0x11 ./objects/usbd_desc.o
+ *fill*         0x080102e1        0x3 
  .rodata.USBD_LangIDDesc
-                0x080102c4        0x4 ./objects/usbd_desc.o
-                0x080102c4                USBD_LangIDDesc
+                0x080102e4        0x4 ./objects/usbd_desc.o
+                0x080102e4                USBD_LangIDDesc
  .rodata.SystemClock_Config.str1.4
-                0x080102c8       0x16 ./objects/init.o
- *fill*         0x080102de        0x2 
+                0x080102e8       0x16 ./objects/init.o
+ *fill*         0x080102fe        0x2 
  .rodata.answer_rats.str1.4
-                0x080102e0        0x9 ./objects/nfc.o
- *fill*         0x080102e9        0x3 
+                0x08010300        0x9 ./objects/nfc.o
+ *fill*         0x08010309        0x3 
  .rodata.apdu_process.str1.4
-                0x080102ec        0x7 ./objects/nfc.o
- *fill*         0x080102f3        0x1 
- .rodata        0x080102f4       0x16 ./objects/nfc.o
- *fill*         0x0801030a        0x2 
+                0x0801030c        0x7 ./objects/nfc.o
+ *fill*         0x08010313        0x1 
+ .rodata        0x08010314       0x16 ./objects/nfc.o
+ *fill*         0x0801032a        0x2 
  .rodata.NFC_CC
-                0x0801030c        0xf ./objects/nfc.o
-                0x0801030c                NFC_CC
- *fill*         0x0801031b        0x1 
+                0x0801032c        0xf ./objects/nfc.o
+                0x0801032c                NFC_CC
+ *fill*         0x0801033b        0x1 
  .rodata.device_init.str1.4
-                0x0801031c       0x21 ./objects/device.o
- *fill*         0x0801033d        0x3 
+                0x0801033c       0x21 ./objects/device.o
+ *fill*         0x0801035d        0x3 
  .rodata.device_read_aaguid.str1.4
-                0x08010340       0x11 ./objects/device.o
- *fill*         0x08010351        0x3 
+                0x08010360       0x11 ./objects/device.o
+ *fill*         0x08010371        0x3 
  .rodata.device_attestation_read_cert_der.str1.4
-                0x08010354       0xc3 ./objects/attestation.o
- *fill*         0x08010417        0x1 
+                0x08010374       0xc3 ./objects/attestation.o
+ *fill*         0x08010437        0x1 
  .rodata.attestation_ukey_cert_der
-                0x08010418      0x1b7 ./objects/attestation.o
-                0x08010418                attestation_ukey_cert_der
- *fill*         0x080105cf        0x1 
+                0x08010438      0x1b7 ./objects/attestation.o
+                0x08010438                attestation_ukey_cert_der
+ *fill*         0x080105ef        0x1 
  .rodata.attestation_ukey_cert_der_size
-                0x080105d0        0x2 ./objects/attestation.o
-                0x080105d0                attestation_ukey_cert_der_size
- *fill*         0x080105d2        0x2 
+                0x080105f0        0x2 ./objects/attestation.o
+                0x080105f0                attestation_ukey_cert_der_size
+ *fill*         0x080105f2        0x2 
  .rodata.ctap_add_credential_descriptor.str1.4
-                0x080105d4       0x27 ./objects/ctap.o
- *fill*         0x080105fb        0x1 
+                0x080105f4       0x27 ./objects/ctap.o
+ *fill*         0x0801061b        0x1 
  .rodata.ctap_add_attest_statement.part.0.str1.4
-                0x080105fc        0xc ./objects/ctap.o
+                0x0801061c        0xc ./objects/ctap.o
  .rodata.ctap_make_extensions.str1.4
-                0x08010608       0x18 ./objects/ctap.o
+                0x08010628       0x18 ./objects/ctap.o
  .rodata.ctap_get_info.str1.4
-                0x08010620       0x26 ./objects/ctap.o
+                0x08010640       0x26 ./objects/ctap.o
                                  0x2e (size before relaxing)
- *fill*         0x08010646        0x2 
+ *fill*         0x08010666        0x2 
  .rodata.ctap_make_credential.str1.4
-                0x08010648        0x7 ./objects/ctap.o
- *fill*         0x0801064f        0x1 
+                0x08010668        0x7 ./objects/ctap.o
+ *fill*         0x0801066f        0x1 
  .rodata.ctap_add_user_entity.str1.4
-                0x08010650       0x1c ./objects/ctap.o
+                0x08010670       0x1c ./objects/ctap.o
  .rodata.ctap_cred_rp.str1.4
-                0x0801066c       0x1c ./objects/ctap.o
+                0x0801068c       0x1c ./objects/ctap.o
                                   0x1 (size before relaxing)
  .rodata.ctaphid_custom_command.str1.4
-                0x0801066c        0x7 ./objects/ctaphid.o
- *fill*         0x08010673        0x1 
+                0x0801068c        0x7 ./objects/ctaphid.o
+ *fill*         0x08010693        0x1 
  .rodata.public_key.1
-                0x08010674       0x40 ./objects/ctaphid.o
+                0x08010694       0x40 ./objects/ctaphid.o
  .rodata.cbor_value_get_map_length.part.0.str1.4
-                0x080106b4       0x32 ./objects/ctap_parse.o
- *fill*         0x080106e6        0x2 
+                0x080106d4       0x32 ./objects/ctap_parse.o
+ *fill*         0x08010706        0x2 
  .rodata.cbor_value_get_array_length.part.0.str1.4
-                0x080106e8       0x1b ./objects/ctap_parse.o
- *fill*         0x08010703        0x1 
+                0x08010708       0x1b ./objects/ctap_parse.o
+ *fill*         0x08010723        0x1 
  .rodata.cbor_value_copy_byte_string.part.0.str1.4
-                0x08010704       0x21 ./objects/ctap_parse.o
+                0x08010724       0x21 ./objects/ctap_parse.o
  .rodata.parse_credential_descriptor.part.0.str1.4
-                0x08010725       0x17 ./objects/ctap_parse.o
+                0x08010745       0x17 ./objects/ctap_parse.o
  .rodata.parse_pub_key_cred_param.str1.4
-                0x08010725        0x4 ./objects/ctap_parse.o
- *fill*         0x08010725        0x3 
+                0x08010745        0x4 ./objects/ctap_parse.o
+ *fill*         0x08010745        0x3 
  .rodata.__func__.3
-                0x08010728       0x1c ./objects/ctap_parse.o
+                0x08010748       0x1c ./objects/ctap_parse.o
  .rodata.__func__.5
-                0x08010744       0x1c ./objects/ctap_parse.o
+                0x08010764       0x1c ./objects/ctap_parse.o
  .rodata.__func__.6
-                0x08010760       0x1a ./objects/ctap_parse.o
+                0x08010780       0x1a ./objects/ctap_parse.o
  .rodata.u2f_request_ex.str1.4
-                0x0801077a        0x7 ./objects/u2f.o
- *fill*         0x0801077a        0x2 
+                0x0801079a        0x7 ./objects/u2f.o
+ *fill*         0x0801079a        0x2 
  .rodata.migrate_from_FF_to_01.part.0.str1.4
-                0x0801077c      0x21c ./objects/data_migration.o
+                0x0801079c      0x21c ./objects/data_migration.o
  .rodata.do_migration_if_required.str1.4
-                0x08010998       0x2d ./objects/data_migration.o
- *fill*         0x080109c5        0x3 
+                0x080109b8       0x2d ./objects/data_migration.o
+ *fill*         0x080109e5        0x3 
  .rodata.__func__.0
-                0x080109c8       0x19 ./objects/data_migration.o
- *fill*         0x080109e1        0x3 
+                0x080109e8       0x19 ./objects/data_migration.o
+ *fill*         0x08010a01        0x3 
  .rodata.__func__.1
-                0x080109e4       0x16 ./objects/data_migration.o
- *fill*         0x080109fa        0x2 
- .rodata.k      0x080109fc      0x100 ./objects/sha256.o
+                0x08010a04       0x16 ./objects/data_migration.o
+ *fill*         0x08010a1a        0x2 
+ .rodata.k      0x08010a1c      0x100 ./objects/sha256.o
  .rodata.curve_secp256k1
-                0x08010afc       0xb0 ./objects/uecc.o
+                0x08010b1c       0xb0 ./objects/uecc.o
  .rodata.curve_secp256r1
-                0x08010bac       0xb0 ./objects/uecc.o
- .rodata.Rcon   0x08010c5c        0xb ./objects/aes.o
- *fill*         0x08010c67        0x1 
- .rodata.rsbox  0x08010c68      0x100 ./objects/aes.o
- .rodata.sbox   0x08010d68      0x100 ./objects/aes.o
+                0x08010bcc       0xb0 ./objects/uecc.o
+ .rodata.Rcon   0x08010c7c        0xb ./objects/aes.o
+ *fill*         0x08010c87        0x1 
+ .rodata.rsbox  0x08010c88      0x100 ./objects/aes.o
+ .rodata.sbox   0x08010d88      0x100 ./objects/aes.o
  .rodata.cbor_value_advance.part.0.str1.4
-                0x08010e68       0x36 ./objects/cborparser.o
- *fill*         0x08010e9e        0x2 
+                0x08010e88       0x36 ./objects/cborparser.o
+ *fill*         0x08010ebe        0x2 
  .rodata.advance_internal.str1.4
-                0x08010ea0       0x62 ./objects/cborparser.o
- *fill*         0x08010f02        0x2 
+                0x08010ec0       0x62 ./objects/cborparser.o
+ *fill*         0x08010f22        0x2 
  .rodata.iterate_string_chunks.str1.4
-                0x08010f04       0x45 ./objects/cborparser.o
- *fill*         0x08010f49        0x3 
+                0x08010f24       0x45 ./objects/cborparser.o
+ *fill*         0x08010f69        0x3 
  .rodata._cbor_value_decode_int64_internal.str1.4
-                0x08010f4c       0xd5 ./objects/cborparser.o
+                0x08010f6c       0xd5 ./objects/cborparser.o
                                 0x105 (size before relaxing)
- *fill*         0x08011021        0x3 
+ *fill*         0x08011041        0x3 
  .rodata.cbor_value_enter_container.str1.4
-                0x08011024       0x1c ./objects/cborparser.o
+                0x08011044       0x1c ./objects/cborparser.o
  .rodata.cbor_value_leave_container.str1.4
-                0x08011040       0x22 ./objects/cborparser.o
- *fill*         0x08011062        0x2 
+                0x08011060       0x22 ./objects/cborparser.o
+ *fill*         0x08011082        0x2 
  .rodata.cbor_value_get_int64_checked.str1.4
-                0x08011064       0x1d ./objects/cborparser.o
- *fill*         0x08011081        0x3 
+                0x08011084       0x1d ./objects/cborparser.o
+ *fill*         0x080110a1        0x3 
  .rodata.cbor_value_map_find_value.str1.4
-                0x08011084       0x17 ./objects/cborparser.o
- *fill*         0x0801109b        0x1 
+                0x080110a4       0x17 ./objects/cborparser.o
+ *fill*         0x080110bb        0x1 
  .rodata.__func__.1
-                0x0801109c       0x1a ./objects/cborparser.o
- *fill*         0x080110b6        0x2 
+                0x080110bc       0x1a ./objects/cborparser.o
+ *fill*         0x080110d6        0x2 
  .rodata.__func__.12
-                0x080110b8       0x22 ./objects/cborparser.o
- *fill*         0x080110da        0x2 
+                0x080110d8       0x22 ./objects/cborparser.o
+ *fill*         0x080110fa        0x2 
  .rodata.__func__.2
-                0x080110dc       0x16 ./objects/cborparser.o
- *fill*         0x080110f2        0x2 
+                0x080110fc       0x16 ./objects/cborparser.o
+ *fill*         0x08011112        0x2 
  .rodata.__func__.4
-                0x080110f4       0x1b ./objects/cborparser.o
- *fill*         0x0801110f        0x1 
+                0x08011114       0x1b ./objects/cborparser.o
+ *fill*         0x0801112f        0x1 
  .rodata.__func__.6
-                0x08011110       0x1b ./objects/cborparser.o
- *fill*         0x0801112b        0x1 
+                0x08011130       0x1b ./objects/cborparser.o
+ *fill*         0x0801114b        0x1 
  .rodata.__func__.7
-                0x0801112c       0x1b ./objects/cborparser.o
- *fill*         0x08011147        0x1 
+                0x0801114c       0x1b ./objects/cborparser.o
+ *fill*         0x08011167        0x1 
  .rodata.__func__.8
-                0x08011148       0x13 ./objects/cborparser.o
- *fill*         0x0801115b        0x1 
+                0x08011168       0x13 ./objects/cborparser.o
+ *fill*         0x0801117b        0x1 
  .rodata.__func__.9
-                0x0801115c       0x11 ./objects/cborparser.o
+                0x0801117c       0x11 ./objects/cborparser.o
  .rodata.__assert_func.str1.1
-                0x0801116d       0x3c d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-assert.o)
+                0x0801118d       0x3c d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-assert.o)
                                  0x3d (size before relaxing)
- *fill*         0x080111a9        0x3 
+ *fill*         0x080111c9        0x3 
  .rodata.__sf_fake_stderr
-                0x080111ac       0x20 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
-                0x080111ac                __sf_fake_stderr
- .rodata.__sf_fake_stdin
                 0x080111cc       0x20 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
-                0x080111cc                __sf_fake_stdin
- .rodata.__sf_fake_stdout
+                0x080111cc                __sf_fake_stderr
+ .rodata.__sf_fake_stdin
                 0x080111ec       0x20 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
-                0x080111ec                __sf_fake_stdout
+                0x080111ec                __sf_fake_stdin
+ .rodata.__sf_fake_stdout
+                0x0801120c       0x20 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-findfp.o)
+                0x0801120c                __sf_fake_stdout
  .rodata._global_impure_ptr
-                0x0801120c        0x4 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-impure.o)
-                0x0801120c                _global_impure_ptr
+                0x0801122c        0x4 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-impure.o)
+                0x0801122c                _global_impure_ptr
  .rodata._vfprintf_r.str1.1
-                0x08011210       0x11 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-vfprintf.o)
+                0x08011230       0x11 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-vfprintf.o)
  .rodata._printf_i.str1.1
-                0x08011221       0x22 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-vfprintf_i.o)
+                0x08011241       0x22 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m/nofp\libc_nano.a(lib_a-nano-vfprintf_i.o)
  *(.init)
- *fill*         0x08011243        0x1 
- .init          0x08011244        0x4 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/crti.o
-                0x08011244                _init
- .init          0x08011248        0x8 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/crtn.o
+ *fill*         0x08011263        0x1 
+ .init          0x08011264        0x4 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/crti.o
+                0x08011264                _init
+ .init          0x08011268        0x8 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/crtn.o
  *(.finit)
-                0x08011250                . = ALIGN (0x8)
-                0x08011250                _etext = .
-                0x08011254                _sidata = LOADADDR (.data)
+                0x08011270                . = ALIGN (0x8)
+                0x08011270                _etext = .
+                0x08011274                _sidata = LOADADDR (.data)
 
-.glue_7         0x08011250        0x0
- .glue_7        0x08011250        0x0 linker stubs
+.glue_7         0x08011270        0x0
+ .glue_7        0x08011270        0x0 linker stubs
 
-.glue_7t        0x08011250        0x0
- .glue_7t       0x08011250        0x0 linker stubs
+.glue_7t        0x08011270        0x0
+ .glue_7t       0x08011270        0x0 linker stubs
 
-.vfp11_veneer   0x08011250        0x0
- .vfp11_veneer  0x08011250        0x0 linker stubs
+.vfp11_veneer   0x08011270        0x0
+ .vfp11_veneer  0x08011270        0x0 linker stubs
 
-.v4_bx          0x08011250        0x0
- .v4_bx         0x08011250        0x0 linker stubs
+.v4_bx          0x08011270        0x0
+ .v4_bx         0x08011270        0x0 linker stubs
 
-.fini           0x08011250        0x4
- .fini          0x08011250        0x4 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/crti.o
-                0x08011250                _fini
+.fini           0x08011270        0x4
+ .fini          0x08011270        0x4 d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/thumb/v7e-m/nofp/crti.o
+                0x08011270                _fini
 
-.iplt           0x08011254        0x0
- .iplt          0x08011254        0x0 ./objects/startup_stm32l432xx.o
+.iplt           0x08011274        0x0
+ .iplt          0x08011274        0x0 ./objects/startup_stm32l432xx.o
 
-.rel.dyn        0x08011254        0x0
- .rel.iplt      0x08011254        0x0 ./objects/startup_stm32l432xx.o
+.rel.dyn        0x08011274        0x0
+ .rel.iplt      0x08011274        0x0 ./objects/startup_stm32l432xx.o
 
-.data           0x10000000      0x200 load address 0x08011254
+.data           0x10000000      0x200 load address 0x08011274
                 0x10000000                . = ALIGN (0x8)
                 0x10000000                _sdata = .
  *(.data*)
@@ -3595,12 +3594,12 @@ LOAD d:/program files/gcc/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none
                 0x10000200                . = ALIGN (0x8)
                 0x10000200                _edata = .
 
-.igot.plt       0x10000200        0x0 load address 0x08011454
+.igot.plt       0x10000200        0x0 load address 0x08011474
  .igot.plt      0x10000200        0x0 ./objects/startup_stm32l432xx.o
 
-.flag           0x08011454        0x4
-                0x08011458                . = ALIGN (0x8)
- *fill*         0x08011454        0x4 
+.flag           0x08011474        0x4
+                0x08011478                . = ALIGN (0x8)
+ *fill*         0x08011474        0x4 
  *(.flag)
 
 .bss            0x20000000     0x88f4
@@ -4031,7 +4030,7 @@ LOAD linker stubs
  .comment       0x00000049       0x4a ./objects/cborencoder.o
  .comment       0x00000049       0x4a ./objects/cborparser.o
 
-.debug_line     0x00000000    0x26075
+.debug_line     0x00000000    0x260b8
  .debug_line    0x00000000       0x84 ./objects/startup_stm32l432xx.o
  .debug_line    0x00000084      0x325 ./objects/system_stm32l4xx.o
  .debug_line    0x000003a9      0xfd0 ./objects/stm32l4xx_hal_pcd.o
@@ -4060,20 +4059,20 @@ LOAD linker stubs
  .debug_line    0x00012c76      0x522 ./objects/sense.o
  .debug_line    0x00013198      0x2c4 ./objects/attestation.o
  .debug_line    0x0001345c      0x6c6 ./objects/touch_pad.o
- .debug_line    0x00013b22     0x41d2 ./objects/ctap.o
- .debug_line    0x00017cf4     0x1c16 ./objects/ctaphid.o
- .debug_line    0x0001990a     0x3b89 ./objects/ctap_parse.o
- .debug_line    0x0001d493      0x8a1 ./objects/crypto.o
- .debug_line    0x0001dd34      0x9e3 ./objects/u2f.o
- .debug_line    0x0001e717      0x462 ./objects/apdu.o
- .debug_line    0x0001eb79      0x37e ./objects/data_migration.o
- .debug_line    0x0001eef7      0x5a8 ./objects/sha256.o
- .debug_line    0x0001f49f     0x3785 ./objects/uecc.o
- .debug_line    0x00022c24      0xb9c ./objects/aes.o
- .debug_line    0x000237c0     0x1385 ./objects/cborencoder.o
- .debug_line    0x00024b45     0x1530 ./objects/cborparser.o
+ .debug_line    0x00013b22     0x4215 ./objects/ctap.o
+ .debug_line    0x00017d37     0x1c16 ./objects/ctaphid.o
+ .debug_line    0x0001994d     0x3b89 ./objects/ctap_parse.o
+ .debug_line    0x0001d4d6      0x8a1 ./objects/crypto.o
+ .debug_line    0x0001dd77      0x9e3 ./objects/u2f.o
+ .debug_line    0x0001e75a      0x462 ./objects/apdu.o
+ .debug_line    0x0001ebbc      0x37e ./objects/data_migration.o
+ .debug_line    0x0001ef3a      0x5a8 ./objects/sha256.o
+ .debug_line    0x0001f4e2     0x3785 ./objects/uecc.o
+ .debug_line    0x00022c67      0xb9c ./objects/aes.o
+ .debug_line    0x00023803     0x1385 ./objects/cborencoder.o
+ .debug_line    0x00024b88     0x1530 ./objects/cborparser.o
 
-.debug_info     0x00000000    0x46ef7
+.debug_info     0x00000000    0x46f4a
  .debug_info    0x00000000       0x22 ./objects/startup_stm32l432xx.o
  .debug_info    0x00000022      0x531 ./objects/system_stm32l4xx.o
  .debug_info    0x00000553     0x1734 ./objects/stm32l4xx_hal_pcd.o
@@ -4102,18 +4101,18 @@ LOAD linker stubs
  .debug_info    0x00020eb1      0xaab ./objects/sense.o
  .debug_info    0x0002195c      0x35a ./objects/attestation.o
  .debug_info    0x00021cb6     0x118b ./objects/touch_pad.o
- .debug_info    0x00022e41     0x8f16 ./objects/ctap.o
- .debug_info    0x0002bd57     0x265e ./objects/ctaphid.o
- .debug_info    0x0002e3b5     0x6b16 ./objects/ctap_parse.o
- .debug_info    0x00034ecb     0x1559 ./objects/crypto.o
- .debug_info    0x00036424     0x1602 ./objects/u2f.o
- .debug_info    0x00037a26      0x282 ./objects/apdu.o
- .debug_info    0x00037ca8      0x821 ./objects/data_migration.o
- .debug_info    0x000384c9      0x430 ./objects/sha256.o
- .debug_info    0x000388f9     0x92a5 ./objects/uecc.o
- .debug_info    0x00041b9e      0xe3d ./objects/aes.o
- .debug_info    0x000429db     0x1f81 ./objects/cborencoder.o
- .debug_info    0x0004495c     0x259b ./objects/cborparser.o
+ .debug_info    0x00022e41     0x8f69 ./objects/ctap.o
+ .debug_info    0x0002bdaa     0x265e ./objects/ctaphid.o
+ .debug_info    0x0002e408     0x6b16 ./objects/ctap_parse.o
+ .debug_info    0x00034f1e     0x1559 ./objects/crypto.o
+ .debug_info    0x00036477     0x1602 ./objects/u2f.o
+ .debug_info    0x00037a79      0x282 ./objects/apdu.o
+ .debug_info    0x00037cfb      0x821 ./objects/data_migration.o
+ .debug_info    0x0003851c      0x430 ./objects/sha256.o
+ .debug_info    0x0003894c     0x92a5 ./objects/uecc.o
+ .debug_info    0x00041bf1      0xe3d ./objects/aes.o
+ .debug_info    0x00042a2e     0x1f81 ./objects/cborencoder.o
+ .debug_info    0x000449af     0x259b ./objects/cborparser.o
 
 .debug_abbrev   0x00000000     0x83c4
  .debug_abbrev  0x00000000       0x12 ./objects/startup_stm32l432xx.o
@@ -4239,88 +4238,88 @@ LOAD linker stubs
  .debug_aranges
                 0x000015c0       0xf8 ./objects/cborparser.o
 
-.debug_str      0x00000000     0x8917
- .debug_str     0x00000000       0x6a ./objects/startup_stm32l432xx.o
- .debug_str     0x0000006a      0x376 ./objects/system_stm32l4xx.o
-                                0x413 (size before relaxing)
- .debug_str     0x000003e0      0x8c1 ./objects/stm32l4xx_hal_pcd.o
-                                0xb09 (size before relaxing)
- .debug_str     0x00000ca1      0x18d ./objects/stm32l4xx_hal_pcd_ex.o
-                                0x782 (size before relaxing)
- .debug_str     0x00000e2e     0x119e ./objects/stm32l4xx_hal_tim.o
-                               0x14bd (size before relaxing)
- .debug_str     0x00001fcc      0x1ab ./objects/stm32l4xx_ll_gpio.o
-                                0x4bf (size before relaxing)
- .debug_str     0x00002177      0x166 ./objects/stm32l4xx_ll_spi.o
-                                0x4a7 (size before relaxing)
- .debug_str     0x000022dd      0x4f9 ./objects/stm32l4xx_ll_tim.o
-                                0xa0e (size before relaxing)
- .debug_str     0x000027d6      0x171 ./objects/stm32l4xx_ll_usb.o
-                                0x749 (size before relaxing)
- .debug_str     0x00002947      0x515 ./objects/stm32l4xx_ll_utils.o
-                                0x87e (size before relaxing)
- .debug_str     0x00002e5c      0xad1 ./objects/usbd_conf.o
-                               0x1483 (size before relaxing)
- .debug_str     0x0000392d      0x167 ./objects/usbd_core.o
-                                0x82b (size before relaxing)
- .debug_str     0x00003a94       0xe0 ./objects/usbd_ctlreq.o
-                                0x752 (size before relaxing)
- .debug_str     0x00003b74      0x1c5 ./objects/usbd_desc.o
-                                0x4b5 (size before relaxing)
- .debug_str     0x00003d39      0x1e0 ./objects/usbd_hid.o
-                                0x822 (size before relaxing)
- .debug_str     0x00003f19       0x32 ./objects/usbd_ioreq.o
-                                0x644 (size before relaxing)
- .debug_str     0x00003f4b      0x11e ./objects/main.o
-                                0x3fa (size before relaxing)
- .debug_str     0x00004069      0x53b ./objects/init.o
-                               0x16da (size before relaxing)
- .debug_str     0x000045a4       0xd9 ./objects/rng.o
-                                0x2cf (size before relaxing)
- .debug_str     0x0000467d       0x49 ./objects/led.o
-                                0x261 (size before relaxing)
- .debug_str     0x000046c6      0x286 ./objects/ams.o
-                                0x643 (size before relaxing)
- .debug_str     0x0000494c      0x4c6 ./objects/nfc.o
-                                0x8da (size before relaxing)
- .debug_str     0x00004e12      0x16e ./objects/fifo.o
-                                0x34f (size before relaxing)
- .debug_str     0x00004f80      0x58c ./objects/device.o
-                               0x127d (size before relaxing)
- .debug_str     0x0000550c       0x4e ./objects/flash.o
-                                0x31a (size before relaxing)
- .debug_str     0x0000555a       0xd0 ./objects/sense.o
-                                0x4d8 (size before relaxing)
- .debug_str     0x0000562a       0x7e ./objects/attestation.o
-                                0x359 (size before relaxing)
- .debug_str     0x000056a8       0x92 ./objects/touch_pad.o
-                                0x99b (size before relaxing)
- .debug_str     0x0000573a     0x1389 ./objects/ctap.o
-                               0x1a3d (size before relaxing)
- .debug_str     0x00006ac3      0x320 ./objects/ctaphid.o
-                                0x85b (size before relaxing)
- .debug_str     0x00006de3      0x77b ./objects/ctap_parse.o
-                               0x12b0 (size before relaxing)
- .debug_str     0x0000755e      0x404 ./objects/crypto.o
-                                0x8bc (size before relaxing)
- .debug_str     0x00007962      0x140 ./objects/u2f.o
-                                0x638 (size before relaxing)
- .debug_str     0x00007aa2       0x2a ./objects/apdu.o
-                                0x231 (size before relaxing)
- .debug_str     0x00007acc       0xce ./objects/data_migration.o
-                                0x469 (size before relaxing)
- .debug_str     0x00007b9a       0x28 ./objects/sha256.o
-                                0x22d (size before relaxing)
- .debug_str     0x00007bc2      0x649 ./objects/uecc.o
-                                0x9c4 (size before relaxing)
- .debug_str     0x0000820b      0x104 ./objects/aes.o
-                                0x34e (size before relaxing)
- .debug_str     0x0000830f      0x2ea ./objects/cborencoder.o
-                                0xbaa (size before relaxing)
- .debug_str     0x000085f9      0x31e ./objects/cborparser.o
-                                0xe54 (size before relaxing)
+.debug_str      0x00000000     0x8908
+ .debug_str     0x00000000       0x5b ./objects/startup_stm32l432xx.o
+ .debug_str     0x0000005b      0x376 ./objects/system_stm32l4xx.o
+                                0x404 (size before relaxing)
+ .debug_str     0x000003d1      0x8c1 ./objects/stm32l4xx_hal_pcd.o
+                                0xafa (size before relaxing)
+ .debug_str     0x00000c92      0x18d ./objects/stm32l4xx_hal_pcd_ex.o
+                                0x773 (size before relaxing)
+ .debug_str     0x00000e1f     0x119e ./objects/stm32l4xx_hal_tim.o
+                               0x14ae (size before relaxing)
+ .debug_str     0x00001fbd      0x1ab ./objects/stm32l4xx_ll_gpio.o
+                                0x4b0 (size before relaxing)
+ .debug_str     0x00002168      0x166 ./objects/stm32l4xx_ll_spi.o
+                                0x498 (size before relaxing)
+ .debug_str     0x000022ce      0x4f9 ./objects/stm32l4xx_ll_tim.o
+                                0x9ff (size before relaxing)
+ .debug_str     0x000027c7      0x171 ./objects/stm32l4xx_ll_usb.o
+                                0x73a (size before relaxing)
+ .debug_str     0x00002938      0x515 ./objects/stm32l4xx_ll_utils.o
+                                0x86f (size before relaxing)
+ .debug_str     0x00002e4d      0xad1 ./objects/usbd_conf.o
+                               0x1474 (size before relaxing)
+ .debug_str     0x0000391e      0x167 ./objects/usbd_core.o
+                                0x81c (size before relaxing)
+ .debug_str     0x00003a85       0xe0 ./objects/usbd_ctlreq.o
+                                0x743 (size before relaxing)
+ .debug_str     0x00003b65      0x1c5 ./objects/usbd_desc.o
+                                0x4a6 (size before relaxing)
+ .debug_str     0x00003d2a      0x1e0 ./objects/usbd_hid.o
+                                0x813 (size before relaxing)
+ .debug_str     0x00003f0a       0x32 ./objects/usbd_ioreq.o
+                                0x635 (size before relaxing)
+ .debug_str     0x00003f3c      0x11e ./objects/main.o
+                                0x3eb (size before relaxing)
+ .debug_str     0x0000405a      0x53b ./objects/init.o
+                               0x16cb (size before relaxing)
+ .debug_str     0x00004595       0xd9 ./objects/rng.o
+                                0x2c0 (size before relaxing)
+ .debug_str     0x0000466e       0x49 ./objects/led.o
+                                0x252 (size before relaxing)
+ .debug_str     0x000046b7      0x286 ./objects/ams.o
+                                0x634 (size before relaxing)
+ .debug_str     0x0000493d      0x4c6 ./objects/nfc.o
+                                0x8cb (size before relaxing)
+ .debug_str     0x00004e03      0x16e ./objects/fifo.o
+                                0x340 (size before relaxing)
+ .debug_str     0x00004f71      0x58c ./objects/device.o
+                               0x126e (size before relaxing)
+ .debug_str     0x000054fd       0x4e ./objects/flash.o
+                                0x30b (size before relaxing)
+ .debug_str     0x0000554b       0xd0 ./objects/sense.o
+                                0x4c9 (size before relaxing)
+ .debug_str     0x0000561b       0x7e ./objects/attestation.o
+                                0x34a (size before relaxing)
+ .debug_str     0x00005699       0x92 ./objects/touch_pad.o
+                                0x98c (size before relaxing)
+ .debug_str     0x0000572b     0x1389 ./objects/ctap.o
+                               0x1a2e (size before relaxing)
+ .debug_str     0x00006ab4      0x320 ./objects/ctaphid.o
+                                0x84c (size before relaxing)
+ .debug_str     0x00006dd4      0x77b ./objects/ctap_parse.o
+                               0x12a1 (size before relaxing)
+ .debug_str     0x0000754f      0x404 ./objects/crypto.o
+                                0x8ad (size before relaxing)
+ .debug_str     0x00007953      0x140 ./objects/u2f.o
+                                0x629 (size before relaxing)
+ .debug_str     0x00007a93       0x2a ./objects/apdu.o
+                                0x222 (size before relaxing)
+ .debug_str     0x00007abd       0xce ./objects/data_migration.o
+                                0x45a (size before relaxing)
+ .debug_str     0x00007b8b       0x28 ./objects/sha256.o
+                                0x21e (size before relaxing)
+ .debug_str     0x00007bb3      0x649 ./objects/uecc.o
+                                0x9b5 (size before relaxing)
+ .debug_str     0x000081fc      0x104 ./objects/aes.o
+                                0x33f (size before relaxing)
+ .debug_str     0x00008300      0x2ea ./objects/cborencoder.o
+                                0xb9b (size before relaxing)
+ .debug_str     0x000085ea      0x31e ./objects/cborparser.o
+                                0xe45 (size before relaxing)
 
-.debug_ranges   0x00000000     0x9978
+.debug_ranges   0x00000000     0x99a0
  .debug_ranges  0x00000000       0x20 ./objects/startup_stm32l432xx.o
  .debug_ranges  0x00000020       0x18 ./objects/system_stm32l4xx.o
  .debug_ranges  0x00000038      0x180 ./objects/stm32l4xx_hal_pcd.o
@@ -4349,20 +4348,20 @@ LOAD linker stubs
  .debug_ranges  0x00004c90       0x58 ./objects/sense.o
  .debug_ranges  0x00004ce8       0x38 ./objects/attestation.o
  .debug_ranges  0x00004d20      0x140 ./objects/touch_pad.o
- .debug_ranges  0x00004e60      0xa18 ./objects/ctap.o
- .debug_ranges  0x00005878      0x8a0 ./objects/ctaphid.o
- .debug_ranges  0x00006118      0xfc0 ./objects/ctap_parse.o
- .debug_ranges  0x000070d8      0x170 ./objects/crypto.o
- .debug_ranges  0x00007248      0x2e8 ./objects/u2f.o
- .debug_ranges  0x00007530       0x40 ./objects/apdu.o
- .debug_ranges  0x00007570       0x58 ./objects/data_migration.o
- .debug_ranges  0x000075c8       0x28 ./objects/sha256.o
- .debug_ranges  0x000075f0      0xf80 ./objects/uecc.o
- .debug_ranges  0x00008570      0x4c0 ./objects/aes.o
- .debug_ranges  0x00008a30      0xa18 ./objects/cborencoder.o
- .debug_ranges  0x00009448      0x530 ./objects/cborparser.o
+ .debug_ranges  0x00004e60      0xa40 ./objects/ctap.o
+ .debug_ranges  0x000058a0      0x8a0 ./objects/ctaphid.o
+ .debug_ranges  0x00006140      0xfc0 ./objects/ctap_parse.o
+ .debug_ranges  0x00007100      0x170 ./objects/crypto.o
+ .debug_ranges  0x00007270      0x2e8 ./objects/u2f.o
+ .debug_ranges  0x00007558       0x40 ./objects/apdu.o
+ .debug_ranges  0x00007598       0x58 ./objects/data_migration.o
+ .debug_ranges  0x000075f0       0x28 ./objects/sha256.o
+ .debug_ranges  0x00007618      0xf80 ./objects/uecc.o
+ .debug_ranges  0x00008598      0x4c0 ./objects/aes.o
+ .debug_ranges  0x00008a58      0xa18 ./objects/cborencoder.o
+ .debug_ranges  0x00009470      0x530 ./objects/cborparser.o
 
-.debug_loc      0x00000000    0x37b0f
+.debug_loc      0x00000000    0x37b82
  .debug_loc     0x00000000      0x1ed ./objects/system_stm32l4xx.o
  .debug_loc     0x000001ed     0x1035 ./objects/stm32l4xx_hal_pcd.o
  .debug_loc     0x00001222      0x299 ./objects/stm32l4xx_hal_pcd_ex.o
@@ -4390,18 +4389,18 @@ LOAD linker stubs
  .debug_loc     0x00015be8      0x2a0 ./objects/sense.o
  .debug_loc     0x00015e88       0xea ./objects/attestation.o
  .debug_loc     0x00015f72      0x4d7 ./objects/touch_pad.o
- .debug_loc     0x00016449     0x6613 ./objects/ctap.o
- .debug_loc     0x0001ca5c     0x2480 ./objects/ctaphid.o
- .debug_loc     0x0001eedc     0x6bcc ./objects/ctap_parse.o
- .debug_loc     0x00025aa8     0x10d5 ./objects/crypto.o
- .debug_loc     0x00026b7d     0x109a ./objects/u2f.o
- .debug_loc     0x00027c17      0x230 ./objects/apdu.o
- .debug_loc     0x00027e47      0x275 ./objects/data_migration.o
- .debug_loc     0x000280bc      0x698 ./objects/sha256.o
- .debug_loc     0x00028754     0x8c8e ./objects/uecc.o
- .debug_loc     0x000313e2     0x12c8 ./objects/aes.o
- .debug_loc     0x000326aa     0x3168 ./objects/cborencoder.o
- .debug_loc     0x00035812     0x22fd ./objects/cborparser.o
+ .debug_loc     0x00016449     0x6686 ./objects/ctap.o
+ .debug_loc     0x0001cacf     0x2480 ./objects/ctaphid.o
+ .debug_loc     0x0001ef4f     0x6bcc ./objects/ctap_parse.o
+ .debug_loc     0x00025b1b     0x10d5 ./objects/crypto.o
+ .debug_loc     0x00026bf0     0x109a ./objects/u2f.o
+ .debug_loc     0x00027c8a      0x230 ./objects/apdu.o
+ .debug_loc     0x00027eba      0x275 ./objects/data_migration.o
+ .debug_loc     0x0002812f      0x698 ./objects/sha256.o
+ .debug_loc     0x000287c7     0x8c8e ./objects/uecc.o
+ .debug_loc     0x00031455     0x12c8 ./objects/aes.o
+ .debug_loc     0x0003271d     0x3168 ./objects/cborencoder.o
+ .debug_loc     0x00035885     0x22fd ./objects/cborparser.o
 
 .debug_frame    0x00000000     0x553c
  .debug_frame   0x00000000       0x30 ./objects/system_stm32l4xx.o

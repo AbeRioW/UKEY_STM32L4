@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
   28:tinycbor/src/cborencoder.c **** #ifndef _DEFAULT_SOURCE
   29:tinycbor/src/cborencoder.c **** #define _DEFAULT_SOURCE 1
   30:tinycbor/src/cborencoder.c **** #endif
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 2
 
 
   31:tinycbor/src/cborencoder.c **** #ifndef __STDC_LIMIT_MACROS
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
   85:tinycbor/src/cborencoder.c ****  *
   86:tinycbor/src/cborencoder.c ****  * <h3 class="groupheader">Error checking and buffer size</h3>
   87:tinycbor/src/cborencoder.c ****  *
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 3
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 3
 
 
   88:tinycbor/src/cborencoder.c ****  * All functions operating on CborEncoder return a condition of type CborError.
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  142:tinycbor/src/cborencoder.c ****  * \code
  143:tinycbor/src/cborencoder.c ****  * uint8_t *encode_string_array(const char **strings, int n, size_t *bufsize)
  144:tinycbor/src/cborencoder.c ****  * {
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 4
 
 
  145:tinycbor/src/cborencoder.c ****  *     CborError err;
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  199:tinycbor/src/cborencoder.c ****  * Initializes a CborEncoder structure \a encoder by pointing it to buffer \a
  200:tinycbor/src/cborencoder.c ****  * buffer of size \a size. The \a flags field is currently unused and must be
  201:tinycbor/src/cborencoder.c ****  * zero.
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 5
 
 
  202:tinycbor/src/cborencoder.c ****  */
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  256:tinycbor/src/cborencoder.c **** static inline CborError append_to_buffer(CborEncoder *encoder, const void *data, size_t len)
  257:tinycbor/src/cborencoder.c **** {
  258:tinycbor/src/cborencoder.c ****     if (would_overflow(encoder, len)) {
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 6
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 6
 
 
  259:tinycbor/src/cborencoder.c ****         if (encoder->end != NULL) {
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  313:tinycbor/src/cborencoder.c **** 
  314:tinycbor/src/cborencoder.c **** static inline CborError encode_number(CborEncoder *encoder, uint64_t ui, uint8_t shiftedMajorType)
  315:tinycbor/src/cborencoder.c **** {
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 7
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 7
 
 
  316:tinycbor/src/cborencoder.c ****     saturated_decrement(encoder);
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  370:tinycbor/src/cborencoder.c ****     if (value >= HalfPrecisionFloat && value <= Break)
  371:tinycbor/src/cborencoder.c ****         return CborErrorIllegalSimpleType;
  372:tinycbor/src/cborencoder.c **** #endif
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 8
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 8
 
 
  373:tinycbor/src/cborencoder.c ****     return encode_number(encoder, value, SimpleTypesType << MajorTypeShift);
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  427:tinycbor/src/cborencoder.c ****  * Appends the null-terminated text string \a string to the CBOR stream
  428:tinycbor/src/cborencoder.c ****  * provided by \a encoder. CBOR requires that \a string be valid UTF-8, but
  429:tinycbor/src/cborencoder.c ****  * TinyCBOR makes no verification of correctness. The terminating null is not
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 9
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 9
 
 
  430:tinycbor/src/cborencoder.c ****  * included in the stream.
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
   46              	.LVL1:
   47              		.loc 1 464 25 view .LVU5
   48 0006 0860     		str	r0, [r1]
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 10
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 10
 
 
  465:tinycbor/src/cborencoder.c ****     container->end = encoder->end;
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  469:tinycbor/src/cborencoder.c ****     cbor_static_assert(((ArrayType << MajorTypeShift) & CborIteratorFlag_ContainerIsMap) == 0);
   86              		.loc 1 469 5 is_stmt 1 view .LVU21
  470:tinycbor/src/cborencoder.c ****     container->flags = shiftedMajorType & CborIteratorFlag_ContainerIsMap;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 11
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 11
 
 
   87              		.loc 1 470 5 view .LVU22
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  124              	.LBE52:
  291:tinycbor/src/cborencoder.c ****         *bufstart += shiftedMajorType;
  125              		.loc 1 291 8 is_stmt 0 view .LVU42
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 12
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 12
 
 
  126 0032 172A     		cmp	r2, #23
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  165              		.loc 1 243 15 view .LVU57
  166 004c 2B1A     		subs	r3, r5, r0
  167              	.LVL11:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 13
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 13
 
 
  244:tinycbor/src/cborencoder.c ****     return unlikely(remaining < 0);
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  208              	.L10:
  209              	.LCFI3:
  210              		.cfi_restore_state
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 14
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 14
 
 
  211              	.LBB75:
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  249              	.LVL22:
  302:tinycbor/src/cborencoder.c ****     }
  250              		.loc 1 302 9 is_stmt 1 view .LVU87
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 15
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 15
 
 
  251              	.LBE68:
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  245:tinycbor/src/cborencoder.c **** }
  290              		.loc 1 245 5 view .LVU103
  244:tinycbor/src/cborencoder.c ****     return unlikely(remaining < 0);
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 16
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 16
 
 
  291              		.loc 1 244 15 is_stmt 0 view .LVU104
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  332              	.LBB80:
  242:tinycbor/src/cborencoder.c ****     remaining -= remaining ? (ptrdiff_t)encoder->data.ptr : encoder->data.bytes_needed;
  333              		.loc 1 242 5 view .LVU118
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 17
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 17
 
 
  243:tinycbor/src/cborencoder.c ****     remaining -= (ptrdiff_t)len;
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  376              	.LBB89:
  377              	.LBB87:
  378              	.LBB82:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 18
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 18
 
 
  379              	.LBB81:
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  420              	.LBB93:
  421              	.LBB74:
  422              	.LBB72:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 19
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 19
 
 
  423              	.LBB67:
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  464              	.LBB90:
  465              	.LBB88:
  260:tinycbor/src/cborencoder.c ****             encoder->end = NULL;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 20
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 20
 
 
  466              		.loc 1 260 13 is_stmt 1 view .LVU158
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  510              		.loc 1 208 20 view .LVU168
  511 0006 C0E90243 		strd	r4, r3, [r0, #8]
  206:tinycbor/src/cborencoder.c ****     encoder->remaining = 2;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 21
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 21
 
 
  512              		.loc 1 206 18 view .LVU169
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  327:tinycbor/src/cborencoder.c ****     return encode_number(encoder, value, UnsignedIntegerType << MajorTypeShift);
  559              		.loc 1 327 1 view .LVU177
  560 0006 0446     		mov	r4, r0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 22
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 22
 
 
  561              	.LVL47:
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  599              		.loc 1 236 9 is_stmt 0 view .LVU193
  600 000e 11BA     		rev	r1, r2
  601 0010 18BA     		rev	r0, r3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 23
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 23
 
 
  602              	.LVL49:
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  299:tinycbor/src/cborencoder.c ****             ++more;
  642              		.loc 1 299 9 is_stmt 1 view .LVU208
  299:tinycbor/src/cborencoder.c ****             ++more;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 24
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 24
 
 
  643              		.loc 1 299 12 is_stmt 0 view .LVU209
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  683              	.LBB144:
  302:tinycbor/src/cborencoder.c ****     }
  684              		.loc 1 302 19 view .LVU224
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 25
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 25
 
 
  685 0048 0870     		strb	r0, [r1]
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  270:tinycbor/src/cborencoder.c ****     return CborNoError;
  728              		.loc 1 270 5 view .LVU236
  270:tinycbor/src/cborencoder.c ****     return CborNoError;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 26
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 26
 
 
  729              		.loc 1 270 23 is_stmt 0 view .LVU237
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  775              	.LVL66:
  305:tinycbor/src/cborencoder.c **** }
  776              		.loc 1 305 5 is_stmt 1 view .LVU246
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 27
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 27
 
 
  777              	.LBB148:
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  300:tinycbor/src/cborencoder.c ****         bufstart -= (size_t)1 << more;
  818              		.loc 1 300 13 is_stmt 0 view .LVU260
  819 0096 C0B2     		uxtb	r0, r0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 28
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 28
 
 
  820              	.LVL71:
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  860              		.cfi_endproc
  861              	.LFE67:
  862              		.size	cbor_encode_uint, .-cbor_encode_uint
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 29
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 29
 
 
  863              		.section	.text.cbor_encode_negative_int,"ax",%progbits
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  908              		.loc 1 314 25 is_stmt 1 view .LVU283
  909              	.LBE207:
  316:tinycbor/src/cborencoder.c ****     return encode_number_no_update(encoder, ui, shiftedMajorType);
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 30
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 30
 
 
  910              		.loc 1 316 5 view .LVU284
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  237:tinycbor/src/cborencoder.c **** }
  949              		.loc 1 237 5 is_stmt 1 view .LVU300
  950              	.LBE180:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 31
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 31
 
 
  951              	.LBE179:
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  258:tinycbor/src/cborencoder.c ****         if (encoder->end != NULL) {
  993              		.loc 1 258 5 view .LVU313
  994              	.LBB190:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 32
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 32
 
 
  995              	.LBI185:
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1034              	.LBE178:
  1035              	.LBE177:
  1036              	.LBE209:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 33
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 33
 
 
  342:tinycbor/src/cborencoder.c **** 
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1078              		.loc 1 300 13 is_stmt 0 view .LVU341
  1079 0078 C0B2     		uxtb	r0, r0
  1080              	.LVL93:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 34
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 34
 
 
  1081              	.L56:
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1121              		.loc 1 305 5 is_stmt 1 view .LVU355
  1122              	.LVL99:
  1123              	.LBB204:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 35
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 35
 
 
  256:tinycbor/src/cborencoder.c **** {
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  261:tinycbor/src/cborencoder.c ****             encoder->data.bytes_needed = 0;
  1163              		.loc 1 261 13 is_stmt 1 view .LVU371
  261:tinycbor/src/cborencoder.c ****             encoder->data.bytes_needed = 0;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 36
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 36
 
 
  1164              		.loc 1 261 26 is_stmt 0 view .LVU372
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1208 0000 30B5     		push	{r4, r5, lr}
  1209              	.LCFI16:
  1210              		.cfi_def_cfa_offset 12
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 37
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 37
 
 
  1211              		.cfi_offset 4, -12
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1252              	.LBB229:
  310:tinycbor/src/cborencoder.c ****         --encoder->remaining;
  1253              		.loc 1 310 5 view .LVU396
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 38
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 38
 
 
  310:tinycbor/src/cborencoder.c ****         --encoder->remaining;
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  237:tinycbor/src/cborencoder.c **** }
  1293              		.loc 1 237 5 is_stmt 1 view .LVU412
  237:tinycbor/src/cborencoder.c **** }
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 39
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 39
 
 
  1294              		.loc 1 237 5 is_stmt 0 view .LVU413
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1337              	.LBB258:
  1338              	.LBI241:
  256:tinycbor/src/cborencoder.c **** {
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 40
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 40
 
 
  1339              		.loc 1 256 25 view .LVU425
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1378              	.L70:
  271:tinycbor/src/cborencoder.c **** }
  1379              		.loc 1 271 5 is_stmt 0 view .LVU441
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 41
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 41
 
 
  1380              	.LBE255:
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  300:tinycbor/src/cborencoder.c ****         bufstart -= (size_t)1 << more;
  1423              		.loc 1 300 13 is_stmt 1 view .LVU453
  1424 0078 0130     		adds	r0, r0, #1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 42
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 42
 
 
  1425              	.LVL123:
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1465 0094 D4E90003 		ldrd	r0, r3, [r4]
  1466              	.LVL131:
  243:tinycbor/src/cborencoder.c ****     remaining -= (ptrdiff_t)len;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 43
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 43
 
 
  1467              		.loc 1 243 54 view .LVU468
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1507              		.loc 1 253 36 view .LVU482
  1508              	.LBE252:
  1509              	.LBE251:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 44
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 44
 
 
  260:tinycbor/src/cborencoder.c ****             encoder->end = NULL;
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1552              	cbor_encode_simple_value:
  1553              	.LVL137:
  1554              	.LFB70:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 45
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 45
 
 
  367:tinycbor/src/cborencoder.c **** #ifndef CBOR_ENCODER_NO_CHECK_USER
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1597              	.LBI285:
  308:tinycbor/src/cborencoder.c **** {
  1598              		.loc 1 308 20 view .LVU507
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 46
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 46
 
 
  1599              	.LBB287:
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1638              	.LBE293:
  1639              	.LBE295:
  291:tinycbor/src/cborencoder.c ****         *bufstart += shiftedMajorType;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 47
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 47
 
 
  1640              		.loc 1 291 8 is_stmt 0 view .LVU523
@@ -2818,7 +2818,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1680 0034 0225     		movs	r5, #2
  1681 0036 2A46     		mov	r2, r5
  301:tinycbor/src/cborencoder.c ****         *bufstart = shiftedMajorType + Value8Bit + more;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 48
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 48
 
 
  1682              		.loc 1 301 18 view .LVU538
@@ -2878,7 +2878,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1721 004c 2368     		ldr	r3, [r4]
  1722 004e 2B44     		add	r3, r3, r5
  271:tinycbor/src/cborencoder.c **** }
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 49
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 49
 
 
  1723              		.loc 1 271 12 view .LVU554
@@ -2938,7 +2938,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  288:tinycbor/src/cborencoder.c ****     put64(buf + 1, ui);     /* we probably have a bunch of zeros in the beginning */
  1769              		.loc 1 288 14 view .LVU563
  1770 006a 0DF10F01 		add	r1, sp, #15
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 50
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 50
 
 
  1771              	.LVL152:
@@ -2998,7 +2998,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1810              		.loc 1 248 20 view .LVU578
  1811              	.LBB310:
  250:tinycbor/src/cborencoder.c ****         encoder->data.ptr += n;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 51
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 51
 
 
  1812              		.loc 1 250 5 view .LVU579
@@ -3058,7 +3058,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1855              		.loc 1 261 26 is_stmt 0 view .LVU590
  1856 0090 6260     		str	r2, [r4, #4]
  262:tinycbor/src/cborencoder.c ****         }
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 52
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 52
 
 
  1857              		.loc 1 262 13 is_stmt 1 view .LVU591
@@ -3118,7 +3118,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1894 0000 30B5     		push	{r4, r5, lr}
  1895              	.LCFI26:
  1896              		.cfi_def_cfa_offset 12
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 53
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 53
 
 
  1897              		.cfi_offset 4, -12
@@ -3178,7 +3178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1935              	.LBI344:
  211:tinycbor/src/cborencoder.c **** {
  1936              		.loc 1 211 20 view .LVU613
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 54
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 54
 
 
  1937              	.LBB345:
@@ -3238,7 +3238,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  1977              		.loc 1 402 12 view .LVU627
  1978 0034 0135     		adds	r5, r5, #1
  1979              	.LVL166:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 55
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 55
 
 
  1980              	.LBB367:
@@ -3298,7 +3298,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  271:tinycbor/src/cborencoder.c **** }
  2019              		.loc 1 271 12 view .LVU643
  2020 004c 0020     		movs	r0, #0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 56
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 56
 
 
  270:tinycbor/src/cborencoder.c ****     return CborNoError;
@@ -3358,7 +3358,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  2065              	.LBB370:
  256:tinycbor/src/cborencoder.c **** {
  2066              		.loc 1 256 25 is_stmt 1 view .LVU654
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 57
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 57
 
 
  2067              	.LBB365:
@@ -3418,7 +3418,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  2107              	.LBI371:
  228:tinycbor/src/cborencoder.c **** {
  2108              		.loc 1 228 20 view .LVU669
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 58
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 58
 
 
  2109              	.LBB372:
@@ -3478,7 +3478,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  2149              	.LBE373:
  2150 0090 CCE7     		b	.L112
  2151              	.LVL185:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 59
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 59
 
 
  2152              	.L130:
@@ -3538,7 +3538,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  2191 00a4 0448     		ldr	r0, .L132+8
  2192              	.LVL190:
  391:tinycbor/src/cborencoder.c ****     buf[0] = fpType;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 60
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 60
 
 
  2193              		.loc 1 391 5 discriminator 1 view .LVU699
@@ -3598,7 +3598,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  411:tinycbor/src/cborencoder.c ****     /* tags don't count towards the number of elements in an array or map */
  2242              		.loc 1 411 1 view .LVU705
  2243 0006 85B0     		sub	sp, sp, #20
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 61
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 61
 
 
  2244              	.LCFI31:
@@ -3658,7 +3658,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  2283 0014 1AD2     		bcs	.L135
  292:tinycbor/src/cborencoder.c ****     } else {
  2284              		.loc 1 292 9 is_stmt 1 view .LVU721
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 62
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 62
 
 
  292:tinycbor/src/cborencoder.c ****     } else {
@@ -3718,7 +3718,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  244:tinycbor/src/cborencoder.c ****     return unlikely(remaining < 0);
  2326              		.loc 1 244 15 is_stmt 0 view .LVU735
  2327 0030 A3EB0C0C 		sub	ip, r3, ip
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 63
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 63
 
 
  2328              	.LBE399:
@@ -3778,7 +3778,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  2370              		.loc 1 295 12 is_stmt 0 view .LVU747
  2371 004c B2F5807F 		cmp	r2, #256
  2372 0050 73F10001 		sbcs	r1, r3, #0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 64
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 64
 
 
  296:tinycbor/src/cborencoder.c ****         if (ui > 0xffffU)
@@ -3838,7 +3838,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  302:tinycbor/src/cborencoder.c ****     }
  2412              		.loc 1 302 50 view .LVU763
  2413              	.LBE413:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 65
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 65
 
 
  305:tinycbor/src/cborencoder.c **** }
@@ -3898,7 +3898,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  244:tinycbor/src/cborencoder.c ****     return unlikely(remaining < 0);
  2455              		.loc 1 244 5 is_stmt 1 view .LVU777
  245:tinycbor/src/cborencoder.c **** }
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 66
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 66
 
 
  2456              		.loc 1 245 5 view .LVU778
@@ -3958,7 +3958,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  2495              	.LBE408:
  266:tinycbor/src/cborencoder.c ****     }
  2496              		.loc 1 266 16 view .LVU794
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 67
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 67
 
 
  2497 00a2 4FF00040 		mov	r0, #-2147483648
@@ -4018,7 +4018,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  2546              	.LCFI35:
  2547              		.cfi_def_cfa_offset 40
  443:tinycbor/src/cborencoder.c ****     return encode_string(encoder, length, ByteStringType << MajorTypeShift, string);
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 68
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 68
 
 
  2548              		.loc 1 443 1 view .LVU800
@@ -4078,7 +4078,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  2590              		.loc 1 317 5 is_stmt 1 view .LVU812
  2591              	.LBB528:
  2592              	.LBB524:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 69
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 69
 
 
  2593              	.LBB498:
@@ -4138,7 +4138,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  2631              		.loc 1 291 8 view .LVU828
  2632 001c 72F10001 		sbcs	r1, r2, #0
  2633              	.LBB462:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 70
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 70
 
 
  2634              	.LBB459:
@@ -4198,7 +4198,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  2675              		.loc 1 243 59 is_stmt 0 view .LVU841
  2676 003a 002B     		cmp	r3, #0
  2677 003c 34D0     		beq	.L154
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 71
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 71
 
 
  2678              	.LVL228:
@@ -4258,7 +4258,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  2722 0052 2060     		str	r0, [r4]
  271:tinycbor/src/cborencoder.c **** }
  2723              		.loc 1 271 5 is_stmt 1 view .LVU852
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 72
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 72
 
 
  2724              	.LVL231:
@@ -4318,7 +4318,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  2763              	.LVL233:
  270:tinycbor/src/cborencoder.c ****     return CborNoError;
  2764              		.loc 1 270 5 view .LVU868
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 73
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 73
 
 
  270:tinycbor/src/cborencoder.c ****     return CborNoError;
@@ -4378,7 +4378,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  298:tinycbor/src/cborencoder.c ****         if (ui > 0xffffffffU)
  2808              		.loc 1 298 13 view .LVU880
  297:tinycbor/src/cborencoder.c ****             ++more;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 74
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 74
 
 
  2809              		.loc 1 297 12 is_stmt 0 view .LVU881
@@ -4438,7 +4438,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  2849              	.LVL244:
  243:tinycbor/src/cborencoder.c ****     remaining -= (ptrdiff_t)len;
  2850              		.loc 1 243 54 view .LVU896
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 75
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 75
 
 
  2851              	.LBE468:
@@ -4498,7 +4498,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  2890              		.loc 1 250 5 view .LVU911
  253:tinycbor/src/cborencoder.c **** }
  2891              		.loc 1 253 9 view .LVU912
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 76
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 76
 
 
  253:tinycbor/src/cborencoder.c **** }
@@ -4558,7 +4558,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  2931              	.LBB509:
  253:tinycbor/src/cborencoder.c **** }
  2932              		.loc 1 253 36 view .LVU928
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 77
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 77
 
 
  2933 00be 0544     		add	r5, r5, r0
@@ -4618,7 +4618,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  2974              	.LBE489:
  2975              	.LBE492:
  2976              	.LBE495:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 78
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 78
 
 
  2977              	.LBE520:
@@ -4678,7 +4678,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3013              		.loc 1 253 9 view .LVU959
  253:tinycbor/src/cborencoder.c **** }
  3014              		.loc 1 253 36 is_stmt 0 view .LVU960
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 79
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 79
 
 
  3015 00d2 2560     		str	r5, [r4]
@@ -4738,7 +4738,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3064              	.LBE553:
  454:tinycbor/src/cborencoder.c ****     return encode_string(encoder, length, TextStringType << MajorTypeShift, string);
  3065              		.loc 1 454 1 view .LVU966
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 80
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 80
 
 
  3066 0004 1546     		mov	r5, r2
@@ -4798,7 +4798,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3108              	.LBE559:
  3109              	.LBE604:
  3110              	.LBE630:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 81
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 81
 
 
  3111              	.LBE634:
@@ -4858,7 +4858,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3149              		.loc 1 237 5 is_stmt 0 view .LVU994
  3150 001a 0291     		str	r1, [sp, #8]
  3151              	.LBE565:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 82
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 82
 
 
  3152              	.LBE568:
@@ -4918,7 +4918,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3194              		.loc 1 240 20 view .LVU1006
  3195              	.LBB574:
  242:tinycbor/src/cborencoder.c ****     remaining -= remaining ? (ptrdiff_t)encoder->data.ptr : encoder->data.bytes_needed;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 83
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 83
 
 
  3196              		.loc 1 242 5 view .LVU1007
@@ -4978,7 +4978,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3240              	.LBB592:
  3241              	.LBB587:
  270:tinycbor/src/cborencoder.c ****     return CborNoError;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 84
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 84
 
 
  3242              		.loc 1 270 23 view .LVU1018
@@ -5038,7 +5038,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  269:tinycbor/src/cborencoder.c ****     encoder->data.ptr += len;
  3281              		.loc 1 269 5 is_stmt 1 view .LVU1034
  3282 005e 2A46     		mov	r2, r5
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 85
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 85
 
 
  3283 0060 3146     		mov	r1, r6
@@ -5098,7 +5098,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3326 007c 0123     		movcs	r3, #1
  3327 007e 0023     		movcc	r3, #0
  3328              	.LVL275:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 86
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 86
 
 
  297:tinycbor/src/cborencoder.c ****             ++more;
@@ -5158,7 +5158,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3367              	.LBB578:
  3368              	.LBB575:
  243:tinycbor/src/cborencoder.c ****     remaining -= (ptrdiff_t)len;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 87
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 87
 
 
  3369              		.loc 1 243 54 view .LVU1062
@@ -5218,7 +5218,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3409              	.LBI580:
  248:tinycbor/src/cborencoder.c **** {
  3410              		.loc 1 248 20 view .LVU1077
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 88
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 88
 
 
  3411              	.LBB581:
@@ -5278,7 +5278,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  258:tinycbor/src/cborencoder.c ****         if (encoder->end != NULL) {
  3449              		.loc 1 258 8 view .LVU1094
  3450 00ba 002B     		cmp	r3, #0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 89
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 89
 
 
  3451 00bc CFDA     		bge	.L191
@@ -5338,7 +5338,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  253:tinycbor/src/cborencoder.c **** }
  3492              		.loc 1 253 9 is_stmt 0 view .LVU1108
  3493              	.LBE583:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 90
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 90
 
 
  3494              	.LBE585:
@@ -5398,7 +5398,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3532              		.loc 1 248 20 view .LVU1124
  3533              	.LBB617:
  250:tinycbor/src/cborencoder.c ****         encoder->data.ptr += n;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 91
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 91
 
 
  3534              		.loc 1 250 5 view .LVU1125
@@ -5458,7 +5458,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3567              		.loc 1 500 12 is_stmt 0 view .LVU1131
  3568 0000 8023     		movs	r3, #128
  3569 0002 FFF7FEBF 		b	create_container
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 92
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 92
 
 
  3570              	.LVL297:
@@ -5518,7 +5518,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3598              		.loc 1 526 5 is_stmt 1 view .LVU1137
  3599              		.loc 1 526 12 is_stmt 0 view .LVU1138
  3600 000c A023     		movs	r3, #160
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 93
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 93
 
 
  3601 000e FFF7FEBF 		b	create_container
@@ -5578,7 +5578,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3634              		.cfi_def_cfa_offset 4
  3635              		.cfi_offset 4, -4
  3636              		.loc 1 546 36 view .LVU1145
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 94
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 94
 
 
  3637 0004 0360     		str	r3, [r0]
@@ -5638,7 +5638,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  552:tinycbor/src/cborencoder.c **** 
  3676              		.loc 1 552 73 is_stmt 0 view .LVU1161
  3677 0026 002B     		cmp	r3, #0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 95
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 95
 
 
  3678 0028 40F20130 		movw	r0, #769
@@ -5698,7 +5698,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  243:tinycbor/src/cborencoder.c ****     remaining -= (ptrdiff_t)len;
  3719              		.loc 1 243 15 is_stmt 0 view .LVU1177
  3720 003a E41A     		subs	r4, r4, r3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 96
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 96
 
 
  3721              	.LBE649:
@@ -5758,7 +5758,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3766              	.LBB651:
  3767              	.LBB650:
  244:tinycbor/src/cborencoder.c ****     return unlikely(remaining < 0);
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 97
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 97
 
 
  3768              		.loc 1 244 5 is_stmt 1 view .LVU1189
@@ -5818,7 +5818,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3807              		.loc 1 261 13 is_stmt 1 view .LVU1204
  261:tinycbor/src/cborencoder.c ****             encoder->data.bytes_needed = 0;
  3808              		.loc 1 261 26 is_stmt 0 view .LVU1205
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 98
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 98
 
 
  3809 0064 5360     		str	r3, [r2, #4]
@@ -5858,10 +5858,10 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3838 0006 00000000 		.4byte	.Ldebug_abbrev0
  3839 000a 04       		.byte	0x4
  3840 000b 01       		.uleb128 0x1
- 3841 000c 130A0000 		.4byte	.LASF161
+ 3841 000c E4090000 		.4byte	.LASF161
  3842 0010 0C       		.byte	0xc
  3843 0011 3A020000 		.4byte	.LASF162
- 3844 0015 EA040000 		.4byte	.LASF163
+ 3844 0015 EC0A0000 		.4byte	.LASF163
  3845 0019 A8090000 		.4byte	.Ldebug_ranges0+0x9a8
  3846 001d 00000000 		.4byte	0
  3847 0021 00000000 		.4byte	0
@@ -5873,12 +5873,12 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3853 0030 02       		.uleb128 0x2
  3854 0031 01       		.byte	0x1
  3855 0032 06       		.byte	0x6
- 3856 0033 D10A0000 		.4byte	.LASF1
+ 3856 0033 A20A0000 		.4byte	.LASF1
  3857 0037 03       		.uleb128 0x3
- 3858 0038 E1070000 		.4byte	.LASF4
+ 3858 0038 B2070000 		.4byte	.LASF4
  3859 003c 02       		.byte	0x2
  3860 003d 2B       		.byte	0x2b
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 99
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 99
 
 
  3861 003e 18       		.byte	0x18
@@ -5886,11 +5886,11 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3863 0043 02       		.uleb128 0x2
  3864 0044 01       		.byte	0x1
  3865 0045 08       		.byte	0x8
- 3866 0046 FE080000 		.4byte	.LASF2
+ 3866 0046 CF080000 		.4byte	.LASF2
  3867 004a 02       		.uleb128 0x2
  3868 004b 02       		.byte	0x2
  3869 004c 05       		.byte	0x5
- 3870 004d 19070000 		.4byte	.LASF3
+ 3870 004d EA060000 		.4byte	.LASF3
  3871 0051 03       		.uleb128 0x3
  3872 0052 F6020000 		.4byte	.LASF5
  3873 0056 02       		.byte	0x2
@@ -5900,13 +5900,13 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3877 005d 02       		.uleb128 0x2
  3878 005e 02       		.byte	0x2
  3879 005f 07       		.byte	0x7
- 3880 0060 F20A0000 		.4byte	.LASF6
+ 3880 0060 C30A0000 		.4byte	.LASF6
  3881 0064 02       		.uleb128 0x2
  3882 0065 04       		.byte	0x4
  3883 0066 05       		.byte	0x5
- 3884 0067 23070000 		.4byte	.LASF7
+ 3884 0067 F4060000 		.4byte	.LASF7
  3885 006b 03       		.uleb128 0x3
- 3886 006c 0C090000 		.4byte	.LASF8
+ 3886 006c DD080000 		.4byte	.LASF8
  3887 0070 02       		.byte	0x2
  3888 0071 4F       		.byte	0x4f
  3889 0072 19       		.byte	0x19
@@ -5914,9 +5914,9 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3891 0077 02       		.uleb128 0x2
  3892 0078 04       		.byte	0x4
  3893 0079 07       		.byte	0x7
- 3894 007a 6C080000 		.4byte	.LASF9
+ 3894 007a 3D080000 		.4byte	.LASF9
  3895 007e 03       		.uleb128 0x3
- 3896 007f CB060000 		.4byte	.LASF10
+ 3896 007f 93060000 		.4byte	.LASF10
  3897 0083 02       		.byte	0x2
  3898 0084 67       		.byte	0x67
  3899 0085 18       		.byte	0x18
@@ -5924,7 +5924,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3901 008a 02       		.uleb128 0x2
  3902 008b 08       		.byte	0x8
  3903 008c 05       		.byte	0x5
- 3904 008d 3D050000 		.4byte	.LASF11
+ 3904 008d 05050000 		.4byte	.LASF11
  3905 0091 03       		.uleb128 0x3
  3906 0092 DA030000 		.4byte	.LASF12
  3907 0096 02       		.byte	0x2
@@ -5938,7 +5938,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3915 00a4 02       		.uleb128 0x2
  3916 00a5 04       		.byte	0x4
  3917 00a6 07       		.byte	0x7
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 100
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 100
 
 
  3918 00a7 23010000 		.4byte	.LASF13
@@ -5959,7 +5959,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3933 00c8 02       		.uleb128 0x2
  3934 00c9 08       		.byte	0x8
  3935 00ca 04       		.byte	0x4
- 3936 00cb D5060000 		.4byte	.LASF16
+ 3936 00cb 9D060000 		.4byte	.LASF16
  3937 00cf 03       		.uleb128 0x3
  3938 00d0 B6040000 		.4byte	.LASF17
  3939 00d4 04       		.byte	0x4
@@ -5969,7 +5969,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3943 00db 05       		.uleb128 0x5
  3944 00dc CF000000 		.4byte	0xcf
  3945 00e0 03       		.uleb128 0x3
- 3946 00e1 E1060000 		.4byte	.LASF18
+ 3946 00e1 A9060000 		.4byte	.LASF18
  3947 00e5 04       		.byte	0x4
  3948 00e6 24       		.byte	0x24
  3949 00e7 14       		.byte	0x14
@@ -5987,7 +5987,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3961 00ff 13       		.byte	0x13
  3962 0100 7E000000 		.4byte	0x7e
  3963 0104 03       		.uleb128 0x3
- 3964 0105 93070000 		.4byte	.LASF21
+ 3964 0105 64070000 		.4byte	.LASF21
  3965 0109 04       		.byte	0x4
  3966 010a 3C       		.byte	0x3c
  3967 010b 14       		.byte	0x14
@@ -5998,7 +5998,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3972 0113 01       		.byte	0x1
  3973 0114 08       		.byte	0x8
  3974 0115 52040000 		.4byte	.LASF22
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 101
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 101
 
 
  3975 0119 05       		.uleb128 0x5
@@ -6007,7 +6007,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3978 011f 04       		.byte	0x4
  3979 0120 19010000 		.4byte	0x119
  3980 0124 08       		.uleb128 0x8
- 3981 0125 C5090000 		.4byte	.LASF37
+ 3981 0125 96090000 		.4byte	.LASF37
  3982 0129 07       		.byte	0x7
  3983 012a 01       		.byte	0x1
  3984 012b 43000000 		.4byte	0x43
@@ -6022,10 +6022,10 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  3993 013d 4A030000 		.4byte	.LASF24
  3994 0141 40       		.byte	0x40
  3995 0142 09       		.uleb128 0x9
- 3996 0143 7F0B0000 		.4byte	.LASF25
+ 3996 0143 700B0000 		.4byte	.LASF25
  3997 0147 60       		.byte	0x60
  3998 0148 09       		.uleb128 0x9
- 3999 0149 B2070000 		.4byte	.LASF26
+ 3999 0149 83070000 		.4byte	.LASF26
  4000 014d 80       		.byte	0x80
  4001 014e 09       		.uleb128 0x9
  4002 014f 28030000 		.4byte	.LASF27
@@ -6034,35 +6034,35 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4005 0155 01030000 		.4byte	.LASF28
  4006 0159 C0       		.byte	0xc0
  4007 015a 09       		.uleb128 0x9
- 4008 015b BC060000 		.4byte	.LASF29
+ 4008 015b 84060000 		.4byte	.LASF29
  4009 015f E0       		.byte	0xe0
  4010 0160 09       		.uleb128 0x9
- 4011 0161 5E060000 		.4byte	.LASF30
+ 4011 0161 26060000 		.4byte	.LASF30
  4012 0165 F5       		.byte	0xf5
  4013 0166 09       		.uleb128 0x9
- 4014 0167 4B0B0000 		.4byte	.LASF31
+ 4014 0167 3C0B0000 		.4byte	.LASF31
  4015 016b F6       		.byte	0xf6
  4016 016c 09       		.uleb128 0x9
- 4017 016d C9080000 		.4byte	.LASF32
+ 4017 016d 9A080000 		.4byte	.LASF32
  4018 0171 F7       		.byte	0xf7
  4019 0172 09       		.uleb128 0x9
- 4020 0173 FD070000 		.4byte	.LASF33
+ 4020 0173 CE070000 		.4byte	.LASF33
  4021 0177 F9       		.byte	0xf9
  4022 0178 09       		.uleb128 0x9
  4023 0179 15010000 		.4byte	.LASF34
  4024 017d FA       		.byte	0xfa
  4025 017e 09       		.uleb128 0x9
- 4026 017f 0C0B0000 		.4byte	.LASF35
+ 4026 017f DD0A0000 		.4byte	.LASF35
  4027 0183 FB       		.byte	0xfb
  4028 0184 09       		.uleb128 0x9
  4029 0185 E5030000 		.4byte	.LASF36
  4030 0189 FF       		.byte	0xff
  4031 018a 00       		.byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 102
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 102
 
 
  4032 018b 03       		.uleb128 0x3
- 4033 018c C5090000 		.4byte	.LASF37
+ 4033 018c 96090000 		.4byte	.LASF37
  4034 0190 05       		.byte	0x5
  4035 0191 62       		.byte	0x62
  4036 0192 03       		.byte	0x3
@@ -6083,55 +6083,55 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4051 01b0 0E       		.byte	0xe
  4052 01b1 A4020000 		.4byte	0x2a4
  4053 01b5 09       		.uleb128 0x9
- 4054 01b6 C0070000 		.4byte	.LASF40
+ 4054 01b6 91070000 		.4byte	.LASF40
  4055 01ba 00       		.byte	0
  4056 01bb 09       		.uleb128 0x9
- 4057 01bc D7050000 		.4byte	.LASF41
+ 4057 01bc 9F050000 		.4byte	.LASF41
  4058 01c0 01       		.byte	0x1
  4059 01c1 09       		.uleb128 0x9
- 4060 01c2 5C090000 		.4byte	.LASF42
+ 4060 01c2 2D090000 		.4byte	.LASF42
  4061 01c6 02       		.byte	0x2
  4062 01c7 09       		.uleb128 0x9
- 4063 01c8 E6080000 		.4byte	.LASF43
+ 4063 01c8 B7080000 		.4byte	.LASF43
  4064 01cc 03       		.byte	0x3
  4065 01cd 09       		.uleb128 0x9
- 4066 01ce BD080000 		.4byte	.LASF44
+ 4066 01ce 8E080000 		.4byte	.LASF44
  4067 01d2 04       		.byte	0x4
  4068 01d3 0A       		.uleb128 0xa
- 4069 01d4 73090000 		.4byte	.LASF45
+ 4069 01d4 44090000 		.4byte	.LASF45
  4070 01d8 0001     		.2byte	0x100
  4071 01da 0A       		.uleb128 0xa
  4072 01db 0C040000 		.4byte	.LASF46
  4073 01df 0101     		.2byte	0x101
  4074 01e1 0A       		.uleb128 0xa
- 4075 01e2 A3060000 		.4byte	.LASF47
+ 4075 01e2 6B060000 		.4byte	.LASF47
  4076 01e6 0201     		.2byte	0x102
  4077 01e8 0A       		.uleb128 0xa
- 4078 01e9 17060000 		.4byte	.LASF48
+ 4078 01e9 DF050000 		.4byte	.LASF48
  4079 01ed 0301     		.2byte	0x103
  4080 01ef 0A       		.uleb128 0xa
  4081 01f0 69010000 		.4byte	.LASF49
  4082 01f4 0401     		.2byte	0x104
  4083 01f6 0A       		.uleb128 0xa
- 4084 01f7 EA060000 		.4byte	.LASF50
+ 4084 01f7 B2060000 		.4byte	.LASF50
  4085 01fb 0501     		.2byte	0x105
  4086 01fd 0A       		.uleb128 0xa
  4087 01fe 3A010000 		.4byte	.LASF51
  4088 0202 0601     		.2byte	0x106
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 103
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 103
 
 
  4089 0204 0A       		.uleb128 0xa
- 4090 0205 69070000 		.4byte	.LASF52
+ 4090 0205 3A070000 		.4byte	.LASF52
  4091 0209 0002     		.2byte	0x200
  4092 020b 0A       		.uleb128 0xa
- 4093 020c 5C050000 		.4byte	.LASF53
+ 4093 020c 24050000 		.4byte	.LASF53
  4094 0210 0102     		.2byte	0x201
  4095 0212 0A       		.uleb128 0xa
- 4096 0213 2C080000 		.4byte	.LASF54
+ 4096 0213 FD070000 		.4byte	.LASF54
  4097 0217 0202     		.2byte	0x202
  4098 0219 0A       		.uleb128 0xa
- 4099 021a 0F080000 		.4byte	.LASF55
+ 4099 021a E0070000 		.4byte	.LASF55
  4100 021e 0302     		.2byte	0x203
  4101 0220 0A       		.uleb128 0xa
  4102 0221 AF020000 		.4byte	.LASF56
@@ -6143,22 +6143,22 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4108 022f D3040000 		.4byte	.LASF58
  4109 0233 0602     		.2byte	0x206
  4110 0235 0A       		.uleb128 0xa
- 4111 0236 89090000 		.4byte	.LASF59
+ 4111 0236 5A090000 		.4byte	.LASF59
  4112 023a 0702     		.2byte	0x207
  4113 023c 0A       		.uleb128 0xa
  4114 023d 7E040000 		.4byte	.LASF60
  4115 0241 0802     		.2byte	0x208
  4116 0243 0A       		.uleb128 0xa
- 4117 0244 8E080000 		.4byte	.LASF61
+ 4117 0244 5F080000 		.4byte	.LASF61
  4118 0248 0902     		.2byte	0x209
  4119 024a 0A       		.uleb128 0xa
  4120 024b 35000000 		.4byte	.LASF62
  4121 024f 0A02     		.2byte	0x20a
  4122 0251 0A       		.uleb128 0xa
- 4123 0252 2C060000 		.4byte	.LASF63
+ 4123 0252 F4050000 		.4byte	.LASF63
  4124 0256 0B02     		.2byte	0x20b
  4125 0258 0A       		.uleb128 0xa
- 4126 0259 A7080000 		.4byte	.LASF64
+ 4126 0259 78080000 		.4byte	.LASF64
  4127 025d 0003     		.2byte	0x300
  4128 025f 0A       		.uleb128 0xa
  4129 0260 5D030000 		.4byte	.LASF65
@@ -6167,25 +6167,25 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4132 0267 A1030000 		.4byte	.LASF66
  4133 026b 0004     		.2byte	0x400
  4134 026d 0A       		.uleb128 0xa
- 4135 026e 920B0000 		.4byte	.LASF67
+ 4135 026e 830B0000 		.4byte	.LASF67
  4136 0272 0104     		.2byte	0x401
  4137 0274 0A       		.uleb128 0xa
- 4138 0275 E8050000 		.4byte	.LASF68
+ 4138 0275 B0050000 		.4byte	.LASF68
  4139 0279 0204     		.2byte	0x402
  4140 027b 0A       		.uleb128 0xa
- 4141 027c 2C070000 		.4byte	.LASF69
+ 4141 027c FD060000 		.4byte	.LASF69
  4142 0280 0005     		.2byte	0x500
  4143 0282 0A       		.uleb128 0xa
  4144 0283 00000000 		.4byte	.LASF70
  4145 0287 0105     		.2byte	0x501
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 104
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 104
 
 
  4146 0289 0A       		.uleb128 0xa
- 4147 028a 70050000 		.4byte	.LASF71
+ 4147 028a 38050000 		.4byte	.LASF71
  4148 028e 0205     		.2byte	0x502
  4149 0290 0B       		.uleb128 0xb
- 4150 0291 DD0A0000 		.4byte	.LASF72
+ 4150 0291 AE0A0000 		.4byte	.LASF72
  4151 0295 80808080 		.sleb128 -2147483648
  4151      78
  4152 029a 0C       		.uleb128 0xc
@@ -6211,7 +6211,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4172 02c0 12       		.byte	0x12
  4173 02c1 D2020000 		.4byte	0x2d2
  4174 02c5 0F       		.uleb128 0xf
- 4175 02c6 37090000 		.4byte	.LASF74
+ 4175 02c6 08090000 		.4byte	.LASF74
  4176 02ca 05       		.byte	0x5
  4177 02cb D1       		.byte	0xd1
  4178 02cc 13       		.byte	0x13
@@ -6223,7 +6223,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4184 02d8 05       		.uleb128 0x5
  4185 02d9 D2020000 		.4byte	0x2d2
  4186 02dd 10       		.uleb128 0x10
- 4187 02de 9C070000 		.4byte	.LASF78
+ 4187 02de 6D070000 		.4byte	.LASF78
  4188 02e2 10       		.byte	0x10
  4189 02e3 05       		.byte	0x5
  4190 02e4 CD       		.byte	0xcd
@@ -6238,7 +6238,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4199 02f6 02       		.byte	0x2
  4200 02f7 23       		.byte	0x23
  4201 02f8 00       		.uleb128 0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 105
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 105
 
 
  4202 02f9 12       		.uleb128 0x12
@@ -6251,7 +6251,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4209 0306 23       		.byte	0x23
  4210 0307 04       		.uleb128 0x4
  4211 0308 11       		.uleb128 0x11
- 4212 0309 A8070000 		.4byte	.LASF76
+ 4212 0309 79070000 		.4byte	.LASF76
  4213 030d 05       		.byte	0x5
  4214 030e D4       		.byte	0xd4
  4215 030f 0C       		.byte	0xc
@@ -6273,7 +6273,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4231 0328 04       		.byte	0x4
  4232 0329 DB000000 		.4byte	0xdb
  4233 032d 03       		.uleb128 0x3
- 4234 032e 9C070000 		.4byte	.LASF78
+ 4234 032e 6D070000 		.4byte	.LASF78
  4235 0332 05       		.byte	0x5
  4236 0333 D7       		.byte	0xd7
  4237 0334 1C       		.byte	0x1c
@@ -6281,14 +6281,14 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4239 0339 05       		.uleb128 0x5
  4240 033a 2D030000 		.4byte	0x32d
  4241 033e 13       		.uleb128 0x13
- 4242 033f 8E060000 		.4byte	.LASF135
+ 4242 033f 56060000 		.4byte	.LASF135
  4243 0343 05       		.byte	0x5
  4244 0344 D9       		.byte	0xd9
  4245 0345 15       		.byte	0x15
  4246 0346 C3000000 		.4byte	0xc3
  4247 034a FFFFFFFF 		.4byte	0xffffffff
  4248 034e 14       		.uleb128 0x14
- 4249 034f 580B0000 		.4byte	.LASF79
+ 4249 034f 490B0000 		.4byte	.LASF79
  4250 0353 07       		.byte	0x7
  4251 0354 01       		.byte	0x1
  4252 0355 43000000 		.4byte	0x43
@@ -6297,8 +6297,8 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4255 035c 06       		.byte	0x6
  4256 035d 86030000 		.4byte	0x386
  4257 0361 09       		.uleb128 0x9
- 4258 0362 8C050000 		.4byte	.LASF80
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 106
+ 4258 0362 54050000 		.4byte	.LASF80
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 106
 
 
  4259 0366 01       		.byte	0x1
@@ -6312,7 +6312,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4267 0374 94010000 		.4byte	.LASF83
  4268 0378 04       		.byte	0x4
  4269 0379 09       		.uleb128 0x9
- 4270 037a 17090000 		.4byte	.LASF84
+ 4270 037a E8080000 		.4byte	.LASF84
  4271 037e 20       		.byte	0x20
  4272 037f 09       		.uleb128 0x9
  4273 0380 23040000 		.4byte	.LASF85
@@ -6325,9 +6325,9 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4280 038d 02       		.uleb128 0x2
  4281 038e 08       		.byte	0x8
  4282 038f 04       		.byte	0x4
- 4283 0390 240B0000 		.4byte	.LASF87
+ 4283 0390 150B0000 		.4byte	.LASF87
  4284 0394 08       		.uleb128 0x8
- 4285 0395 FB090000 		.4byte	.LASF88
+ 4285 0395 CC090000 		.4byte	.LASF88
  4286 0399 07       		.byte	0x7
  4287 039a 01       		.byte	0x1
  4288 039b 43000000 		.4byte	0x43
@@ -6342,7 +6342,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4297 03ad 82020000 		.4byte	.LASF90
  4298 03b1 01       		.byte	0x1
  4299 03b2 09       		.uleb128 0x9
- 4300 03b3 08060000 		.4byte	.LASF91
+ 4300 03b3 D0050000 		.4byte	.LASF91
  4301 03b7 02       		.byte	0x2
  4302 03b8 09       		.uleb128 0x9
  4303 03b9 55020000 		.4byte	.LASF92
@@ -6358,13 +6358,13 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4313 03cf 06       		.byte	0x6
  4314 03d0 09       		.uleb128 0x9
  4315 03d1 59000000 		.4byte	.LASF96
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 107
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 107
 
 
  4316 03d5 07       		.byte	0x7
  4317 03d6 00       		.byte	0
  4318 03d7 08       		.uleb128 0x8
- 4319 03d8 C7050000 		.4byte	.LASF97
+ 4319 03d8 8F050000 		.4byte	.LASF97
  4320 03dc 07       		.byte	0x7
  4321 03dd 01       		.byte	0x1
  4322 03de 43000000 		.4byte	0x43
@@ -6373,10 +6373,10 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4325 03e4 0E       		.byte	0xe
  4326 03e5 20040000 		.4byte	0x420
  4327 03e9 09       		.uleb128 0x9
- 4328 03ea 61080000 		.4byte	.LASF98
+ 4328 03ea 32080000 		.4byte	.LASF98
  4329 03ee 14       		.byte	0x14
  4330 03ef 09       		.uleb128 0x9
- 4331 03f0 B2050000 		.4byte	.LASF99
+ 4331 03f0 7A050000 		.4byte	.LASF99
  4332 03f4 15       		.byte	0x15
  4333 03f5 09       		.uleb128 0x9
  4334 03f6 5F010000 		.4byte	.LASF100
@@ -6388,13 +6388,13 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4340 0402 BE040000 		.4byte	.LASF102
  4341 0406 18       		.byte	0x18
  4342 0407 09       		.uleb128 0x9
- 4343 0408 CE090000 		.4byte	.LASF103
+ 4343 0408 9F090000 		.4byte	.LASF103
  4344 040c 19       		.byte	0x19
  4345 040d 09       		.uleb128 0x9
- 4346 040e 6E060000 		.4byte	.LASF104
+ 4346 040e 36060000 		.4byte	.LASF104
  4347 0412 1A       		.byte	0x1a
  4348 0413 09       		.uleb128 0x9
- 4349 0414 CC070000 		.4byte	.LASF105
+ 4349 0414 9D070000 		.4byte	.LASF105
  4350 0418 1B       		.byte	0x1b
  4351 0419 09       		.uleb128 0x9
  4352 041a CE020000 		.4byte	.LASF106
@@ -6412,13 +6412,13 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4364 042f 95000000 		.4byte	.LASF107
  4365 0433 05       		.byte	0x5
  4366 0434 09       		.uleb128 0x9
- 4367 0435 320B0000 		.4byte	.LASF108
+ 4367 0435 230B0000 		.4byte	.LASF108
  4368 0439 1F       		.byte	0x1f
  4369 043a 09       		.uleb128 0x9
  4370 043b 30020000 		.4byte	.LASF109
  4371 043f 18       		.byte	0x18
  4372 0440 09       		.uleb128 0x9
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 108
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 108
 
 
  4373 0441 62040000 		.4byte	.LASF110
@@ -6427,7 +6427,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4376 0447 57040000 		.4byte	.LASF111
  4377 044b 1A       		.byte	0x1a
  4378 044c 09       		.uleb128 0x9
- 4379 044d BC050000 		.4byte	.LASF112
+ 4379 044d 84050000 		.4byte	.LASF112
  4380 0451 1B       		.byte	0x1b
  4381 0452 09       		.uleb128 0x9
  4382 0453 B9000000 		.4byte	.LASF113
@@ -6468,7 +6468,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4417 049f 6C000000 		.4byte	.LLST237
  4418 04a3 68000000 		.4byte	.LVUS237
  4419 04a7 18       		.uleb128 0x18
- 4420 04a8 4B050000 		.4byte	.LASF118
+ 4420 04a8 13050000 		.4byte	.LASF118
  4421 04ac 01       		.byte	0x1
  4422 04ad 1D02     		.2byte	0x21d
  4423 04af 51       		.byte	0x51
@@ -6478,7 +6478,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4427 04bc 19       		.uleb128 0x19
  4428 04bd B11D0000 		.4byte	0x1db1
  4429 04c1 36000000 		.4byte	.LBI645
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 109
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 109
 
 
  4430 04c5 01       		.byte	.LVU1166
@@ -6538,7 +6538,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4484 0558 77010000 		.4byte	.LVUS245
  4485 055c 00       		.byte	0
  4486 055d 00       		.byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 110
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 110
 
 
  4487 055e 19       		.uleb128 0x19
@@ -6567,7 +6567,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4510 058e 39030000 		.4byte	0x339
  4511 0592 20       		.uleb128 0x20
  4512 0593 01       		.byte	0x1
- 4513 0594 01070000 		.4byte	.LASF120
+ 4513 0594 D2060000 		.4byte	.LASF120
  4514 0598 01       		.byte	0x1
  4515 0599 0A02     		.2byte	0x20a
  4516 059b 0B       		.byte	0xb
@@ -6589,7 +6589,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4532 05be EE010000 		.4byte	.LLST233
  4533 05c2 E6010000 		.4byte	.LVUS233
  4534 05c6 18       		.uleb128 0x18
- 4535 05c7 83060000 		.4byte	.LASF121
+ 4535 05c7 4B060000 		.4byte	.LASF121
  4536 05cb 01       		.byte	0x1
  4537 05cc 0A02     		.2byte	0x20a
  4538 05ce 46       		.byte	0x46
@@ -6597,8 +6597,8 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4540 05d3 2E020000 		.4byte	.LLST234
  4541 05d7 28020000 		.4byte	.LVUS234
  4542 05db 18       		.uleb128 0x18
- 4543 05dc 4E070000 		.4byte	.LASF122
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 111
+ 4543 05dc 1F070000 		.4byte	.LASF122
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 111
 
 
  4544 05e0 01       		.byte	0x1
@@ -6642,7 +6642,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4582 0616 00       		.byte	0
  4583 0617 20       		.uleb128 0x20
  4584 0618 01       		.byte	0x1
- 4585 0619 E1090000 		.4byte	.LASF123
+ 4585 0619 B2090000 		.4byte	.LASF123
  4586 061d 01       		.byte	0x1
  4587 061e F201     		.2byte	0x1f2
  4588 0620 0B       		.byte	0xb
@@ -6658,7 +6658,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4598 0636 18       		.uleb128 0x18
  4599 0637 72030000 		.4byte	.LASF117
  4600 063b 01       		.byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 112
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 112
 
 
  4601 063c F201     		.2byte	0x1f2
@@ -6675,7 +6675,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4612 0658 B5020000 		.4byte	.LLST231
  4613 065c B1020000 		.4byte	.LVUS231
  4614 0660 18       		.uleb128 0x18
- 4615 0661 4E070000 		.4byte	.LASF122
+ 4615 0661 1F070000 		.4byte	.LASF122
  4616 0665 01       		.byte	0x1
  4617 0666 F201     		.2byte	0x1f2
  4618 0668 5D       		.byte	0x5d
@@ -6718,7 +6718,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4655 069c 23       		.uleb128 0x23
  4656 069d EA010000 		.4byte	.LASF164
  4657 06a1 01       		.byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 113
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 113
 
 
  4658 06a2 CD01     		.2byte	0x1cd
@@ -6747,7 +6747,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4681 06dd 9A030000 		.4byte	.LLST2
  4682 06e1 96030000 		.4byte	.LVUS2
  4683 06e5 18       		.uleb128 0x18
- 4684 06e6 4E070000 		.4byte	.LASF122
+ 4684 06e6 1F070000 		.4byte	.LASF122
  4685 06ea 01       		.byte	0x1
  4686 06eb CD01     		.2byte	0x1cd
  4687 06ed 58       		.byte	0x58
@@ -6778,7 +6778,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4712 0732 1A000000 		.4byte	.LBE48
  4713 0736 01       		.byte	0x1
  4714 0737 D201     		.2byte	0x1d2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 114
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 114
 
 
  4715 0739 05       		.byte	0x5
@@ -6838,7 +6838,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4769 07cb 32060000 		.4byte	.LLST12
  4770 07cf 2E060000 		.4byte	.LVUS12
  4771 07d3 1B       		.uleb128 0x1b
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 115
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 115
 
 
  4772 07d4 8B1E0000 		.4byte	0x1e8b
@@ -6898,7 +6898,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4826 086c 70000000 		.4byte	.Ldebug_ranges0+0x70
  4827 0870 01       		.byte	0x1
  4828 0871 0901     		.2byte	0x109
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 116
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 116
 
 
  4829 0873 09       		.byte	0x9
@@ -6958,7 +6958,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4883 08f8 1401     		.2byte	0x114
  4884 08fa 0C       		.byte	0xc
  4885 08fb 1B       		.uleb128 0x1b
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 117
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 117
 
 
  4886 08fc 0C1E0000 		.4byte	0x1e0c
@@ -7018,7 +7018,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4940 0994 00       		.byte	0
  4941 0995 00       		.byte	0
  4942 0996 17       		.uleb128 0x17
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 118
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 118
 
 
  4943 0997 01       		.byte	0x1
@@ -7050,7 +7050,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4969 09d8 440A0000 		.4byte	.LLST198
  4970 09dc 400A0000 		.4byte	.LVUS198
  4971 09e0 18       		.uleb128 0x18
- 4972 09e1 4E070000 		.4byte	.LASF122
+ 4972 09e1 1F070000 		.4byte	.LASF122
  4973 09e5 01       		.byte	0x1
  4974 09e6 C501     		.2byte	0x1c5
  4975 09e8 54       		.byte	0x54
@@ -7078,7 +7078,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  4997 0a26 2F0B0000 		.4byte	.LLST202
  4998 0a2a 230B0000 		.4byte	.LVUS202
  4999 0a2e 1B       		.uleb128 0x1b
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 119
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 119
 
 
  5000 0a2f 1D100000 		.4byte	0x101d
@@ -7138,7 +7138,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5054 0ac5 1B       		.uleb128 0x1b
  5055 0ac6 511D0000 		.4byte	0x1d51
  5056 0aca DD0C0000 		.4byte	.LLST209
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 120
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 120
 
 
  5057 0ace D50C0000 		.4byte	.LVUS209
@@ -7198,7 +7198,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5111 0b63 700E0000 		.4byte	.LVUS216
  5112 0b67 1B       		.uleb128 0x1b
  5113 0b68 F21D0000 		.4byte	0x1df2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 121
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 121
 
 
  5114 0b6c A50E0000 		.4byte	.LLST217
@@ -7258,7 +7258,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5168 0bf2 2A       		.uleb128 0x2a
  5169 0bf3 911D0000 		.4byte	0x1d91
  5170 0bf7 72000000 		.4byte	.LBB593
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 122
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 122
 
 
  5171 0bfb 9A000000 		.4byte	.LBE593
@@ -7318,7 +7318,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5225 0c8d 1C       		.uleb128 0x1c
  5226 0c8e 1A1E0000 		.4byte	0x1e1a
  5227 0c92 D2000000 		.4byte	.LBI615
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 123
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 123
 
 
  5228 0c96 02       		.byte	.LVU1124
@@ -7356,7 +7356,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5260 0ccf 00       		.byte	0
  5261 0cd0 17       		.uleb128 0x17
  5262 0cd1 01       		.byte	0x1
- 5263 0cd2 46060000 		.4byte	.LASF129
+ 5263 0cd2 0E060000 		.4byte	.LASF129
  5264 0cd6 01       		.byte	0x1
  5265 0cd7 BA01     		.2byte	0x1ba
  5266 0cd9 0B       		.byte	0xb
@@ -7378,7 +7378,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5282 0d05 18       		.uleb128 0x18
  5283 0d06 77040000 		.4byte	.LASF128
  5284 0d0a 01       		.byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 124
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 124
 
 
  5285 0d0b BA01     		.2byte	0x1ba
@@ -7387,7 +7387,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5288 0d12 B1110000 		.4byte	.LLST164
  5289 0d16 AD110000 		.4byte	.LVUS164
  5290 0d1a 18       		.uleb128 0x18
- 5291 0d1b 4E070000 		.4byte	.LASF122
+ 5291 0d1b 1F070000 		.4byte	.LASF122
  5292 0d1f 01       		.byte	0x1
  5293 0d20 BA01     		.2byte	0x1ba
  5294 0d22 57       		.byte	0x57
@@ -7438,7 +7438,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5339 0da2 1B       		.uleb128 0x1b
  5340 0da3 FA1C0000 		.4byte	0x1cfa
  5341 0da7 65130000 		.4byte	.LLST171
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 125
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 125
 
 
  5342 0dab 5D130000 		.4byte	.LVUS171
@@ -7498,7 +7498,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5396 0e40 1C       		.uleb128 0x1c
  5397 0e41 7D1E0000 		.4byte	0x1e7d
  5398 0e45 14000000 		.4byte	.LBI455
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 126
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 126
 
 
  5399 0e49 07       		.byte	.LVU818
@@ -7558,7 +7558,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5453 0edf 08070000 		.4byte	.Ldebug_ranges0+0x708
  5454 0ee3 1E       		.uleb128 0x1e
  5455 0ee4 691E0000 		.4byte	0x1e69
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 127
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 127
 
 
  5456 0ee8 95160000 		.4byte	.LLST186
@@ -7618,7 +7618,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5510 0f65 28170000 		.4byte	.LVUS189
  5511 0f69 1B       		.uleb128 0x1b
  5512 0f6a FF1D0000 		.4byte	0x1dff
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 128
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 128
 
 
  5513 0f6e 6D170000 		.4byte	.LLST190
@@ -7678,7 +7678,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5567 0ffd 76       		.byte	0x76
  5568 0ffe 00       		.sleb128 0
  5569 0fff 22       		.uleb128 0x22
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 129
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 129
 
 
  5570 1000 01       		.byte	0x1
@@ -7707,7 +7707,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5593 1025 2D       		.byte	0x2d
  5594 1026 86050000 		.4byte	0x586
  5595 102a 2C       		.uleb128 0x2c
- 5596 102b 4E070000 		.4byte	.LASF122
+ 5596 102b 1F070000 		.4byte	.LASF122
  5597 102f 01       		.byte	0x1
  5598 1030 A001     		.2byte	0x1a0
  5599 1032 3D       		.byte	0x3d
@@ -7733,12 +7733,12 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5619 105e 00       		.byte	0
  5620 105f 17       		.uleb128 0x17
  5621 1060 01       		.byte	0x1
- 5622 1061 7E080000 		.4byte	.LASF130
+ 5622 1061 4F080000 		.4byte	.LASF130
  5623 1065 01       		.byte	0x1
  5624 1066 9A01     		.2byte	0x19a
  5625 1068 0B       		.byte	0xb
  5626 1069 01       		.byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 130
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 130
 
 
  5627 106a A4020000 		.4byte	0x2a4
@@ -7798,7 +7798,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5681 10fd 841D0000 		.4byte	0x1d84
  5682 1101 0C1A0000 		.4byte	.LLST151
  5683 1105 041A0000 		.4byte	.LVUS151
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 131
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 131
 
 
  5684 1109 1C       		.uleb128 0x1c
@@ -7858,7 +7858,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5738 119f 3D1B0000 		.4byte	.LLST158
  5739 11a3 391B0000 		.4byte	.LVUS158
  5740 11a7 1D       		.uleb128 0x1d
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 132
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 132
 
 
  5741 11a8 C8050000 		.4byte	.Ldebug_ranges0+0x5c8
@@ -7908,7 +7908,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5785 120e 00       		.byte	0
  5786 120f 17       		.uleb128 0x17
  5787 1210 01       		.byte	0x1
- 5788 1211 22050000 		.4byte	.LASF131
+ 5788 1211 EA040000 		.4byte	.LASF131
  5789 1215 01       		.byte	0x1
  5790 1216 8301     		.2byte	0x183
  5791 1218 0B       		.byte	0xb
@@ -7918,7 +7918,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5795 1222 BC000000 		.4byte	.LFE71
  5796 1226 F51B0000 		.4byte	.LLST125
  5797 122a 01       		.byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 133
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 133
 
 
  5798 122b 54140000 		.4byte	0x1454
@@ -7931,7 +7931,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5805 123c 451C0000 		.4byte	.LLST126
  5806 1240 391C0000 		.4byte	.LVUS126
  5807 1244 18       		.uleb128 0x18
- 5808 1245 2B0B0000 		.4byte	.LASF132
+ 5808 1245 1C0B0000 		.4byte	.LASF132
  5809 1249 01       		.byte	0x1
  5810 124a 8301     		.2byte	0x183
  5811 124c 45       		.byte	0x45
@@ -7964,7 +7964,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5838 1291 91       		.byte	0x91
  5839 1292 64       		.sleb128 -28
  5840 1293 31       		.uleb128 0x31
- 5841 1294 1B0B0000 		.4byte	.LASF165
+ 5841 1294 C9060000 		.4byte	.LASF165
  5842 1298 74140000 		.4byte	0x1474
  5843 129c 01       		.byte	0x1
  5844 129d 05       		.byte	0x5
@@ -7978,7 +7978,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5852 12b1 2C000000 		.4byte	.LBE344
  5853 12b5 01       		.byte	0x1
  5854 12b6 9001     		.2byte	0x190
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 134
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 134
 
 
  5855 12b8 09       		.byte	0x9
@@ -8038,7 +8038,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5909 134b 7D130000 		.4byte	0x137d
  5910 134f 1B       		.uleb128 0x1b
  5911 1350 5D1E0000 		.4byte	0x1e5d
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 135
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 135
 
 
  5912 1354 D11E0000 		.4byte	.LLST136
@@ -8098,7 +8098,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  5966 13d0 8E01     		.2byte	0x18e
  5967 13d2 09       		.byte	0x9
  5968 13d3 F2130000 		.4byte	0x13f2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 136
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 136
 
 
  5969 13d7 1B       		.uleb128 0x1b
@@ -8158,7 +8158,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6023 144e 00000000 		.4byte	.LC0
  6024 1452 00       		.byte	0
  6025 1453 00       		.byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 137
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 137
 
 
  6026 1454 32       		.uleb128 0x32
@@ -8179,7 +8179,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6041 1475 64140000 		.4byte	0x1464
  6042 1479 17       		.uleb128 0x17
  6043 147a 01       		.byte	0x1
- 6044 147b A0090000 		.4byte	.LASF136
+ 6044 147b 71090000 		.4byte	.LASF136
  6045 147f 01       		.byte	0x1
  6046 1480 6E01     		.2byte	0x16e
  6047 1482 0B       		.byte	0xb
@@ -8218,7 +8218,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6080 14d6 061D0000 		.4byte	0x1d06
  6081 14da D0200000 		.4byte	.LLST106
  6082 14de CA200000 		.4byte	.LVUS106
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 138
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 138
 
 
  6083 14e2 1B       		.uleb128 0x1b
@@ -8278,7 +8278,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6137 1574 841D0000 		.4byte	0x1d84
  6138 1578 BB220000 		.4byte	.LLST114
  6139 157c AF220000 		.4byte	.LVUS114
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 139
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 139
 
 
  6140 1580 1C       		.uleb128 0x1c
@@ -8338,7 +8338,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6194 1616 09       		.byte	0x9
  6195 1617 49160000 		.4byte	0x1649
  6196 161b 1B       		.uleb128 0x1b
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 140
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 140
 
 
  6197 161c 5D1E0000 		.4byte	0x1e5d
@@ -8398,7 +8398,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6251 1696 00000000 		.4byte	.LFB69
  6252 169a BC000000 		.4byte	.LFE69
  6253 169e BE240000 		.4byte	.LLST79
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 141
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 141
 
 
  6254 16a2 01       		.byte	0x1
@@ -8428,7 +8428,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6278 16dd 56250000 		.4byte	.LLST82
  6279 16e1 50250000 		.4byte	.LVUS82
  6280 16e5 2F       		.uleb128 0x2f
- 6281 16e6 410B0000 		.4byte	.LASF138
+ 6281 16e6 320B0000 		.4byte	.LASF138
  6282 16ea 01       		.byte	0x1
  6283 16eb 6201     		.2byte	0x162
  6284 16ed 0D       		.byte	0xd
@@ -8458,7 +8458,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6308 1733 1C       		.uleb128 0x1c
  6309 1734 141D0000 		.4byte	0x1d14
  6310 1738 12000000 		.4byte	.LBI227
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 142
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 142
 
 
  6311 173c 03       		.byte	.LVU395
@@ -8518,7 +8518,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6365 17c9 E8170000 		.4byte	0x17e8
  6366 17cd 1B       		.uleb128 0x1b
  6367 17ce 971E0000 		.4byte	0x1e97
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 143
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 143
 
 
  6368 17d2 70270000 		.4byte	.LLST93
@@ -8578,7 +8578,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6422 186a 1A1E0000 		.4byte	0x1e1a
  6423 186e B4000000 		.4byte	.LBI251
  6424 1872 02       		.byte	.LVU490
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 144
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 144
 
 
  6425 1873 A8030000 		.4byte	.Ldebug_ranges0+0x3a8
@@ -8638,10 +8638,10 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6479 18eb 64290000 		.4byte	.LLST58
  6480 18ef 60290000 		.4byte	.LVUS58
  6481 18f3 18       		.uleb128 0x18
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 145
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 145
 
 
- 6482 18f4 84070000 		.4byte	.LASF140
+ 6482 18f4 55070000 		.4byte	.LASF140
  6483 18f8 01       		.byte	0x1
  6484 18f9 5301     		.2byte	0x153
  6485 18fb 43       		.byte	0x43
@@ -8698,7 +8698,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6536 1985 511D0000 		.4byte	0x1d51
  6537 1989 6E2A0000 		.4byte	.LLST65
  6538 198d 6A2A0000 		.4byte	.LVUS65
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 146
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 146
 
 
  6539 1991 1B       		.uleb128 0x1b
@@ -8758,7 +8758,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6593 1a26 1B       		.uleb128 0x1b
  6594 1a27 F21D0000 		.4byte	0x1df2
  6595 1a2b DE2B0000 		.4byte	.LLST73
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 147
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 147
 
 
  6596 1a2f DA2B0000 		.4byte	.LVUS73
@@ -8818,7 +8818,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6650 1ab2 911D0000 		.4byte	0x1d91
  6651 1ab6 D0020000 		.4byte	.Ldebug_ranges0+0x2d0
  6652 1aba 1E       		.uleb128 0x1e
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 148
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 148
 
 
  6653 1abb 921D0000 		.4byte	0x1d92
@@ -8878,7 +8878,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6707 1b43 ED1C0000 		.4byte	0x1ced
  6708 1b47 F42D0000 		.4byte	.LLST40
  6709 1b4b EE2D0000 		.4byte	.LVUS40
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 149
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 149
 
 
  6710 1b4f 1C       		.uleb128 0x1c
@@ -8938,7 +8938,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6764 1be1 01       		.byte	0x1
  6765 1be2 2101     		.2byte	0x121
  6766 1be4 05       		.byte	0x5
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 150
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 150
 
 
  6767 1be5 041C0000 		.4byte	0x1c04
@@ -8998,7 +8998,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6821 1c80 9E300000 		.4byte	.LLST54
  6822 1c84 9A300000 		.4byte	.LVUS54
  6823 1c88 1D       		.uleb128 0x1d
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 151
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 151
 
 
  6824 1c89 C0010000 		.4byte	.Ldebug_ranges0+0x1c0
@@ -9040,7 +9040,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6860 1cd8 00       		.byte	0
  6861 1cd9 00       		.byte	0
  6862 1cda 2B       		.uleb128 0x2b
- 6863 1cdb 5B070000 		.4byte	.LASF143
+ 6863 1cdb 2C070000 		.4byte	.LASF143
  6864 1cdf 01       		.byte	0x1
  6865 1ce0 3A01     		.2byte	0x13a
  6866 1ce2 19       		.byte	0x19
@@ -9058,7 +9058,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6878 1cfb 756900   		.ascii	"ui\000"
  6879 1cfe 01       		.byte	0x1
  6880 1cff 3A01     		.2byte	0x13a
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 152
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 152
 
 
  6881 1d01 46       		.byte	0x46
@@ -9071,7 +9071,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6888 1d0f CF000000 		.4byte	0xcf
  6889 1d13 00       		.byte	0
  6890 1d14 36       		.uleb128 0x36
- 6891 1d15 4D080000 		.4byte	.LASF151
+ 6891 1d15 1E080000 		.4byte	.LASF151
  6892 1d19 01       		.byte	0x1
  6893 1d1a 3401     		.2byte	0x134
  6894 1d1c 14       		.byte	0x14
@@ -9086,7 +9086,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6903 1d2c 86050000 		.4byte	0x586
  6904 1d30 00       		.byte	0
  6905 1d31 2B       		.uleb128 0x2b
- 6906 1d32 44090000 		.4byte	.LASF144
+ 6906 1d32 15090000 		.4byte	.LASF144
  6907 1d36 01       		.byte	0x1
  6908 1d37 1701     		.2byte	0x117
  6909 1d39 19       		.byte	0x19
@@ -9118,7 +9118,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6935 1d70 1E01     		.2byte	0x11e
  6936 1d72 0E       		.byte	0xe
  6937 1d73 A11D0000 		.4byte	0x1da1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 153
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 153
 
 
  6938 1d77 37       		.uleb128 0x37
@@ -9128,7 +9128,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6942 1d7f 14       		.byte	0x14
  6943 1d80 D8020000 		.4byte	0x2d8
  6944 1d84 37       		.uleb128 0x37
- 6945 1d85 0A0A0000 		.4byte	.LASF146
+ 6945 1d85 DB090000 		.4byte	.LASF146
  6946 1d89 01       		.byte	0x1
  6947 1d8a 2001     		.2byte	0x120
  6948 1d8c 0E       		.byte	0xe
@@ -9165,7 +9165,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6979 1dcc 3C       		.byte	0x3c
  6980 1dcd 86050000 		.4byte	0x586
  6981 1dd1 2C       		.uleb128 0x2c
- 6982 1dd2 DB080000 		.4byte	.LASF149
+ 6982 1dd2 AC080000 		.4byte	.LASF149
  6983 1dd6 01       		.byte	0x1
  6984 1dd7 1201     		.2byte	0x112
  6985 1dd9 4D       		.byte	0x4d
@@ -9178,7 +9178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  6992 1de7 19       		.byte	0x19
  6993 1de8 01       		.byte	0x1
  6994 1de9 A4020000 		.4byte	0x2a4
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 154
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 154
 
 
  6995 1ded 03       		.byte	0x3
@@ -9203,7 +9203,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7014 1e15 B7000000 		.4byte	0xb7
  7015 1e19 00       		.byte	0
  7016 1e1a 39       		.uleb128 0x39
- 7017 1e1b B9090000 		.4byte	.LASF152
+ 7017 1e1b 8A090000 		.4byte	.LASF152
  7018 1e1f 01       		.byte	0x1
  7019 1e20 F8       		.byte	0xf8
  7020 1e21 14       		.byte	0x14
@@ -9224,7 +9224,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7035 1e3a B7000000 		.4byte	0xb7
  7036 1e3e 00       		.byte	0
  7037 1e3f 3C       		.uleb128 0x3c
- 7038 1e40 700B0000 		.4byte	.LASF153
+ 7038 1e40 610B0000 		.4byte	.LASF153
  7039 1e44 01       		.byte	0x1
  7040 1e45 F0       		.byte	0xf0
  7041 1e46 14       		.byte	0x14
@@ -9238,7 +9238,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7049 1e57 F0       		.byte	0xf0
  7050 1e58 30       		.byte	0x30
  7051 1e59 86050000 		.4byte	0x586
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 155
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 155
 
 
  7052 1e5d 3B       		.uleb128 0x3b
@@ -9248,7 +9248,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7056 1e64 40       		.byte	0x40
  7057 1e65 B7000000 		.4byte	0xb7
  7058 1e69 3D       		.uleb128 0x3d
- 7059 1e6a A8070000 		.4byte	.LASF76
+ 7059 1e6a 79070000 		.4byte	.LASF76
  7060 1e6e 01       		.byte	0x1
  7061 1e6f F2       		.byte	0xf2
  7062 1e70 0F       		.byte	0xf
@@ -9280,7 +9280,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7088 1e9d 04010000 		.4byte	0x104
  7089 1ea1 00       		.byte	0
  7090 1ea2 39       		.uleb128 0x39
- 7091 1ea3 E0080000 		.4byte	.LASF157
+ 7091 1ea3 B1080000 		.4byte	.LASF157
  7092 1ea7 01       		.byte	0x1
  7093 1ea8 E4       		.byte	0xe4
  7094 1ea9 14       		.byte	0x14
@@ -9298,7 +9298,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7106 1ebf 01       		.byte	0x1
  7107 1ec0 E4       		.byte	0xe4
  7108 1ec1 30       		.byte	0x30
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 156
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 156
 
 
  7109 1ec2 EC000000 		.4byte	0xec
@@ -9320,7 +9320,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7125 1ee1 A4020000 		.4byte	0x2a4
  7126 1ee5 00       		.byte	0
  7127 1ee6 39       		.uleb128 0x39
- 7128 1ee7 55070000 		.4byte	.LASF159
+ 7128 1ee7 26070000 		.4byte	.LASF159
  7129 1eeb 01       		.byte	0x1
  7130 1eec D3       		.byte	0xd3
  7131 1eed 14       		.byte	0x14
@@ -9342,7 +9342,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7147 1f0a 00       		.byte	0
  7148 1f0b 3E       		.uleb128 0x3e
  7149 1f0c 01       		.byte	0x1
- 7150 1f0d EB070000 		.4byte	.LASF166
+ 7150 1f0d BC070000 		.4byte	.LASF166
  7151 1f11 01       		.byte	0x1
  7152 1f12 CB       		.byte	0xcb
  7153 1f13 06       		.byte	0x6
@@ -9358,13 +9358,13 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7163 1f2c CB       		.byte	0xcb
  7164 1f2d 25       		.byte	0x25
  7165 1f2e 86050000 		.4byte	0x586
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 157
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 157
 
 
  7166 1f32 01       		.byte	0x1
  7167 1f33 50       		.byte	0x50
  7168 1f34 3F       		.uleb128 0x3f
- 7169 1f35 01060000 		.4byte	.LASF160
+ 7169 1f35 C9050000 		.4byte	.LASF160
  7170 1f39 01       		.byte	0x1
  7171 1f3a CB       		.byte	0xcb
  7172 1f3b 37       		.byte	0x37
@@ -9391,7 +9391,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7193 1f65 41       		.uleb128 0x41
  7194 1f66 01       		.byte	0x1
  7195 1f67 01       		.byte	0x1
- 7196 1f68 050B0000 		.4byte	.LASF167
+ 7196 1f68 D60A0000 		.4byte	.LASF167
  7197 1f6c B3010000 		.4byte	.LASF168
  7198 1f70 07       		.byte	0x7
  7199 1f71 00       		.byte	0
@@ -9418,7 +9418,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7220 0009 1B       		.uleb128 0x1b
  7221 000a 0E       		.uleb128 0xe
  7222 000b 55       		.uleb128 0x55
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 158
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 158
 
 
  7223 000c 06       		.uleb128 0x6
@@ -9478,7 +9478,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7277 0042 0F       		.uleb128 0xf
  7278 0043 00       		.byte	0
  7279 0044 0B       		.uleb128 0xb
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 159
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 159
 
 
  7280 0045 0B       		.uleb128 0xb
@@ -9538,7 +9538,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7334 007b 03       		.uleb128 0x3
  7335 007c 0E       		.uleb128 0xe
  7336 007d 1C       		.uleb128 0x1c
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 160
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 160
 
 
  7337 007e 0D       		.uleb128 0xd
@@ -9598,7 +9598,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7391 00b4 13       		.uleb128 0x13
  7392 00b5 00       		.byte	0
  7393 00b6 00       		.byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 161
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 161
 
 
  7394 00b7 10       		.uleb128 0x10
@@ -9658,7 +9658,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7448 00ed 03       		.uleb128 0x3
  7449 00ee 0E       		.uleb128 0xe
  7450 00ef 3A       		.uleb128 0x3a
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 162
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 162
 
 
  7451 00f0 0B       		.uleb128 0xb
@@ -9718,7 +9718,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7505 0126 00       		.byte	0
  7506 0127 00       		.byte	0
  7507 0128 17       		.uleb128 0x17
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 163
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 163
 
 
  7508 0129 2E       		.uleb128 0x2e
@@ -9778,7 +9778,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7562 0161 B842     		.uleb128 0x2138
  7563 0163 0B       		.uleb128 0xb
  7564 0164 55       		.uleb128 0x55
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 164
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 164
 
 
  7565 0165 06       		.uleb128 0x6
@@ -9838,7 +9838,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7619 019d 06       		.uleb128 0x6
  7620 019e 00       		.byte	0
  7621 019f 00       		.byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 165
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 165
 
 
  7622 01a0 1E       		.uleb128 0x1e
@@ -9898,7 +9898,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7676 01db 31       		.uleb128 0x31
  7677 01dc 13       		.uleb128 0x13
  7678 01dd 00       		.byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 166
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 166
 
 
  7679 01de 00       		.byte	0
@@ -9958,7 +9958,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7733 0219 00       		.byte	0
  7734 021a 00       		.byte	0
  7735 021b 25       		.uleb128 0x25
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 167
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 167
 
 
  7736 021c 1D       		.uleb128 0x1d
@@ -10018,7 +10018,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7790 0255 00       		.byte	0
  7791 0256 00       		.byte	0
  7792 0257 2A       		.uleb128 0x2a
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 168
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 168
 
 
  7793 0258 0B       		.uleb128 0xb
@@ -10078,7 +10078,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7847 028e 05       		.uleb128 0x5
  7848 028f 39       		.uleb128 0x39
  7849 0290 0B       		.uleb128 0xb
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 169
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 169
 
 
  7850 0291 49       		.uleb128 0x49
@@ -10138,7 +10138,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7904 02c9 13       		.uleb128 0x13
  7905 02ca 02       		.uleb128 0x2
  7906 02cb 0A       		.uleb128 0xa
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 170
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 170
 
 
  7907 02cc 00       		.byte	0
@@ -10198,7 +10198,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  7961 0302 0B       		.uleb128 0xb
  7962 0303 49       		.uleb128 0x49
  7963 0304 13       		.uleb128 0x13
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 171
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 171
 
 
  7964 0305 00       		.byte	0
@@ -10258,7 +10258,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8018 033b 20       		.uleb128 0x20
  8019 033c 0B       		.uleb128 0xb
  8020 033d 01       		.uleb128 0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 172
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 172
 
 
  8021 033e 13       		.uleb128 0x13
@@ -10318,7 +10318,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8075 0374 3D       		.uleb128 0x3d
  8076 0375 34       		.uleb128 0x34
  8077 0376 00       		.byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 173
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 173
 
 
  8078 0377 03       		.uleb128 0x3
@@ -10378,7 +10378,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8132 03ae 00       		.byte	0
  8133 03af 00       		.byte	0
  8134 03b0 40       		.uleb128 0x40
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 174
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 174
 
 
  8135 03b1 05       		.uleb128 0x5
@@ -10438,7 +10438,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8189 03ea 00       		.byte	0
  8190              		.section	.debug_loc,"",%progbits
  8191              	.Ldebug_loc0:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 175
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 175
 
 
  8192              	.LLST236:
@@ -10498,7 +10498,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8246 007b 68000000 		.4byte	.LFE79
  8247 007f 0100     		.2byte	0x1
  8248 0081 52       		.byte	0x52
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 176
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 176
 
 
  8249 0082 00000000 		.4byte	0
@@ -10558,7 +10558,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8303 00ee 9F       		.byte	0x9f
  8304 00ef 64000000 		.4byte	.LVL309
  8305 00f3 68000000 		.4byte	.LFE79
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 177
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 177
 
 
  8306 00f7 0100     		.2byte	0x1
@@ -10618,7 +10618,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8360 0164 50000000 		.4byte	.LVL306
  8361 0168 50000000 		.4byte	.LVL306
  8362 016c 0100     		.2byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 178
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 178
 
 
  8363 016e 52       		.byte	0x52
@@ -10678,7 +10678,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8417              	.LVUS246:
  8418 01d1 02       		.uleb128 .LVU1196
  8419 01d2 00       		.uleb128 .LVU1201
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 179
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 179
 
 
  8420              	.LLST246:
@@ -10738,7 +10738,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8474 023d 12000000 		.4byte	.LVL299
  8475 0241 0400     		.2byte	0x4
  8476 0243 F3       		.byte	0xf3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 180
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 180
 
 
  8477 0244 01       		.uleb128 0x1
@@ -10798,7 +10798,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8531 02b1 00       		.uleb128 0
  8532 02b2 00       		.uleb128 .LVU1132
  8533 02b3 00       		.uleb128 .LVU1132
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 181
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 181
 
 
  8534 02b4 00       		.uleb128 0
@@ -10858,7 +10858,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8588 032a 14       		.sleb128 20
  8589 032b 66000000 		.4byte	.LCFI3
  8590 032f C2000000 		.4byte	.LCFI4
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 182
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 182
 
 
  8591 0333 0200     		.2byte	0x2
@@ -10918,7 +10918,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8645 03a2 0100     		.2byte	0x1
  8646 03a4 51       		.byte	0x51
  8647 03a5 0E000000 		.4byte	.LVL2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 183
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 183
 
 
  8648 03a9 F6000000 		.4byte	.LFE76
@@ -10978,7 +10978,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8702 0411 52       		.byte	0x52
  8703 0412 D6000000 		.4byte	.LVL38
  8704 0416 EA000000 		.4byte	.LVL41
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 184
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 184
 
 
  8705 041a 0400     		.2byte	0x4
@@ -11038,7 +11038,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8759 0486 F3       		.byte	0xf3
  8760 0487 01       		.uleb128 0x1
  8761 0488 53       		.byte	0x53
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 185
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 185
 
 
  8762 0489 9F       		.byte	0x9f
@@ -11098,7 +11098,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8816 04f5 F3       		.byte	0xf3
  8817 04f6 01       		.uleb128 0x1
  8818 04f7 53       		.byte	0x53
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 186
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 186
 
 
  8819 04f8 9F       		.byte	0x9f
@@ -11158,7 +11158,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8873 0555 91       		.byte	0x91
  8874 0556 60       		.sleb128 -32
  8875 0557 93       		.byte	0x93
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 187
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 187
 
 
  8876 0558 04       		.uleb128 0x4
@@ -11218,7 +11218,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8930 05c3 A4000000 		.4byte	.LVL29
  8931 05c7 0300     		.2byte	0x3
  8932 05c9 91       		.byte	0x91
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 188
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 188
 
 
  8933 05ca 68       		.sleb128 -24
@@ -11278,7 +11278,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  8987 0632 30000000 		.4byte	.LVL5
  8988 0636 32000000 		.4byte	.LVL6
  8989 063a 0600     		.2byte	0x6
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 189
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 189
 
 
  8990 063c 52       		.byte	0x52
@@ -11338,7 +11338,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  9044 0696 00       		.sleb128 0
  9045 0697 1C       		.byte	0x1c
  9046 0698 48       		.byte	0x48
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 190
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 190
 
 
  9047 0699 1C       		.byte	0x1c
@@ -11398,7 +11398,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  9101 070d 00       		.uleb128 .LVU57
  9102 070e 03       		.uleb128 .LVU97
  9103 070f 00       		.uleb128 .LVU101
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 191
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 191
 
 
  9104              	.LLST17:
@@ -11458,7 +11458,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  9158              	.LLST19:
  9159 076a 4A000000 		.4byte	.LVL9
  9160 076e 4E000000 		.4byte	.LVL11
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 192
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 192
 
 
  9161 0772 0100     		.2byte	0x1
@@ -11518,7 +11518,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  9215              	.LVUS22:
  9216 07e8 01       		.uleb128 .LVU72
  9217 07e9 00       		.uleb128 .LVU76
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 193
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 193
 
 
  9218 07ea 00       		.uleb128 .LVU76
@@ -11578,7 +11578,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  9272 085b F6000000 		.4byte	.LFE76
  9273 085f 0100     		.2byte	0x1
  9274 0861 54       		.byte	0x54
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 194
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 194
 
 
  9275 0862 00000000 		.4byte	0
@@ -11638,7 +11638,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  9329 08d5 00       		.uleb128 .LVU144
  9330 08d6 00       		.uleb128 .LVU157
  9331 08d7 00       		.uleb128 0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 195
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 195
 
 
  9332              	.LLST27:
@@ -11698,7 +11698,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  9386 0944 01       		.uleb128 .LVU133
  9387 0945 02       		.uleb128 .LVU134
  9388              	.LLST30:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 196
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 196
 
 
  9389 0946 AE000000 		.4byte	.LVL31
@@ -11758,7 +11758,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  9443 09b1 D6000000 		.4byte	.LVL38
  9444 09b5 0100     		.2byte	0x1
  9445 09b7 54       		.byte	0x54
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 197
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 197
 
 
  9446 09b8 00000000 		.4byte	0
@@ -11818,7 +11818,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  9500 0a35 0100     		.2byte	0x1
  9501 0a37 54       		.byte	0x54
  9502 0a38 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 198
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 198
 
 
  9503 0a3c 00000000 		.4byte	0
@@ -11878,7 +11878,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  9557 0aa7 0400     		.2byte	0x4
  9558 0aa9 F3       		.byte	0xf3
  9559 0aaa 01       		.uleb128 0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 199
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 199
 
 
  9560 0aab 52       		.byte	0x52
@@ -11938,7 +11938,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  9614 0b1a 9F       		.byte	0x9f
  9615 0b1b 00000000 		.4byte	0
  9616 0b1f 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 200
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 200
 
 
  9617              	.LVUS202:
@@ -11998,7 +11998,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  9671 0b86 00       		.uleb128 0
  9672              	.LLST203:
  9673 0b87 0A000000 		.4byte	.LVL258
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 201
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 201
 
 
  9674 0b8b 32000000 		.4byte	.LVL264
@@ -12058,7 +12058,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  9728              	.LLST205:
  9729 0bf8 0E000000 		.4byte	.LVL260
  9730 0bfc 36000000 		.4byte	.LVL265
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 202
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 202
 
 
  9731 0c00 0600     		.2byte	0x6
@@ -12118,7 +12118,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  9785 0c57 32000000 		.4byte	.LVL264
  9786 0c5b 54000000 		.4byte	.LVL270
  9787 0c5f 0100     		.2byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 203
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 203
 
 
  9788 0c61 54       		.byte	0x54
@@ -12178,7 +12178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  9842 0cd5 02       		.uleb128 .LVU980
  9843 0cd6 00       		.uleb128 .LVU1002
  9844 0cd7 00       		.uleb128 .LVU1002
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 204
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 204
 
 
  9845 0cd8 00       		.uleb128 .LVU1009
@@ -12238,7 +12238,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  9899 0d2e 00       		.uleb128 .LVU1081
  9900 0d2f 00       		.uleb128 .LVU1097
  9901 0d30 05       		.uleb128 .LVU1108
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 205
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 205
 
 
  9902              	.LLST210:
@@ -12298,7 +12298,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  9956 0da7 00       		.uleb128 .LVU1042
  9957 0da8 00       		.uleb128 .LVU1054
  9958 0da9 00       		.uleb128 .LVU1054
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 206
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 206
 
 
  9959 0daa 00       		.uleb128 .LVU1056
@@ -12358,7 +12358,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10013 0e1b 52       		.byte	0x52
  10014 0e1c 93       		.byte	0x93
  10015 0e1d 04       		.uleb128 0x4
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 207
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 207
 
 
  10016 0e1e 53       		.byte	0x53
@@ -12418,7 +12418,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10070              	.LLST216:
  10071 0e76 3A000000 		.4byte	.LVL266
  10072 0e7a 4B000000 		.4byte	.LVL269-1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 208
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 208
 
 
  10073 0e7e 0100     		.2byte	0x1
@@ -12478,7 +12478,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10127 0eee 91       		.byte	0x91
  10128 0eef 00       		.sleb128 0
  10129 0ef0 71       		.byte	0x71
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 209
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 209
 
 
  10130 0ef1 00       		.sleb128 0
@@ -12538,7 +12538,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10184 0f59 00       		.sleb128 0
  10185 0f5a 72       		.byte	0x72
  10186 0f5b 00       		.sleb128 0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 210
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 210
 
 
  10187 0f5c 1C       		.byte	0x1c
@@ -12598,7 +12598,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10241              	.LLST223:
  10242 0fc3 54000000 		.4byte	.LVL270
  10243 0fc7 6E000000 		.4byte	.LVL273
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 211
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 211
 
 
  10244 0fcb 0100     		.2byte	0x1
@@ -12658,7 +12658,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10298 103e C2000000 		.4byte	.LVL291
  10299 1042 0100     		.2byte	0x1
  10300 1044 54       		.byte	0x54
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 212
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 212
 
 
  10301 1045 CA000000 		.4byte	.LVL292
@@ -12718,7 +12718,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10355 10b9 02       		.uleb128 .LVU1032
  10356 10ba 07       		.uleb128 .LVU1088
  10357 10bb 08       		.uleb128 .LVU1089
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 213
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 213
 
 
  10358 10bc 00       		.uleb128 .LVU1091
@@ -12778,7 +12778,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10412 1129 00000000 		.4byte	0
  10413              	.LLST162:
  10414 112d 00000000 		.4byte	.LFB74
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 214
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 214
 
 
  10415 1131 02000000 		.4byte	.LCFI34
@@ -12838,7 +12838,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10469              	.LVUS164:
  10470 11ad 00       		.uleb128 0
  10471 11ae 00       		.uleb128 .LVU821
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 215
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 215
 
 
  10472 11af 00       		.uleb128 .LVU821
@@ -12898,7 +12898,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10526 1219 9F       		.byte	0x9f
  10527 121a C2000000 		.4byte	.LVL252
  10528 121e D0000000 		.4byte	.LVL255
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 216
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 216
 
 
  10529 1222 0100     		.2byte	0x1
@@ -12958,7 +12958,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10583 1290 00       		.uleb128 .LVU801
  10584 1291 00       		.uleb128 .LVU805
  10585 1292 00       		.uleb128 .LVU805
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 217
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 217
 
 
  10586 1293 01       		.uleb128 .LVU873
@@ -13018,7 +13018,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10640 12fc 0100     		.2byte	0x1
  10641 12fe 50       		.byte	0x50
  10642 12ff 32000000 		.4byte	.LVL225
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 218
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 218
 
 
  10643 1303 6E000000 		.4byte	.LVL234
@@ -13078,7 +13078,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10697 136f 55       		.byte	0x55
  10698 1370 93       		.byte	0x93
  10699 1371 04       		.uleb128 0x4
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 219
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 219
 
 
  10700 1372 52       		.byte	0x52
@@ -13138,7 +13138,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10754 13cf 72000000 		.4byte	.LVL235
  10755 13d3 A2000000 		.4byte	.LVL244
  10756 13d7 0100     		.2byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 220
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 220
 
 
  10757 13d9 50       		.byte	0x50
@@ -13198,7 +13198,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10811 1446 00       		.uleb128 .LVU875
  10812 1447 00       		.uleb128 .LVU882
  10813 1448 00       		.uleb128 .LVU882
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 221
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 221
 
 
  10814 1449 00       		.uleb128 .LVU892
@@ -13258,7 +13258,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10868 149e 14000000 		.4byte	.LVL222
  10869 14a2 32000000 		.4byte	.LVL225
  10870 14a6 0100     		.2byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 222
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 222
 
 
  10871 14a8 50       		.byte	0x50
@@ -13318,7 +13318,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10925 1518 00       		.uleb128 .LVU889
  10926 1519 00       		.uleb128 .LVU914
  10927 151a 00       		.uleb128 .LVU930
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 223
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 223
 
 
  10928 151b 05       		.uleb128 .LVU941
@@ -13378,7 +13378,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  10982 158c 93       		.byte	0x93
  10983 158d 04       		.uleb128 0x4
  10984 158e 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 224
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 224
 
 
  10985 1592 00000000 		.4byte	0
@@ -13438,7 +13438,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  11039 15ed 51       		.byte	0x51
  11040 15ee A4000000 		.4byte	.LVL245
  11041 15f2 B4000000 		.4byte	.LVL249
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 225
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 225
 
 
  11042 15f6 0100     		.2byte	0x1
@@ -13498,7 +13498,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  11096 165f 1C       		.byte	0x1c
  11097 1660 48       		.byte	0x48
  11098 1661 1C       		.byte	0x1c
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 226
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 226
 
 
  11099 1662 9F       		.byte	0x9f
@@ -13558,7 +13558,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  11153 16ca 9F       		.byte	0x9f
  11154 16cb 00000000 		.4byte	0
  11155 16cf 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 227
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 227
 
 
  11156              	.LVUS187:
@@ -13618,7 +13618,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  11210 173a 55       		.byte	0x55
  11211 173b B4000000 		.4byte	.LVL249
  11212 173f C0000000 		.4byte	.LVL251
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 228
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 228
 
 
  11213 1743 0100     		.2byte	0x1
@@ -13678,7 +13678,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  11267 17b6 DA000000 		.4byte	.LFE74
  11268 17ba 0100     		.2byte	0x1
  11269 17bc 54       		.byte	0x54
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 229
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 229
 
 
  11270 17bd 00000000 		.4byte	0
@@ -13738,7 +13738,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  11324 182a 01       		.uleb128 .LVU925
  11325 182b 01       		.uleb128 .LVU925
  11326 182c 02       		.uleb128 .LVU926
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 230
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 230
 
 
  11327 182d 0C       		.uleb128 .LVU948
@@ -13798,7 +13798,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  11381 18a2 0200     		.2byte	0x2
  11382 18a4 7D       		.byte	0x7d
  11383 18a5 00       		.sleb128 0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 231
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 231
 
 
  11384 18a6 02000000 		.4byte	.LCFI30
@@ -13858,7 +13858,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  11438 1915 53       		.byte	0x53
  11439 1916 93       		.byte	0x93
  11440 1917 04       		.uleb128 0x4
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 232
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 232
 
 
  11441 1918 2E000000 		.4byte	.LVL198
@@ -13918,7 +13918,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  11495              	.LLST148:
  11496 197a 10000000 		.4byte	.LVL194
  11497 197e 24000000 		.4byte	.LVL196
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 233
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 233
 
 
  11498 1982 0600     		.2byte	0x6
@@ -13978,7 +13978,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  11552 19e4 7A000000 		.4byte	.LVL211
  11553 19e8 84000000 		.4byte	.LVL212
  11554 19ec 0100     		.2byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 234
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 234
 
 
  11555 19ee 53       		.byte	0x53
@@ -14038,7 +14038,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  11609 1a56 93       		.byte	0x93
  11610 1a57 04       		.uleb128 0x4
  11611 1a58 10000000 		.4byte	.LVL194
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 235
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 235
 
 
  11612 1a5c 10000000 		.4byte	.LVL194
@@ -14098,7 +14098,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  11666 1ab6 A0000000 		.4byte	.LVL217
  11667 1aba 0100     		.2byte	0x1
  11668 1abc 55       		.byte	0x55
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 236
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 236
 
 
  11669 1abd 00000000 		.4byte	0
@@ -14158,7 +14158,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  11723 1b29 91       		.byte	0x91
  11724 1b2a 00       		.sleb128 0
  11725 1b2b 71       		.byte	0x71
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 237
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 237
 
 
  11726 1b2c 00       		.sleb128 0
@@ -14218,7 +14218,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  11780 1b94 00       		.sleb128 0
  11781 1b95 7C       		.byte	0x7c
  11782 1b96 00       		.sleb128 0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 238
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 238
 
 
  11783 1b97 1C       		.byte	0x1c
@@ -14278,7 +14278,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  11837 1c0b 7D       		.byte	0x7d
  11838 1c0c 0C       		.sleb128 12
  11839 1c0d 0A000000 		.4byte	.LCFI27
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 239
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 239
 
 
  11840 1c11 52000000 		.4byte	.LCFI28
@@ -14338,7 +14338,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  11894 1c87 00000000 		.4byte	0
  11895 1c8b 00000000 		.4byte	0
  11896              	.LVUS127:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 240
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 240
 
 
  11897 1c8f 00       		.uleb128 0
@@ -14398,7 +14398,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  11951 1cf5 A0000000 		.4byte	.LVL188
  11952 1cf9 AA000000 		.4byte	.LVL191
  11953 1cfd 0100     		.2byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 241
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 241
 
 
  11954 1cff 51       		.byte	0x51
@@ -14458,7 +14458,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12008 1d6a 01       		.uleb128 0x1
  12009 1d6b 52       		.byte	0x52
  12010 1d6c 9F       		.byte	0x9f
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 242
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 242
 
 
  12011 1d6d 00000000 		.4byte	0
@@ -14518,7 +14518,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12065 1ddc 53       		.byte	0x53
  12066 1ddd 00000000 		.4byte	0
  12067 1de1 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 243
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 243
 
 
  12068              	.LVUS131:
@@ -14578,7 +14578,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12122 1e50 00       		.uleb128 .LVU641
  12123 1e51 00       		.uleb128 .LVU641
  12124 1e52 01       		.uleb128 .LVU646
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 244
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 244
 
 
  12125 1e53 00       		.uleb128 .LVU654
@@ -14638,7 +14638,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12179 1ec4 54       		.byte	0x54
  12180 1ec5 00000000 		.4byte	0
  12181 1ec9 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 245
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 245
 
 
  12182              	.LVUS136:
@@ -14698,7 +14698,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12236 1f33 9F       		.byte	0x9f
  12237 1f34 5E000000 		.4byte	.LVL174
  12238 1f38 64000000 		.4byte	.LVL176
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 246
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 246
 
 
  12239 1f3c 0100     		.2byte	0x1
@@ -14758,7 +14758,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12293 1fa7 00       		.uleb128 .LVU681
  12294              	.LLST142:
  12295 1fa8 78000000 		.4byte	.LVL180
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 247
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 247
 
 
  12296 1fac 84000000 		.4byte	.LVL182
@@ -14818,7 +14818,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12350 2027 00000000 		.4byte	0
  12351 202b 00000000 		.4byte	0
  12352              	.LVUS104:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 248
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 248
 
 
  12353 202f 00       		.uleb128 0
@@ -14878,7 +14878,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12407 2098 0100     		.2byte	0x1
  12408 209a 51       		.byte	0x51
  12409 209b 6E000000 		.4byte	.LVL152
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 249
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 249
 
 
  12410 209f 84000000 		.4byte	.LVL156
@@ -14938,7 +14938,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12464 2105 00       		.uleb128 .LVU559
  12465 2106 00       		.uleb128 .LVU562
  12466 2107 00       		.uleb128 .LVU562
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 250
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 250
 
 
  12467 2108 00       		.uleb128 .LVU564
@@ -14998,7 +14998,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12521 2165 00       		.uleb128 .LVU522
  12522 2166 01       		.uleb128 .LVU557
  12523 2167 00       		.uleb128 .LVU559
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 251
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 251
 
 
  12524 2168 00       		.uleb128 .LVU583
@@ -15058,7 +15058,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12578 21dc 0300     		.2byte	0x3
  12579 21de 09       		.byte	0x9
  12580 21df E0       		.byte	0xe0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 252
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 252
 
 
  12581 21e0 9F       		.byte	0x9f
@@ -15118,7 +15118,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12635 223c 0700     		.2byte	0x7
  12636 223e 51       		.byte	0x51
  12637 223f 93       		.byte	0x93
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 253
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 253
 
 
  12638 2240 04       		.uleb128 0x4
@@ -15178,7 +15178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12692 22ab 00000000 		.4byte	0
  12693              	.LVUS114:
  12694 22af 06       		.uleb128 .LVU517
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 254
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 254
 
 
  12695 22b0 05       		.uleb128 .LVU533
@@ -15238,7 +15238,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12749 2319 0600     		.2byte	0x6
  12750 231b 51       		.byte	0x51
  12751 231c 93       		.byte	0x93
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 255
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 255
 
 
  12752 231d 04       		.uleb128 0x4
@@ -15298,7 +15298,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12806              	.LLST118:
  12807 237c 3C000000 		.4byte	.LVL145
  12808 2380 3E000000 		.4byte	.LVL146
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 256
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 256
 
 
  12809 2384 0800     		.2byte	0x8
@@ -15358,7 +15358,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12863 23e7 00       		.uleb128 0
  12864              	.LLST120:
  12865 23e8 3C000000 		.4byte	.LVL145
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 257
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 257
 
 
  12866 23ec 54000000 		.4byte	.LVL149
@@ -15418,7 +15418,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12920 2454 74000000 		.4byte	.LVL154
  12921 2458 0100     		.2byte	0x1
  12922 245a 54       		.byte	0x54
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 258
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 258
 
 
  12923 245b 00000000 		.4byte	0
@@ -15478,7 +15478,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  12977 24c8 7D       		.byte	0x7d
  12978 24c9 00       		.sleb128 0
  12979 24ca 02000000 		.4byte	.LCFI16
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 259
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 259
 
 
  12980 24ce 08000000 		.4byte	.LCFI17
@@ -15538,7 +15538,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  13034 2540 0600     		.2byte	0x6
  13035 2542 F3       		.byte	0xf3
  13036 2543 03       		.uleb128 0x3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 260
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 260
 
 
  13037 2544 F5       		.byte	0xf5
@@ -15598,7 +15598,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  13091 259e 5C       		.byte	0x5c
  13092 259f 5C000000 		.4byte	.LVL119
  13093 25a3 8A000000 		.4byte	.LVL127
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 261
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 261
 
 
  13094 25a7 0100     		.2byte	0x1
@@ -15658,7 +15658,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  13148 2610 04       		.uleb128 0x4
  13149 2611 53       		.byte	0x53
  13150 2612 93       		.byte	0x93
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 262
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 262
 
 
  13151 2613 04       		.uleb128 0x4
@@ -15718,7 +15718,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  13205 2686 7C       		.byte	0x7c
  13206 2687 68       		.sleb128 -24
  13207 2688 9F       		.byte	0x9f
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 263
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 263
 
 
  13208 2689 00000000 		.4byte	0
@@ -15778,7 +15778,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  13262 26ef 00       		.uleb128 .LVU468
  13263 26f0 00       		.uleb128 .LVU468
  13264 26f1 00       		.uleb128 0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 264
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 264
 
 
  13265              	.LLST91:
@@ -15838,7 +15838,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  13319 2763 51       		.byte	0x51
  13320 2764 00000000 		.4byte	0
  13321 2768 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 265
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 265
 
 
  13322              	.LVUS93:
@@ -15898,7 +15898,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  13376 27c4 40       		.byte	0x40
  13377 27c5 1C       		.byte	0x1c
  13378 27c6 9F       		.byte	0x9f
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 266
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 266
 
 
  13379 27c7 9A000000 		.4byte	.LVL132
@@ -15958,7 +15958,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  13433              	.LLST98:
  13434 2834 3C000000 		.4byte	.LVL114
  13435 2838 3E000000 		.4byte	.LVL115
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 267
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 267
 
 
  13436 283c 0800     		.2byte	0x8
@@ -16018,7 +16018,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  13490 289d 0600     		.2byte	0x6
  13491 289f 73       		.byte	0x73
  13492 28a0 00       		.sleb128 0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 268
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 268
 
 
  13493 28a1 7C       		.byte	0x7c
@@ -16078,7 +16078,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  13547 2909 7C000000 		.4byte	.LVL124
  13548 290d 8C000000 		.4byte	.LVL128
  13549 2911 0100     		.2byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 269
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 269
 
 
  13550 2913 50       		.byte	0x50
@@ -16138,7 +16138,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  13604 298a 06000000 		.4byte	.LVL76
  13605 298e 0600     		.2byte	0x6
  13606 2990 52       		.byte	0x52
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 270
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 270
 
 
  13607 2991 93       		.byte	0x93
@@ -16198,7 +16198,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  13661 29f2 52       		.byte	0x52
  13662 29f3 93       		.byte	0x93
  13663 29f4 04       		.uleb128 0x4
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 271
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 271
 
 
  13664 29f5 53       		.byte	0x53
@@ -16258,7 +16258,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  13718 2a61 9F       		.byte	0x9f
  13719 2a62 00000000 		.4byte	0
  13720 2a66 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 272
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 272
 
 
  13721              	.LVUS65:
@@ -16318,7 +16318,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  13775 2aca 00       		.uleb128 0
  13776              	.LLST67:
  13777 2acb 14000000 		.4byte	.LVL78
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 273
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 273
 
 
  13778 2acf 88000000 		.4byte	.LVL97
@@ -16378,7 +16378,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  13832              	.LLST69:
  13833 2b3c 14000000 		.4byte	.LVL78
  13834 2b40 18000000 		.4byte	.LVL80
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 274
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 274
 
 
  13835 2b44 0600     		.2byte	0x6
@@ -16438,7 +16438,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  13889 2b9f 71       		.byte	0x71
  13890 2ba0 00       		.sleb128 0
  13891 2ba1 1C       		.byte	0x1c
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 275
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 275
 
 
  13892 2ba2 40       		.byte	0x40
@@ -16498,7 +16498,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  13946 2c0e 1C       		.byte	0x1c
  13947 2c0f 40       		.byte	0x40
  13948 2c10 1C       		.byte	0x1c
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 276
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 276
 
 
  13949 2c11 9F       		.byte	0x9f
@@ -16558,7 +16558,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14003 2c75 9A000000 		.4byte	.LVL101
  14004 2c79 0100     		.2byte	0x1
  14005 2c7b 53       		.byte	0x53
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 277
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 277
 
 
  14006 2c7c 9A000000 		.4byte	.LVL101
@@ -16618,7 +16618,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14060 2cec 02000000 		.4byte	.LCFI8
  14061 2cf0 0200     		.2byte	0x2
  14062 2cf2 7D       		.byte	0x7d
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 278
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 278
 
 
  14063 2cf3 00       		.sleb128 0
@@ -16678,7 +16678,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14117 2d62 04       		.uleb128 0x4
  14118 2d63 53       		.byte	0x53
  14119 2d64 93       		.byte	0x93
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 279
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 279
 
 
  14120 2d65 04       		.uleb128 0x4
@@ -16738,7 +16738,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14174 2dc6 08000000 		.4byte	.LVL47
  14175 2dca 34000000 		.4byte	.LVL53
  14176 2dce 0600     		.2byte	0x6
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 280
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 280
 
 
  14177 2dd0 52       		.byte	0x52
@@ -16798,7 +16798,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14231              	.LLST42:
  14232 2e36 0E000000 		.4byte	.LVL48
  14233 2e3a 70000000 		.4byte	.LVL63
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 281
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 281
 
 
  14234 2e3e 0200     		.2byte	0x2
@@ -16858,7 +16858,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14288 2ea6 0100     		.2byte	0x1
  14289 2ea8 54       		.byte	0x54
  14290 2ea9 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 282
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 282
 
 
  14291 2ead 00000000 		.4byte	0
@@ -16918,7 +16918,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14345 2f12 91       		.byte	0x91
  14346 2f13 6F       		.sleb128 -17
  14347 2f14 9F       		.byte	0x9f
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 283
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 283
 
 
  14348 2f15 80000000 		.4byte	.LVL66
@@ -16978,7 +16978,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14402              	.LVUS49:
  14403 2f83 01       		.uleb128 .LVU201
  14404 2f84 00       		.uleb128 .LVU204
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 284
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 284
 
 
  14405 2f85 00       		.uleb128 .LVU204
@@ -17038,7 +17038,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14459 2feb 84000000 		.4byte	.LVL67
  14460 2fef 0800     		.2byte	0x8
  14461 2ff1 91       		.byte	0x91
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 285
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 285
 
 
  14462 2ff2 00       		.sleb128 0
@@ -17098,7 +17098,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14516 3061 54       		.byte	0x54
  14517 3062 00000000 		.4byte	0
  14518 3066 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 286
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 286
 
 
  14519              	.LVUS53:
@@ -17158,7 +17158,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14573 30c3 02       		.uleb128 .LVU255
  14574              	.LLST55:
  14575 30c4 58000000 		.4byte	.LVL61
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 287
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 287
 
 
  14576 30c8 58000000 		.4byte	.LVL61
@@ -17218,7 +17218,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14630 313f 00000000 		.4byte	0
  14631              	.LVUS34:
  14632 3143 00       		.uleb128 0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 288
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 288
 
 
  14633 3144 00       		.uleb128 .LVU167
@@ -17278,7 +17278,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14687              	.Ldebug_ranges0:
  14688 0000 30000000 		.4byte	.LBB50
  14689 0004 62000000 		.4byte	.LBE50
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 289
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 289
 
 
  14690 0008 66000000 		.4byte	.LBB75
@@ -17338,7 +17338,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14744 00e0 00000000 		.4byte	0
  14745 00e4 00000000 		.4byte	0
  14746 00e8 CA000000 		.4byte	.LBB83
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 290
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 290
 
 
  14747 00ec CE000000 		.4byte	.LBE83
@@ -17398,7 +17398,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14801 01c4 44000000 		.4byte	.LBE124
  14802 01c8 4E000000 		.4byte	.LBB130
  14803 01cc 52000000 		.4byte	.LBE130
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 291
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 291
 
 
  14804 01d0 54000000 		.4byte	.LBB131
@@ -17458,7 +17458,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14858 02a8 94000000 		.4byte	.LBB192
  14859 02ac 9E000000 		.4byte	.LBE192
  14860 02b0 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 292
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 292
 
 
  14861 02b4 00000000 		.4byte	0
@@ -17518,7 +17518,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14915 038c 44000000 		.4byte	.LBE248
  14916 0390 94000000 		.4byte	.LBB249
  14917 0394 98000000 		.4byte	.LBE249
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 293
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 293
 
 
  14918 0398 9A000000 		.4byte	.LBB250
@@ -17578,7 +17578,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  14972 0470 62000000 		.4byte	.LBB318
  14973 0474 66000000 		.4byte	.LBE318
  14974 0478 6E000000 		.4byte	.LBB319
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 294
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 294
 
 
  14975 047c 84000000 		.4byte	.LBE319
@@ -17638,7 +17638,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  15029 0554 00000000 		.4byte	0
  15030 0558 02000000 		.4byte	.LBB387
  15031 055c 06000000 		.4byte	.LBE387
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 295
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 295
 
 
  15032 0560 08000000 		.4byte	.LBB420
@@ -17698,7 +17698,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  15086 0638 14000000 		.4byte	.LBB528
  15087 063c 6E000000 		.4byte	.LBE528
  15088 0640 72000000 		.4byte	.LBB529
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 296
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 296
 
 
  15089 0644 DA000000 		.4byte	.LBE529
@@ -17758,7 +17758,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  15143 071c A2000000 		.4byte	.LBE471
  15144 0720 A4000000 		.4byte	.LBB472
  15145 0724 AC000000 		.4byte	.LBE472
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 297
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 297
 
 
  15146 0728 00000000 		.4byte	0
@@ -17818,7 +17818,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  15200 0800 14000000 		.4byte	.LBB605
  15201 0804 4E000000 		.4byte	.LBE605
  15202 0808 50000000 		.4byte	.LBB623
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 298
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 298
 
 
  15203 080c 54000000 		.4byte	.LBE623
@@ -17878,7 +17878,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  15257 08e4 00000000 		.4byte	0
  15258 08e8 4E000000 		.4byte	.LBB606
  15259 08ec 50000000 		.4byte	.LBE606
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 299
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 299
 
 
  15260 08f0 54000000 		.4byte	.LBB624
@@ -17938,7 +17938,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  15314 09c8 00000000 		.4byte	.LFB69
  15315 09cc BC000000 		.4byte	.LFE69
  15316 09d0 00000000 		.4byte	.LFB70
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 300
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 300
 
 
  15317 09d4 94000000 		.4byte	.LFE70
@@ -17998,7 +17998,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  15350      79706500 
  15351              	.LASF38:
  15352 0069 43626F72 		.ascii	"CborTag\000"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 301
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 301
 
 
  15352      54616700 
@@ -18058,7 +18058,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  15376 0115 43626F72 		.ascii	"CborFloatType\000"
  15376      466C6F61 
  15376      74547970 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 302
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 302
 
 
  15376      6500
@@ -18118,7 +18118,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  15398 01d4 43626F72 		.ascii	"CborErrorExcludedType\000"
  15398      4572726F 
  15398      72457863 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 303
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 303
 
 
  15398      6C756465 
@@ -18178,7 +18178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  15421              	.LASF139:
  15422 0296 63626F72 		.ascii	"cbor_encode_negative_int\000"
  15422      5F656E63 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 304
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 304
 
 
  15422      6F64655F 
@@ -18238,7 +18238,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  15446 034a 43626F72 		.ascii	"CborByteStringType\000"
  15446      42797465 
  15446      53747269 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 305
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 305
 
 
  15446      6E675479 
@@ -18298,7 +18298,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  15470 040c 43626F72 		.ascii	"CborErrorUnexpectedEOF\000"
  15470      4572726F 
  15470      72556E65 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 306
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 306
 
 
  15470      78706563 
@@ -18358,7 +18358,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  15496 04be 53696D70 		.ascii	"SimpleTypeInNextByte\000"
  15496      6C655479 
  15496      7065496E 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 307
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 307
 
 
  15496      4E657874 
@@ -18369,534 +18369,531 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 1
  15498      72457863 
  15498      6C756465 
  15498      6456616C 
- 15499              	.LASF163:
- 15500 04ea 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\NFC-SPI\\Ukey-stm32l432k"
- 15500      73657273 
- 15500      5C797077 
- 15500      616E5C44 
- 15500      65736B74 
- 15501 0518 622D6E66 		.ascii	"b-nfc-spi\000"
- 15501      632D7370 
- 15501      6900
- 15502              	.LASF131:
- 15503 0522 63626F72 		.ascii	"cbor_encode_floating_point\000"
- 15503      5F656E63 
- 15503      6F64655F 
- 15503      666C6F61 
- 15503      74696E67 
- 15504              	.LASF11:
- 15505 053d 6C6F6E67 		.ascii	"long long int\000"
- 15505      206C6F6E 
- 15505      6720696E 
- 15505      7400
- 15506              	.LASF118:
- 15507 054b 636F6E74 		.ascii	"containerEncoder\000"
- 15507      61696E65 
- 15507      72456E63 
- 15507      6F646572 
- 15507      00
- 15508              	.LASF53:
- 15509 055c 43626F72 		.ascii	"CborErrorUnknownTag\000"
- 15509      4572726F 
- 15509      72556E6B 
- 15509      6E6F776E 
- 15509      54616700 
- 15510              	.LASF71:
- 15511 0570 43626F72 		.ascii	"CborErrorJsonNotImplemented\000"
- 15511      4572726F 
- 15511      724A736F 
- 15511      6E4E6F74 
- 15511      496D706C 
- 15512              	.LASF80:
- 15513 058c 43626F72 		.ascii	"CborIteratorFlag_IntegerValueTooLarge\000"
- 15513      49746572 
- 15513      61746F72 
- 15513      466C6167 
- 15513      5F496E74 
- 15514              	.LASF99:
- 15515 05b2 54727565 		.ascii	"TrueValue\000"
- 15515      56616C75 
- 15515      6500
- 15516              	.LASF112:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 308
+ 15499              	.LASF131:
+ 15500 04ea 63626F72 		.ascii	"cbor_encode_floating_point\000"
+ 15500      5F656E63 
+ 15500      6F64655F 
+ 15500      666C6F61 
+ 15500      74696E67 
+ 15501              	.LASF11:
+ 15502 0505 6C6F6E67 		.ascii	"long long int\000"
+ 15502      206C6F6E 
+ 15502      6720696E 
+ 15502      7400
+ 15503              	.LASF118:
+ 15504 0513 636F6E74 		.ascii	"containerEncoder\000"
+ 15504      61696E65 
+ 15504      72456E63 
+ 15504      6F646572 
+ 15504      00
+ 15505              	.LASF53:
+ 15506 0524 43626F72 		.ascii	"CborErrorUnknownTag\000"
+ 15506      4572726F 
+ 15506      72556E6B 
+ 15506      6E6F776E 
+ 15506      54616700 
+ 15507              	.LASF71:
+ 15508 0538 43626F72 		.ascii	"CborErrorJsonNotImplemented\000"
+ 15508      4572726F 
+ 15508      724A736F 
+ 15508      6E4E6F74 
+ 15508      496D706C 
+ 15509              	.LASF80:
+ 15510 0554 43626F72 		.ascii	"CborIteratorFlag_IntegerValueTooLarge\000"
+ 15510      49746572 
+ 15510      61746F72 
+ 15510      466C6167 
+ 15510      5F496E74 
+ 15511              	.LASF99:
+ 15512 057a 54727565 		.ascii	"TrueValue\000"
+ 15512      56616C75 
+ 15512      6500
+ 15513              	.LASF112:
+ 15514 0584 56616C75 		.ascii	"Value64Bit\000"
+ 15514      65363442 
+ 15514      697400
+ 15515              	.LASF97:
+ 15516 058f 43626F72 		.ascii	"CborSimpleTypes\000"
+ 15516      53696D70 
+ 15516      6C655479 
+ 15516      70657300 
+ 15517              	.LASF41:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 308
 
 
- 15517 05bc 56616C75 		.ascii	"Value64Bit\000"
- 15517      65363442 
- 15517      697400
- 15518              	.LASF97:
- 15519 05c7 43626F72 		.ascii	"CborSimpleTypes\000"
- 15519      53696D70 
- 15519      6C655479 
- 15519      70657300 
- 15520              	.LASF41:
- 15521 05d7 43626F72 		.ascii	"CborUnknownError\000"
- 15521      556E6B6E 
- 15521      6F776E45 
- 15521      72726F72 
- 15521      00
- 15522              	.LASF68:
- 15523 05e8 43626F72 		.ascii	"CborErrorUnsupportedType\000"
- 15523      4572726F 
- 15523      72556E73 
- 15523      7570706F 
- 15523      72746564 
- 15524              	.LASF160:
- 15525 0601 62756666 		.ascii	"buffer\000"
- 15525      657200
- 15526              	.LASF91:
- 15527 0608 42797465 		.ascii	"ByteStringType\000"
- 15527      53747269 
- 15527      6E675479 
- 15527      706500
- 15528              	.LASF48:
- 15529 0617 43626F72 		.ascii	"CborErrorUnknownType\000"
- 15529      4572726F 
- 15529      72556E6B 
- 15529      6E6F776E 
- 15529      54797065 
- 15530              	.LASF63:
- 15531 062c 43626F72 		.ascii	"CborErrorMapKeysNotUnique\000"
- 15531      4572726F 
- 15531      724D6170 
- 15531      4B657973 
- 15531      4E6F7455 
- 15532              	.LASF129:
- 15533 0646 63626F72 		.ascii	"cbor_encode_byte_string\000"
- 15533      5F656E63 
- 15533      6F64655F 
- 15533      62797465 
- 15533      5F737472 
- 15534              	.LASF30:
- 15535 065e 43626F72 		.ascii	"CborBooleanType\000"
- 15535      426F6F6C 
- 15535      65616E54 
- 15535      79706500 
- 15536              	.LASF104:
- 15537 066e 53696E67 		.ascii	"SinglePrecisionFloat\000"
- 15537      6C655072 
- 15537      65636973 
- 15537      696F6E46 
- 15537      6C6F6174 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 309
+ 15518 059f 43626F72 		.ascii	"CborUnknownError\000"
+ 15518      556E6B6E 
+ 15518      6F776E45 
+ 15518      72726F72 
+ 15518      00
+ 15519              	.LASF68:
+ 15520 05b0 43626F72 		.ascii	"CborErrorUnsupportedType\000"
+ 15520      4572726F 
+ 15520      72556E73 
+ 15520      7570706F 
+ 15520      72746564 
+ 15521              	.LASF160:
+ 15522 05c9 62756666 		.ascii	"buffer\000"
+ 15522      657200
+ 15523              	.LASF91:
+ 15524 05d0 42797465 		.ascii	"ByteStringType\000"
+ 15524      53747269 
+ 15524      6E675479 
+ 15524      706500
+ 15525              	.LASF48:
+ 15526 05df 43626F72 		.ascii	"CborErrorUnknownType\000"
+ 15526      4572726F 
+ 15526      72556E6B 
+ 15526      6E6F776E 
+ 15526      54797065 
+ 15527              	.LASF63:
+ 15528 05f4 43626F72 		.ascii	"CborErrorMapKeysNotUnique\000"
+ 15528      4572726F 
+ 15528      724D6170 
+ 15528      4B657973 
+ 15528      4E6F7455 
+ 15529              	.LASF129:
+ 15530 060e 63626F72 		.ascii	"cbor_encode_byte_string\000"
+ 15530      5F656E63 
+ 15530      6F64655F 
+ 15530      62797465 
+ 15530      5F737472 
+ 15531              	.LASF30:
+ 15532 0626 43626F72 		.ascii	"CborBooleanType\000"
+ 15532      426F6F6C 
+ 15532      65616E54 
+ 15532      79706500 
+ 15533              	.LASF104:
+ 15534 0636 53696E67 		.ascii	"SinglePrecisionFloat\000"
+ 15534      6C655072 
+ 15534      65636973 
+ 15534      696F6E46 
+ 15534      6C6F6174 
+ 15535              	.LASF121:
+ 15536 064b 6D617045 		.ascii	"mapEncoder\000"
+ 15536      6E636F64 
+ 15536      657200
+ 15537              	.LASF135:
+ 15538 0656 43626F72 		.ascii	"CborIndefiniteLength\000"
+ 15538      496E6465 
+ 15538      66696E69 
+ 15538      74654C65 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 309
 
 
- 15538              	.LASF121:
- 15539 0683 6D617045 		.ascii	"mapEncoder\000"
- 15539      6E636F64 
- 15539      657200
- 15540              	.LASF135:
- 15541 068e 43626F72 		.ascii	"CborIndefiniteLength\000"
- 15541      496E6465 
- 15541      66696E69 
- 15541      74654C65 
- 15541      6E677468 
- 15542              	.LASF47:
- 15543 06a3 43626F72 		.ascii	"CborErrorUnexpectedBreak\000"
- 15543      4572726F 
- 15543      72556E65 
- 15543      78706563 
- 15543      74656442 
- 15544              	.LASF29:
- 15545 06bc 43626F72 		.ascii	"CborSimpleType\000"
- 15545      53696D70 
- 15545      6C655479 
- 15545      706500
- 15546              	.LASF10:
- 15547 06cb 5F5F696E 		.ascii	"__int64_t\000"
- 15547      7436345F 
- 15547      7400
- 15548              	.LASF16:
- 15549 06d5 6C6F6E67 		.ascii	"long double\000"
- 15549      20646F75 
- 15549      626C6500 
- 15550              	.LASF18:
- 15551 06e1 75696E74 		.ascii	"uint16_t\000"
- 15551      31365F74 
- 15551      00
- 15552              	.LASF50:
- 15553 06ea 43626F72 		.ascii	"CborErrorIllegalNumber\000"
- 15553      4572726F 
- 15553      72496C6C 
- 15553      6567616C 
- 15553      4E756D62 
- 15554              	.LASF120:
- 15555 0701 63626F72 		.ascii	"cbor_encoder_create_map\000"
- 15555      5F656E63 
- 15555      6F646572 
- 15555      5F637265 
- 15555      6174655F 
- 15556              	.LASF3:
- 15557 0719 73686F72 		.ascii	"short int\000"
- 15557      7420696E 
- 15557      7400
- 15558              	.LASF7:
- 15559 0723 6C6F6E67 		.ascii	"long int\000"
- 15559      20696E74 
- 15559      00
- 15560              	.LASF69:
- 15561 072c 43626F72 		.ascii	"CborErrorJsonObjectKeyIsAggregate\000"
- 15561      4572726F 
- 15561      724A736F 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 310
+ 15538      6E677468 
+ 15539              	.LASF47:
+ 15540 066b 43626F72 		.ascii	"CborErrorUnexpectedBreak\000"
+ 15540      4572726F 
+ 15540      72556E65 
+ 15540      78706563 
+ 15540      74656442 
+ 15541              	.LASF29:
+ 15542 0684 43626F72 		.ascii	"CborSimpleType\000"
+ 15542      53696D70 
+ 15542      6C655479 
+ 15542      706500
+ 15543              	.LASF10:
+ 15544 0693 5F5F696E 		.ascii	"__int64_t\000"
+ 15544      7436345F 
+ 15544      7400
+ 15545              	.LASF16:
+ 15546 069d 6C6F6E67 		.ascii	"long double\000"
+ 15546      20646F75 
+ 15546      626C6500 
+ 15547              	.LASF18:
+ 15548 06a9 75696E74 		.ascii	"uint16_t\000"
+ 15548      31365F74 
+ 15548      00
+ 15549              	.LASF50:
+ 15550 06b2 43626F72 		.ascii	"CborErrorIllegalNumber\000"
+ 15550      4572726F 
+ 15550      72496C6C 
+ 15550      6567616C 
+ 15550      4E756D62 
+ 15551              	.LASF165:
+ 15552 06c9 5F5F6675 		.ascii	"__func__\000"
+ 15552      6E635F5F 
+ 15552      00
+ 15553              	.LASF120:
+ 15554 06d2 63626F72 		.ascii	"cbor_encoder_create_map\000"
+ 15554      5F656E63 
+ 15554      6F646572 
+ 15554      5F637265 
+ 15554      6174655F 
+ 15555              	.LASF3:
+ 15556 06ea 73686F72 		.ascii	"short int\000"
+ 15556      7420696E 
+ 15556      7400
+ 15557              	.LASF7:
+ 15558 06f4 6C6F6E67 		.ascii	"long int\000"
+ 15558      20696E74 
+ 15558      00
+ 15559              	.LASF69:
+ 15560 06fd 43626F72 		.ascii	"CborErrorJsonObjectKeyIsAggregate\000"
+ 15560      4572726F 
+ 15560      724A736F 
+ 15560      6E4F626A 
+ 15560      6563744B 
+ 15561              	.LASF122:
+ 15562 071f 6C656E67 		.ascii	"length\000"
+ 15562      746800
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 310
 
 
- 15561      6E4F626A 
- 15561      6563744B 
- 15562              	.LASF122:
- 15563 074e 6C656E67 		.ascii	"length\000"
- 15563      746800
- 15564              	.LASF159:
- 15565 0755 70757431 		.ascii	"put16\000"
- 15565      3600
- 15566              	.LASF143:
- 15567 075b 656E636F 		.ascii	"encode_number\000"
- 15567      64655F6E 
- 15567      756D6265 
- 15567      7200
- 15568              	.LASF52:
- 15569 0769 43626F72 		.ascii	"CborErrorUnknownSimpleType\000"
- 15569      4572726F 
- 15569      72556E6B 
- 15569      6E6F776E 
- 15569      53696D70 
- 15570              	.LASF140:
- 15571 0784 6162736F 		.ascii	"absolute_value\000"
- 15571      6C757465 
- 15571      5F76616C 
- 15571      756500
- 15572              	.LASF21:
- 15573 0793 75696E74 		.ascii	"uint64_t\000"
- 15573      36345F74 
- 15573      00
- 15574              	.LASF78:
- 15575 079c 43626F72 		.ascii	"CborEncoder\000"
- 15575      456E636F 
- 15575      64657200 
- 15576              	.LASF76:
- 15577 07a8 72656D61 		.ascii	"remaining\000"
- 15577      696E696E 
- 15577      6700
- 15578              	.LASF26:
- 15579 07b2 43626F72 		.ascii	"CborArrayType\000"
- 15579      41727261 
- 15579      79547970 
- 15579      6500
- 15580              	.LASF40:
- 15581 07c0 43626F72 		.ascii	"CborNoError\000"
- 15581      4E6F4572 
- 15581      726F7200 
- 15582              	.LASF105:
- 15583 07cc 446F7562 		.ascii	"DoublePrecisionFloat\000"
- 15583      6C655072 
- 15583      65636973 
- 15583      696F6E46 
- 15583      6C6F6174 
- 15584              	.LASF4:
- 15585 07e1 5F5F7569 		.ascii	"__uint8_t\000"
- 15585      6E74385F 
- 15585      7400
- 15586              	.LASF166:
- 15587 07eb 63626F72 		.ascii	"cbor_encoder_init\000"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 311
+ 15563              	.LASF159:
+ 15564 0726 70757431 		.ascii	"put16\000"
+ 15564      3600
+ 15565              	.LASF143:
+ 15566 072c 656E636F 		.ascii	"encode_number\000"
+ 15566      64655F6E 
+ 15566      756D6265 
+ 15566      7200
+ 15567              	.LASF52:
+ 15568 073a 43626F72 		.ascii	"CborErrorUnknownSimpleType\000"
+ 15568      4572726F 
+ 15568      72556E6B 
+ 15568      6E6F776E 
+ 15568      53696D70 
+ 15569              	.LASF140:
+ 15570 0755 6162736F 		.ascii	"absolute_value\000"
+ 15570      6C757465 
+ 15570      5F76616C 
+ 15570      756500
+ 15571              	.LASF21:
+ 15572 0764 75696E74 		.ascii	"uint64_t\000"
+ 15572      36345F74 
+ 15572      00
+ 15573              	.LASF78:
+ 15574 076d 43626F72 		.ascii	"CborEncoder\000"
+ 15574      456E636F 
+ 15574      64657200 
+ 15575              	.LASF76:
+ 15576 0779 72656D61 		.ascii	"remaining\000"
+ 15576      696E696E 
+ 15576      6700
+ 15577              	.LASF26:
+ 15578 0783 43626F72 		.ascii	"CborArrayType\000"
+ 15578      41727261 
+ 15578      79547970 
+ 15578      6500
+ 15579              	.LASF40:
+ 15580 0791 43626F72 		.ascii	"CborNoError\000"
+ 15580      4E6F4572 
+ 15580      726F7200 
+ 15581              	.LASF105:
+ 15582 079d 446F7562 		.ascii	"DoublePrecisionFloat\000"
+ 15582      6C655072 
+ 15582      65636973 
+ 15582      696F6E46 
+ 15582      6C6F6174 
+ 15583              	.LASF4:
+ 15584 07b2 5F5F7569 		.ascii	"__uint8_t\000"
+ 15584      6E74385F 
+ 15584      7400
+ 15585              	.LASF166:
+ 15586 07bc 63626F72 		.ascii	"cbor_encoder_init\000"
+ 15586      5F656E63 
+ 15586      6F646572 
+ 15586      5F696E69 
+ 15586      7400
+ 15587              	.LASF33:
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 311
 
 
- 15587      5F656E63 
- 15587      6F646572 
- 15587      5F696E69 
- 15587      7400
- 15588              	.LASF33:
- 15589 07fd 43626F72 		.ascii	"CborHalfFloatType\000"
- 15589      48616C66 
- 15589      466C6F61 
- 15589      74547970 
- 15589      6500
- 15590              	.LASF55:
- 15591 080f 43626F72 		.ascii	"CborErrorDuplicateObjectKeys\000"
- 15591      4572726F 
- 15591      72447570 
- 15591      6C696361 
- 15591      74654F62 
- 15592              	.LASF54:
- 15593 082c 43626F72 		.ascii	"CborErrorInappropriateTagForType\000"
- 15593      4572726F 
- 15593      72496E61 
- 15593      7070726F 
- 15593      70726961 
- 15594              	.LASF151:
- 15595 084d 73617475 		.ascii	"saturated_decrement\000"
- 15595      72617465 
- 15595      645F6465 
- 15595      6372656D 
- 15595      656E7400 
- 15596              	.LASF98:
- 15597 0861 46616C73 		.ascii	"FalseValue\000"
- 15597      6556616C 
- 15597      756500
- 15598              	.LASF9:
- 15599 086c 6C6F6E67 		.ascii	"long unsigned int\000"
- 15599      20756E73 
- 15599      69676E65 
- 15599      6420696E 
- 15599      7400
- 15600              	.LASF130:
- 15601 087e 63626F72 		.ascii	"cbor_encode_tag\000"
- 15601      5F656E63 
- 15601      6F64655F 
- 15601      74616700 
- 15602              	.LASF61:
- 15603 088e 43626F72 		.ascii	"CborErrorMapKeyNotString\000"
- 15603      4572726F 
- 15603      724D6170 
- 15603      4B65794E 
- 15603      6F745374 
- 15604              	.LASF64:
- 15605 08a7 43626F72 		.ascii	"CborErrorTooManyItems\000"
- 15605      4572726F 
- 15605      72546F6F 
- 15605      4D616E79 
- 15605      4974656D 
- 15606              	.LASF44:
- 15607 08bd 43626F72 		.ascii	"CborErrorIO\000"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 312
+ 15588 07ce 43626F72 		.ascii	"CborHalfFloatType\000"
+ 15588      48616C66 
+ 15588      466C6F61 
+ 15588      74547970 
+ 15588      6500
+ 15589              	.LASF55:
+ 15590 07e0 43626F72 		.ascii	"CborErrorDuplicateObjectKeys\000"
+ 15590      4572726F 
+ 15590      72447570 
+ 15590      6C696361 
+ 15590      74654F62 
+ 15591              	.LASF54:
+ 15592 07fd 43626F72 		.ascii	"CborErrorInappropriateTagForType\000"
+ 15592      4572726F 
+ 15592      72496E61 
+ 15592      7070726F 
+ 15592      70726961 
+ 15593              	.LASF151:
+ 15594 081e 73617475 		.ascii	"saturated_decrement\000"
+ 15594      72617465 
+ 15594      645F6465 
+ 15594      6372656D 
+ 15594      656E7400 
+ 15595              	.LASF98:
+ 15596 0832 46616C73 		.ascii	"FalseValue\000"
+ 15596      6556616C 
+ 15596      756500
+ 15597              	.LASF9:
+ 15598 083d 6C6F6E67 		.ascii	"long unsigned int\000"
+ 15598      20756E73 
+ 15598      69676E65 
+ 15598      6420696E 
+ 15598      7400
+ 15599              	.LASF130:
+ 15600 084f 63626F72 		.ascii	"cbor_encode_tag\000"
+ 15600      5F656E63 
+ 15600      6F64655F 
+ 15600      74616700 
+ 15601              	.LASF61:
+ 15602 085f 43626F72 		.ascii	"CborErrorMapKeyNotString\000"
+ 15602      4572726F 
+ 15602      724D6170 
+ 15602      4B65794E 
+ 15602      6F745374 
+ 15603              	.LASF64:
+ 15604 0878 43626F72 		.ascii	"CborErrorTooManyItems\000"
+ 15604      4572726F 
+ 15604      72546F6F 
+ 15604      4D616E79 
+ 15604      4974656D 
+ 15605              	.LASF44:
+ 15606 088e 43626F72 		.ascii	"CborErrorIO\000"
+ 15606      4572726F 
+ 15606      72494F00 
+ 15607              	.LASF32:
+ 15608 089a 43626F72 		.ascii	"CborUndefinedType\000"
+ 15608      556E6465 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 312
 
 
- 15607      4572726F 
- 15607      72494F00 
- 15608              	.LASF32:
- 15609 08c9 43626F72 		.ascii	"CborUndefinedType\000"
- 15609      556E6465 
- 15609      66696E65 
- 15609      64547970 
- 15609      6500
- 15610              	.LASF149:
- 15611 08db 62797465 		.ascii	"byte\000"
- 15611      00
- 15612              	.LASF157:
- 15613 08e0 70757433 		.ascii	"put32\000"
- 15613      3200
- 15614              	.LASF43:
- 15615 08e6 43626F72 		.ascii	"CborErrorAdvancePastEOF\000"
- 15615      4572726F 
- 15615      72416476 
- 15615      616E6365 
- 15615      50617374 
- 15616              	.LASF2:
- 15617 08fe 756E7369 		.ascii	"unsigned char\000"
- 15617      676E6564 
- 15617      20636861 
- 15617      7200
- 15618              	.LASF8:
- 15619 090c 5F5F7569 		.ascii	"__uint32_t\000"
- 15619      6E743332 
- 15619      5F7400
- 15620              	.LASF84:
- 15621 0917 43626F72 		.ascii	"CborIteratorFlag_ContainerIsMap\000"
- 15621      49746572 
- 15621      61746F72 
- 15621      466C6167 
- 15621      5F436F6E 
- 15622              	.LASF74:
- 15623 0937 62797465 		.ascii	"bytes_needed\000"
- 15623      735F6E65 
- 15623      65646564 
- 15623      00
- 15624              	.LASF144:
- 15625 0944 656E636F 		.ascii	"encode_number_no_update\000"
- 15625      64655F6E 
- 15625      756D6265 
- 15625      725F6E6F 
- 15625      5F757064 
- 15626              	.LASF42:
- 15627 095c 43626F72 		.ascii	"CborErrorUnknownLength\000"
- 15627      4572726F 
- 15627      72556E6B 
- 15627      6E6F776E 
- 15627      4C656E67 
- 15628              	.LASF45:
- 15629 0973 43626F72 		.ascii	"CborErrorGarbageAtEnd\000"
- 15629      4572726F 
- 15629      72476172 
- 15629      62616765 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 313
+ 15608      66696E65 
+ 15608      64547970 
+ 15608      6500
+ 15609              	.LASF149:
+ 15610 08ac 62797465 		.ascii	"byte\000"
+ 15610      00
+ 15611              	.LASF157:
+ 15612 08b1 70757433 		.ascii	"put32\000"
+ 15612      3200
+ 15613              	.LASF43:
+ 15614 08b7 43626F72 		.ascii	"CborErrorAdvancePastEOF\000"
+ 15614      4572726F 
+ 15614      72416476 
+ 15614      616E6365 
+ 15614      50617374 
+ 15615              	.LASF2:
+ 15616 08cf 756E7369 		.ascii	"unsigned char\000"
+ 15616      676E6564 
+ 15616      20636861 
+ 15616      7200
+ 15617              	.LASF8:
+ 15618 08dd 5F5F7569 		.ascii	"__uint32_t\000"
+ 15618      6E743332 
+ 15618      5F7400
+ 15619              	.LASF84:
+ 15620 08e8 43626F72 		.ascii	"CborIteratorFlag_ContainerIsMap\000"
+ 15620      49746572 
+ 15620      61746F72 
+ 15620      466C6167 
+ 15620      5F436F6E 
+ 15621              	.LASF74:
+ 15622 0908 62797465 		.ascii	"bytes_needed\000"
+ 15622      735F6E65 
+ 15622      65646564 
+ 15622      00
+ 15623              	.LASF144:
+ 15624 0915 656E636F 		.ascii	"encode_number_no_update\000"
+ 15624      64655F6E 
+ 15624      756D6265 
+ 15624      725F6E6F 
+ 15624      5F757064 
+ 15625              	.LASF42:
+ 15626 092d 43626F72 		.ascii	"CborErrorUnknownLength\000"
+ 15626      4572726F 
+ 15626      72556E6B 
+ 15626      6E6F776E 
+ 15626      4C656E67 
+ 15627              	.LASF45:
+ 15628 0944 43626F72 		.ascii	"CborErrorGarbageAtEnd\000"
+ 15628      4572726F 
+ 15628      72476172 
+ 15628      62616765 
+ 15628      4174456E 
+ 15629              	.LASF59:
+ 15630 095a 43626F72 		.ascii	"CborErrorImproperValue\000"
+ 15630      4572726F 
+ 15630      72496D70 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 313
 
 
- 15629      4174456E 
- 15630              	.LASF59:
- 15631 0989 43626F72 		.ascii	"CborErrorImproperValue\000"
- 15631      4572726F 
- 15631      72496D70 
- 15631      726F7065 
- 15631      7256616C 
- 15632              	.LASF136:
- 15633 09a0 63626F72 		.ascii	"cbor_encode_simple_value\000"
- 15633      5F656E63 
- 15633      6F64655F 
- 15633      73696D70 
- 15633      6C655F76 
- 15634              	.LASF152:
- 15635 09b9 61647661 		.ascii	"advance_ptr\000"
- 15635      6E63655F 
- 15635      70747200 
- 15636              	.LASF37:
- 15637 09c5 43626F72 		.ascii	"CborType\000"
- 15637      54797065 
- 15637      00
- 15638              	.LASF103:
- 15639 09ce 48616C66 		.ascii	"HalfPrecisionFloat\000"
- 15639      50726563 
- 15639      6973696F 
- 15639      6E466C6F 
- 15639      617400
- 15640              	.LASF123:
- 15641 09e1 63626F72 		.ascii	"cbor_encoder_create_array\000"
- 15641      5F656E63 
- 15641      6F646572 
- 15641      5F637265 
- 15641      6174655F 
- 15642              	.LASF88:
- 15643 09fb 43626F72 		.ascii	"CborMajorTypes\000"
- 15643      4D616A6F 
- 15643      72547970 
- 15643      657300
- 15644              	.LASF146:
- 15645 0a0a 62756673 		.ascii	"bufstart\000"
- 15645      74617274 
- 15645      00
- 15646              	.LASF161:
- 15647 0a13 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
- 15647      43313720 
- 15647      31302E33 
- 15647      2E312032 
- 15647      30323130 
- 15648 0a46 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
- 15648      696E7465 
- 15648      72776F72 
- 15648      6B202D6D 
- 15648      6370753D 
- 15649 0a79 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
- 15649      202D6D66 
- 15649      6C6F6174 
- 15649      2D616269 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 314
+ 15630      726F7065 
+ 15630      7256616C 
+ 15631              	.LASF136:
+ 15632 0971 63626F72 		.ascii	"cbor_encode_simple_value\000"
+ 15632      5F656E63 
+ 15632      6F64655F 
+ 15632      73696D70 
+ 15632      6C655F76 
+ 15633              	.LASF152:
+ 15634 098a 61647661 		.ascii	"advance_ptr\000"
+ 15634      6E63655F 
+ 15634      70747200 
+ 15635              	.LASF37:
+ 15636 0996 43626F72 		.ascii	"CborType\000"
+ 15636      54797065 
+ 15636      00
+ 15637              	.LASF103:
+ 15638 099f 48616C66 		.ascii	"HalfPrecisionFloat\000"
+ 15638      50726563 
+ 15638      6973696F 
+ 15638      6E466C6F 
+ 15638      617400
+ 15639              	.LASF123:
+ 15640 09b2 63626F72 		.ascii	"cbor_encoder_create_array\000"
+ 15640      5F656E63 
+ 15640      6F646572 
+ 15640      5F637265 
+ 15640      6174655F 
+ 15641              	.LASF88:
+ 15642 09cc 43626F72 		.ascii	"CborMajorTypes\000"
+ 15642      4D616A6F 
+ 15642      72547970 
+ 15642      657300
+ 15643              	.LASF146:
+ 15644 09db 62756673 		.ascii	"bufstart\000"
+ 15644      74617274 
+ 15644      00
+ 15645              	.LASF161:
+ 15646 09e4 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
+ 15646      43313720 
+ 15646      31302E33 
+ 15646      2E312032 
+ 15646      30323130 
+ 15647 0a17 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
+ 15647      696E7465 
+ 15647      72776F72 
+ 15647      6B202D6D 
+ 15647      6370753D 
+ 15648 0a4a 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
+ 15648      202D6D66 
+ 15648      6C6F6174 
+ 15648      2D616269 
+ 15648      3D736F66 
+ 15649 0a7d 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
+ 15649      6174612D 
+ 15649      73656374 
+ 15649      696F6E73 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 314
 
 
- 15649      3D736F66 
- 15650 0aac 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
- 15650      6174612D 
- 15650      73656374 
- 15650      696F6E73 
- 15650      202D6666 
- 15651              	.LASF1:
- 15652 0ad1 7369676E 		.ascii	"signed char\000"
- 15652      65642063 
- 15652      68617200 
- 15653              	.LASF72:
- 15654 0add 43626F72 		.ascii	"CborErrorOutOfMemory\000"
- 15654      4572726F 
- 15654      724F7574 
- 15654      4F664D65 
- 15654      6D6F7279 
- 15655              	.LASF6:
- 15656 0af2 73686F72 		.ascii	"short unsigned int\000"
- 15656      7420756E 
- 15656      7369676E 
- 15656      65642069 
- 15656      6E7400
- 15657              	.LASF167:
- 15658 0b05 6D656D63 		.ascii	"memcpy\000"
- 15658      707900
- 15659              	.LASF35:
- 15660 0b0c 43626F72 		.ascii	"CborDoubleType\000"
- 15660      446F7562 
- 15660      6C655479 
- 15660      706500
- 15661              	.LASF165:
- 15662 0b1b 5F5F6675 		.ascii	"__func__\000"
- 15662      6E635F5F 
- 15662      00
- 15663              	.LASF87:
- 15664 0b24 646F7562 		.ascii	"double\000"
- 15664      6C6500
- 15665              	.LASF132:
- 15666 0b2b 66705479 		.ascii	"fpType\000"
- 15666      706500
- 15667              	.LASF108:
- 15668 0b32 536D616C 		.ascii	"SmallValueMask\000"
- 15668      6C56616C 
- 15668      75654D61 
- 15668      736B00
- 15669              	.LASF138:
- 15670 0b41 6D616A6F 		.ascii	"majorType\000"
- 15670      72547970 
- 15670      6500
- 15671              	.LASF31:
- 15672 0b4b 43626F72 		.ascii	"CborNullType\000"
- 15672      4E756C6C 
- 15672      54797065 
- 15672      00
- 15673              	.LASF79:
- 15674 0b58 43626F72 		.ascii	"CborParserIteratorFlags\000"
- 15674      50617273 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 315
+ 15649      202D6666 
+ 15650              	.LASF1:
+ 15651 0aa2 7369676E 		.ascii	"signed char\000"
+ 15651      65642063 
+ 15651      68617200 
+ 15652              	.LASF72:
+ 15653 0aae 43626F72 		.ascii	"CborErrorOutOfMemory\000"
+ 15653      4572726F 
+ 15653      724F7574 
+ 15653      4F664D65 
+ 15653      6D6F7279 
+ 15654              	.LASF6:
+ 15655 0ac3 73686F72 		.ascii	"short unsigned int\000"
+ 15655      7420756E 
+ 15655      7369676E 
+ 15655      65642069 
+ 15655      6E7400
+ 15656              	.LASF167:
+ 15657 0ad6 6D656D63 		.ascii	"memcpy\000"
+ 15657      707900
+ 15658              	.LASF35:
+ 15659 0add 43626F72 		.ascii	"CborDoubleType\000"
+ 15659      446F7562 
+ 15659      6C655479 
+ 15659      706500
+ 15660              	.LASF163:
+ 15661 0aec 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\1218\\UKEY_STM32L4\000"
+ 15661      73657273 
+ 15661      5C797077 
+ 15661      616E5C44 
+ 15661      65736B74 
+ 15662              	.LASF87:
+ 15663 0b15 646F7562 		.ascii	"double\000"
+ 15663      6C6500
+ 15664              	.LASF132:
+ 15665 0b1c 66705479 		.ascii	"fpType\000"
+ 15665      706500
+ 15666              	.LASF108:
+ 15667 0b23 536D616C 		.ascii	"SmallValueMask\000"
+ 15667      6C56616C 
+ 15667      75654D61 
+ 15667      736B00
+ 15668              	.LASF138:
+ 15669 0b32 6D616A6F 		.ascii	"majorType\000"
+ 15669      72547970 
+ 15669      6500
+ 15670              	.LASF31:
+ 15671 0b3c 43626F72 		.ascii	"CborNullType\000"
+ 15671      4E756C6C 
+ 15671      54797065 
+ 15671      00
+ 15672              	.LASF79:
+ 15673 0b49 43626F72 		.ascii	"CborParserIteratorFlags\000"
+ 15673      50617273 
+ 15673      65724974 
+ 15673      65726174 
+ 15673      6F72466C 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 315
 
 
- 15674      65724974 
- 15674      65726174 
- 15674      6F72466C 
- 15675              	.LASF153:
- 15676 0b70 776F756C 		.ascii	"would_overflow\000"
- 15676      645F6F76 
- 15676      6572666C 
- 15676      6F7700
- 15677              	.LASF25:
- 15678 0b7f 43626F72 		.ascii	"CborTextStringType\000"
- 15678      54657874 
- 15678      53747269 
- 15678      6E675479 
- 15678      706500
- 15679              	.LASF67:
- 15680 0b92 43626F72 		.ascii	"CborErrorNestingTooDeep\000"
- 15680      4572726F 
- 15680      724E6573 
- 15680      74696E67 
- 15680      546F6F44 
- 15681              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s 			page 316
+ 15674              	.LASF153:
+ 15675 0b61 776F756C 		.ascii	"would_overflow\000"
+ 15675      645F6F76 
+ 15675      6572666C 
+ 15675      6F7700
+ 15676              	.LASF25:
+ 15677 0b70 43626F72 		.ascii	"CborTextStringType\000"
+ 15677      54657874 
+ 15677      53747269 
+ 15677      6E675479 
+ 15677      706500
+ 15678              	.LASF67:
+ 15679 0b83 43626F72 		.ascii	"CborErrorNestingTooDeep\000"
+ 15679      4572726F 
+ 15679      724E6573 
+ 15679      74696E67 
+ 15679      546F6F44 
+ 15680              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s 			page 316
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 cborencoder.c
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:18     .text.create_container:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:24     .text.create_container:00000000 create_container
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:484    .text.cbor_encoder_init:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:491    .text.cbor_encoder_init:00000000 cbor_encoder_init
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:525    .text.cbor_encode_uint:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:532    .text.cbor_encode_uint:00000000 cbor_encode_uint
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:864    .text.cbor_encode_negative_int:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:871    .text.cbor_encode_negative_int:00000000 cbor_encode_negative_int
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:1192   .text.cbor_encode_int:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:1199   .text.cbor_encode_int:00000000 cbor_encode_int
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:1545   .text.cbor_encode_simple_value:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:1552   .text.cbor_encode_simple_value:00000000 cbor_encode_simple_value
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:1868   .rodata.cbor_encode_floating_point.str1.4:00000000 $d
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:1876   .text.cbor_encode_floating_point:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:1883   .text.cbor_encode_floating_point:00000000 cbor_encode_floating_point
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:2202   .text.cbor_encode_floating_point:000000b0 $d
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:2209   .text.cbor_encode_tag:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:2216   .text.cbor_encode_tag:00000000 cbor_encode_tag
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:2507   .text.cbor_encode_byte_string:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:2514   .text.cbor_encode_byte_string:00000000 cbor_encode_byte_string
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:3029   .text.cbor_encode_text_string:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:3036   .text.cbor_encode_text_string:00000000 cbor_encode_text_string
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:3551   .text.cbor_encoder_create_array:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:3558   .text.cbor_encoder_create_array:00000000 cbor_encoder_create_array
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:3576   .text.cbor_encoder_create_map:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:3583   .text.cbor_encoder_create_map:00000000 cbor_encoder_create_map
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:3613   .text.cbor_encoder_close_container:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:3620   .text.cbor_encoder_close_container:00000000 cbor_encoder_close_container
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:3819   .rodata.__func__.0:00000000 $d
-C:\Users\ypwan\AppData\Local\Temp\ccU3500p.s:3823   .rodata.__func__.0:00000000 __func__.0
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:18     .text.create_container:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:24     .text.create_container:00000000 create_container
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:484    .text.cbor_encoder_init:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:491    .text.cbor_encoder_init:00000000 cbor_encoder_init
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:525    .text.cbor_encode_uint:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:532    .text.cbor_encode_uint:00000000 cbor_encode_uint
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:864    .text.cbor_encode_negative_int:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:871    .text.cbor_encode_negative_int:00000000 cbor_encode_negative_int
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:1192   .text.cbor_encode_int:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:1199   .text.cbor_encode_int:00000000 cbor_encode_int
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:1545   .text.cbor_encode_simple_value:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:1552   .text.cbor_encode_simple_value:00000000 cbor_encode_simple_value
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:1868   .rodata.cbor_encode_floating_point.str1.4:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:1876   .text.cbor_encode_floating_point:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:1883   .text.cbor_encode_floating_point:00000000 cbor_encode_floating_point
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:2202   .text.cbor_encode_floating_point:000000b0 $d
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:2209   .text.cbor_encode_tag:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:2216   .text.cbor_encode_tag:00000000 cbor_encode_tag
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:2507   .text.cbor_encode_byte_string:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:2514   .text.cbor_encode_byte_string:00000000 cbor_encode_byte_string
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:3029   .text.cbor_encode_text_string:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:3036   .text.cbor_encode_text_string:00000000 cbor_encode_text_string
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:3551   .text.cbor_encoder_create_array:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:3558   .text.cbor_encoder_create_array:00000000 cbor_encoder_create_array
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:3576   .text.cbor_encoder_create_map:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:3583   .text.cbor_encoder_create_map:00000000 cbor_encoder_create_map
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:3613   .text.cbor_encoder_close_container:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:3620   .text.cbor_encoder_close_container:00000000 cbor_encoder_close_container
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:3819   .rodata.__func__.0:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\ccKsRzox.s:3823   .rodata.__func__.0:00000000 __func__.0
 
 UNDEFINED SYMBOLS
 memcpy

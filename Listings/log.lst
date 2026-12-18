@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccK6DFDo.s 			page 1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccqXBcyu.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -27,38 +27,38 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccK6DFDo.s 			page 1
   24 0006 00000000 		.4byte	.Ldebug_abbrev0
   25 000a 04       		.byte	0x4
   26 000b 01       		.uleb128 0x1
-  27 000c 6C000000 		.4byte	.LASF12
+  27 000c 34000000 		.4byte	.LASF12
   28 0010 0C       		.byte	0xc
-  29 0011 69010000 		.4byte	.LASF13
-  30 0015 1B000000 		.4byte	.LASF14
+  29 0011 31010000 		.4byte	.LASF13
+  30 0015 6B010000 		.4byte	.LASF14
   31 0019 00000000 		.4byte	.Ldebug_line0
   32 001d 02       		.uleb128 0x2
   33 001e 01       		.byte	0x1
   34 001f 06       		.byte	0x6
-  35 0020 97010000 		.4byte	.LASF0
+  35 0020 5F010000 		.4byte	.LASF0
   36 0024 02       		.uleb128 0x2
   37 0025 01       		.byte	0x1
   38 0026 08       		.byte	0x8
-  39 0027 56010000 		.4byte	.LASF1
+  39 0027 1E010000 		.4byte	.LASF1
   40 002b 02       		.uleb128 0x2
   41 002c 02       		.byte	0x2
   42 002d 05       		.byte	0x5
-  43 002e AF010000 		.4byte	.LASF2
+  43 002e A0010000 		.4byte	.LASF2
   44 0032 02       		.uleb128 0x2
   45 0033 02       		.byte	0x2
   46 0034 07       		.byte	0x7
-  47 0035 84010000 		.4byte	.LASF3
+  47 0035 4C010000 		.4byte	.LASF3
   48 0039 02       		.uleb128 0x2
   49 003a 04       		.byte	0x4
   50 003b 05       		.byte	0x5
-  51 003c 75010000 		.4byte	.LASF4
+  51 003c 3D010000 		.4byte	.LASF4
   52 0040 02       		.uleb128 0x2
   53 0041 04       		.byte	0x4
   54 0042 07       		.byte	0x7
-  55 0043 5A000000 		.4byte	.LASF5
+  55 0043 22000000 		.4byte	.LASF5
   56 0047 02       		.uleb128 0x2
   57 0048 08       		.byte	0x8
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccK6DFDo.s 			page 2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccqXBcyu.s 			page 2
 
 
   58 0049 05       		.byte	0x5
@@ -66,7 +66,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccK6DFDo.s 			page 1
   60 004e 02       		.uleb128 0x2
   61 004f 08       		.byte	0x8
   62 0050 07       		.byte	0x7
-  63 0051 2A010000 		.4byte	.LASF7
+  63 0051 F2000000 		.4byte	.LASF7
   64 0055 03       		.uleb128 0x3
   65 0056 04       		.byte	0x4
   66 0057 05       		.byte	0x5
@@ -76,7 +76,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccK6DFDo.s 			page 1
   70 005e 07       		.byte	0x7
   71 005f 0E000000 		.4byte	.LASF8
   72 0063 04       		.uleb128 0x4
-  73 0064 53000000 		.4byte	.LASF15
+  73 0064 1B000000 		.4byte	.LASF15
   74 0068 01       		.byte	0x1
   75 0069 D1       		.byte	0xd1
   76 006a 17       		.byte	0x17
@@ -86,13 +86,13 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccK6DFDo.s 			page 1
   80 0074 02       		.uleb128 0x2
   81 0075 08       		.byte	0x8
   82 0076 04       		.byte	0x4
-  83 0077 A3010000 		.4byte	.LASF9
+  83 0077 94010000 		.4byte	.LASF9
   84 007b 02       		.uleb128 0x2
   85 007c 01       		.byte	0x1
   86 007d 08       		.byte	0x8
-  87 007e 64010000 		.4byte	.LASF10
+  87 007e 2C010000 		.4byte	.LASF10
   88 0082 06       		.uleb128 0x6
-  89 0083 41010000 		.4byte	.LASF16
+  89 0083 09010000 		.4byte	.LASF16
   90 0087 02       		.byte	0x2
   91 0088 D9       		.byte	0xd9
   92 0089 15       		.byte	0x15
@@ -101,7 +101,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccK6DFDo.s 			page 1
   95 0092 02       		.uleb128 0x2
   96 0093 01       		.byte	0x1
   97 0094 02       		.byte	0x2
-  98 0095 7E010000 		.4byte	.LASF11
+  98 0095 46010000 		.4byte	.LASF11
   99 0099 00       		.byte	0
  100              		.section	.debug_abbrev,"",%progbits
  101              	.Ldebug_abbrev0:
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccK6DFDo.s 			page 1
  112 000a 0E       		.uleb128 0xe
  113 000b 10       		.uleb128 0x10
  114 000c 06       		.uleb128 0x6
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccK6DFDo.s 			page 3
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccqXBcyu.s 			page 3
 
 
  115 000d 00       		.byte	0
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccK6DFDo.s 			page 1
  169 0043 0B       		.uleb128 0xb
  170 0044 39       		.uleb128 0x39
  171 0045 0B       		.uleb128 0xb
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccK6DFDo.s 			page 4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccqXBcyu.s 			page 4
 
 
  172 0046 49       		.uleb128 0x49
@@ -215,102 +215,99 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccK6DFDo.s 			page 1
  195      676E6564 
  195      20696E74 
  195      00
- 196              	.LASF14:
- 197 001b 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\NFC-SPI\\Ukey-stm32l432k"
- 197      73657273 
- 197      5C797077 
- 197      616E5C44 
- 197      65736B74 
- 198 0049 622D6E66 		.ascii	"b-nfc-spi\000"
- 198      632D7370 
- 198      6900
- 199              	.LASF15:
- 200 0053 73697A65 		.ascii	"size_t\000"
- 200      5F7400
- 201              	.LASF5:
- 202 005a 6C6F6E67 		.ascii	"long unsigned int\000"
- 202      20756E73 
- 202      69676E65 
- 202      6420696E 
- 202      7400
- 203              	.LASF12:
- 204 006c 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
- 204      43313720 
- 204      31302E33 
- 204      2E312032 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccK6DFDo.s 			page 5
+ 196              	.LASF15:
+ 197 001b 73697A65 		.ascii	"size_t\000"
+ 197      5F7400
+ 198              	.LASF5:
+ 199 0022 6C6F6E67 		.ascii	"long unsigned int\000"
+ 199      20756E73 
+ 199      69676E65 
+ 199      6420696E 
+ 199      7400
+ 200              	.LASF12:
+ 201 0034 474E5520 		.ascii	"GNU C17 10.3.1 20210824 (release) -mapcs-frame -mth"
+ 201      43313720 
+ 201      31302E33 
+ 201      2E312032 
+ 201      30323130 
+ 202 0067 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
+ 202      696E7465 
+ 202      72776F72 
+ 202      6B202D6D 
+ 202      6370753D 
+ 203 009a 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
+ 203      202D6D66 
+ 203      6C6F6174 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccqXBcyu.s 			page 5
 
 
- 204      30323130 
- 205 009f 756D622D 		.ascii	"umb-interwork -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp"
- 205      696E7465 
- 205      72776F72 
- 205      6B202D6D 
- 205      6370753D 
- 206 00d2 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
- 206      202D6D66 
- 206      6C6F6174 
- 206      2D616269 
- 206      3D736F66 
- 207 0105 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
- 207      6174612D 
- 207      73656374 
- 207      696F6E73 
- 207      202D6666 
- 208              	.LASF7:
- 209 012a 6C6F6E67 		.ascii	"long long unsigned int\000"
- 209      206C6F6E 
- 209      6720756E 
- 209      7369676E 
- 209      65642069 
- 210              	.LASF16:
- 211 0141 43626F72 		.ascii	"CborIndefiniteLength\000"
- 211      496E6465 
- 211      66696E69 
- 211      74654C65 
- 211      6E677468 
- 212              	.LASF1:
- 213 0156 756E7369 		.ascii	"unsigned char\000"
- 213      676E6564 
- 213      20636861 
- 213      7200
- 214              	.LASF10:
- 215 0164 63686172 		.ascii	"char\000"
- 215      00
- 216              	.LASF13:
- 217 0169 6669646F 		.ascii	"fido2/log.c\000"
- 217      322F6C6F 
- 217      672E6300 
- 218              	.LASF4:
- 219 0175 6C6F6E67 		.ascii	"long int\000"
- 219      20696E74 
- 219      00
- 220              	.LASF11:
- 221 017e 5F426F6F 		.ascii	"_Bool\000"
- 221      6C00
- 222              	.LASF3:
- 223 0184 73686F72 		.ascii	"short unsigned int\000"
- 223      7420756E 
- 223      7369676E 
- 223      65642069 
- 223      6E7400
- 224              	.LASF0:
- 225 0197 7369676E 		.ascii	"signed char\000"
- 225      65642063 
- 225      68617200 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccK6DFDo.s 			page 6
+ 203      2D616269 
+ 203      3D736F66 
+ 204 00cd 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
+ 204      6174612D 
+ 204      73656374 
+ 204      696F6E73 
+ 204      202D6666 
+ 205              	.LASF7:
+ 206 00f2 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 206      206C6F6E 
+ 206      6720756E 
+ 206      7369676E 
+ 206      65642069 
+ 207              	.LASF16:
+ 208 0109 43626F72 		.ascii	"CborIndefiniteLength\000"
+ 208      496E6465 
+ 208      66696E69 
+ 208      74654C65 
+ 208      6E677468 
+ 209              	.LASF1:
+ 210 011e 756E7369 		.ascii	"unsigned char\000"
+ 210      676E6564 
+ 210      20636861 
+ 210      7200
+ 211              	.LASF10:
+ 212 012c 63686172 		.ascii	"char\000"
+ 212      00
+ 213              	.LASF13:
+ 214 0131 6669646F 		.ascii	"fido2/log.c\000"
+ 214      322F6C6F 
+ 214      672E6300 
+ 215              	.LASF4:
+ 216 013d 6C6F6E67 		.ascii	"long int\000"
+ 216      20696E74 
+ 216      00
+ 217              	.LASF11:
+ 218 0146 5F426F6F 		.ascii	"_Bool\000"
+ 218      6C00
+ 219              	.LASF3:
+ 220 014c 73686F72 		.ascii	"short unsigned int\000"
+ 220      7420756E 
+ 220      7369676E 
+ 220      65642069 
+ 220      6E7400
+ 221              	.LASF0:
+ 222 015f 7369676E 		.ascii	"signed char\000"
+ 222      65642063 
+ 222      68617200 
+ 223              	.LASF14:
+ 224 016b 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\1218\\UKEY_STM32L4\000"
+ 224      73657273 
+ 224      5C797077 
+ 224      616E5C44 
+ 224      65736B74 
+ 225              	.LASF9:
+ 226 0194 6C6F6E67 		.ascii	"long double\000"
+ 226      20646F75 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccqXBcyu.s 			page 6
 
 
- 226              	.LASF9:
- 227 01a3 6C6F6E67 		.ascii	"long double\000"
- 227      20646F75 
- 227      626C6500 
- 228              	.LASF2:
- 229 01af 73686F72 		.ascii	"short int\000"
- 229      7420696E 
- 229      7400
- 230              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccK6DFDo.s 			page 7
+ 226      626C6500 
+ 227              	.LASF2:
+ 228 01a0 73686F72 		.ascii	"short int\000"
+ 228      7420696E 
+ 228      7400
+ 229              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccqXBcyu.s 			page 7
 
 
 DEFINED SYMBOLS

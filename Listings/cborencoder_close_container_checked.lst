@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
   27:tinycbor/src/cborencoder_close_container_checked.c **** #ifndef __STDC_LIMIT_MACROS
   28:tinycbor/src/cborencoder_close_container_checked.c **** #  define __STDC_LIMIT_MACROS 1
   29:tinycbor/src/cborencoder_close_container_checked.c **** #endif
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 2
 
 
   30:tinycbor/src/cborencoder_close_container_checked.c **** 
@@ -115,10 +115,10 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
   55 000c 6E010000 		.4byte	.LASF57
   56 0010 0C       		.byte	0xc
   57 0011 2D010000 		.4byte	.LASF58
-  58 0015 C4030000 		.4byte	.LASF59
+  58 0015 08050000 		.4byte	.LASF59
   59 0019 00000000 		.4byte	.Ldebug_ranges0+0
   60 001d 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 3
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 3
 
 
   61 0021 00000000 		.4byte	0
@@ -128,7 +128,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
   65 002b 06       		.byte	0x6
   66 002c F5020000 		.4byte	.LASF0
   67 0030 03       		.uleb128 0x3
-  68 0031 91050000 		.4byte	.LASF9
+  68 0031 82050000 		.4byte	.LASF9
   69 0035 02       		.byte	0x2
   70 0036 2B       		.byte	0x2b
   71 0037 18       		.byte	0x18
@@ -152,7 +152,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
   89 0058 02       		.uleb128 0x2
   90 0059 04       		.byte	0x4
   91 005a 07       		.byte	0x7
-  92 005b 8A040000 		.4byte	.LASF5
+  92 005b 52040000 		.4byte	.LASF5
   93 005f 02       		.uleb128 0x2
   94 0060 08       		.byte	0x8
   95 0061 05       		.byte	0x5
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  115 0087 03       		.uleb128 0x3
  116 0088 57000000 		.4byte	.LASF11
  117 008c 03       		.byte	0x3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 4
 
 
  118 008d D1       		.byte	0xd1
@@ -203,7 +203,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  137 00b2 08       		.byte	0x8
  138 00b3 AC030000 		.4byte	.LASF14
  139 00b7 06       		.uleb128 0x6
- 140 00b8 9C040000 		.4byte	.LASF49
+ 140 00b8 64040000 		.4byte	.LASF49
  141 00bc 05       		.byte	0x5
  142 00bd 04       		.byte	0x4
  143 00be 6D000000 		.4byte	0x6d
@@ -212,7 +212,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  146 00c4 0E       		.byte	0xe
  147 00c5 B8010000 		.4byte	0x1b8
  148 00c9 07       		.uleb128 0x7
- 149 00ca 1D050000 		.4byte	.LASF15
+ 149 00ca E5040000 		.4byte	.LASF15
  150 00ce 00       		.byte	0
  151 00cf 07       		.uleb128 0x7
  152 00d0 A4000000 		.4byte	.LASF16
@@ -238,11 +238,11 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  172 00fc 08       		.uleb128 0x8
  173 00fd 67020000 		.4byte	.LASF23
  174 0101 0301     		.2byte	0x103
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 5
 
 
  175 0103 08       		.uleb128 0x8
- 176 0104 A6040000 		.4byte	.LASF24
+ 176 0104 6E040000 		.4byte	.LASF24
  177 0108 0401     		.2byte	0x104
  178 010a 08       		.uleb128 0x8
  179 010b 74000000 		.4byte	.LASF25
@@ -251,16 +251,16 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  182 0112 00000000 		.4byte	.LASF26
  183 0116 0601     		.2byte	0x106
  184 0118 08       		.uleb128 0x8
- 185 0119 40050000 		.4byte	.LASF27
+ 185 0119 31050000 		.4byte	.LASF27
  186 011d 0002     		.2byte	0x200
  187 011f 08       		.uleb128 0x8
  188 0120 E6000000 		.4byte	.LASF28
  189 0124 0102     		.2byte	0x201
  190 0126 08       		.uleb128 0x8
- 191 0127 54040000 		.4byte	.LASF29
+ 191 0127 1C040000 		.4byte	.LASF29
  192 012b 0202     		.2byte	0x202
  193 012d 08       		.uleb128 0x8
- 194 012e F8040000 		.4byte	.LASF30
+ 194 012e C0040000 		.4byte	.LASF30
  195 0132 0302     		.2byte	0x203
  196 0134 08       		.uleb128 0x8
  197 0135 BC020000 		.4byte	.LASF31
@@ -269,10 +269,10 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  200 013c A6020000 		.4byte	.LASF32
  201 0140 0502     		.2byte	0x205
  202 0142 08       		.uleb128 0x8
- 203 0143 D7040000 		.4byte	.LASF33
+ 203 0143 9F040000 		.4byte	.LASF33
  204 0147 0602     		.2byte	0x206
  205 0149 08       		.uleb128 0x8
- 206 014a 9B050000 		.4byte	.LASF34
+ 206 014a 8C050000 		.4byte	.LASF34
  207 014e 0702     		.2byte	0x207
  208 0150 08       		.uleb128 0x8
  209 0151 92030000 		.4byte	.LASF35
@@ -290,39 +290,39 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  221 016d 17010000 		.4byte	.LASF39
  222 0171 0003     		.2byte	0x300
  223 0173 08       		.uleb128 0x8
- 224 0174 75040000 		.4byte	.LASF40
+ 224 0174 3D040000 		.4byte	.LASF40
  225 0178 0103     		.2byte	0x301
  226 017a 08       		.uleb128 0x8
- 227 017b 7B050000 		.4byte	.LASF41
+ 227 017b 6C050000 		.4byte	.LASF41
  228 017f 0004     		.2byte	0x400
  229 0181 08       		.uleb128 0x8
  230 0182 B5000000 		.4byte	.LASF42
  231 0186 0104     		.2byte	0x401
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 6
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 6
 
 
  232 0188 08       		.uleb128 0x8
  233 0189 8B000000 		.4byte	.LASF43
  234 018d 0204     		.2byte	0x402
  235 018f 08       		.uleb128 0x8
- 236 0190 32040000 		.4byte	.LASF44
+ 236 0190 FA030000 		.4byte	.LASF44
  237 0194 0005     		.2byte	0x500
  238 0196 08       		.uleb128 0x8
- 239 0197 5B050000 		.4byte	.LASF45
+ 239 0197 4C050000 		.4byte	.LASF45
  240 019b 0105     		.2byte	0x501
  241 019d 08       		.uleb128 0x8
- 242 019e BB040000 		.4byte	.LASF46
+ 242 019e 83040000 		.4byte	.LASF46
  243 01a2 0205     		.2byte	0x502
  244 01a4 09       		.uleb128 0x9
  245 01a5 02010000 		.4byte	.LASF47
  246 01a9 80808080 		.sleb128 -2147483648
  246      78
  247 01ae 0A       		.uleb128 0xa
- 248 01af 29050000 		.4byte	.LASF48
+ 248 01af F1040000 		.4byte	.LASF48
  249 01b3 FFFFFF7F 		.4byte	0x7fffffff
  250 01b7 00       		.byte	0
  251 01b8 03       		.uleb128 0x3
- 252 01b9 9C040000 		.4byte	.LASF49
+ 252 01b9 64040000 		.4byte	.LASF49
  253 01bd 05       		.byte	0x5
  254 01be C8       		.byte	0xc8
  255 01bf 03       		.byte	0x3
@@ -350,15 +350,15 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  277 01e7 04       		.byte	0x4
  278 01e8 9F000000 		.4byte	0x9f
  279 01ec 0F       		.uleb128 0xf
- 280 01ed 26040000 		.4byte	.LASF54
+ 280 01ed EE030000 		.4byte	.LASF54
  281 01f1 10       		.byte	0x10
  282 01f2 05       		.byte	0x5
  283 01f3 CD       		.byte	0xcd
  284 01f4 08       		.byte	0x8
  285 01f5 36020000 		.4byte	0x236
  286 01f9 10       		.uleb128 0x10
- 287 01fa 21040000 		.4byte	.LASF51
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 7
+ 287 01fa E9030000 		.4byte	.LASF51
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 7
 
 
  288 01fe 05       		.byte	0x5
@@ -378,7 +378,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  302 0215 23       		.byte	0x23
  303 0216 04       		.uleb128 0x4
  304 0217 10       		.uleb128 0x10
- 305 0218 EE040000 		.4byte	.LASF52
+ 305 0218 B6040000 		.4byte	.LASF52
  306 021c 05       		.byte	0x5
  307 021d D4       		.byte	0xd4
  308 021e 0C       		.byte	0xc
@@ -400,7 +400,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  324 0237 04       		.byte	0x4
  325 0238 AB000000 		.4byte	0xab
  326 023c 03       		.uleb128 0x3
- 327 023d 26040000 		.4byte	.LASF54
+ 327 023d EE030000 		.4byte	.LASF54
  328 0241 05       		.byte	0x5
  329 0242 D7       		.byte	0xd7
  330 0243 1C       		.byte	0x1c
@@ -416,9 +416,9 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  340 0259 FFFFFFFF 		.4byte	0xffffffff
  341 025d 13       		.uleb128 0x13
  342 025e 01       		.byte	0x1
- 343 025f FC030000 		.4byte	.LASF61
+ 343 025f C4030000 		.4byte	.LASF61
  344 0263 01       		.byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 8
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 8
 
 
  345 0264 34       		.byte	0x34
@@ -433,7 +433,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  354 0276 01       		.byte	0x1
  355 0277 BD020000 		.4byte	0x2bd
  356 027b 14       		.uleb128 0x14
- 357 027c 15050000 		.4byte	.LASF55
+ 357 027c DD040000 		.4byte	.LASF55
  358 0280 01       		.byte	0x1
  359 0281 34       		.byte	0x34
  360 0282 3D       		.byte	0x3d
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  399 02ca 01       		.byte	0x1
  400 02cb 01       		.byte	0x1
  401 02cc 4A020000 		.4byte	.LASF62
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 9
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 9
 
 
  402 02d0 4A020000 		.4byte	.LASF62
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  456 002f 04       		.uleb128 0x4
  457 0030 24       		.uleb128 0x24
  458 0031 00       		.byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 10
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 10
 
 
  459 0032 0B       		.uleb128 0xb
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  513 0068 09       		.uleb128 0x9
  514 0069 28       		.uleb128 0x28
  515 006a 00       		.byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 11
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 11
 
 
  516 006b 03       		.uleb128 0x3
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  570 00a1 39       		.uleb128 0x39
  571 00a2 0B       		.uleb128 0xb
  572 00a3 49       		.uleb128 0x49
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 12
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 12
 
 
  573 00a4 13       		.uleb128 0x13
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  627 00da 0B       		.uleb128 0xb
  628 00db 39       		.uleb128 0x39
  629 00dc 0B       		.uleb128 0xb
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 13
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 13
 
 
  630 00dd 49       		.uleb128 0x49
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  684 0114 00       		.byte	0
  685 0115 03       		.uleb128 0x3
  686 0116 0E       		.uleb128 0xe
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 14
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 14
 
 
  687 0117 3A       		.uleb128 0x3a
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  741              		.section	.debug_loc,"",%progbits
  742              	.Ldebug_loc0:
  743              	.LVUS0:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 15
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 15
 
 
  744 0000 00       		.uleb128 0
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  798 000c 00000000 		.4byte	0
  799              		.section	.debug_line,"",%progbits
  800              	.Ldebug_line0:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 16
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 16
 
 
  801 0000 96010000 		.section	.debug_str,"MS",%progbits,1
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  820              	.LASF42:
  821 00b5 43626F72 		.ascii	"CborErrorNestingTooDeep\000"
  821      4572726F 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 17
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 17
 
 
  821      724E6573 
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  840      6370753D 
  841 01d4 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
  841      202D6D66 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 18
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 18
 
 
  841      6C6F6174 
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  859              	.LASF12:
  860 02db 6C6F6E67 		.ascii	"long double\000"
  860      20646F75 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 19
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 19
 
 
  860      626C6500 
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  882      4572726F 
  882      724F7665 
  882      726C6F6E 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 20
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 20
 
 
  882      67456E63 
@@ -1151,139 +1151,136 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 1
  886      7369676E 
  886      65642069 
  886      6E7400
- 887              	.LASF59:
- 888 03c4 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\NFC-SPI\\Ukey-stm32l432k"
- 888      73657273 
- 888      5C797077 
- 888      616E5C44 
- 888      65736B74 
- 889 03f2 622D6E66 		.ascii	"b-nfc-spi\000"
- 889      632D7370 
- 889      6900
- 890              	.LASF61:
- 891 03fc 63626F72 		.ascii	"cbor_encoder_close_container_checked\000"
- 891      5F656E63 
- 891      6F646572 
- 891      5F636C6F 
- 891      73655F63 
- 892              	.LASF51:
- 893 0421 64617461 		.ascii	"data\000"
- 893      00
- 894              	.LASF54:
- 895 0426 43626F72 		.ascii	"CborEncoder\000"
- 895      456E636F 
- 895      64657200 
- 896              	.LASF44:
- 897 0432 43626F72 		.ascii	"CborErrorJsonObjectKeyIsAggregate\000"
- 897      4572726F 
- 897      724A736F 
- 897      6E4F626A 
- 897      6563744B 
- 898              	.LASF29:
- 899 0454 43626F72 		.ascii	"CborErrorInappropriateTagForType\000"
- 899      4572726F 
- 899      72496E61 
- 899      7070726F 
- 899      70726961 
- 900              	.LASF40:
- 901 0475 43626F72 		.ascii	"CborErrorTooFewItems\000"
- 901      4572726F 
- 901      72546F6F 
- 901      46657749 
- 901      74656D73 
- 902              	.LASF5:
- 903 048a 6C6F6E67 		.ascii	"long unsigned int\000"
- 903      20756E73 
- 903      69676E65 
- 903      6420696E 
- 903      7400
- 904              	.LASF49:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 21
+ 887              	.LASF61:
+ 888 03c4 63626F72 		.ascii	"cbor_encoder_close_container_checked\000"
+ 888      5F656E63 
+ 888      6F646572 
+ 888      5F636C6F 
+ 888      73655F63 
+ 889              	.LASF51:
+ 890 03e9 64617461 		.ascii	"data\000"
+ 890      00
+ 891              	.LASF54:
+ 892 03ee 43626F72 		.ascii	"CborEncoder\000"
+ 892      456E636F 
+ 892      64657200 
+ 893              	.LASF44:
+ 894 03fa 43626F72 		.ascii	"CborErrorJsonObjectKeyIsAggregate\000"
+ 894      4572726F 
+ 894      724A736F 
+ 894      6E4F626A 
+ 894      6563744B 
+ 895              	.LASF29:
+ 896 041c 43626F72 		.ascii	"CborErrorInappropriateTagForType\000"
+ 896      4572726F 
+ 896      72496E61 
+ 896      7070726F 
+ 896      70726961 
+ 897              	.LASF40:
+ 898 043d 43626F72 		.ascii	"CborErrorTooFewItems\000"
+ 898      4572726F 
+ 898      72546F6F 
+ 898      46657749 
+ 898      74656D73 
+ 899              	.LASF5:
+ 900 0452 6C6F6E67 		.ascii	"long unsigned int\000"
+ 900      20756E73 
+ 900      69676E65 
+ 900      6420696E 
+ 900      7400
+ 901              	.LASF49:
+ 902 0464 43626F72 		.ascii	"CborError\000"
+ 902      4572726F 
+ 902      7200
+ 903              	.LASF24:
+ 904 046e 43626F72 		.ascii	"CborErrorIllegalType\000"
+ 904      4572726F 
+ 904      72496C6C 
+ 904      6567616C 
+ 904      54797065 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 21
 
 
- 905 049c 43626F72 		.ascii	"CborError\000"
- 905      4572726F 
- 905      7200
- 906              	.LASF24:
- 907 04a6 43626F72 		.ascii	"CborErrorIllegalType\000"
- 907      4572726F 
- 907      72496C6C 
- 907      6567616C 
- 907      54797065 
- 908              	.LASF46:
- 909 04bb 43626F72 		.ascii	"CborErrorJsonNotImplemented\000"
- 909      4572726F 
- 909      724A736F 
- 909      6E4E6F74 
- 909      496D706C 
- 910              	.LASF33:
- 911 04d7 43626F72 		.ascii	"CborErrorExcludedValue\000"
- 911      4572726F 
- 911      72457863 
- 911      6C756465 
- 911      6456616C 
- 912              	.LASF52:
- 913 04ee 72656D61 		.ascii	"remaining\000"
- 913      696E696E 
- 913      6700
- 914              	.LASF30:
- 915 04f8 43626F72 		.ascii	"CborErrorDuplicateObjectKeys\000"
- 915      4572726F 
- 915      72447570 
- 915      6C696361 
- 915      74654F62 
- 916              	.LASF55:
- 917 0515 656E636F 		.ascii	"encoder\000"
- 917      64657200 
- 918              	.LASF15:
- 919 051d 43626F72 		.ascii	"CborNoError\000"
- 919      4E6F4572 
- 919      726F7200 
- 920              	.LASF48:
- 921 0529 43626F72 		.ascii	"CborErrorInternalError\000"
- 921      4572726F 
- 921      72496E74 
- 921      65726E61 
- 921      6C457272 
- 922              	.LASF27:
- 923 0540 43626F72 		.ascii	"CborErrorUnknownSimpleType\000"
- 923      4572726F 
- 923      72556E6B 
- 923      6E6F776E 
- 923      53696D70 
- 924              	.LASF45:
- 925 055b 43626F72 		.ascii	"CborErrorJsonObjectKeyNotString\000"
- 925      4572726F 
- 925      724A736F 
- 925      6E4F626A 
- 925      6563744B 
- 926              	.LASF41:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 22
+ 905              	.LASF46:
+ 906 0483 43626F72 		.ascii	"CborErrorJsonNotImplemented\000"
+ 906      4572726F 
+ 906      724A736F 
+ 906      6E4E6F74 
+ 906      496D706C 
+ 907              	.LASF33:
+ 908 049f 43626F72 		.ascii	"CborErrorExcludedValue\000"
+ 908      4572726F 
+ 908      72457863 
+ 908      6C756465 
+ 908      6456616C 
+ 909              	.LASF52:
+ 910 04b6 72656D61 		.ascii	"remaining\000"
+ 910      696E696E 
+ 910      6700
+ 911              	.LASF30:
+ 912 04c0 43626F72 		.ascii	"CborErrorDuplicateObjectKeys\000"
+ 912      4572726F 
+ 912      72447570 
+ 912      6C696361 
+ 912      74654F62 
+ 913              	.LASF55:
+ 914 04dd 656E636F 		.ascii	"encoder\000"
+ 914      64657200 
+ 915              	.LASF15:
+ 916 04e5 43626F72 		.ascii	"CborNoError\000"
+ 916      4E6F4572 
+ 916      726F7200 
+ 917              	.LASF48:
+ 918 04f1 43626F72 		.ascii	"CborErrorInternalError\000"
+ 918      4572726F 
+ 918      72496E74 
+ 918      65726E61 
+ 918      6C457272 
+ 919              	.LASF59:
+ 920 0508 433A5C55 		.ascii	"C:\\Users\\ypwan\\Desktop\\1218\\UKEY_STM32L4\000"
+ 920      73657273 
+ 920      5C797077 
+ 920      616E5C44 
+ 920      65736B74 
+ 921              	.LASF27:
+ 922 0531 43626F72 		.ascii	"CborErrorUnknownSimpleType\000"
+ 922      4572726F 
+ 922      72556E6B 
+ 922      6E6F776E 
+ 922      53696D70 
+ 923              	.LASF45:
+ 924 054c 43626F72 		.ascii	"CborErrorJsonObjectKeyNotString\000"
+ 924      4572726F 
+ 924      724A736F 
+ 924      6E4F626A 
+ 924      6563744B 
+ 925              	.LASF41:
+ 926 056c 43626F72 		.ascii	"CborErrorDataTooLarge\000"
+ 926      4572726F 
+ 926      72446174 
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 22
 
 
- 927 057b 43626F72 		.ascii	"CborErrorDataTooLarge\000"
- 927      4572726F 
- 927      72446174 
- 927      61546F6F 
- 927      4C617267 
- 928              	.LASF9:
- 929 0591 5F5F7569 		.ascii	"__uint8_t\000"
- 929      6E74385F 
- 929      7400
- 930              	.LASF34:
- 931 059b 43626F72 		.ascii	"CborErrorImproperValue\000"
- 931      4572726F 
- 931      72496D70 
- 931      726F7065 
- 931      7256616C 
- 932              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s 			page 23
+ 926      61546F6F 
+ 926      4C617267 
+ 927              	.LASF9:
+ 928 0582 5F5F7569 		.ascii	"__uint8_t\000"
+ 928      6E74385F 
+ 928      7400
+ 929              	.LASF34:
+ 930 058c 43626F72 		.ascii	"CborErrorImproperValue\000"
+ 930      4572726F 
+ 930      72496D70 
+ 930      726F7065 
+ 930      7256616C 
+ 931              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s 			page 23
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 cborencoder_close_container_checked.c
-C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s:18     .text.cbor_encoder_close_container_checked:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccsGXZA7.s:25     .text.cbor_encoder_close_container_checked:00000000 cbor_encoder_close_container_checked
+C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s:18     .text.cbor_encoder_close_container_checked:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccMKkmsL.s:25     .text.cbor_encoder_close_container_checked:00000000 cbor_encoder_close_container_checked
 
 UNDEFINED SYMBOLS
 cbor_encoder_close_container

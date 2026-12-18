@@ -1646,6 +1646,11 @@ uint8_t ctap_get_assertion(CborEncoder * encoder, uint8_t * request, int length)
 
     if (validCredCount == 0)
     {
+        /* CTAP2.0一致性测试 HID-1 P-11: 即使没有匹配凭证, 设备也必须先做UP等待
+         * (触发CTAPHID_KEEPALIVE告诉主机"请等"), 再返回CTAP2_ERR_NO_CREDENTIALS
+         */
+        ret = ctap2_user_presence_test();
+        check_retr(ret);
         return CTAP2_ERR_NO_CREDENTIALS;
     }
     else if (validCredCount > 1)
