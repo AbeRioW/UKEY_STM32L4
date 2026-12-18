@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
   34              		.align	2
   35              	.LC5:
   36 00ac 756E6578 		.ascii	"unexpected end of data\000"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 2
 
 
   36      70656374 
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
   58      6720666F 
   59 01d3 00       		.align	2
   60              	.LC13:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 3
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 3
 
 
   61 01d4 6475706C 		.ascii	"duplicate keys in object\000"
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
   83              		.align	2
   84              	.LC21:
   85 02a8 696E7465 		.ascii	"internal error: data too large\000"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 4
 
 
   85      726E616C 
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  108      6520656E 
  109 03c5 000000   		.align	2
  110              	.LC29:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 5
 
 
  111 03c8 636F6E76 		.ascii	"conversion to JSON failed: key in object is an arra"
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
   22:tinycbor/src/cborerrorstrings.c **** **
   23:tinycbor/src/cborerrorstrings.c **** ****************************************************************************/
   24:tinycbor/src/cborerrorstrings.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 6
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 6
 
 
   25:tinycbor/src/cborerrorstrings.c **** #include "cbor.h"
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
   79:tinycbor/src/cborerrorstrings.c ****  */
   80:tinycbor/src/cborerrorstrings.c **** const char *cbor_error_string(CborError error)
   81:tinycbor/src/cborerrorstrings.c **** {
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 7
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 7
 
 
  131              		.loc 1 81 1 view -0
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
   95:tinycbor/src/cborerrorstrings.c ****     case CborErrorAdvancePastEOF:
   96:tinycbor/src/cborerrorstrings.c ****         return _("attempted to advance past EOF");
   97:tinycbor/src/cborerrorstrings.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 8
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 8
 
 
   98:tinycbor/src/cborerrorstrings.c ****     case CborErrorIO:
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  152:tinycbor/src/cborerrorstrings.c ****         return _("map is not sorted");
  153:tinycbor/src/cborerrorstrings.c **** 
  154:tinycbor/src/cborerrorstrings.c ****     case CborErrorMapKeysNotUnique:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 9
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 9
 
 
  155:tinycbor/src/cborerrorstrings.c ****         return _("map keys are not unique");
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  198 0069 00       		.p2align 1
  199              	.L3:
   82:tinycbor/src/cborerrorstrings.c ****     case CborNoError:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 10
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 10
 
 
  200              		.loc 1 82 5 view .LVU9
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  245              	.LVL6:
  246              	.L53:
  149:tinycbor/src/cborerrorstrings.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 11
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 11
 
 
  247              		.loc 1 149 16 view .LVU17
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  290              		.loc 1 158 16 view .LVU28
  291 00d4 2048     		ldr	r0, .L55+28
  292              	.LVL15:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 12
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 12
 
 
  158:tinycbor/src/cborerrorstrings.c **** 
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
   90:tinycbor/src/cborerrorstrings.c **** 
  335              		.loc 1 90 16 view .LVU41
  336 00ee 7047     		bx	lr
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 13
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 13
 
 
  337              	.LVL28:
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  377              	.L23:
  111:tinycbor/src/cborerrorstrings.c **** 
  378              		.loc 1 111 9 is_stmt 1 view .LVU56
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 14
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 14
 
 
  111:tinycbor/src/cborerrorstrings.c **** 
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  418              		.loc 1 129 9 is_stmt 1 view .LVU71
  129:tinycbor/src/cborerrorstrings.c **** 
  419              		.loc 1 129 16 is_stmt 0 view .LVU72
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 15
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 15
 
 
  420 0118 1F48     		ldr	r0, .L55+92
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  459              		.loc 1 141 16 is_stmt 0 view .LVU87
  460 012c 1F48     		ldr	r0, .L55+112
  461              	.LVL59:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 16
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 16
 
 
  141:tinycbor/src/cborerrorstrings.c **** 
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  508 0188 C4000000 		.word	.LC6
  509 018c 7C010000 		.word	.LC10
  510 0190 38010000 		.word	.LC9
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 17
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 17
 
 
  511 0194 0C010000 		.word	.LC8
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  565 004e 07       		.byte	0x7
  566 004f D2020000 		.4byte	.LASF5
  567 0053 02       		.uleb128 0x2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 18
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 18
 
 
  568 0054 08       		.byte	0x8
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  622 00bd 08       		.uleb128 0x8
  623 00be 10010000 		.4byte	.LASF14
  624 00c2 03       		.byte	0x3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 19
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 19
 
 
  625 00c3 08       		.uleb128 0x8
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  679 0140 09       		.uleb128 0x9
  680 0141 8D020000 		.4byte	.LASF33
  681 0145 0A02     		.2byte	0x20a
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 20
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 20
 
 
  682 0147 09       		.uleb128 0x9
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  735 01bf 01       		.byte	0x1
  736 01c0 93000000 		.4byte	0x93
  737 01c4 00000000 		.4byte	.LFB52
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 21
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 21
 
 
  738 01c8 BC010000 		.4byte	.LFE52
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  792 0025 3E       		.uleb128 0x3e
  793 0026 0B       		.uleb128 0xb
  794 0027 03       		.uleb128 0x3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 22
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 22
 
 
  795 0028 08       		.uleb128 0x8
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  849 005e 00       		.byte	0
  850 005f 08       		.uleb128 0x8
  851 0060 28       		.uleb128 0x28
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 23
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 23
 
 
  852 0061 00       		.byte	0
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  906 0097 3F       		.uleb128 0x3f
  907 0098 0C       		.uleb128 0xc
  908 0099 03       		.uleb128 0x3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 24
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 24
 
 
  909 009a 0E       		.uleb128 0xe
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  963 000a 00       		.uleb128 .LVU15
  964 000b 00       		.uleb128 .LVU17
  965 000c 00       		.uleb128 .LVU17
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 25
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 25
 
 
  966 000d 00       		.uleb128 .LVU18
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  1020 0043 00       		.uleb128 .LVU50
  1021 0044 00       		.uleb128 .LVU50
  1022 0045 00       		.uleb128 .LVU52
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 26
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 26
 
 
  1023 0046 00       		.uleb128 .LVU52
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  1077 007c 00       		.uleb128 .LVU92
  1078 007d 00       		.uleb128 .LVU93
  1079 007e 00       		.uleb128 .LVU93
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 27
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 27
 
 
  1080 007f 00       		.uleb128 .LVU94
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  1134 0108 D0000000 		.4byte	.LVL12
  1135 010c D2000000 		.4byte	.LVL13
  1136 0110 0100     		.2byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 28
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 28
 
 
  1137 0112 50       		.byte	0x50
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  1191 01a1 EC000000 		.4byte	.LVL26
  1192 01a5 0400     		.2byte	0x4
  1193 01a7 73       		.byte	0x73
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 29
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 29
 
 
  1194 01a8 8104     		.sleb128 513
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  1248 023a 0100     		.2byte	0x1
  1249 023c 50       		.byte	0x50
  1250 023d 06010000 		.4byte	.LVL39
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 30
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 30
 
 
  1251 0241 08010000 		.4byte	.LVL40
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  1305 02c7 9F       		.byte	0x9f
  1306 02c8 1C010000 		.4byte	.LVL50
  1307 02cc 1E010000 		.4byte	.LVL51
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 31
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 31
 
 
  1308 02d0 0100     		.2byte	0x1
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  1362 0358 0400     		.2byte	0x4
  1363 035a 73       		.byte	0x73
  1364 035b 8104     		.sleb128 513
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 32
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 32
 
 
  1365 035d 9F       		.byte	0x9f
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  1411              	.LASF46:
  1412 0017 43626F72 		.ascii	"CborError\000"
  1412      4572726F 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 33
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 33
 
 
  1412      7200
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  1429      4572726F 
  1429      724F7665 
  1429      726C6F6E 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 34
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 34
 
 
  1429      67456E63 
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  1448              	.LASF44:
  1449 0263 43626F72 		.ascii	"CborErrorInternalError\000"
  1449      4572726F 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 35
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 35
 
 
  1449      72496E74 
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  1469      676E6564 
  1469      20696E74 
  1469      00
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 36
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 36
 
 
  1470              	.LASF7:
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  1491      72657272 
  1492              	.LASF2:
  1493 0406 73686F72 		.ascii	"short int\000"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 37
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 37
 
 
  1493      7420696E 
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  1513      4572726F 
  1513      72556E73 
  1513      7570706F 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 38
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 38
 
 
  1513      72746564 
@@ -2235,22 +2235,22 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 1
  1517      74654C65 
  1517      6E677468 
  1518              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s 			page 39
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s 			page 39
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 cborerrorstrings.c
-C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s:18     .rodata.cbor_error_string.str1.4:00000000 $d
-C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s:120    .text.cbor_error_string:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s:127    .text.cbor_error_string:00000000 cbor_error_string
-C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s:154    .text.cbor_error_string:00000028 $d
-C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s:160    .text.cbor_error_string:0000002e $t
-C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s:193    .text.cbor_error_string:00000064 $d
-C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s:207    .text.cbor_error_string:00000078 $d
-C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s:489    .text.cbor_error_string:0000013c $d
-C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s:198    .text.cbor_error_string:00000069 $d
-C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s:198    .text.cbor_error_string:0000006a $t
-C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s:218    .text.cbor_error_string:00000083 $d
-C:\Users\ypwan\AppData\Local\Temp\cccPJ97L.s:218    .text.cbor_error_string:00000084 $t
+C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s:18     .rodata.cbor_error_string.str1.4:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s:120    .text.cbor_error_string:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s:127    .text.cbor_error_string:00000000 cbor_error_string
+C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s:154    .text.cbor_error_string:00000028 $d
+C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s:160    .text.cbor_error_string:0000002e $t
+C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s:193    .text.cbor_error_string:00000064 $d
+C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s:207    .text.cbor_error_string:00000078 $d
+C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s:489    .text.cbor_error_string:0000013c $d
+C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s:198    .text.cbor_error_string:00000069 $d
+C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s:198    .text.cbor_error_string:0000006a $t
+C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s:218    .text.cbor_error_string:00000083 $d
+C:\Users\ypwan\AppData\Local\Temp\cc6EFAy0.s:218    .text.cbor_error_string:00000084 $t
 
 NO UNDEFINED SYMBOLS

@@ -107,19 +107,26 @@ uint8_t ctap_get_info(CborEncoder * encoder)
     uint8_t aaguid[16];
     device_read_aaguid(aaguid);
 
-    ret = cbor_encoder_create_map(encoder, &map, 6);
+    /* 与 metadata.authenticatorGetInfo 严格对齐:
+     * versions, extensions, options, pinUvAuthProtocols,
+     * maxCredentialCountInList, maxCredentialIdLength */
+    ret = cbor_encoder_create_map(encoder, &map, 8);
     check_ret(ret);
     {
 
         ret = cbor_encode_uint(&map, RESP_versions);     //  versions key
         check_ret(ret);
         {
-            ret = cbor_encoder_create_array(&map, &array, 2);
+            ret = cbor_encoder_create_array(&map, &array, 4);
             check_ret(ret);
             {
                 ret = cbor_encode_text_stringz(&array, "U2F_V2");
                 check_ret(ret);
                 ret = cbor_encode_text_stringz(&array, "FIDO_2_0");
+                check_ret(ret);
+                ret = cbor_encode_text_stringz(&array, "FIDO_2_1");
+                check_ret(ret);
+                ret = cbor_encode_text_stringz(&array, "FIDO_2_3");
                 check_ret(ret);
             }
             ret = cbor_encoder_close_container(&map, &array);
@@ -129,10 +136,12 @@ uint8_t ctap_get_info(CborEncoder * encoder)
         ret = cbor_encode_uint(&map, RESP_extensions);
         check_ret(ret);
         {
-            ret = cbor_encoder_create_array(&map, &array, 1);
+            ret = cbor_encoder_create_array(&map, &array, 2);
             check_ret(ret);
             {
                 ret = cbor_encode_text_stringz(&array, "hmac-secret");
+                check_ret(ret);
+                ret = cbor_encode_text_stringz(&array, "credProtect");
                 check_ret(ret);
             }
             ret = cbor_encoder_close_container(&map, &array);
@@ -149,50 +158,33 @@ uint8_t ctap_get_info(CborEncoder * encoder)
         ret = cbor_encode_uint(&map, RESP_options);
         check_ret(ret);
         {
-            ret = cbor_encoder_create_map(&map, &options, 4);
+            ret = cbor_encoder_create_map(&map, &options, 5);
             check_ret(ret);
             {
                 ret = cbor_encode_text_string(&options, "rk", 2);
                 check_ret(ret);
-                {
-                    ret = cbor_encode_boolean(&options, 1);     // Capable of storing keys locally
-                    check_ret(ret);
-                }
+                ret = cbor_encode_boolean(&options, 1);
+                check_ret(ret);
 
                 ret = cbor_encode_text_string(&options, "up", 2);
                 check_ret(ret);
-                {
-                    ret = cbor_encode_boolean(&options, 1);     // Capable of testing user presence
-                    check_ret(ret);
-                }
-
-                // NOT [yet] capable of verifying user
-                // Do not add option if UV isn't supported.
-                //
-                // ret = cbor_encode_text_string(&options, "uv", 2);
-                // check_ret(ret);
-                // {
-                //     ret = cbor_encode_boolean(&options, 0);
-                //     check_ret(ret);
-                // }
+                ret = cbor_encode_boolean(&options, 1);
+                check_ret(ret);
 
                 ret = cbor_encode_text_string(&options, "plat", 4);
                 check_ret(ret);
-                {
-                    ret = cbor_encode_boolean(&options, 0);     // Not attached to platform
-                    check_ret(ret);
-                }
+                ret = cbor_encode_boolean(&options, 0);
+                check_ret(ret);
+
+                ret = cbor_encode_text_string(&options, "credMgmt", 8);
+                check_ret(ret);
+                ret = cbor_encode_boolean(&options, 1);
+                check_ret(ret);
 
                 ret = cbor_encode_text_string(&options, "clientPin", 9);
                 check_ret(ret);
-                {
-                    ret = cbor_encode_boolean(&options, ctap_is_pin_set());
-                    check_ret(ret);
-                }
-
-
-
-
+                ret = cbor_encode_boolean(&options, ctap_is_pin_set());
+                check_ret(ret);
             }
             ret = cbor_encoder_close_container(&map, &options);
             check_ret(ret);
@@ -208,16 +200,29 @@ uint8_t ctap_get_info(CborEncoder * encoder)
         ret = cbor_encode_uint(&map, RESP_pinProtocols);
         check_ret(ret);
         {
-            ret = cbor_encoder_create_array(&map, &pins, 1);
+            ret = cbor_encoder_create_array(&map, &pins, 2);
             check_ret(ret);
             {
                 ret = cbor_encode_int(&pins, 1);
+                check_ret(ret);
+                ret = cbor_encode_int(&pins, 2);
                 check_ret(ret);
             }
             ret = cbor_encoder_close_container(&map, &pins);
             check_ret(ret);
         }
 
+        /* CTAP2.1: maxCredentialCountInList (0x07) */
+        ret = cbor_encode_uint(&map, 0x07);
+        check_ret(ret);
+        ret = cbor_encode_uint(&map, ALLOW_LIST_MAX_SIZE);
+        check_ret(ret);
+
+        /* CTAP2.1: maxCredentialIdLength (0x08) */
+        ret = cbor_encode_uint(&map, 0x08);
+        check_ret(ret);
+        ret = cbor_encode_uint(&map, 128);
+        check_ret(ret);
     }
     ret = cbor_encoder_close_container(encoder, &map);
     check_ret(ret);

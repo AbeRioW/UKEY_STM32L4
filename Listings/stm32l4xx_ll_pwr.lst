@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
   28:stm32l432/lib/stm32l4xx_ll_pwr.c ****   * SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
   29:stm32l432/lib/stm32l4xx_ll_pwr.c ****   * CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
   30:stm32l432/lib/stm32l4xx_ll_pwr.c ****   * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 2
 
 
   31:stm32l432/lib/stm32l4xx_ll_pwr.c ****   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
   37              		.file 2 "stm32l432/lib/stm32l4xx_ll_bus.h"
    1:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
    2:stm32l432/lib/stm32l4xx_ll_bus.h ****   ******************************************************************************
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 3
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 3
 
 
    3:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @file    stm32l4xx_ll_bus.h
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
   57:stm32l432/lib/stm32l4xx_ll_bus.h **** #ifdef __cplusplus
   58:stm32l432/lib/stm32l4xx_ll_bus.h **** extern "C" {
   59:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 4
 
 
   60:stm32l432/lib/stm32l4xx_ll_bus.h **** 
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  114:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_GPIOA          RCC_AHB2ENR_GPIOAEN
  115:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_GPIOB          RCC_AHB2ENR_GPIOBEN
  116:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB2_GRP1_PERIPH_GPIOC          RCC_AHB2ENR_GPIOCEN
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 5
 
 
  117:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(GPIOD)
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  171:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(OCTOSPI1)
  172:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_AHB3_GRP1_PERIPH_OSPI1          RCC_AHB3ENR_OSPI1EN
  173:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* OCTOSPI1 */
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 6
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 6
 
 
  174:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(OCTOSPI2)
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  228:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_CAN2           RCC_APB1ENR1_CAN2EN
  229:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* CAN2 */
  230:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(USB)
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 7
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 7
 
 
  231:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB1_GRP1_PERIPH_USB            RCC_APB1ENR1_USBFSEN
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  285:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(LTDC)
  286:stm32l432/lib/stm32l4xx_ll_bus.h **** #define LL_APB2_GRP1_PERIPH_LTDC           RCC_APB2ENR_LTDCEN
  287:stm32l432/lib/stm32l4xx_ll_bus.h **** #endif /* LTDC */
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 8
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 8
 
 
  288:stm32l432/lib/stm32l4xx_ll_bus.h **** #if defined(DSI)
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  342:stm32l432/lib/stm32l4xx_ll_bus.h **** __STATIC_INLINE void LL_AHB1_GRP1_EnableClock(uint32_t Periphs)
  343:stm32l432/lib/stm32l4xx_ll_bus.h **** {
  344:stm32l432/lib/stm32l4xx_ll_bus.h ****   __IO uint32_t tmpreg;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 9
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 9
 
 
  345:stm32l432/lib/stm32l4xx_ll_bus.h ****   SET_BIT(RCC->AHB1ENR, Periphs);
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  399:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         (*) value not defined in all devices.
  400:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @retval None
  401:stm32l432/lib/stm32l4xx_ll_bus.h **** */
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 10
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 10
 
 
  402:stm32l432/lib/stm32l4xx_ll_bus.h **** __STATIC_INLINE void LL_AHB1_GRP1_DisableClock(uint32_t Periphs)
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  456:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
  457:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         (*) value not defined in all devices.
  458:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @retval None
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 11
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 11
 
 
  459:stm32l432/lib/stm32l4xx_ll_bus.h **** */
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  513:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_DMAMUX1 (*)
  514:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_FLASH
  515:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_SRAM1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 12
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 12
 
 
  516:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB1_GRP1_PERIPH_CRC
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  570:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_HASH (*)
  571:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_RNG
  572:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_OSPIM (*)
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 13
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 13
 
 
  573:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_SDMMC1 (*)
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  627:stm32l432/lib/stm32l4xx_ll_bus.h **** */
  628:stm32l432/lib/stm32l4xx_ll_bus.h **** __STATIC_INLINE uint32_t LL_AHB2_GRP1_IsEnabledClock(uint32_t Periphs)
  629:stm32l432/lib/stm32l4xx_ll_bus.h **** {
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 14
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 14
 
 
  630:stm32l432/lib/stm32l4xx_ll_bus.h ****   return ((READ_BIT(RCC->AHB2ENR, Periphs) == Periphs) ? 1UL : 0UL);
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  684:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIODRST      LL_AHB2_GRP1_ForceReset\n
  685:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIOERST      LL_AHB2_GRP1_ForceReset\n
  686:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIOFRST      LL_AHB2_GRP1_ForceReset\n
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 15
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 15
 
 
  687:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     GPIOGRST      LL_AHB2_GRP1_ForceReset\n
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  741:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     HASHRST       LL_AHB2_GRP1_ReleaseReset\n
  742:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     RNGRST        LL_AHB2_GRP1_ReleaseReset\n
  743:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     OSPIMRST      LL_AHB2_GRP1_ReleaseReset\n
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 16
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 16
 
 
  744:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB2RSTR     SDMMC1RST     LL_AHB2_GRP1_ReleaseReset
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  798:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOD (*)
  799:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOE (*)
  800:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOF (*)
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 17
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 17
 
 
  801:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOG (*)
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  855:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOG (*)
  856:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOH
  857:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_GPIOI (*)
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 18
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 18
 
 
  858:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_AHB2_GRP1_PERIPH_SRAM2
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  912:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB3ENR      QSPIEN        LL_AHB3_GRP1_IsEnabledClock\n
  913:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB3ENR      OSPI1EN       LL_AHB3_GRP1_IsEnabledClock\n
  914:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         AHB3ENR      OSPI2EN       LL_AHB3_GRP1_IsEnabledClock
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 19
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 19
 
 
  915:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @param  Periphs This parameter can be a combination of the following values:
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  969:stm32l432/lib/stm32l4xx_ll_bus.h **** 
  970:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
  971:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @brief  Release AHB3 peripherals reset.
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 20
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 20
 
 
  972:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @rmtoll AHB3RSTR     FMCRST        LL_AHB3_GRP1_ReleaseReset\n
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
 1026:stm32l432/lib/stm32l4xx_ll_bus.h ****   *
 1027:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         (*) value not defined in all devices.
 1028:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @retval None
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 21
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 21
 
 
 1029:stm32l432/lib/stm32l4xx_ll_bus.h **** */
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
 1083:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_APB1_GRP1_PERIPH_USART2
 1084:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_APB1_GRP1_PERIPH_USART3 (*)
 1085:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_APB1_GRP1_PERIPH_UART4 (*)
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 22
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 22
 
 
 1086:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_APB1_GRP1_PERIPH_UART5 (*)
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
 1140:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         APB1ENR1     TIM5EN        LL_APB1_GRP1_IsEnabledClock\n
 1141:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         APB1ENR1     TIM6EN        LL_APB1_GRP1_IsEnabledClock\n
 1142:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         APB1ENR1     TIM7EN        LL_APB1_GRP1_IsEnabledClock\n
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 23
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 23
 
 
 1143:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         APB1ENR1     LCDEN         LL_APB1_GRP1_IsEnabledClock\n
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
 1197:stm32l432/lib/stm32l4xx_ll_bus.h **** }
 1198:stm32l432/lib/stm32l4xx_ll_bus.h **** 
 1199:stm32l432/lib/stm32l4xx_ll_bus.h **** /**
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 24
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 24
 
 
 1200:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @brief  Check if APB1 peripheral clock is enabled or not
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
 1254:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_APB1_GRP1_PERIPH_LCD (*)
 1255:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_APB1_GRP1_PERIPH_RTCAPB (*)
 1256:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_APB1_GRP1_PERIPH_WWDG
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 25
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 25
 
 
 1257:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         @arg @ref LL_APB1_GRP1_PERIPH_SPI2 (*)
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
 1311:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         APB1RSTR1    LCDRST        LL_APB1_GRP1_ForceReset\n
 1312:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         APB1RSTR1    SPI2RST       LL_APB1_GRP1_ForceReset\n
 1313:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         APB1RSTR1    SPI3RST       LL_APB1_GRP1_ForceReset\n
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 26
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 26
 
 
 1314:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         APB1RSTR1    USART2RST     LL_APB1_GRP1_ForceReset\n
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
   44 0008 9A63     		str	r2, [r3, #56]
   45              	.LVL1:
   46              		.loc 2 1361 3 is_stmt 0 view .LVU4
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 27
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 27
 
 
   47              	.LBE7:
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
 1408:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         APB1RSTR1    DAC1RST       LL_APB1_GRP1_ReleaseReset\n
 1409:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         APB1RSTR1    OPAMPRST      LL_APB1_GRP1_ReleaseReset\n
 1410:stm32l432/lib/stm32l4xx_ll_bus.h ****   *         APB1RSTR1    LPTIM1RST     LL_APB1_GRP1_ReleaseReset
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 28
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 28
 
 
 1411:stm32l432/lib/stm32l4xx_ll_bus.h ****   * @param  Periphs This parameter can be a combination of the following values:
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
   69              		.loc 1 80 3 is_stmt 1 view .LVU11
   70              		.loc 1 81 1 is_stmt 0 view .LVU12
   71 0014 7047     		bx	lr
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 29
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 29
 
 
   72              	.L4:
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  126 0058 02       		.uleb128 0x2
  127 0059 04       		.byte	0x4
  128 005a 07       		.byte	0x7
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 30
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 30
 
 
  129 005b 0D010000 		.4byte	.LASF5
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  183 00be 87000000 		.4byte	0x87
  184 00c2 02       		.byte	0x2
  185 00c3 23       		.byte	0x23
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 31
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 31
 
 
  186 00c4 08       		.uleb128 0x8
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  240 0124 20       		.uleb128 0x20
  241 0125 08       		.uleb128 0x8
  242 0126 78000000 		.4byte	.LASF19
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 32
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 32
 
 
  243 012a 05       		.byte	0x5
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  297 018a 05       		.byte	0x5
  298 018b 7002     		.2byte	0x270
  299 018d 11       		.byte	0x11
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 33
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 33
 
 
  300 018e 87000000 		.4byte	0x87
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  354 01ee 7B000000 		.4byte	0x7b
  355 01f2 02       		.byte	0x2
  356 01f3 23       		.byte	0x23
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 34
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 34
 
 
  357 01f4 54       		.uleb128 0x54
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  411 0254 6C       		.uleb128 0x6c
  412 0255 08       		.uleb128 0x8
  413 0256 EA020000 		.4byte	.LASF38
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 35
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 35
 
 
  414 025a 05       		.byte	0x5
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  468 02bc 05       		.byte	0x5
  469 02bd 8302     		.2byte	0x283
  470 02bf 11       		.byte	0x11
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 36
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 36
 
 
  471 02c0 87000000 		.4byte	0x87
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  525 0324 35030000 		.4byte	0x335
  526 0328 0B       		.uleb128 0xb
  527 0329 C8000000 		.4byte	.LASF49
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 37
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 37
 
 
  528 032d 00       		.byte	0
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  582 039f BC030000 		.4byte	0x3bc
  583 03a3 1A000000 		.4byte	.LLST1
  584 03a7 18000000 		.4byte	.LVUS1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 38
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 38
 
 
  585 03ab 00       		.byte	0
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  639 0014 00       		.byte	0
  640 0015 02       		.uleb128 0x2
  641 0016 24       		.uleb128 0x24
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 39
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 39
 
 
  642 0017 00       		.byte	0
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  696 004d 13       		.uleb128 0x13
  697 004e 00       		.byte	0
  698 004f 00       		.byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 40
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 40
 
 
  699 0050 07       		.uleb128 0x7
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  753 0086 0B       		.uleb128 0xb
  754 0087 0B       		.uleb128 0xb
  755 0088 49       		.uleb128 0x49
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 41
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 41
 
 
  756 0089 13       		.uleb128 0x13
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  810 00c0 52       		.uleb128 0x52
  811 00c1 01       		.uleb128 0x1
  812 00c2 B842     		.uleb128 0x2138
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 42
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 42
 
 
  813 00c4 0B       		.uleb128 0xb
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  867 00fc 39       		.uleb128 0x39
  868 00fd 0B       		.uleb128 0xb
  869 00fe 27       		.uleb128 0x27
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 43
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 43
 
 
  870 00ff 0C       		.uleb128 0xc
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  924 0014 00000000 		.4byte	0
  925              	.LVUS1:
  926 0018 02       		.uleb128 .LVU6
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 44
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 44
 
 
  927 0019 00       		.uleb128 .LVU10
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  972 0018 43525243 		.ascii	"CRRCR\000"
  972      5200
  973              	.LASF57:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 45
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 45
 
 
  974 001e 4C4C5F50 		.ascii	"LL_PWR_DeInit\000"
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  998      5200
  999              	.LASF29:
  1000 00ce 41484232 		.ascii	"AHB2ENR\000"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 46
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 46
 
 
  1000      454E5200 
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  1024      5F466F72 
  1024      63655265 
  1025              	.LASF15:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 47
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 47
 
 
  1026 0188 52455345 		.ascii	"RESERVED\000"
@@ -2818,7 +2818,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  1051      72776F72 
  1051      6B202D6D 
  1051      6370753D 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 48
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 48
 
 
  1052 0264 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
@@ -2878,7 +2878,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  1077      00
  1078              	.LASF52:
  1079 032c 6C6F6E67 		.ascii	"long double\000"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 49
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 49
 
 
  1079      20646F75 
@@ -2898,13 +2898,13 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 1
  1087 0355 43494352 		.ascii	"CICR\000"
  1087      00
  1088              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s 			page 50
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s 			page 50
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32l4xx_ll_pwr.c
-C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s:18     .text.LL_PWR_DeInit:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s:25     .text.LL_PWR_DeInit:00000000 LL_PWR_DeInit
-C:\Users\ypwan\AppData\Local\Temp\ccs1nz9y.s:75     .text.LL_PWR_DeInit:00000018 $d
+C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s:18     .text.LL_PWR_DeInit:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s:25     .text.LL_PWR_DeInit:00000000 LL_PWR_DeInit
+C:\Users\ypwan\AppData\Local\Temp\ccUdSpnl.s:75     .text.LL_PWR_DeInit:00000018 $d
 
 NO UNDEFINED SYMBOLS

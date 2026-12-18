@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
   27:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     (#) Break input to put the timer output signals in reset state or in a known state.
   28:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     (#) Supports incremental (quadrature) encoder and hall-sensor circuitry for
   29:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****         positioning purposes
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 2
 
 
   30:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
   84:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   */
   85:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
   86:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** /** @defgroup TIMEx TIMEx
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 3
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 3
 
 
   87:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @brief TIM Extended HAL module driver
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  141:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  142:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   /* Check the parameters */
  143:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   assert_param(IS_TIM_HALL_SENSOR_INTERFACE_INSTANCE(htim->Instance));
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 4
 
 
  144:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   assert_param(IS_TIM_COUNTER_MODE(htim->Init.CounterMode));
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  198:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   OC_Config.OCFastMode = TIM_OCFAST_DISABLE;
  199:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   OC_Config.OCIdleState = TIM_OCIDLESTATE_RESET;
  200:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   OC_Config.OCMode = TIM_OCMODE_PWM2;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 5
 
 
  201:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   OC_Config.OCNIdleState = TIM_OCNIDLESTATE_RESET;
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  255:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** /**
  256:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @brief  Initializes the TIM Hall Sensor MSP.
  257:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @param  htim TIM Hall Sensor Interface handle
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 6
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 6
 
 
  258:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @retval None
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
   68              		.cfi_def_cfa_offset 48
  137:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   {
   69              		.loc 1 137 6 view .LVU7
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 7
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 7
 
 
   70 0006 0446     		mov	r4, r0
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  107              		.loc 1 182 7 is_stmt 0 view .LVU24
  108 0034 2068     		ldr	r0, [r4]
  184:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 8
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 8
 
 
  109              		.loc 1 184 25 view .LVU25
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  147              		.loc 1 195 3 is_stmt 1 view .LVU41
  195:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  148              		.loc 1 195 24 is_stmt 0 view .LVU42
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 9
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 9
 
 
  149 006e 8368     		ldr	r3, [r0, #8]
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  185 0098 0121     		movs	r1, #1
  216:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** }
  186              		.loc 1 216 10 view .LVU61
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 10
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 10
 
 
  187 009a 2846     		mov	r0, r5
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  229 00ba 00BF     		.section	.text.HAL_TIMEx_HallSensor_MspDeInit,"ax",%progbits
  230              		.align	1
  231              		.p2align 2,,3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 11
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 11
 
 
  232              		.weak	HAL_TIMEx_HallSensor_MspDeInit
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  277              		.loc 1 232 3 view .LVU82
  278 000a 196A     		ldr	r1, [r3, #32]
  279 000c 41F21112 		movw	r2, #4369
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 12
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 12
 
 
  280 0010 1142     		tst	r1, r2
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  319              		.p2align 2,,3
  320              		.global	HAL_TIMEx_HallSensor_Start
  321              		.syntax unified
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 13
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 13
 
 
  322              		.thumb
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  343              		.loc 1 299 3 view .LVU104
  344 0004 0122     		movs	r2, #1
  345 0006 0021     		movs	r1, #0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 14
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 14
 
 
  346 0008 0068     		ldr	r0, [r0]
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  389              		.align	1
  390              		.p2align 2,,3
  391              		.global	HAL_TIMEx_HallSensor_Stop
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 15
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 15
 
 
  392              		.syntax unified
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  427 0018 08D1     		bne	.L22
  428              		.loc 1 327 3 discriminator 1 view .LVU128
  429 001a 196A     		ldr	r1, [r3, #32]
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 16
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 16
 
 
  430 001c 40F24442 		movw	r2, #1092
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  339:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   uint32_t tmpsmcr;
  465              		.loc 1 339 1 is_stmt 0 view .LVU138
  466 0000 10B5     		push	{r4, lr}
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 17
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 17
 
 
  467              	.LCFI8:
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  509 002e 1360     		str	r3, [r2]
  510              	.L24:
  357:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   }
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 18
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 18
 
 
  358:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  546              		.cfi_offset 4, -8
  547              		.cfi_offset 14, -4
  369:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   /* Check the parameters */
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 19
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 19
 
 
  548              		.loc 1 369 1 view .LVU162
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  592              		.thumb
  593              		.thumb_func
  594              		.type	HAL_TIMEx_HallSensor_Start_DMA, %function
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 20
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 20
 
 
  595              	HAL_TIMEx_HallSensor_Start_DMA:
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  627              		.loc 1 405 16 is_stmt 0 view .LVU185
  628 0016 94F83D30 		ldrb	r3, [r4, #61]	@ zero_extendqisi2
  629              		.loc 1 405 11 view .LVU186
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 21
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 21
 
 
  630 001a 012B     		cmp	r3, #1
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  658 0034 2168     		ldr	r1, [r4]
  425:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   htim->hdma[TIM_DMA_ID_CC1]->XferHalfCpltCallback = TIM_DMACaptureHalfCplt;
  659              		.loc 1 425 48 view .LVU199
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 22
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 22
 
 
  660 0036 C362     		str	r3, [r0, #44]
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  442:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     __HAL_TIM_ENABLE(htim);
  699              		.loc 1 442 5 is_stmt 1 view .LVU216
  700 0066 1A68     		ldr	r2, [r3]
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 23
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 23
 
 
  701              	.LVL39:
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  453:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   */
  454:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** HAL_StatusTypeDef HAL_TIMEx_HallSensor_Stop_DMA(TIM_HandleTypeDef *htim)
  455:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** {
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 24
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 24
 
 
  743              		.loc 1 455 1 is_stmt 1 view -0
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  780 001e 2368     		ldr	r3, [r4]
  781 0020 196A     		ldr	r1, [r3, #32]
  782 0022 41F21112 		movw	r2, #4369
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 25
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 25
 
 
  783 0026 1142     		tst	r1, r2
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  492:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     (+) Start the Complementary Output Compare/PWM and enable DMA transfers.
  493:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     (+) Stop the Complementary Output Compare/PWM and disable DMA transfers.
  494:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 26
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 26
 
 
  495:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** @endverbatim
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  537:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @param  htim TIM handle
  538:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @param  Channel TIM Channel to be disabled
  539:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *          This parameter can be one of the following values:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 27
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 27
 
 
  540:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *            @arg TIM_CHANNEL_1: TIM Channel 1 selected
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  594:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       break;
  595:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     }
  596:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 28
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 28
 
 
  597:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     case TIM_CHANNEL_3:
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  651:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       __HAL_TIM_DISABLE_IT(htim, TIM_IT_CC1);
  652:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       break;
  653:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     }
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 29
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 29
 
 
  654:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  708:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   uint32_t tmpsmcr;
  709:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  710:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   /* Check the parameters */
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 30
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 30
 
 
  711:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   assert_param(IS_TIM_CCXN_INSTANCE(htim->Instance, Channel));
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  765:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       {
  766:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****         return HAL_ERROR;
  767:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       }
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 31
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 31
 
 
  768:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       /* Enable the TIM Output Compare DMA request */
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  822:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @retval HAL status
  823:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   */
  824:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** HAL_StatusTypeDef HAL_TIMEx_OCN_Stop_DMA(TIM_HandleTypeDef *htim, uint32_t Channel)
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 32
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 32
 
 
  825:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** {
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  879:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** /** @defgroup TIMEx_Exported_Functions_Group3 Extended Timer Complementary PWM functions
  880:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @brief    Timer Complementary PWM functions
  881:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 33
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 33
 
 
  882:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** @verbatim
@@ -1978,7 +1978,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  936:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     __HAL_TIM_ENABLE(htim);
  937:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   }
  938:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 34
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 34
 
 
  939:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   /* Return function status */
@@ -2038,7 +2038,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  993:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       /* Enable the TIM Capture/Compare 1 interrupt */
  994:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       __HAL_TIM_ENABLE_IT(htim, TIM_IT_CC1);
  995:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       break;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 35
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 35
 
 
  996:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     }
@@ -2098,7 +2098,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1050:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
 1051:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   /* Check the parameters */
 1052:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   assert_param(IS_TIM_CCXN_INSTANCE(htim->Instance, Channel));
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 36
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 36
 
 
 1053:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
@@ -2158,7 +2158,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1107:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *            @arg TIM_CHANNEL_1: TIM Channel 1 selected
 1108:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *            @arg TIM_CHANNEL_2: TIM Channel 2 selected
 1109:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *            @arg TIM_CHANNEL_3: TIM Channel 3 selected
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 37
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 37
 
 
 1110:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @param  pData The source Buffer address.
@@ -2218,7 +2218,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1164:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       htim->hdma[TIM_DMA_ID_CC2]->XferCpltCallback = TIM_DMADelayPulseCplt;
 1165:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       htim->hdma[TIM_DMA_ID_CC2]->XferHalfCpltCallback = TIM_DMADelayPulseHalfCplt;
 1166:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 38
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 38
 
 
 1167:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       /* Set the DMA error callback */
@@ -2278,7 +2278,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1221:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @brief  Stops the TIM PWM signal generation in DMA mode on the complementary
 1222:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *         output
 1223:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @param  htim TIM handle
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 39
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 39
 
 
 1224:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @param  Channel TIM Channel to be disabled
@@ -2338,7 +2338,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1278:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   /* Return function status */
 1279:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   return HAL_OK;
 1280:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** }
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 40
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 40
 
 
 1281:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
@@ -2398,7 +2398,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1335:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *            @arg TIM_CHANNEL_1: TIM Channel 1 selected
 1336:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *            @arg TIM_CHANNEL_2: TIM Channel 2 selected
 1337:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @retval HAL status
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 41
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 41
 
 
 1338:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   */
@@ -2458,7 +2458,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1392:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @param  htim TIM One Pulse handle
 1393:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @param  OutputChannel TIM Channel to be disabled
 1394:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *          This parameter can be one of the following values:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 42
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 42
 
 
 1395:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *            @arg TIM_CHANNEL_1: TIM Channel 1 selected
@@ -2518,7 +2518,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1449:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @brief  Configure the TIM commutation event sequence.
 1450:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @note  This function is mandatory to use the commutation event in order to
 1451:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *        update the configuration at each commutation detection on the TRGI input of the Timer,
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 43
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 43
 
 
 1452:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *        the typical use of this feature is with the use of another Timer(interface Timer)
@@ -2578,7 +2578,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1506:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @note  This function is mandatory to use the commutation event in order to
 1507:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *        update the configuration at each commutation detection on the TRGI input of the Timer,
 1508:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *        the typical use of this feature is with the use of another Timer(interface Timer)
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 44
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 44
 
 
 1509:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *        configured in Hall sensor interface, this interface Timer will generate the
@@ -2638,7 +2638,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1563:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *        update the configuration at each commutation detection on the TRGI input of the Timer,
 1564:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *        the typical use of this feature is with the use of another Timer(interface Timer)
 1565:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *        configured in Hall sensor interface, this interface Timer will generate the
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 45
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 45
 
 
 1566:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *        commutation at its TRGO output (connected to Timer used in this function) each time
@@ -2698,7 +2698,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1620:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
 1621:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   return HAL_OK;
 1622:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** }
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 46
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 46
 
 
 1623:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
@@ -2758,7 +2758,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1677:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     /* Reset the MSM Bit */
 1678:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     tmpsmcr &= ~TIM_SMCR_MSM;
 1679:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     /* Set master mode */
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 47
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 47
 
 
 1680:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     tmpsmcr |= sMasterConfig->MasterSlaveMode;
@@ -2818,7 +2818,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1734:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   MODIFY_REG(tmpbdtr, TIM_BDTR_BKP, sBreakDeadTimeConfig->BreakPolarity);
 1735:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   MODIFY_REG(tmpbdtr, TIM_BDTR_AOE, sBreakDeadTimeConfig->AutomaticOutput);
 1736:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   MODIFY_REG(tmpbdtr, TIM_BDTR_BKF, (sBreakDeadTimeConfig->BreakFilter << TIM_BDTR_BKF_Pos));
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 48
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 48
 
 
 1737:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
@@ -2878,7 +2878,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1791:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   assert_param(IS_TIM_BREAKINPUTSOURCE_POLARITY(sBreakInputConfig->Polarity));
 1792:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** #endif /* DFSDM1_Channel0 */
 1793:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 49
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 49
 
 
 1794:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   /* Check input state */
@@ -2938,7 +2938,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1848:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       /* Get the TIMx_OR2 register value */
 1849:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       tmporx = htim->Instance->OR2;
 1850:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 50
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 50
 
 
 1851:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       /* Enable the break input */
@@ -2998,7 +2998,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1905:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *
 1906:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *                   field1 can have the following values:
 1907:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *            @arg TIM_TIM1_ETR_ADC1_NONE:           TIM1_ETR is not connected to any ADC1 AWD (an
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 51
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 51
 
 
 1908:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *            @arg TIM_TIM1_ETR_ADC1_AWD1:           TIM1_ETR is connected to ADC1 AWD1
@@ -3058,7 +3058,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1962:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *         For TIM2, the parameter is a combination of 3 fields (field1 | field2 | field3):
 1963:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *
 1964:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *                   field1 can have the following values:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 52
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 52
 
 
 1965:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *            @arg TIM_TIM2_ITR1_TIM8_TRGO:          TIM2_ITR1 is connected to TIM8_TRGO
@@ -3118,7 +3118,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 2019:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *
 2020:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *                   field1 can have the following values:
 2021:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *            @arg TIM_TIM3_TI1_GPIO:                TIM3 TI1 is connected to GPIO
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 53
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 53
 
 
 2022:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *            @arg TIM_TIM3_TI1_COMP1:               TIM3 TI1 is connected to COMP1 output
@@ -3178,7 +3178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 2076:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *            @arg TIM_TIM15_ENCODERMODE_NONE:      No redirection
 2077:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *            @arg TIM_TIM15_ENCODERMODE_TIM2:      TIM2 IC1 and TIM2 IC2 are connected to TIM15 I
 2078:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *            @arg TIM_TIM15_ENCODERMODE_TIM3:      TIM3 IC1 and TIM3 IC2 are connected to TIM15 I
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 54
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 54
 
 
 2079:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   *            @arg TIM_TIM15_ENCODERMODE_TIM4:      TIM4 IC1 and TIM4 IC2 are connected to TIM15 I
@@ -3238,7 +3238,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 2133:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   if (IS_TIM_ETRSEL_INSTANCE(htim->Instance))
 2134:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   {
 2135:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     tmpor2 = htim->Instance->OR2;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 55
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 55
 
 
 2136:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     tmpor2 &= ~TIM1_OR2_ETRSEL_Msk;
@@ -3298,7 +3298,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 2190:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
 2191:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** /**
 2192:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   * @}
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 56
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 56
 
 
 2193:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   */
@@ -3358,7 +3358,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 2247:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   /* Prevent unused argument(s) compilation warning */
 2248:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   UNUSED(htim);
 2249:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 57
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 57
 
 
 2250:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   /* NOTE : This function should not be modified, when the callback is needed,
@@ -3418,7 +3418,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 2304:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   */
 2305:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
 2306:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** /* Private functions ---------------------------------------------------------*/
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 58
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 58
 
 
 2307:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** /** @defgroup TIMEx_Private_Functions TIMEx Private Functions
@@ -3478,7 +3478,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 2361:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   */
 2362:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** static void TIM_CCxNChannelCmd(TIM_TypeDef *TIMx, uint32_t Channel, uint32_t ChannelNState)
  827              		.loc 1 2362 13 view .LVU248
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 59
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 59
 
 
  828              	.LBB37:
@@ -3538,7 +3538,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  524:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   if (!IS_TIM_SLAVEMODE_TRIGGER_ENABLED(tmpsmcr))
  868              		.loc 1 524 3 view .LVU264
  524:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   if (!IS_TIM_SLAVEMODE_TRIGGER_ENABLED(tmpsmcr))
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 60
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 60
 
 
  869              		.loc 1 524 27 is_stmt 0 view .LVU265
@@ -3598,7 +3598,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  914              		@ link register save eliminated.
  548:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  915              		.loc 1 548 3 view .LVU275
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 61
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 61
 
 
  551:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
@@ -3658,7 +3658,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  957 0020 196A     		ldr	r1, [r3, #32]
  958 0022 40F24442 		movw	r2, #1092
  959 0026 1142     		tst	r1, r2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 62
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 62
 
 
  960 0028 0FD0     		beq	.L70
@@ -3718,7 +3718,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1004              		.loc 1 575 1 view -0
  1005              		.cfi_startproc
  1006              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 63
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 63
 
 
  1007              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -3778,7 +3778,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1045              		.loc 1 2369 14 is_stmt 0 view .LVU318
  1046 0020 20EA0100 		bic	r0, r0, r1
  1047 0024 1862     		str	r0, [r3, #32]
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 64
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 64
 
 
  1048              		.loc 1 2372 3 is_stmt 1 view .LVU319
@@ -3838,7 +3838,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  627:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  1091              		.loc 1 627 1 is_stmt 0 view .LVU335
  1092 004c 0020     		movs	r0, #0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 65
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 65
 
 
  1093 004e 7047     		bx	lr
@@ -3898,7 +3898,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1139              		.loc 1 642 3 view .LVU343
  644:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  1140              		.loc 1 644 3 view .LVU344
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 66
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 66
 
 
  646:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   {
@@ -3958,7 +3958,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1181              	.LVL80:
  1182              		.loc 1 2372 14 view .LVU361
  1183              	.LBE49:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 67
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 67
 
 
  1184              	.LBE48:
@@ -4018,7 +4018,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1224 005a 1142     		tst	r1, r2
  1225 005c 03D1     		bne	.L92
  687:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 68
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 68
 
 
  1226              		.loc 1 687 3 discriminator 3 view .LVU376
@@ -4078,7 +4078,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1270              		.global	HAL_TIMEx_OCN_Start_DMA
  1271              		.syntax unified
  1272              		.thumb
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 69
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 69
 
 
  1273              		.thumb_func
@@ -4138,7 +4138,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1313 001a 012A     		cmp	r2, #1
  1314 001c 26D0     		beq	.L111
  731:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 70
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 70
 
 
  1315              		.loc 1 731 3 is_stmt 1 view .LVU401
@@ -4198,7 +4198,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1356              	.LBB53:
  1357              	.LBB52:
  1358              		.loc 1 2372 14 view .LVU417
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 71
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 71
 
 
  1359 0042 0C43     		orrs	r4, r4, r1
@@ -4258,7 +4258,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1400 0068 0020     		movs	r0, #0
  811:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  1401              		.loc 1 811 1 view .LVU433
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 72
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 72
 
 
  1402 006a 70BD     		pop	{r4, r5, r6, pc}
@@ -4318,7 +4318,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1438              		.loc 1 764 7 is_stmt 1 view .LVU451
  764:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       {
  1439              		.loc 1 764 11 is_stmt 0 view .LVU452
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 73
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 73
 
 
  1440 008a 3832     		adds	r2, r2, #56
@@ -4378,7 +4378,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1478              		.loc 1 750 7 is_stmt 1 view .LVU468
  1479 00b6 2B68     		ldr	r3, [r5]
  1480 00b8 DA68     		ldr	r2, [r3, #12]
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 74
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 74
 
 
  1481 00ba 42F40072 		orr	r2, r2, #512
@@ -4438,7 +4438,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1519 00de 2B68     		ldr	r3, [r5]
  1520 00e0 DA68     		ldr	r2, [r3, #12]
  1521 00e2 42F40062 		orr	r2, r2, #2048
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 75
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 75
 
 
  1522 00e6 DA60     		str	r2, [r3, #12]
@@ -4498,7 +4498,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1569 0006 0546     		mov	r5, r0
  829:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   {
  1570              		.loc 1 829 3 view .LVU492
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 76
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 76
 
 
  1571 0008 42D0     		beq	.L118
@@ -4558,7 +4558,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1612 0028 196A     		ldr	r1, [r3, #32]
  1613 002a 41F21112 		movw	r2, #4369
  1614 002e 1142     		tst	r1, r2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 77
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 77
 
 
  1615 0030 04D1     		bne	.L121
@@ -4618,7 +4618,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  834:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       (void)HAL_DMA_Abort_IT(htim->hdma[TIM_DMA_ID_CC1]);
  1657              		.loc 1 834 7 view .LVU521
  1658 006c 0268     		ldr	r2, [r0]
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 78
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 78
 
 
  835:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       break;
@@ -4678,7 +4678,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1699 009a D360     		str	r3, [r2, #12]
  843:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       break;
  1700              		.loc 1 843 7 is_stmt 1 view .LVU536
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 79
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 79
 
 
  843:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       break;
@@ -4738,7 +4738,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1753              		.cfi_endproc
  1754              	.LFE176:
  1755              		.size	HAL_TIMEx_PWMN_Start, .-HAL_TIMEx_PWMN_Start
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 80
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 80
 
 
  1756              		.section	.text.HAL_TIMEx_PWMN_Stop,"ax",%progbits
@@ -4798,7 +4798,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1810              		.section	.text.HAL_TIMEx_PWMN_Start_IT,"ax",%progbits
  1811              		.align	1
  1812              		.p2align 2,,3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 81
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 81
 
 
  1813              		.global	HAL_TIMEx_PWMN_Start_IT
@@ -4858,7 +4858,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1867              		.global	HAL_TIMEx_PWMN_Stop_DMA
  1868              		.syntax unified
  1869              		.thumb
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 82
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 82
 
 
  1870              		.thumb_func
@@ -4918,7 +4918,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1915              	.LVL125:
 2366:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  1916              		.loc 1 2366 7 view .LVU548
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 83
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 83
 
 
  1917 000a 8140     		lsls	r1, r1, r0
@@ -4978,7 +4978,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  1964 0008 196A     		ldr	r1, [r3, #32]
  1965 000a 8240     		lsls	r2, r2, r0
  1966 000c 21EA0201 		bic	r1, r1, r2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 84
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 84
 
 
  1967 0010 1962     		str	r1, [r3, #32]
@@ -5038,7 +5038,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2018              		.loc 1 1374 3 view .LVU562
  2019 0000 0368     		ldr	r3, [r0]
  2020 0002 DA68     		ldr	r2, [r3, #12]
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 85
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 85
 
 
  2021 0004 42F00202 		orr	r2, r2, #2
@@ -5098,7 +5098,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2063 002a 42F40042 		orr	r2, r2, #32768
 1387:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  2064              		.loc 1 1387 1 is_stmt 0 view .LVU579
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 86
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 86
 
 
  2065 002e 0020     		movs	r0, #0
@@ -5158,7 +5158,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2108 000e D968     		ldr	r1, [r3, #12]
  2109 0010 21F00401 		bic	r1, r1, #4
  2110 0014 D960     		str	r1, [r3, #12]
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 87
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 87
 
 
 1411:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
@@ -5218,7 +5218,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2151 003a 196A     		ldr	r1, [r3, #32]
  2152 003c 41F21112 		movw	r2, #4369
  2153 0040 1142     		tst	r1, r2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 88
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 88
 
 
  2154 0042 08D1     		bne	.L151
@@ -5278,7 +5278,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2197              		.loc 1 1477 3 view .LVU618
 1472:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   /* Check the parameters */
  2198              		.loc 1 1472 1 is_stmt 0 view .LVU619
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 89
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 89
 
 
  2199 0000 00B5     		push	{lr}
@@ -5338,7 +5338,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1491:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  2238              		.loc 1 1491 23 view .LVU635
  2239 002e 5A60     		str	r2, [r3, #4]
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 90
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 90
 
 
 1494:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
@@ -5398,7 +5398,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2278              	.L157:
 1477:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  2279              		.loc 1 1477 3 view .LVU652
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 91
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 91
 
 
  2280 005e 0220     		movs	r0, #2
@@ -5458,7 +5458,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1535:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       (InputTrigger == TIM_TS_ITR2) || (InputTrigger == TIM_TS_ITR3))
  2322              		.loc 1 1535 3 discriminator 2 view .LVU665
 1535:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****       (InputTrigger == TIM_TS_ITR2) || (InputTrigger == TIM_TS_ITR3))
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 92
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 92
 
 
  2323              		.loc 1 1535 6 is_stmt 0 discriminator 2 view .LVU666
@@ -5518,7 +5518,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1555:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  2362              		.loc 1 1555 3 view .LVU682
 1557:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** }
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 93
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 93
 
 
  2363              		.loc 1 1557 3 view .LVU683
@@ -5578,7 +5578,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2406              		.loc 1 1585 1 is_stmt 1 view -0
  2407              		.cfi_startproc
  2408              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 94
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 94
 
 
  2409              		@ frame_needed = 0, uses_anonymous_args = 0
@@ -5638,7 +5638,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2445 0024 9960     		str	r1, [r3, #8]
  2446              	.L166:
 1601:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   /* Select the Commutation event source */
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 95
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 95
 
 
  2447              		.loc 1 1601 3 is_stmt 1 view .LVU713
@@ -5698,7 +5698,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2484 0052 DA60     		str	r2, [r3, #12]
 1617:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  2485              		.loc 1 1617 3 view .LVU731
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 96
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 96
 
 
  2486 0054 DA68     		ldr	r2, [r3, #12]
@@ -5758,7 +5758,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1634:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   uint32_t tmpcr2;
  2529              		.loc 1 1634 1 is_stmt 1 view -0
  2530              		.cfi_startproc
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 97
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 97
 
 
  2531              		@ args = 0, pretend = 0, frame = 0
@@ -5818,7 +5818,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1653:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  2567              		.loc 1 1653 3 is_stmt 1 discriminator 2 view .LVU762
 1653:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 98
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 98
 
 
  2568              		.loc 1 1653 11 is_stmt 0 discriminator 2 view .LVU763
@@ -5878,7 +5878,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2605              	.LVL170:
 1680:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  2606              		.loc 1 1680 5 is_stmt 1 view .LVU781
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 99
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 99
 
 
 1680:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
@@ -5938,7 +5938,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2645 004e 4D68     		ldr	r5, [r1, #4]
 1662:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     /* Select the TRGO2 source*/
  2646              		.loc 1 1662 12 view .LVU798
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 100
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 100
 
 
  2647 0050 23F47003 		bic	r3, r3, #15728640
@@ -5998,7 +5998,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2689              		.align	1
  2690              		.p2align 2,,3
  2691              		.global	HAL_TIMEx_ConfigBreakDeadTime
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 101
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 101
 
 
  2692              		.syntax unified
@@ -6058,7 +6058,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2728              		.loc 1 1723 3 is_stmt 1 discriminator 2 view .LVU828
 1723:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  2729              		.loc 1 1723 3 discriminator 2 view .LVU829
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 102
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 102
 
 
 1729:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   MODIFY_REG(tmpbdtr, TIM_BDTR_LOCK, sBreakDeadTimeConfig->LockLevel);
@@ -6118,7 +6118,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2768 0030 23F40053 		bic	r3, r3, #8192
  2769              	.LVL191:
 1735:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   MODIFY_REG(tmpbdtr, TIM_BDTR_BKF, (sBreakDeadTimeConfig->BreakFilter << TIM_BDTR_BKF_Pos));
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 103
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 103
 
 
  2770              		.loc 1 1735 3 is_stmt 1 discriminator 2 view .LVU846
@@ -6178,7 +6178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2808              		.loc 1 1756 3 view .LVU862
 1756:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** }
  2809              		.loc 1 1756 10 is_stmt 0 view .LVU863
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 104
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 104
 
 
  2810 0058 0846     		mov	r0, r1
@@ -6238,7 +6238,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2850              	.LVL205:
  2851              	.L188:
 1723:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 105
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 105
 
 
  2852              		.loc 1 1723 3 view .LVU878
@@ -6298,7 +6298,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 1795:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  2894              		.loc 1 1795 3 view .LVU891
 1795:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 106
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 106
 
 
  2895              		.loc 1 1795 3 view .LVU892
@@ -6358,7 +6358,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2938 0036 9268     		ldr	r2, [r2, #8]
  2939              	.LVL210:
 1875:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 107
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 107
 
 
  2940              		.loc 1 1875 44 view .LVU904
@@ -6418,7 +6418,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  2978              		.cfi_restore 7
  2979              		.cfi_restore 6
  2980              		.cfi_restore 5
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 108
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 108
 
 
  2981              		.cfi_restore 4
@@ -6478,7 +6478,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3021 0072 4B40     		eors	r3, r3, r1
  3022 0074 2B40     		ands	r3, r3, r5
 1853:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 109
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 109
 
 
  3023              		.loc 1 1853 14 view .LVU935
@@ -6538,7 +6538,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3068              		.global	HAL_TIMEx_RemapConfig
  3069              		.syntax unified
  3070              		.thumb
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 110
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 110
 
 
  3071              		.thumb_func
@@ -6598,7 +6598,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3108 0010 8242     		cmp	r2, r0
  3109 0012 0CD0     		beq	.L205
 2133:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   {
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 111
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 111
 
 
  3110              		.loc 1 2133 7 discriminator 1 view .LVU962
@@ -6658,7 +6658,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3148              		.loc 1 2137 22 is_stmt 0 view .LVU978
  3149 0030 01F4E030 		and	r0, r1, #114688
 2136:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****     tmpor2 |= (Remap & TIM1_OR2_ETRSEL_Msk);
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 112
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 112
 
 
  3150              		.loc 1 2136 12 view .LVU979
@@ -6718,7 +6718,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3195              		.loc 1 2170 3 view .LVU988
 2173:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  3196              		.loc 1 2173 3 view .LVU989
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 113
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 113
 
 
 2173:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
@@ -6778,7 +6778,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
 2186:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
  3234              		.loc 1 2186 3 discriminator 2 view .LVU1007
  3235 0022 4FF0000C 		mov	ip, #0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 114
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 114
 
 
 2181:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** 
@@ -6838,7 +6838,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3277              		.align	1
  3278              		.p2align 2,,3
  3279              		.weak	HAL_TIMEx_CommutCallback
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 115
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 115
 
 
  3280              		.syntax unified
@@ -6898,7 +6898,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3326              		.loc 1 2328 1 is_stmt 0 view .LVU1028
  3327 000e 08BD     		pop	{r3, pc}
  3328              		.cfi_endproc
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 116
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 116
 
 
  3329              	.LFE162:
@@ -6958,7 +6958,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3377 0006 80F83D30 		strb	r3, [r0, #61]
 2345:stm32l432/lib/stm32l4xx_hal_tim_ex.c **** #endif /* USE_HAL_TIM_REGISTER_CALLBACKS */
  3378              		.loc 1 2345 3 is_stmt 1 view .LVU1035
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 117
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 117
 
 
  3379 000a FFF7FEFF 		bl	HAL_TIMEx_CommutHalfCpltCallback
@@ -7018,7 +7018,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3432              	.LFB161:
 2294:stm32l432/lib/stm32l4xx_hal_tim_ex.c ****   return htim->State;
  3433              		.loc 1 2294 1 is_stmt 1 view -0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 118
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 118
 
 
  3434              		.cfi_startproc
@@ -7078,7 +7078,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3485 0008 00000000 		.word	0
  3486 000c 0B000000 		.word	11
  3487              		.text
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 119
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 119
 
 
  3488              	.Letext0:
@@ -7138,7 +7138,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3542 005f 19       		.byte	0x19
  3543 0060 64000000 		.4byte	0x64
  3544 0064 02       		.uleb128 0x2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 120
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 120
 
 
  3545 0065 04       		.byte	0x4
@@ -7198,7 +7198,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3599 00cb 02       		.byte	0x2
  3600 00cc 23       		.byte	0x23
  3601 00cd 04       		.uleb128 0x4
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 121
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 121
 
 
  3602 00ce 08       		.uleb128 0x8
@@ -7258,7 +7258,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3656 012f 03       		.byte	0x3
  3657 0130 FC000000 		.4byte	0xfc
  3658 0134 06       		.uleb128 0x6
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 122
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 122
 
 
  3659 0135 68       		.byte	0x68
@@ -7318,7 +7318,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3713 0195 11       		.byte	0x11
  3714 0196 9F000000 		.4byte	0x9f
  3715 019a 02       		.byte	0x2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 123
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 123
 
 
  3716 019b 23       		.byte	0x23
@@ -7378,7 +7378,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3770 01fb 23       		.byte	0x23
  3771 01fc 2C       		.uleb128 0x2c
  3772 01fd 07       		.uleb128 0x7
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 124
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 124
 
 
  3773 01fe 52435200 		.ascii	"RCR\000"
@@ -7438,7 +7438,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3827 025e 44435200 		.ascii	"DCR\000"
  3828 0262 04       		.byte	0x4
  3829 0263 2703     		.2byte	0x327
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 125
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 125
 
 
  3830 0265 11       		.byte	0x11
@@ -7498,7 +7498,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3884 02c5 11       		.byte	0x11
  3885 02c6 9F000000 		.4byte	0x9f
  3886 02ca 02       		.byte	0x2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 126
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 126
 
 
  3887 02cb 23       		.byte	0x23
@@ -7558,7 +7558,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3941 032d 0B       		.uleb128 0xb
  3942 032e 2A040000 		.4byte	.LASF39
  3943 0332 03       		.byte	0x3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 127
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 127
 
 
  3944 0333 00       		.byte	0
@@ -7618,7 +7618,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  3998 0393 07       		.byte	0x7
  3999 0394 38       		.byte	0x38
  4000 0395 0C       		.byte	0xc
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 128
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 128
 
 
  4001 0396 93000000 		.4byte	0x93
@@ -7678,7 +7678,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  4055 03f0 03       		.byte	0x3
  4056 03f1 67030000 		.4byte	0x367
  4057 03f5 0A       		.uleb128 0xa
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 129
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 129
 
 
  4058 03f6 07       		.byte	0x7
@@ -7738,7 +7738,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  4112 0459 C5030000 		.4byte	.LASF60
  4113 045d 07       		.byte	0x7
  4114 045e 77       		.byte	0x77
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 130
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 130
 
 
  4115 045f 19       		.byte	0x19
@@ -7798,7 +7798,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  4169 04b9 1C       		.byte	0x1c
  4170 04ba 09050000 		.4byte	0x509
  4171 04be 02       		.byte	0x2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 131
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 131
 
 
  4172 04bf 23       		.byte	0x23
@@ -7858,7 +7858,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  4226 051c 02       		.byte	0x2
  4227 051d 2D040000 		.4byte	0x42d
  4228 0521 0D       		.uleb128 0xd
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 132
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 132
 
 
  4229 0522 18       		.byte	0x18
@@ -7918,7 +7918,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  4283 057c 0C       		.byte	0xc
  4284 057d 93000000 		.4byte	0x93
  4285 0581 02       		.byte	0x2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 133
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 133
 
 
  4286 0582 23       		.byte	0x23
@@ -7978,7 +7978,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  4340 05dc 5D       		.byte	0x5d
  4341 05dd 0C       		.byte	0xc
  4342 05de 93000000 		.4byte	0x93
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 134
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 134
 
 
  4343 05e2 02       		.byte	0x2
@@ -8038,7 +8038,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  4397 063c 08       		.byte	0x8
  4398 063d ED       		.byte	0xed
  4399 063e 0D       		.byte	0xd
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 135
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 135
 
 
  4400 063f 93000000 		.4byte	0x93
@@ -8098,7 +8098,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  4454 069e 3A050000 		.4byte	.LASF94
  4455 06a2 08       		.byte	0x8
  4456 06a3 1701     		.2byte	0x117
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 136
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 136
 
 
  4457 06a5 0C       		.byte	0xc
@@ -8158,7 +8158,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  4511 0705 0C       		.byte	0xc
  4512 0706 93000000 		.4byte	0x93
  4513 070a 02       		.byte	0x2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 137
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 137
 
 
  4514 070b 23       		.byte	0x23
@@ -8218,7 +8218,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  4568 0775 02       		.byte	0x2
  4569 0776 0B       		.uleb128 0xb
  4570 0777 4A090000 		.4byte	.LASF110
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 138
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 138
 
 
  4571 077b 04       		.byte	0x4
@@ -8278,7 +8278,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  4625 07dd 47060000 		.4byte	.LASF117
  4626 07e1 08       		.byte	0x8
  4627 07e2 4D01     		.2byte	0x14d
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 139
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 139
 
 
  4628 07e4 20       		.byte	0x20
@@ -8338,7 +8338,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  4682 0847 93000000 		.4byte	0x93
  4683 084b 02       		.byte	0x2
  4684 084c 23       		.byte	0x23
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 140
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 140
 
 
  4685 084d 00       		.uleb128 0
@@ -8398,7 +8398,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  4739 08a7 0C       		.byte	0xc
  4740 08a8 93000000 		.4byte	0x93
  4741 08ac 02       		.byte	0x2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 141
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 141
 
 
  4742 08ad 23       		.byte	0x23
@@ -8458,7 +8458,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  4796 0915 01       		.byte	0x1
  4797 0916 1F09     		.2byte	0x91f
  4798 0918 06       		.byte	0x6
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 142
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 142
 
 
  4799 0919 01       		.byte	0x1
@@ -8518,7 +8518,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  4853 099f 5F090000 		.4byte	0x95f
  4854 09a3 A1000000 		.4byte	.LLST122
  4855 09a7 9F000000 		.4byte	.LVUS122
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 143
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 143
 
 
  4856 09ab 1D       		.uleb128 0x1d
@@ -8578,7 +8578,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  4910 0a1c C508     		.2byte	0x8c5
  4911 0a1e 38       		.byte	0x38
  4912 0a1f 5F090000 		.4byte	0x95f
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 144
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 144
 
 
  4913 0a23 00       		.byte	0
@@ -8638,7 +8638,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  4967 0a98 01       		.byte	0x1
  4968 0a99 7608     		.2byte	0x876
  4969 0a9b 4D       		.byte	0x4d
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 145
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 145
 
 
  4970 0a9c 93000000 		.4byte	0x93
@@ -8698,7 +8698,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5024 0b25 E906     		.2byte	0x6e9
  5025 0b27 13       		.byte	0x13
  5026 0b28 01       		.byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 146
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 146
 
 
  5027 0b29 34030000 		.4byte	0x334
@@ -8758,7 +8758,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5081 0bbc 1C       		.uleb128 0x1c
  5082 0bbd F9080000 		.4byte	.LASF150
  5083 0bc1 01       		.byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 147
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 147
 
 
  5084 0bc2 F106     		.2byte	0x6f1
@@ -8818,7 +8818,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5138 0c4c 00       		.byte	0
  5139 0c4d 10       		.uleb128 0x10
  5140 0c4e 04       		.byte	0x4
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 148
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 148
 
 
  5141 0c4f 0E070000 		.4byte	0x70e
@@ -8878,7 +8878,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5195 0ccf 2F06     		.2byte	0x62f
  5196 0cd1 13       		.byte	0x13
  5197 0cd2 01       		.byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 149
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 149
 
 
  5198 0cd3 34030000 		.4byte	0x334
@@ -8938,7 +8938,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5252 0d5c 1B       		.uleb128 0x1b
  5253 0d5d 6A000000 		.4byte	.LASF159
  5254 0d61 01       		.byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 150
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 150
 
 
  5255 0d62 F605     		.2byte	0x5f6
@@ -8998,7 +8998,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5309 0de9 9C060000 		.4byte	.LASF163
  5310 0ded 01       		.byte	0x1
  5311 0dee 7705     		.2byte	0x577
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 151
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 151
 
 
  5312 0df0 13       		.byte	0x13
@@ -9058,7 +9058,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5366 0e7d 00       		.byte	0
  5367 0e7e 1E       		.uleb128 0x1e
  5368 0e7f 01       		.byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 152
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 152
 
 
  5369 0e80 A8090000 		.4byte	.LASF165
@@ -9118,7 +9118,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5423 0f11 00       		.byte	0
  5424 0f12 00       		.byte	0
  5425 0f13 27       		.uleb128 0x27
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 153
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 153
 
 
  5426 0f14 01       		.byte	0x1
@@ -9178,7 +9178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5480 0f8f 02000000 		.4byte	.LBI56
  5481 0f93 00       		.byte	.LVU542
  5482 0f94 02000000 		.4byte	.LBB56
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 154
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 154
 
 
  5483 0f98 18000000 		.4byte	.LBE56
@@ -9238,7 +9238,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5537 1018 4C060000 		.4byte	.LASF132
  5538 101c 01       		.byte	0x1
  5539 101d 5A04     		.2byte	0x45a
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 155
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 155
 
 
  5540 101f 3F       		.byte	0x3f
@@ -9298,7 +9298,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5594 1092 1904     		.2byte	0x419
  5595 1094 0C       		.byte	0xc
  5596 1095 93000000 		.4byte	0x93
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 156
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 156
 
 
  5597 1099 00       		.byte	0
@@ -9358,7 +9358,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5651 1109 01       		.byte	0x1
  5652 110a 9703     		.2byte	0x397
  5653 110c 13       		.byte	0x13
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 157
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 157
 
 
  5654 110d 01       		.byte	0x1
@@ -9418,7 +9418,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5708 1191 00       		.byte	.LVU494
  5709 1192 12000000 		.4byte	.LBB54
  5710 1196 28000000 		.4byte	.LBE54
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 158
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 158
 
 
  5711 119a 01       		.byte	0x1
@@ -9478,7 +9478,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5765 122d 01       		.byte	0x1
  5766 122e C202     		.2byte	0x2c2
  5767 1230 4D       		.byte	0x4d
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 159
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 159
 
 
  5768 1231 93000000 		.4byte	0x93
@@ -9538,7 +9538,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5822 12cb 00       		.byte	0
  5823 12cc 00       		.byte	0
  5824 12cd 1D       		.uleb128 0x1d
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 160
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 160
 
 
  5825 12ce 90000000 		.4byte	.LVL98
@@ -9598,7 +9598,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5879 1359 01       		.byte	0x1
  5880 135a A202     		.2byte	0x2a2
  5881 135c 03       		.byte	0x3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 161
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 161
 
 
  5882 135d 23       		.uleb128 0x23
@@ -9658,7 +9658,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5936 13e5 93000000 		.4byte	0x93
  5937 13e9 E2120000 		.4byte	.LLST37
  5938 13ed DE120000 		.4byte	.LVUS37
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 162
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 162
 
 
  5939 13f1 22       		.uleb128 0x22
@@ -9718,7 +9718,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  5993 1470 FF070000 		.4byte	.LASF182
  5994 1474 01       		.byte	0x1
  5995 1475 FE01     		.2byte	0x1fe
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 163
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 163
 
 
  5996 1477 13       		.byte	0x13
@@ -9778,7 +9778,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  6050 14f1 2D       		.uleb128 0x2d
  6051 14f2 01       		.byte	0x1
  6052 14f3 52       		.byte	0x52
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 164
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 164
 
 
  6053 14f4 01       		.byte	0x1
@@ -9838,7 +9838,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  6107 157a 5D190000 		.4byte	0x195d
  6108 157e 8D150000 		.4byte	0x158d
  6109 1582 2D       		.uleb128 0x2d
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 165
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 165
 
 
  6110 1583 01       		.byte	0x1
@@ -9898,7 +9898,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  6164 15e5 01       		.byte	0x1
  6165 15e6 30       		.byte	0x30
  6166 15e7 2D       		.uleb128 0x2d
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 166
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 166
 
 
  6167 15e8 01       		.byte	0x1
@@ -9958,7 +9958,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  6221 1654 3D01     		.2byte	0x13d
  6222 1656 13       		.byte	0x13
  6223 1657 01       		.byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 167
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 167
 
 
  6224 1658 34030000 		.4byte	0x334
@@ -10018,7 +10018,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  6278 16d4 0C       		.byte	0xc
  6279 16d5 93000000 		.4byte	0x93
  6280 16d9 33160000 		.4byte	.LLST7
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 168
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 168
 
 
  6281 16dd 2F160000 		.4byte	.LVUS7
@@ -10078,7 +10078,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  6335 173b 34030000 		.4byte	0x334
  6336 173f 00000000 		.4byte	.LFB124
  6337 1743 3A000000 		.4byte	.LFE124
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 169
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 169
 
 
  6338 1747 59160000 		.4byte	.LLST3
@@ -10138,7 +10138,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  6392 17c2 86       		.byte	0x86
  6393 17c3 16       		.byte	0x16
  6394 17c4 04060000 		.4byte	0x604
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 170
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 170
 
 
  6395 17c8 02       		.byte	0x2
@@ -10198,7 +10198,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  6449 182b 7D       		.byte	0x7d
  6450 182c 00       		.sleb128 0
  6451 182d 01       		.byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 171
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 171
 
 
  6452 182e 3A180000 		.4byte	0x183a
@@ -10258,7 +10258,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  6506 18c2 00       		.byte	0
  6507 18c3 00       		.byte	0
  6508 18c4 33       		.uleb128 0x33
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 172
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 172
 
 
  6509 18c5 3F140000 		.4byte	0x143f
@@ -10318,7 +10318,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  6563 1951 8E020000 		.4byte	.LASF195
  6564 1955 8E020000 		.4byte	.LASF195
  6565 1959 07       		.byte	0x7
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 173
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 173
 
 
  6566 195a FF02     		.2byte	0x2ff
@@ -10378,7 +10378,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  6620 0011 10       		.uleb128 0x10
  6621 0012 06       		.uleb128 0x6
  6622 0013 00       		.byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 174
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 174
 
 
  6623 0014 00       		.byte	0
@@ -10438,7 +10438,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  6677 004a 39       		.uleb128 0x39
  6678 004b 0B       		.uleb128 0xb
  6679 004c 01       		.uleb128 0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 175
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 175
 
 
  6680 004d 13       		.uleb128 0x13
@@ -10498,7 +10498,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  6734 0083 01       		.byte	0x1
  6735 0084 3E       		.uleb128 0x3e
  6736 0085 0B       		.uleb128 0xb
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 176
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 176
 
 
  6737 0086 0B       		.uleb128 0xb
@@ -10558,7 +10558,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  6791 00bc 3B       		.uleb128 0x3b
  6792 00bd 0B       		.uleb128 0xb
  6793 00be 39       		.uleb128 0x39
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 177
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 177
 
 
  6794 00bf 0B       		.uleb128 0xb
@@ -10618,7 +10618,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  6848 00f5 00       		.byte	0
  6849 00f6 00       		.byte	0
  6850 00f7 14       		.uleb128 0x14
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 178
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 178
 
 
  6851 00f8 04       		.uleb128 0x4
@@ -10678,7 +10678,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  6905 012e 00       		.byte	0
  6906 012f 18       		.uleb128 0x18
  6907 0130 05       		.uleb128 0x5
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 179
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 179
 
 
  6908 0131 00       		.byte	0
@@ -10738,7 +10738,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  6962 0168 00       		.byte	0
  6963 0169 1B       		.uleb128 0x1b
  6964 016a 05       		.uleb128 0x5
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 180
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 180
 
 
  6965 016b 00       		.byte	0
@@ -10798,7 +10798,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7019 01a5 3B       		.uleb128 0x3b
  7020 01a6 05       		.uleb128 0x5
  7021 01a7 39       		.uleb128 0x39
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 181
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 181
 
 
  7022 01a8 0B       		.uleb128 0xb
@@ -10858,7 +10858,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7076 01df 01       		.uleb128 0x1
  7077 01e0 12       		.uleb128 0x12
  7078 01e1 01       		.uleb128 0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 182
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 182
 
 
  7079 01e2 40       		.uleb128 0x40
@@ -10918,7 +10918,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7133 021b 00       		.byte	0
  7134 021c 24       		.uleb128 0x24
  7135 021d 0B       		.uleb128 0xb
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 183
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 183
 
 
  7136 021e 01       		.byte	0x1
@@ -10978,7 +10978,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7190 0256 01       		.uleb128 0x1
  7191 0257 13       		.uleb128 0x13
  7192 0258 00       		.byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 184
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 184
 
 
  7193 0259 00       		.byte	0
@@ -11038,7 +11038,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7247 0291 57       		.uleb128 0x57
  7248 0292 0B       		.uleb128 0xb
  7249 0293 01       		.uleb128 0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 185
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 185
 
 
  7250 0294 13       		.uleb128 0x13
@@ -11098,7 +11098,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7304 02d1 00       		.byte	0
  7305 02d2 2F       		.uleb128 0x2f
  7306 02d3 2E       		.uleb128 0x2e
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 186
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 186
 
 
  7307 02d4 01       		.byte	0x1
@@ -11158,7 +11158,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7361 030b 0B       		.uleb128 0xb
  7362 030c 3B       		.uleb128 0x3b
  7363 030d 0B       		.uleb128 0xb
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 187
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 187
 
 
  7364 030e 39       		.uleb128 0x39
@@ -11218,7 +11218,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7418 0346 2E       		.uleb128 0x2e
  7419 0347 00       		.byte	0
  7420 0348 3F       		.uleb128 0x3f
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 188
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 188
 
 
  7421 0349 0C       		.uleb128 0xc
@@ -11278,7 +11278,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7475 0047 04000000 		.4byte	.LVL247
  7476 004b 0D000000 		.4byte	.LVL248-1
  7477 004f 0100     		.2byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 189
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 189
 
 
  7478 0051 50       		.byte	0x50
@@ -11338,7 +11338,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7532 00c2 50       		.byte	0x50
  7533 00c3 04000000 		.4byte	.LVL250
  7534 00c7 06000000 		.4byte	.LFE161
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 190
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 190
 
 
  7535 00cb 0400     		.2byte	0x4
@@ -11398,7 +11398,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7589 013c 14000000 		.4byte	.LVL239
  7590 0140 3E000000 		.4byte	.LVL241
  7591 0144 0100     		.2byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 191
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 191
 
 
  7592 0146 53       		.byte	0x53
@@ -11458,7 +11458,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7646 01c4 04       		.sleb128 4
  7647 01c5 44000000 		.4byte	.LCFI31
  7648 01c9 4C000000 		.4byte	.LFE155
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 192
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 192
 
 
  7649 01cd 0200     		.2byte	0x2
@@ -11518,7 +11518,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7703 023c 0100     		.2byte	0x1
  7704 023e 51       		.byte	0x51
  7705 023f 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 193
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 193
 
 
  7706 0243 00000000 		.4byte	0
@@ -11578,7 +11578,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7760 02ab 3C000000 		.4byte	.LVL235
  7761 02af 0100     		.2byte	0x1
  7762 02b1 5C       		.byte	0x5c
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 194
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 194
 
 
  7763 02b2 3C000000 		.4byte	.LVL235
@@ -11638,7 +11638,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7817 032c 5A000000 		.4byte	.LVL218
  7818 0330 0400     		.2byte	0x4
  7819 0332 F3       		.byte	0xf3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 195
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 195
 
 
  7820 0333 01       		.uleb128 0x1
@@ -11698,7 +11698,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7874 039e 00000000 		.4byte	0
  7875 03a2 00000000 		.4byte	0
  7876              	.LVUS106:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 196
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 196
 
 
  7877 03a6 00       		.uleb128 0
@@ -11758,7 +11758,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7931 0403 00       		.uleb128 .LVU936
  7932 0404 01       		.uleb128 .LVU937
  7933 0405 01       		.uleb128 .LVU937
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 197
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 197
 
 
  7934 0406 00       		.uleb128 .LVU939
@@ -11818,7 +11818,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  7988 0473 78000000 		.4byte	.LVL223
  7989 0477 7E000000 		.4byte	.LVL224
  7990 047b 0700     		.2byte	0x7
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 198
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 198
 
 
  7991 047d 74       		.byte	0x74
@@ -11878,7 +11878,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  8045 04ea 00       		.uleb128 .LVU926
  8046 04eb 00       		.uleb128 .LVU927
  8047 04ec 00       		.uleb128 .LVU927
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 199
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 199
 
 
  8048 04ed 00       		.uleb128 .LVU943
@@ -11938,7 +11938,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  8102 056a 5E000000 		.4byte	.LCFI22
  8103 056e 7E000000 		.4byte	.LCFI23
  8104 0572 0200     		.2byte	0x2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 200
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 200
 
 
  8105 0574 7D       		.byte	0x7d
@@ -11998,7 +11998,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  8159 05df 5E000000 		.4byte	.LVL199
  8160 05e3 0400     		.2byte	0x4
  8161 05e5 F3       		.byte	0xf3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 201
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 201
 
 
  8162 05e6 01       		.uleb128 0x1
@@ -12058,7 +12058,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  8216 0636 00       		.uleb128 .LVU869
  8217 0637 00       		.uleb128 .LVU869
  8218 0638 00       		.uleb128 .LVU871
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 202
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 202
 
 
  8219 0639 00       		.uleb128 .LVU871
@@ -12118,7 +12118,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  8273 06a0 00       		.sleb128 0
  8274 06a1 21       		.byte	0x21
  8275 06a2 9F       		.byte	0x9f
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 203
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 203
 
 
  8276 06a3 28000000 		.4byte	.LVL188
@@ -12178,7 +12178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  8330 0712 06       		.byte	0x6
  8331 0713 21       		.byte	0x21
  8332 0714 0B       		.byte	0xb
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 204
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 204
 
 
  8333 0715 FFFB     		.2byte	0xfbff
@@ -12238,7 +12238,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  8387 0759 0B       		.byte	0xb
  8388 075a FFF7     		.2byte	0xf7ff
  8389 075c 1A       		.byte	0x1a
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 205
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 205
 
 
  8390 075d 71       		.byte	0x71
@@ -12298,7 +12298,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  8444 07b9 00000000 		.4byte	0
  8445 07bd 00000000 		.4byte	0
  8446              	.LLST95:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 206
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 206
 
 
  8447 07c1 00000000 		.4byte	.LFB152
@@ -12358,7 +12358,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  8501 0839 0400     		.2byte	0x4
  8502 083b F3       		.byte	0xf3
  8503 083c 01       		.uleb128 0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 207
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 207
 
 
  8504 083d 50       		.byte	0x50
@@ -12418,7 +12418,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  8558 08a5 1A000000 		.4byte	.LVL158
  8559 08a9 0100     		.2byte	0x1
  8560 08ab 50       		.byte	0x50
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 208
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 208
 
 
  8561 08ac 1A000000 		.4byte	.LVL158
@@ -12478,7 +12478,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  8615 0922 F3       		.byte	0xf3
  8616 0923 01       		.uleb128 0x1
  8617 0924 52       		.byte	0x52
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 209
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 209
 
 
  8618 0925 9F       		.byte	0x9f
@@ -12538,7 +12538,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  8672 099c 60000000 		.4byte	.LVL156
  8673 09a0 64000000 		.4byte	.LFE150
  8674 09a4 0100     		.2byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 210
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 210
 
 
  8675 09a6 5C       		.byte	0x5c
@@ -12598,7 +12598,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  8729 0a0e 52       		.byte	0x52
  8730 0a0f 2E000000 		.4byte	.LVL151
  8731 0a13 4E000000 		.4byte	.LVL152
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 211
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 211
 
 
  8732 0a17 0400     		.2byte	0x4
@@ -12658,7 +12658,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  8786 0a88 5E000000 		.4byte	.LVL147
  8787 0a8c 60000000 		.4byte	.LVL148
  8788 0a90 0100     		.2byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 212
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 212
 
 
  8789 0a92 50       		.byte	0x50
@@ -12718,7 +12718,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  8843              	.LLST87:
  8844 0afb 00000000 		.4byte	.LVL141
  8845 0aff 2E000000 		.4byte	.LVL143
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 213
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 213
 
 
  8846 0b03 0100     		.2byte	0x1
@@ -12778,7 +12778,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  8900 0b71 01       		.uleb128 .LVU592
  8901 0b72 00       		.uleb128 .LVU601
  8902              	.LLST80:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 214
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 214
 
 
  8903 0b73 16000000 		.4byte	.LVL139
@@ -12838,7 +12838,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  8957 0bd8 18000000 		.4byte	.LVL131
  8958 0bdc 0100     		.2byte	0x1
  8959 0bde 50       		.byte	0x50
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 215
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 215
 
 
  8960 0bdf 18000000 		.4byte	.LVL131
@@ -12898,7 +12898,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9014 0c4b 51       		.byte	0x51
  9015 0c4c 9F       		.byte	0x9f
  9016 0c4d 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 216
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 216
 
 
  9017 0c51 00000000 		.4byte	0
@@ -12958,7 +12958,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9071 0cb8 00       		.uleb128 0
  9072              	.LLST67:
  9073 0cb9 00000000 		.4byte	.LVL122
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 217
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 217
 
 
  9074 0cbd 0A000000 		.4byte	.LVL125
@@ -13018,7 +13018,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9128 0d2b 00       		.uleb128 .LVU553
  9129 0d2c 00       		.uleb128 .LVU553
  9130 0d2d 00       		.uleb128 .LVU554
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 218
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 218
 
 
  9131              	.LLST71:
@@ -13078,7 +13078,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9185 0d96 6C000000 		.4byte	.LVL113
  9186 0d9a 70000000 		.4byte	.LVL114
  9187 0d9e 0100     		.2byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 219
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 219
 
 
  9188 0da0 50       		.byte	0x50
@@ -13138,7 +13138,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9242 0e12 F3       		.byte	0xf3
  9243 0e13 01       		.uleb128 0x1
  9244 0e14 51       		.byte	0x51
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 220
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 220
 
 
  9245 0e15 9F       		.byte	0x9f
@@ -13198,7 +13198,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9299 0e92 9F       		.byte	0x9f
  9300 0e93 00000000 		.4byte	0
  9301 0e97 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 221
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 221
 
 
  9302              	.LVUS64:
@@ -13258,7 +13258,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9356 0ef6 24       		.byte	0x24
  9357 0ef7 9F       		.byte	0x9f
  9358 0ef8 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 222
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 222
 
 
  9359 0efc 00000000 		.4byte	0
@@ -13318,7 +13318,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9413 0f6d 9F       		.byte	0x9f
  9414 0f6e 6C000000 		.4byte	.LVL97
  9415 0f72 00010000 		.4byte	.LFE137
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 223
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 223
 
 
  9416 0f76 0100     		.2byte	0x1
@@ -13378,7 +13378,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9470 0fda 0100     		.2byte	0x1
  9471 0fdc 51       		.byte	0x51
  9472 0fdd B3000000 		.4byte	.LVL100-1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 224
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 224
 
 
  9473 0fe1 C2000000 		.4byte	.LVL101
@@ -13438,7 +13438,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9527 1042 6C000000 		.4byte	.LVL97
  9528 1046 8F000000 		.4byte	.LVL98-1
  9529 104a 0100     		.2byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 225
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 225
 
 
  9530 104c 53       		.byte	0x53
@@ -13498,7 +13498,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9584 10be 07000100 		.4byte	0x10007
  9585 10c2 1A       		.byte	0x1a
  9586 10c3 9F       		.byte	0x9f
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 226
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 226
 
 
  9587 10c4 68000000 		.4byte	.LVL96
@@ -13558,7 +13558,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9641 1130 44000000 		.4byte	.LVL91
  9642 1134 0100     		.2byte	0x1
  9643 1136 54       		.byte	0x54
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 227
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 227
 
 
  9644 1137 44000000 		.4byte	.LVL91
@@ -13618,7 +13618,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9698 119f 01       		.uleb128 0x1
  9699 11a0 51       		.byte	0x51
  9700 11a1 9F       		.byte	0x9f
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 228
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 228
 
 
  9701 11a2 74000000 		.4byte	.LVL83
@@ -13678,7 +13678,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9755 1211 0200     		.2byte	0x2
  9756 1213 70       		.byte	0x70
  9757 1214 00       		.sleb128 0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 229
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 229
 
 
  9758 1215 16000000 		.4byte	.LVL77
@@ -13738,7 +13738,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9812 1272 00000000 		.4byte	0
  9813 1276 00000000 		.4byte	0
  9814              	.LVUS35:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 230
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 230
 
 
  9815 127a 00       		.uleb128 0
@@ -13798,7 +13798,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9869              	.LLST37:
  9870 12e2 3A000000 		.4byte	.LVL71
  9871 12e6 46000000 		.4byte	.LVL72
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 231
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 231
 
 
  9872 12ea 0100     		.2byte	0x1
@@ -13858,7 +13858,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9926 1353 16000000 		.4byte	.LVL66
  9927 1357 2E000000 		.4byte	.LVL70
  9928 135b 0300     		.2byte	0x3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 232
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 232
 
 
  9929 135d F3       		.byte	0xf3
@@ -13918,7 +13918,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  9983 13ca 54       		.byte	0x54
  9984 13cb 00000000 		.4byte	0
  9985 13cf 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 233
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 233
 
 
  9986              	.LLST15:
@@ -13978,7 +13978,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10040 143a 2C000000 		.4byte	.LVL35
  10041 143e 70000000 		.4byte	.LVL41
  10042 1442 0100     		.2byte	0x1
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 234
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 234
 
 
  10043 1444 55       		.byte	0x55
@@ -14038,7 +14038,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10097 14b4 00       		.uleb128 .LVU217
  10098 14b5 00       		.uleb128 .LVU217
  10099 14b6 00       		.uleb128 .LVU218
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 235
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 235
 
 
  10100              	.LLST19:
@@ -14098,7 +14098,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10154 1535 7D       		.byte	0x7d
  10155 1536 08       		.sleb128 8
  10156 1537 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 236
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 236
 
 
  10157 153b 00000000 		.4byte	0
@@ -14158,7 +14158,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10211 15ab 30000000 		.4byte	.LFE128
  10212 15af 0200     		.2byte	0x2
  10213 15b1 7D       		.byte	0x7d
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 237
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 237
 
 
  10214 15b2 08       		.sleb128 8
@@ -14218,7 +14218,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10268 1626 9F       		.byte	0x9f
  10269 1627 00000000 		.4byte	0
  10270 162b 00000000 		.4byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 238
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 238
 
 
  10271              	.LVUS7:
@@ -14278,7 +14278,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10325 16a5 7D       		.byte	0x7d
  10326 16a6 00       		.sleb128 0
  10327 16a7 02000000 		.4byte	.LCFI0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 239
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 239
 
 
  10328 16ab 06000000 		.4byte	.LCFI1
@@ -14338,7 +14338,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10382 1720 0100     		.2byte	0x1
  10383 1722 54       		.byte	0x54
  10384 1723 B4000000 		.4byte	.LVL9
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 240
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 240
 
 
  10385 1727 B6000000 		.4byte	.LVL10
@@ -14398,7 +14398,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10439 179b 00       		.uleb128 .LVU252
  10440 179c 00       		.uleb128 .LVU252
  10441 179d 00       		.uleb128 0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 241
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 241
 
 
  10442              	.LLST22:
@@ -14458,7 +14458,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10496              	.LVUS25:
  10497 180e 00       		.uleb128 .LVU248
  10498 180f 00       		.uleb128 .LVU262
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 242
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 242
 
 
  10499              	.LLST25:
@@ -14518,7 +14518,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10553 187b 4F       		.byte	0x4f
  10554 187c 1A       		.byte	0x1a
  10555 187d 24       		.byte	0x24
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 243
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 243
 
 
  10556 187e 9F       		.byte	0x9f
@@ -14578,7 +14578,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10610 18e8 00       		.uleb128 .LVU284
  10611 18e9 00       		.uleb128 .LVU284
  10612 18ea 00       		.uleb128 .LVU289
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 244
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 244
 
 
  10613              	.LLST32:
@@ -14638,7 +14638,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10667 194b 9F       		.byte	0x9f
  10668 194c 0C000000 		.4byte	.LVL61
  10669 1950 14000000 		.4byte	.LVL62
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 245
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 245
 
 
  10670 1954 0100     		.2byte	0x1
@@ -14698,7 +14698,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10724 008c 24000000 		.4byte	.LFE145-.LFB145
  10725 0090 00000000 		.4byte	.LFB147
  10726 0094 34000000 		.4byte	.LFE147-.LFB147
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 246
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 246
 
 
  10727 0098 00000000 		.4byte	.LFB148
@@ -14758,7 +14758,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10781 0068 00000000 		.4byte	.LFB123
  10782 006c BA000000 		.4byte	.LFE123
  10783 0070 00000000 		.4byte	.LFB124
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 247
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 247
 
 
  10784 0074 3A000000 		.4byte	.LFE124
@@ -14818,7 +14818,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10838 014c 00000000 		.4byte	0
  10839              		.section	.debug_line,"",%progbits
  10840              	.Ldebug_line0:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 248
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 248
 
 
  10841 0000 11120000 		.section	.debug_str,"MS",%progbits,1
@@ -14878,7 +14878,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10861      74707574 
  10861      54726967 
  10861      67657232 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 249
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 249
 
 
  10862              	.LASF161:
@@ -14938,7 +14938,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10883      54494D45 
  10883      785F4861 
  10883      6C6C5365 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 250
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 250
 
 
  10883      6E736F72 
@@ -14998,7 +14998,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10907      68617200 
  10908              	.LASF172:
  10909 0270 48414C5F 		.ascii	"HAL_TIMEx_PWMN_Stop_IT\000"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 251
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 251
 
 
  10909      54494D45 
@@ -15058,7 +15058,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10932              	.LASF154:
  10933 031c 746D7062 		.ascii	"tmpbdtr\000"
  10933      64747200 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 252
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 252
 
 
  10934              	.LASF145:
@@ -15118,7 +15118,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10957      00
  10958              	.LASF44:
  10959 03ca 52657175 		.ascii	"Request\000"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 253
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 253
 
 
  10959      65737400 
@@ -15178,7 +15178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  10983      00
  10984              	.LASF142:
  10985 0472 746D706F 		.ascii	"tmpor1\000"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 254
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 254
 
 
  10985      723100
@@ -15238,7 +15238,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  11007      53544154 
  11007      455F4552 
  11007      524F5200 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 255
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 255
 
 
  11008              	.LASF19:
@@ -15298,7 +15298,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  11031      436F6E66 
  11031      696700
  11032              	.LASF151:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 256
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 256
 
 
  11033 05dd 626B696E 		.ascii	"bkin_polarity_bitpos\000"
@@ -15358,7 +15358,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  11057      53544154 
  11057      455F5245 
  11057      53455400 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 257
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 257
 
 
  11058              	.LASF92:
@@ -15418,7 +15418,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  11078              	.LASF65:
  11079 0746 58666572 		.ascii	"XferErrorCallback\000"
  11079      4572726F 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 258
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 258
 
 
  11079      7243616C 
@@ -15478,7 +15478,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  11103 07e5 496E7374 		.ascii	"Instance\000"
  11103      616E6365 
  11103      00
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 259
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 259
 
 
  11104              	.LASF91:
@@ -15538,7 +15538,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  11125 08aa 48414C5F 		.ascii	"HAL_DMA_STATE_BUSY\000"
  11125      444D415F 
  11125      53544154 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 260
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 260
 
 
  11125      455F4255 
@@ -15598,7 +15598,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  11145      41435449 
  11145      56455F43 
  11145      48414E4E 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 261
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 261
 
 
  11146              	.LASF85:
@@ -15658,7 +15658,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  11167      6E736F72 
  11168              	.LASF29:
  11169 0a4d 444D4152 		.ascii	"DMAR\000"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 262
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 262
 
 
  11169      00
@@ -15718,7 +15718,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  11189      6C6C5365 
  11189      6E736F72 
  11190              	.LASF171:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 263
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 263
 
 
  11191 0b1e 4C656E67 		.ascii	"Length\000"
@@ -15778,7 +15778,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  11217      65436F6E 
  11218              	.LASF56:
  11219 0bbb 48414C5F 		.ascii	"HAL_DMA_STATE_TIMEOUT\000"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 264
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 264
 
 
  11219      444D415F 
@@ -15838,7 +15838,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  11236      6370753D 
  11237 0ccd 2D643136 		.ascii	"-d16 -mfloat-abi=soft -march=armv7e-m -gdwarf-2 -O2"
  11237      202D6D66 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 265
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 265
 
 
  11237      6C6F6174 
@@ -15898,122 +15898,122 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 1
  11258 0dbc 436F6D6D 		.ascii	"Commutation_Delay\000"
  11258      75746174 
  11258      696F6E5F 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 266
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 266
 
 
  11258      44656C61 
  11258      7900
  11259              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 267
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 267
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 stm32l4xx_hal_tim_ex.c
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:18     .text.HAL_TIMEx_HallSensor_MspInit:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:25     .text.HAL_TIMEx_HallSensor_MspInit:00000000 HAL_TIMEx_HallSensor_MspInit
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:41     .text.HAL_TIMEx_HallSensor_Init:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:48     .text.HAL_TIMEx_HallSensor_Init:00000000 HAL_TIMEx_HallSensor_Init
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:230    .text.HAL_TIMEx_HallSensor_MspDeInit:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:237    .text.HAL_TIMEx_HallSensor_MspDeInit:00000000 HAL_TIMEx_HallSensor_MspDeInit
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:248    .text.HAL_TIMEx_HallSensor_DeInit:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:255    .text.HAL_TIMEx_HallSensor_DeInit:00000000 HAL_TIMEx_HallSensor_DeInit
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:318    .text.HAL_TIMEx_HallSensor_Start:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:325    .text.HAL_TIMEx_HallSensor_Start:00000000 HAL_TIMEx_HallSensor_Start
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:384    .text.HAL_TIMEx_HallSensor_Start:0000002c $d
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:389    .text.HAL_TIMEx_HallSensor_Stop:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:396    .text.HAL_TIMEx_HallSensor_Stop:00000000 HAL_TIMEx_HallSensor_Stop
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:448    .text.HAL_TIMEx_HallSensor_Start_IT:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:455    .text.HAL_TIMEx_HallSensor_Start_IT:00000000 HAL_TIMEx_HallSensor_Start_IT
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:520    .text.HAL_TIMEx_HallSensor_Start_IT:00000034 $d
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:525    .text.HAL_TIMEx_HallSensor_Stop_IT:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:532    .text.HAL_TIMEx_HallSensor_Stop_IT:00000000 HAL_TIMEx_HallSensor_Stop_IT
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:588    .text.HAL_TIMEx_HallSensor_Start_DMA:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:595    .text.HAL_TIMEx_HallSensor_Start_DMA:00000000 HAL_TIMEx_HallSensor_Start_DMA
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:725    .text.HAL_TIMEx_HallSensor_Start_DMA:00000078 $d
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:733    .text.HAL_TIMEx_HallSensor_Stop_DMA:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:740    .text.HAL_TIMEx_HallSensor_Stop_DMA:00000000 HAL_TIMEx_HallSensor_Stop_DMA
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:805    .text.HAL_TIMEx_OCN_Start:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:812    .text.HAL_TIMEx_OCN_Start:00000000 HAL_TIMEx_OCN_Start
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:895    .text.HAL_TIMEx_OCN_Start:0000003c $d
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:900    .text.HAL_TIMEx_OCN_Stop:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:907    .text.HAL_TIMEx_OCN_Stop:00000000 HAL_TIMEx_OCN_Stop
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:994    .text.HAL_TIMEx_OCN_Start_IT:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1001   .text.HAL_TIMEx_OCN_Start_IT:00000000 HAL_TIMEx_OCN_Start_IT
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1119   .text.HAL_TIMEx_OCN_Start_IT:00000070 $d
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1124   .text.HAL_TIMEx_OCN_Stop_IT:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1131   .text.HAL_TIMEx_OCN_Stop_IT:00000000 HAL_TIMEx_OCN_Stop_IT
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1268   .text.HAL_TIMEx_OCN_Start_DMA:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1275   .text.HAL_TIMEx_OCN_Start_DMA:00000000 HAL_TIMEx_OCN_Start_DMA
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1534   .text.HAL_TIMEx_OCN_Start_DMA:000000f0 $d
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1542   .text.HAL_TIMEx_OCN_Stop_DMA:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1549   .text.HAL_TIMEx_OCN_Stop_DMA:00000000 HAL_TIMEx_OCN_Stop_DMA
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1710   .text.HAL_TIMEx_PWMN_Start:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1717   .text.HAL_TIMEx_PWMN_Start:00000000 HAL_TIMEx_PWMN_Start
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1752   .text.HAL_TIMEx_PWMN_Start:0000003c $d
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1757   .text.HAL_TIMEx_PWMN_Stop:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1764   .text.HAL_TIMEx_PWMN_Stop:00000000 HAL_TIMEx_PWMN_Stop
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1811   .text.HAL_TIMEx_PWMN_Start_IT:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1818   .text.HAL_TIMEx_PWMN_Start_IT:00000000 HAL_TIMEx_PWMN_Start_IT
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1829   .text.HAL_TIMEx_PWMN_Stop_IT:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1836   .text.HAL_TIMEx_PWMN_Stop_IT:00000000 HAL_TIMEx_PWMN_Stop_IT
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1847   .text.HAL_TIMEx_PWMN_Start_DMA:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1854   .text.HAL_TIMEx_PWMN_Start_DMA:00000000 HAL_TIMEx_PWMN_Start_DMA
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1865   .text.HAL_TIMEx_PWMN_Stop_DMA:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1872   .text.HAL_TIMEx_PWMN_Stop_DMA:00000000 HAL_TIMEx_PWMN_Stop_DMA
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1883   .text.HAL_TIMEx_OnePulseN_Start:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1890   .text.HAL_TIMEx_OnePulseN_Start:00000000 HAL_TIMEx_OnePulseN_Start
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1948   .text.HAL_TIMEx_OnePulseN_Stop:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:1955   .text.HAL_TIMEx_OnePulseN_Stop:00000000 HAL_TIMEx_OnePulseN_Stop
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 268
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:18     .text.HAL_TIMEx_HallSensor_MspInit:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:25     .text.HAL_TIMEx_HallSensor_MspInit:00000000 HAL_TIMEx_HallSensor_MspInit
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:41     .text.HAL_TIMEx_HallSensor_Init:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:48     .text.HAL_TIMEx_HallSensor_Init:00000000 HAL_TIMEx_HallSensor_Init
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:230    .text.HAL_TIMEx_HallSensor_MspDeInit:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:237    .text.HAL_TIMEx_HallSensor_MspDeInit:00000000 HAL_TIMEx_HallSensor_MspDeInit
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:248    .text.HAL_TIMEx_HallSensor_DeInit:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:255    .text.HAL_TIMEx_HallSensor_DeInit:00000000 HAL_TIMEx_HallSensor_DeInit
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:318    .text.HAL_TIMEx_HallSensor_Start:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:325    .text.HAL_TIMEx_HallSensor_Start:00000000 HAL_TIMEx_HallSensor_Start
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:384    .text.HAL_TIMEx_HallSensor_Start:0000002c $d
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:389    .text.HAL_TIMEx_HallSensor_Stop:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:396    .text.HAL_TIMEx_HallSensor_Stop:00000000 HAL_TIMEx_HallSensor_Stop
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:448    .text.HAL_TIMEx_HallSensor_Start_IT:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:455    .text.HAL_TIMEx_HallSensor_Start_IT:00000000 HAL_TIMEx_HallSensor_Start_IT
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:520    .text.HAL_TIMEx_HallSensor_Start_IT:00000034 $d
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:525    .text.HAL_TIMEx_HallSensor_Stop_IT:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:532    .text.HAL_TIMEx_HallSensor_Stop_IT:00000000 HAL_TIMEx_HallSensor_Stop_IT
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:588    .text.HAL_TIMEx_HallSensor_Start_DMA:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:595    .text.HAL_TIMEx_HallSensor_Start_DMA:00000000 HAL_TIMEx_HallSensor_Start_DMA
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:725    .text.HAL_TIMEx_HallSensor_Start_DMA:00000078 $d
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:733    .text.HAL_TIMEx_HallSensor_Stop_DMA:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:740    .text.HAL_TIMEx_HallSensor_Stop_DMA:00000000 HAL_TIMEx_HallSensor_Stop_DMA
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:805    .text.HAL_TIMEx_OCN_Start:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:812    .text.HAL_TIMEx_OCN_Start:00000000 HAL_TIMEx_OCN_Start
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:895    .text.HAL_TIMEx_OCN_Start:0000003c $d
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:900    .text.HAL_TIMEx_OCN_Stop:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:907    .text.HAL_TIMEx_OCN_Stop:00000000 HAL_TIMEx_OCN_Stop
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:994    .text.HAL_TIMEx_OCN_Start_IT:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1001   .text.HAL_TIMEx_OCN_Start_IT:00000000 HAL_TIMEx_OCN_Start_IT
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1119   .text.HAL_TIMEx_OCN_Start_IT:00000070 $d
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1124   .text.HAL_TIMEx_OCN_Stop_IT:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1131   .text.HAL_TIMEx_OCN_Stop_IT:00000000 HAL_TIMEx_OCN_Stop_IT
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1268   .text.HAL_TIMEx_OCN_Start_DMA:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1275   .text.HAL_TIMEx_OCN_Start_DMA:00000000 HAL_TIMEx_OCN_Start_DMA
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1534   .text.HAL_TIMEx_OCN_Start_DMA:000000f0 $d
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1542   .text.HAL_TIMEx_OCN_Stop_DMA:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1549   .text.HAL_TIMEx_OCN_Stop_DMA:00000000 HAL_TIMEx_OCN_Stop_DMA
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1710   .text.HAL_TIMEx_PWMN_Start:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1717   .text.HAL_TIMEx_PWMN_Start:00000000 HAL_TIMEx_PWMN_Start
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1752   .text.HAL_TIMEx_PWMN_Start:0000003c $d
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1757   .text.HAL_TIMEx_PWMN_Stop:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1764   .text.HAL_TIMEx_PWMN_Stop:00000000 HAL_TIMEx_PWMN_Stop
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1811   .text.HAL_TIMEx_PWMN_Start_IT:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1818   .text.HAL_TIMEx_PWMN_Start_IT:00000000 HAL_TIMEx_PWMN_Start_IT
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1829   .text.HAL_TIMEx_PWMN_Stop_IT:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1836   .text.HAL_TIMEx_PWMN_Stop_IT:00000000 HAL_TIMEx_PWMN_Stop_IT
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1847   .text.HAL_TIMEx_PWMN_Start_DMA:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1854   .text.HAL_TIMEx_PWMN_Start_DMA:00000000 HAL_TIMEx_PWMN_Start_DMA
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1865   .text.HAL_TIMEx_PWMN_Stop_DMA:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1872   .text.HAL_TIMEx_PWMN_Stop_DMA:00000000 HAL_TIMEx_PWMN_Stop_DMA
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1883   .text.HAL_TIMEx_OnePulseN_Start:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1890   .text.HAL_TIMEx_OnePulseN_Start:00000000 HAL_TIMEx_OnePulseN_Start
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1948   .text.HAL_TIMEx_OnePulseN_Stop:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:1955   .text.HAL_TIMEx_OnePulseN_Stop:00000000 HAL_TIMEx_OnePulseN_Stop
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 268
 
 
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2002   .text.HAL_TIMEx_OnePulseN_Start_IT:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2009   .text.HAL_TIMEx_OnePulseN_Start_IT:00000000 HAL_TIMEx_OnePulseN_Start_IT
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2075   .text.HAL_TIMEx_OnePulseN_Stop_IT:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2082   .text.HAL_TIMEx_OnePulseN_Stop_IT:00000000 HAL_TIMEx_OnePulseN_Stop_IT
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2180   .text.HAL_TIMEx_ConfigCommutEvent:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2187   .text.HAL_TIMEx_ConfigCommutEvent:00000000 HAL_TIMEx_ConfigCommutEvent
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2288   .text.HAL_TIMEx_ConfigCommutEvent_IT:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2295   .text.HAL_TIMEx_ConfigCommutEvent_IT:00000000 HAL_TIMEx_ConfigCommutEvent_IT
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2396   .text.HAL_TIMEx_ConfigCommutEvent_DMA:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2403   .text.HAL_TIMEx_ConfigCommutEvent_DMA:00000000 HAL_TIMEx_ConfigCommutEvent_DMA
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2512   .text.HAL_TIMEx_ConfigCommutEvent_DMA:0000006c $d
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3302   .text.TIMEx_DMACommutationCplt:00000000 TIMEx_DMACommutationCplt
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3357   .text.TIMEx_DMACommutationHalfCplt:00000000 TIMEx_DMACommutationHalfCplt
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2519   .text.HAL_TIMEx_MasterConfigSynchronization:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2526   .text.HAL_TIMEx_MasterConfigSynchronization:00000000 HAL_TIMEx_MasterConfigSynchronization
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2683   .text.HAL_TIMEx_MasterConfigSynchronization:00000068 $d
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2689   .text.HAL_TIMEx_ConfigBreakDeadTime:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2696   .text.HAL_TIMEx_ConfigBreakDeadTime:00000000 HAL_TIMEx_ConfigBreakDeadTime
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2864   .text.HAL_TIMEx_ConfigBreakDeadTime:00000080 $d
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2869   .text.HAL_TIMEx_ConfigBreakInput:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:2876   .text.HAL_TIMEx_ConfigBreakInput:00000000 HAL_TIMEx_ConfigBreakInput
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3058   .text.HAL_TIMEx_ConfigBreakInput:0000008c $d
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3066   .text.HAL_TIMEx_RemapConfig:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3073   .text.HAL_TIMEx_RemapConfig:00000000 HAL_TIMEx_RemapConfig
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3175   .text.HAL_TIMEx_RemapConfig:00000048 $d
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3180   .text.HAL_TIMEx_GroupChannel5:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3187   .text.HAL_TIMEx_GroupChannel5:00000000 HAL_TIMEx_GroupChannel5
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3277   .text.HAL_TIMEx_CommutCallback:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3284   .text.HAL_TIMEx_CommutCallback:00000000 HAL_TIMEx_CommutCallback
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3295   .text.TIMEx_DMACommutationCplt:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3332   .text.HAL_TIMEx_CommutHalfCpltCallback:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3339   .text.HAL_TIMEx_CommutHalfCpltCallback:00000000 HAL_TIMEx_CommutHalfCpltCallback
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3350   .text.TIMEx_DMACommutationHalfCplt:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3387   .text.HAL_TIMEx_BreakCallback:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3394   .text.HAL_TIMEx_BreakCallback:00000000 HAL_TIMEx_BreakCallback
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3405   .text.HAL_TIMEx_Break2Callback:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3412   .text.HAL_TIMEx_Break2Callback:00000000 HAL_TIMEx_Break2Callback
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3423   .text.HAL_TIMEx_HallSensor_GetState:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3430   .text.HAL_TIMEx_HallSensor_GetState:00000000 HAL_TIMEx_HallSensor_GetState
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3448   .rodata.CSWTCH.40:00000000 $d
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3452   .rodata.CSWTCH.40:00000000 CSWTCH.40
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3458   .rodata.CSWTCH.41:00000000 $d
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3462   .rodata.CSWTCH.41:00000000 CSWTCH.41
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3468   .rodata.CSWTCH.42:00000000 $d
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3472   .rodata.CSWTCH.42:00000000 CSWTCH.42
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3478   .rodata.CSWTCH.43:00000000 $d
-C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s:3482   .rodata.CSWTCH.43:00000000 CSWTCH.43
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2002   .text.HAL_TIMEx_OnePulseN_Start_IT:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2009   .text.HAL_TIMEx_OnePulseN_Start_IT:00000000 HAL_TIMEx_OnePulseN_Start_IT
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2075   .text.HAL_TIMEx_OnePulseN_Stop_IT:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2082   .text.HAL_TIMEx_OnePulseN_Stop_IT:00000000 HAL_TIMEx_OnePulseN_Stop_IT
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2180   .text.HAL_TIMEx_ConfigCommutEvent:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2187   .text.HAL_TIMEx_ConfigCommutEvent:00000000 HAL_TIMEx_ConfigCommutEvent
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2288   .text.HAL_TIMEx_ConfigCommutEvent_IT:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2295   .text.HAL_TIMEx_ConfigCommutEvent_IT:00000000 HAL_TIMEx_ConfigCommutEvent_IT
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2396   .text.HAL_TIMEx_ConfigCommutEvent_DMA:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2403   .text.HAL_TIMEx_ConfigCommutEvent_DMA:00000000 HAL_TIMEx_ConfigCommutEvent_DMA
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2512   .text.HAL_TIMEx_ConfigCommutEvent_DMA:0000006c $d
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3302   .text.TIMEx_DMACommutationCplt:00000000 TIMEx_DMACommutationCplt
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3357   .text.TIMEx_DMACommutationHalfCplt:00000000 TIMEx_DMACommutationHalfCplt
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2519   .text.HAL_TIMEx_MasterConfigSynchronization:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2526   .text.HAL_TIMEx_MasterConfigSynchronization:00000000 HAL_TIMEx_MasterConfigSynchronization
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2683   .text.HAL_TIMEx_MasterConfigSynchronization:00000068 $d
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2689   .text.HAL_TIMEx_ConfigBreakDeadTime:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2696   .text.HAL_TIMEx_ConfigBreakDeadTime:00000000 HAL_TIMEx_ConfigBreakDeadTime
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2864   .text.HAL_TIMEx_ConfigBreakDeadTime:00000080 $d
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2869   .text.HAL_TIMEx_ConfigBreakInput:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:2876   .text.HAL_TIMEx_ConfigBreakInput:00000000 HAL_TIMEx_ConfigBreakInput
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3058   .text.HAL_TIMEx_ConfigBreakInput:0000008c $d
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3066   .text.HAL_TIMEx_RemapConfig:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3073   .text.HAL_TIMEx_RemapConfig:00000000 HAL_TIMEx_RemapConfig
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3175   .text.HAL_TIMEx_RemapConfig:00000048 $d
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3180   .text.HAL_TIMEx_GroupChannel5:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3187   .text.HAL_TIMEx_GroupChannel5:00000000 HAL_TIMEx_GroupChannel5
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3277   .text.HAL_TIMEx_CommutCallback:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3284   .text.HAL_TIMEx_CommutCallback:00000000 HAL_TIMEx_CommutCallback
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3295   .text.TIMEx_DMACommutationCplt:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3332   .text.HAL_TIMEx_CommutHalfCpltCallback:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3339   .text.HAL_TIMEx_CommutHalfCpltCallback:00000000 HAL_TIMEx_CommutHalfCpltCallback
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3350   .text.TIMEx_DMACommutationHalfCplt:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3387   .text.HAL_TIMEx_BreakCallback:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3394   .text.HAL_TIMEx_BreakCallback:00000000 HAL_TIMEx_BreakCallback
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3405   .text.HAL_TIMEx_Break2Callback:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3412   .text.HAL_TIMEx_Break2Callback:00000000 HAL_TIMEx_Break2Callback
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3423   .text.HAL_TIMEx_HallSensor_GetState:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3430   .text.HAL_TIMEx_HallSensor_GetState:00000000 HAL_TIMEx_HallSensor_GetState
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3448   .rodata.CSWTCH.40:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3452   .rodata.CSWTCH.40:00000000 CSWTCH.40
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3458   .rodata.CSWTCH.41:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3462   .rodata.CSWTCH.41:00000000 CSWTCH.41
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3468   .rodata.CSWTCH.42:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3472   .rodata.CSWTCH.42:00000000 CSWTCH.42
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3478   .rodata.CSWTCH.43:00000000 $d
+C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s:3482   .rodata.CSWTCH.43:00000000 CSWTCH.43
 
 UNDEFINED SYMBOLS
 TIM_Base_SetConfig
@@ -16024,7 +16024,7 @@ HAL_DMA_Start_IT
 TIM_DMACaptureCplt
 TIM_DMACaptureHalfCplt
 TIM_DMAError
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc6bp181.s 			page 269
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\cc469vvd.s 			page 269
 
 
 HAL_DMA_Abort_IT

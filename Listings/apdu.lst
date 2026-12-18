@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 1
 
 
    1              		.cpu cortex-m4
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
   46              		.loc 1 8 15 view .LVU5
   47 000a 4378     		ldrb	r3, [r0, #1]	@ zero_extendqisi2
   48 000c 5370     		strb	r3, [r2, #1]
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 2
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 2
 
 
    9:fido2/apdu.c  ****     apdu->p1 = hapdu->p1;
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
   83              		.loc 1 13 5 view .LVU20
   14:fido2/apdu.c  ****     apdu->extended_apdu = false;
   84              		.loc 1 14 5 view .LVU21
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 3
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 3
 
 
   15:fido2/apdu.c  ****     apdu->case_type = 0x00;
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  113              	.L58:
   44:fido2/apdu.c  ****     {
   45:fido2/apdu.c  ****         apdu->case_type = 0x04;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 4
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 4
 
 
   46:fido2/apdu.c  ****         apdu->lc = b0;
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
   97:fido2/apdu.c  ****             apdu->le = (data[len - 2] << 8) + data[len - 1];
   98:fido2/apdu.c  ****         if (!apdu->le)
   99:fido2/apdu.c  ****             apdu->le = 0x10000;
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 5
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 5
 
 
  100:fido2/apdu.c  ****         }
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  140              		.loc 1 36 19 is_stmt 0 view .LVU47
  141 005e 00F1050C 		add	ip, r0, #5
   36:fido2/apdu.c  ****     {
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 6
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 6
 
 
  142              		.loc 1 36 8 view .LVU48
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  178              		.loc 1 36 5 view .LVU66
  179              	.LVL6:
  180              	.L25:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 7
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 7
 
 
  110:fido2/apdu.c  ****     {
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  220              	.L13:
   45:fido2/apdu.c  ****         apdu->lc = b0;
  221              		.loc 1 45 9 is_stmt 1 view .LVU83
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 8
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 8
 
 
   46:fido2/apdu.c  ****         apdu->le = data[len - 1];
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  260 00d6 0629     		cmp	r1, #6
  261 00d8 B9D9     		bls	.L12
   53:fido2/apdu.c  ****     {
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 9
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 9
 
 
  262              		.loc 1 53 18 discriminator 1 view .LVU100
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  300              		.loc 1 92 8 is_stmt 1 view .LVU116
   92:fido2/apdu.c  ****         {
  301              		.loc 1 92 31 is_stmt 0 view .LVU117
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 10
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 10
 
 
  302 0104 00F10A03 		add	r3, r0, #10
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  339              	.LBB4:
   99:fido2/apdu.c  ****         }
  340              		.loc 1 99 22 is_stmt 0 view .LVU135
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 11
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 11
 
 
  341 0130 9372     		strb	r3, [r2, #10]
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
   53:fido2/apdu.c  ****     {
  383              		.loc 1 53 5 is_stmt 1 view .LVU150
   53:fido2/apdu.c  ****     {
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 12
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 12
 
 
  384              		.loc 1 53 8 is_stmt 0 view .LVU151
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
   86:fido2/apdu.c  ****         if (!apdu->le)
  422              		.loc 1 86 51 view .LVU168
  423 0182 14F8013C 		ldrb	r3, [r4, #-1]	@ zero_extendqisi2
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 13
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 13
 
 
   87:fido2/apdu.c  ****             apdu->le = 0x10000;
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  461              		.loc 1 69 26 is_stmt 0 view .LVU185
  462 01b2 9072     		strb	r0, [r2, #10]
  463 01b4 D072     		strb	r0, [r2, #11]
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 14
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 14
 
 
  464 01b6 1373     		strb	r3, [r2, #12]
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  505              		.file 2 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\machine\\
  506              		.file 3 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\arm-none-eabi\\include\\sys\\_std
  507              		.file 4 "d:\\program files\\gcc\\gcc-arm-none-eabi-10.3-2021.10\\lib\\gcc\\arm-none-eabi\\10.3.1\\
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 15
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 15
 
 
  508              		.file 5 "fido2/apdu.h"
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  562 0070 02       		.uleb128 0x2
  563 0071 04       		.byte	0x4
  564 0072 07       		.byte	0x7
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 16
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 16
 
 
  565 0073 60000000 		.4byte	.LASF8
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  619 00d9 13       		.byte	0x13
  620 00da 0D       		.byte	0xd
  621 00db 93000000 		.4byte	0x93
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 17
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 17
 
 
  622 00df 02       		.byte	0x2
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  676 0139 10       		.byte	0x10
  677 013a 05       		.byte	0x5
  678 013b 1A       		.byte	0x1a
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 18
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 18
 
 
  679 013c 09       		.byte	0x9
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  733 0196 23       		.byte	0x23
  734 0197 06       		.uleb128 0x6
  735 0198 06       		.uleb128 0x6
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 19
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 19
 
 
  736 0199 6C6500   		.ascii	"le\000"
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  790 01fe 4D000000 		.4byte	.LASF18
  791 0202 01       		.byte	0x1
  792 0203 03       		.byte	0x3
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 20
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 20
 
 
  793 0204 1F       		.byte	0x1f
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  847 0281 00       		.byte	0
  848              		.section	.debug_abbrev,"",%progbits
  849              	.Ldebug_abbrev0:
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 21
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 21
 
 
  850 0000 01       		.uleb128 0x1
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  904 0036 03       		.uleb128 0x3
  905 0037 08       		.uleb128 0x8
  906 0038 00       		.byte	0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 22
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 22
 
 
  907 0039 00       		.byte	0
@@ -1318,7 +1318,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  961 006f 03       		.uleb128 0x3
  962 0070 0E       		.uleb128 0xe
  963 0071 3A       		.uleb128 0x3a
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 23
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 23
 
 
  964 0072 0B       		.uleb128 0xb
@@ -1378,7 +1378,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  1018 00a9 3A       		.uleb128 0x3a
  1019 00aa 0B       		.uleb128 0xb
  1020 00ab 3B       		.uleb128 0x3b
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 24
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 24
 
 
  1021 00ac 0B       		.uleb128 0xb
@@ -1438,7 +1438,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  1075 00e4 3B       		.uleb128 0x3b
  1076 00e5 0B       		.uleb128 0xb
  1077 00e6 39       		.uleb128 0x39
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 25
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 25
 
 
  1078 00e7 0B       		.uleb128 0xb
@@ -1498,7 +1498,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  1132 0022 00       		.uleb128 .LVU26
  1133 0023 00       		.uleb128 .LVU76
  1134 0024 00       		.uleb128 .LVU76
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 26
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 26
 
 
  1135 0025 00       		.uleb128 .LVU78
@@ -1558,7 +1558,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  1189 0089 00       		.uleb128 .LVU131
  1190 008a 00       		.uleb128 .LVU131
  1191 008b 00       		.uleb128 .LVU142
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 27
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 27
 
 
  1192 008c 00       		.uleb128 .LVU142
@@ -1618,7 +1618,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  1246 0100 F3       		.byte	0xf3
  1247 0101 01       		.uleb128 0x1
  1248 0102 51       		.byte	0x51
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 28
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 28
 
 
  1249 0103 9F       		.byte	0x9f
@@ -1678,7 +1678,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  1303 0171 40010000 		.4byte	.LVL16
  1304 0175 0100     		.2byte	0x1
  1305 0177 5E       		.byte	0x5e
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 29
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 29
 
 
  1306 0178 40010000 		.4byte	.LVL16
@@ -1738,7 +1738,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  1360 01e9 0100     		.2byte	0x1
  1361 01eb 50       		.byte	0x50
  1362 01ec 70010000 		.4byte	.LVL20
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 30
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 30
 
 
  1363 01f0 82010000 		.4byte	.LVL21
@@ -1798,7 +1798,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  1417 002c 00000000 		.4byte	0
  1418 0030 00000000 		.4byte	.LFB0
  1419 0034 DC010000 		.4byte	.LFE0
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 31
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 31
 
 
  1420 0038 00000000 		.4byte	0
@@ -1858,7 +1858,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  1446 0090 63617365 		.ascii	"case_type\000"
  1446      5F747970 
  1446      6500
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 32
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 32
 
 
  1447              	.LASF22:
@@ -1918,7 +1918,7 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  1469 019e 202D6664 		.ascii	" -fdata-sections -ffunction-sections\000"
  1469      6174612D 
  1469      73656374 
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 33
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 33
 
 
  1469      696F6E73 
@@ -1961,12 +1961,12 @@ ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 1
  1487      5F617064 
  1487      7500
  1488              		.ident	"GCC: (GNU Arm Embedded Toolchain 10.3-2021.10) 10.3.1 20210824 (release)"
-ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s 			page 34
+ARM GAS  C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s 			page 34
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 apdu.c
-C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s:18     .text.apdu_decode:00000000 $t
-C:\Users\ypwan\AppData\Local\Temp\ccM0Z3Ga.s:25     .text.apdu_decode:00000000 apdu_decode
+C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s:18     .text.apdu_decode:00000000 $t
+C:\Users\ypwan\AppData\Local\Temp\ccO6XmLk.s:25     .text.apdu_decode:00000000 apdu_decode
 
 NO UNDEFINED SYMBOLS
